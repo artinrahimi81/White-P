@@ -190,6 +190,78 @@ Record:
 - cross-agent contracts/integration, changed files, real outputs, tests actually run, evidence, limitations, open decisions and final acceptance.
 Use states not_scheduled, queued, active, completed, not_applicable, blocked for agents.
 
+## Mandatory Project Structure Engineer Pre-Execution Gate
+
+This gate is mandatory before substantive work begins on every selected graph task and before any task-specific repository artifact, deliverable, implementation file, configuration, test, document or directory structure is created or changed. It also applies when the current task is defining or introducing new graph nodes/task-catalog entries. The Project Structure Engineer must be the first specialist activated for this gate.
+
+### Required handoff before construction
+
+After selecting the task and verifying its genuine direct prerequisites, but before creating task-specific deliverables or allowing another specialist to begin substantive work:
+
+1. Prepare a complete **Structural Handoff Brief** for the Project Structure Engineer. It must state:
+   - task ID and title, and the proposed node identity when a new graph node is being considered;
+   - the exact source-specification sections and other authoritative inputs;
+   - the objective and actual nature of the work, including what is being built, changed, reviewed or delivered;
+   - scope, exclusions, assumptions, unresolved decisions and acceptance criteria;
+   - each required output's purpose, content/type and consumer, without prematurely inventing its repository path;
+   - relevant direct-prerequisite artifacts and the interfaces/references the output must satisfy;
+   - whether the output is for the developer track, the open-source track or both, when this has been established by the owner or approved task definition;
+   - the known information classification (public-approved, internal, security-sensitive or secret-bearing) and any publication restrictions. Never guess that an artifact is public-safe.
+2. Record the Project Structure Engineer as the first specialist in `task-status.md` execution order, assign its fixed role ID, prompt, work-log path, fixed parameters, task-specific parameters and its own base-document destination:
+   `Production/Development/base-documents/project-structure-engineer/`.
+3. Send the complete brief to the Project Structure Engineer and wait for its completed structural assessment and path preparation. Merely sending the request, receiving an acknowledgement or receiving a proposed path list does not pass this gate.
+4. Do not activate the Execution Engineer, QA/Testing Engineer, Design Engineer or any other specialist for substantive artifact creation until this gate has passed. No other role may independently invent, create or modify task-specific output paths before the Project Structure Engineer has completed the gate.
+
+### Project Structure Engineer's required work
+
+The Project Structure Engineer must follow its own specialist prompt and the current `Production/Development/base-documents/project-structure-engineer/overall-vision.md` as the governing structural policy. It must inspect the actual repository tree and the relevant existing files before taking action.
+
+It must:
+
+- Determine the correct existing or new locations for every required task output, using the approved naming, directory, developer/open-source separation, versioning and information-classification rules.
+- Reuse a valid existing path whenever possible. Create only genuinely missing, task-required directory paths; do not create speculative folders, future-task workspaces, duplicate locations, convenience files, placeholder files or unrelated artifacts.
+- State explicitly when no new directory is necessary and identify the existing paths that should be reused. A verified reuse decision can pass the gate; creating a new folder is not the objective by itself.
+- Identify path conflicts, duplicates, ambiguous ownership, invalid naming, broken references, unsafe public placement or other structural risks. Resolve only issues within the assigned scope and authorization; otherwise report the blocker and stop.
+- Preserve all existing paths and content unless an explicit task authorization permits a migration, rename or deletion. Do not edit `dependency-graph.json` or `task-catalog.md`; those remain exclusively owned by the Senior Engineer.
+- Return an exact path plan and actual result, distinguishing paths inspected, existing paths reused, new paths created, files changed (if any), and paths not created with reasons. Record relevant link/import/config/reference checks and their observed results.
+
+Before declaring its assignment complete, the Project Structure Engineer must append its task-specific report to:
+
+`Production/Development/base-documents/project-structure-engineer/task-reports.md`
+
+The report must include the task ID, brief/scope, paths inspected, paths reused, paths created or changed, structural decisions and rationale, naming/version/distribution decisions where relevant, reference checks, evidence, blockers and unresolved issues. It must also append the required concise task-ID-labelled durable note to:
+
+`Production/Development/base-documents/project-structure-engineer/overall-vision.md`
+
+Both files are append-only: preserve all existing content and earlier reports/notes. The engineer must verify both additions and record their locations in its task work-log and the task's `task-status.md`. An incomplete or unverified report/vision update means the gate has not passed.
+
+### Senior Engineer's gate acceptance
+
+The Senior Engineer must independently inspect the resulting repository state and verify all of the following before proceeding:
+
+1. The Project Structure Engineer received the complete Structural Handoff Brief before substantive construction began.
+2. The exact required paths have been established, and existing paths are reused where appropriate.
+3. New paths are necessary, convention-compliant, inside the authorized project boundary and free of known duplicates or ownership ambiguity.
+4. The report exists in the exact `project-structure-engineer/task-reports.md` file and the task-specific durable note exists in the matching `overall-vision.md`.
+5. The engineer's work-log and `task-status.md` identify the actual paths and evidence; proposed paths are not misreported as created paths.
+6. Any blockers, unapproved public-release content, sensitive-data concerns or unresolved structural decisions are either resolved within authority or explicitly block further work.
+
+Record the gate state, handoff brief/reference, Project Structure Engineer activation and completion, report/note locations, approved output paths, evidence and Senior Engineer's acceptance decision in `task-status.md`. Only after the gate is accepted may the next specialist begin. All subsequent specialists must use the approved paths and must not create competing locations.
+
+### New graph nodes and task-catalog entries
+
+When a task includes adding a new node to `dependency-graph.json` or a new entry to `task-catalog.md`, the Senior Engineer must first prepare and send the proposed task's nature, purpose, boundaries and expected outputs to the Project Structure Engineer for the same path/structure preflight before writing the new graph/catalog entry. The Project Structure Engineer advises and prepares physical paths only; it does not assign or change task IDs, dependencies, statuses, catalog definitions or graph nodes. After the path gate is accepted, the Senior Engineer alone creates or updates the graph/catalog records under their existing ownership rules.
+
+This rule does not authorize pre-creating workspaces for unselected future tasks. For a task-decomposition task, the Project Structure Engineer prepares only paths needed by the currently selected task and its approved deliverables; future task workspaces remain uncreated until those tasks are selected.
+
+### No bypass and scope changes
+
+- The Project Structure Engineer is not `not_applicable` for a selected task that produces or changes repository artifacts. At minimum, it must complete and report a structural review, even when all required paths already exist and no new path is needed.
+- If the engineer is blocked, has not completed the report/vision updates, or the Senior Engineer cannot verify the paths, stop. Do not allow another specialist to begin artifact construction and do not mark the gate passed.
+- If the task's scope, deliverables, distribution track or information classification changes in a way that may change paths after the gate, pause the affected work and obtain a bounded Project Structure Engineer consultation before using a new or changed path. Do not treat a completed normal activation as permission for a second normal activation; follow the consultation and role-lifecycle rules.
+- This gate establishes path readiness; it does not prove that implementation is complete, that output content is correct, or that QA/security acceptance has passed.
+
+
 ## One normal activation per agent
 
 Choose and record the full order before activating the first specialist. Each selected agent gets one normal activation only; set activation_count=1 at start. If active, resume the same run from its work-log; resumption is not a second activation. After completed, the role's normal turn is closed for this task. It can return only consultation-only to answer a precise question and must not resume or edit unrelated work. A consultant cannot activate/consult a third role; escalate that need to you. If new work is necessary after completion, create a separate bounded follow-up task rather than silently restarting the role.
