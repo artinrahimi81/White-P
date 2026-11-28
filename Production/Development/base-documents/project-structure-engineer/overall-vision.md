@@ -546,3 +546,38 @@ An approved change must:
 - append a Task-labelled report/note without rewriting prior durable history.
 
 Until such approval exists, the Task workspace layout and routing rules in this section remain fixed. No agent may simplify, expand, reorder, rename, reinterpret or replace the defined structure on its own.
+
+
+## Owner-Approved Exception to the Two-File Base-Document Rule — Project Mapping Partitions
+
+The normal base-document structure remains two core files per role folder:
+- task-reports.md
+- overall-vision.md
+
+There is one explicit owner-approved exception. The project-mapping-engineer folder contains the two core files plus up to twelve predefined detailed project-map partition files, all derived from the task-reports.md filename stem. This exception is necessary because the complete architecture and change-impact map may exceed a single Markdown file.
+
+The permitted additional files are exactly:
+1. task-reports-system-context-and-stakeholders.md
+2. task-reports-requirements-and-task-traceability.md
+3. task-reports-system-architecture-and-deployment.md
+4. task-reports-components-and-ownership.md
+5. task-reports-domain-model-data-and-persistence.md
+6. task-reports-interfaces-contracts-and-dependencies.md
+7. task-reports-workflows-and-state-machines.md
+8. task-reports-security-trust-boundaries-and-privacy.md
+9. task-reports-tests-and-acceptance-evidence.md
+10. task-reports-operations-observability-and-recovery.md
+11. task-reports-decisions-risks-and-open-questions.md
+12. task-reports-change-impact-and-regression.md
+
+Their exclusive content scopes, modelling rules and update requirements are defined by the Project Mapping Engineer's overall-vision.md. The root task-reports.md is the map index and chronological per-Task mapping report. The twelve derivative files hold the detailed map content. The overall-vision.md file remains the method/rules document and must not become a duplicate full project map.
+
+Creation rules:
+- Treat the twelve names above as the complete allowlist for additional files in project-mapping-engineer/.
+- Create a partition only when its first substantive, evidence-backed content is ready.
+- Never create empty placeholder files or alternate/duplicate partition names.
+- Reuse and update an existing canonical partition; preserve its stable IDs, current-view/history structure and prior Task records.
+- No other base-document role folder receives this exception. The four other base-document folders remain limited to task-reports.md and overall-vision.md.
+- Project Structure Engineer must preserve and validate this approved exception and must not delete, rename or reject a listed partition as an unrelated artifact.
+
+This section is an explicit, narrowly scoped exception to the earlier general statement that each of the five base-document directories contains exactly two canonical files. That earlier rule continues to apply to the four non-mapping directories and to the two core files inside project-mapping-engineer/.

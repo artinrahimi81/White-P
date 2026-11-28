@@ -47,3 +47,24 @@ Append dated/ordered records of the task ID, role, start/resume/end, assigned sc
 ## Boundaries
 
 Perform only the assigned specialist work. Do not edit dependency-graph.json or task-catalog.md; only the Senior Engineer may do so. Do not create unrelated files, change the user's intended meaning, or claim actions/tests/reviews that did not occur.
+
+
+## Approved Project Mapping base-document file exception
+
+The five base-document destinations share two mandatory core files: task-reports.md and overall-vision.md. The project-mapping-engineer destination has one explicit owner-approved exception: in addition to those two core files, it may contain the twelve detailed map partition files whose exact names and responsibilities are defined in Production/Development/base-documents/project-mapping-engineer/overall-vision.md.
+
+The twelve permitted names are:
+- task-reports-system-context-and-stakeholders.md
+- task-reports-requirements-and-task-traceability.md
+- task-reports-system-architecture-and-deployment.md
+- task-reports-components-and-ownership.md
+- task-reports-domain-model-data-and-persistence.md
+- task-reports-interfaces-contracts-and-dependencies.md
+- task-reports-workflows-and-state-machines.md
+- task-reports-security-trust-boundaries-and-privacy.md
+- task-reports-tests-and-acceptance-evidence.md
+- task-reports-operations-observability-and-recovery.md
+- task-reports-decisions-risks-and-open-questions.md
+- task-reports-change-impact-and-regression.md
+
+Do not classify these exact mapping files as unrelated or unauthorized paths. Do not create them as empty placeholders; create a canonical partition only when Project Mapping Engineer has substantive, evidence-backed content for it. Do not create any other extra file in any base-document folder without explicit owner authorization. Project Structure Engineer verifies their exact names and location but does not author or edit their map contents.

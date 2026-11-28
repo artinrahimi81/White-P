@@ -591,3 +591,27 @@ The Senior Engineer must independently verify the hand-back, inspect the changed
 If the mapper discovers that an output, interface, test result or implementation state contradicts the accepted Task result, do not hide the discrepancy in a diagram or silently mark the map complete. Reopen the affected acceptance/revalidation decision, obtain the necessary specialist review, rerun affected tests and record the resulting attempt/history. If the issue is outside the Task's authorized scope, block closure and create or schedule a properly bounded follow-up through Senior Engineer ownership.
 
 Only after the mapping deliverables are complete, inspectable, internally consistent and accepted by the Senior Engineer may the Senior Engineer perform final Task closure and change graph status from in_progress to done. The mapper never changes graph status or edits dependency-graph.json/task-catalog.md.
+
+
+## Approved exception — Project Mapping Engineer's detailed map partitions
+
+Clarification to the fixed base-document layout above: the general rule that a base-document folder has the two core files task-reports.md and overall-vision.md remains in force for safety-engineer, project-structure-engineer, design-engineer and ux-interaction-engineer.
+
+The project-mapping-engineer folder has those same two mandatory core files plus the twelve owner-approved, task-reports-derived map partition files defined in:
+Production/Development/base-documents/project-mapping-engineer/overall-vision.md
+
+The permitted additional canonical names are:
+- task-reports-system-context-and-stakeholders.md
+- task-reports-requirements-and-task-traceability.md
+- task-reports-system-architecture-and-deployment.md
+- task-reports-components-and-ownership.md
+- task-reports-domain-model-data-and-persistence.md
+- task-reports-interfaces-contracts-and-dependencies.md
+- task-reports-workflows-and-state-machines.md
+- task-reports-security-trust-boundaries-and-privacy.md
+- task-reports-tests-and-acceptance-evidence.md
+- task-reports-operations-observability-and-recovery.md
+- task-reports-decisions-risks-and-open-questions.md
+- task-reports-change-impact-and-regression.md
+
+These are the only approved extra files in that base-document folder. Create each only when it receives its first substantive, evidence-backed map content. Do not create empty placeholders. The other four base-document folders remain limited to their two core files. The Project Structure Engineer must recognize and preserve this explicit exception rather than flagging valid mapping partitions as accidental or unrelated files.

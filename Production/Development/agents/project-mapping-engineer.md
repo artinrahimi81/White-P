@@ -241,3 +241,7 @@ Before closing your single normal activation:
 - record the exact map-update ID, files/sections, evidence and unresolved issues in your own Task work-log;
 - hand the complete mapping result to the Senior Engineer for independent acceptance and final graph closure.
 
+
+### Required overall-vision note for every mapping activation
+
+The existing mandatory end-of-task rule requires a concise Task-ID-labelled durable note in overall-vision.md for every completed normal activation. Follow that rule for every Task. The note must contain the Task ID, map-update ID, a brief reusable mapping lesson or verified no-map-change result, and references to the partition files/sections updated. It must be append-only and must not copy the detailed project map into overall-vision.md. This requirement applies even when no new general rule was learned; in that case record the verified mapping outcome and partition pointers concisely.

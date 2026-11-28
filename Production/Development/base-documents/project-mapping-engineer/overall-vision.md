@@ -301,3 +301,8 @@ A project map is complete relative to the approved scope and evidence inspected.
 The mapping method, root/partition file names, partition responsibilities, evidence labels and Task-trigger sequence are fixed defaults. Changing them requires explicit owner authorization, a Task-scoped impact review, updates to this vision and the mapping prompt, preservation of prior reports/map history, and verification of all affected references.
 
 Never create an empty placeholder map, duplicate partition, alternate map root or second map index. Never overwrite prior Task reports. Never put detailed current project map content into overall-vision.md instead of the prescribed task-reports files. The mapper must read this overall-vision before every activation and follow it for every Task ID sent by the Senior Engineer.
+
+
+### Mandatory append-only Task note in this overall-vision
+
+For every completed mapping activation, append one concise Task-ID-labelled durable note here, consistent with the existing role lifecycle rule. Include the Task ID, map-update ID, a reusable structural/mapping lesson or verified no-map-change result, and references to the canonical partition files/sections updated. Preserve every earlier line. Do not copy diagrams, component inventories, full traceability matrices or detailed current project-map content into this overall-vision; those belong in task-reports.md and its twelve derived map files.
