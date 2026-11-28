@@ -68,3 +68,39 @@ No task reports have been recorded yet.
 - Inventory is 447 unique tasks and 1,077 direct edges; parent roll-ups are acyclic and leaves have genuine prerequisites.
 - Static validation traversed 447/447 nodes; catalog/graph parity, exact node shape and path scope passed.
 - No product implementation/runtime testing or independent agent run is claimed.
+
+
+## Canonical Project Map Index and Partition Registry — 2026-11-28
+
+This file has two linked responsibilities: (1) retain the chronological, append-only report for each completed Project Mapping Engineer activation, and (2) serve as the master index to the detailed project map. Detailed map content is stored in the predefined task-reports-derived partition files below; do not duplicate entire maps in this index.
+
+### Canonical map partition files
+
+- [task-reports-system-context-and-stakeholders.md](task-reports-system-context-and-stakeholders.md) — system boundary, purpose, stakeholders, actors and external systems.
+- [task-reports-requirements-and-task-traceability.md](task-reports-requirements-and-task-traceability.md) — source requirements and bidirectional requirement/Task/component/test traceability.
+- [task-reports-system-architecture-and-deployment.md](task-reports-system-architecture-and-deployment.md) — system context, containers, components, runtime and deployment views.
+- [task-reports-components-and-ownership.md](task-reports-components-and-ownership.md) — component/module catalogue, responsibilities, owners and canonical source paths.
+- [task-reports-domain-model-data-and-persistence.md](task-reports-domain-model-data-and-persistence.md) — domain model, entities, schemas, persistence, constraints and migrations.
+- [task-reports-interfaces-contracts-and-dependencies.md](task-reports-interfaces-contracts-and-dependencies.md) — APIs, events, protocols, contracts, producers/consumers and dependency types.
+- [task-reports-workflows-and-state-machines.md](task-reports-workflows-and-state-machines.md) — workflows, sequence/activity views, lifecycle states and failure/recovery paths.
+- [task-reports-security-trust-boundaries-and-privacy.md](task-reports-security-trust-boundaries-and-privacy.md) — assets, privileges, trust boundaries, sensitive flows and safety/privacy controls.
+- [task-reports-tests-and-acceptance-evidence.md](task-reports-tests-and-acceptance-evidence.md) — acceptance-to-test coverage, commands, CI runs and verification evidence.
+- [task-reports-operations-observability-and-recovery.md](task-reports-operations-observability-and-recovery.md) — deployment/runtime operations, observability, backup, rollback and recovery.
+- [task-reports-decisions-risks-and-open-questions.md](task-reports-decisions-risks-and-open-questions.md) — approved decisions, rationale, assumptions, risks and unresolved questions.
+- [task-reports-change-impact-and-regression.md](task-reports-change-impact-and-regression.md) — direct/transitive impact, affected consumers and required regression/revalidation.
+
+Create a partition only when it receives its first substantive, evidence-backed map content. Do not create empty placeholder files. Before writing, inspect and reuse an existing canonical file. These twelve names and their scopes are fixed unless the project owner explicitly authorizes a controlled change.
+
+### Required index record for each mapping activation
+
+Append one entry per Task containing:
+- Task ID, title and unique map-update ID (MAP-<TASK_ID>-NNN);
+- repository/main and Task commit SHAs inspected;
+- confirmation that all ten role work logs were inspected, including empty/missing/unreadable distinctions;
+- concise mapping outcome and change-impact summary;
+- all partition files created/updated and the exact relevant headings or map-element IDs;
+- traceability and regression coverage result;
+- evidence references, conflicts, limitations and unresolved questions;
+- Senior Engineer hand-back and acceptance state.
+
+The root index is append-only. Each partition owns its detailed map content and cross-references stable element IDs rather than duplicating canonical definitions. Keep current consolidated map views and append-only Task update history consistent with the method in overall-vision.md.
