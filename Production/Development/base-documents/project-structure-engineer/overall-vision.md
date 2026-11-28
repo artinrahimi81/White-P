@@ -217,3 +217,332 @@ This policy does not change the repository's current visibility or move any file
 - This policy defines the target structure; it does not itself create either release directory, copy the current project into a release snapshot, create manifests, generate archives, create tags, publish a release, change repository visibility or migrate existing content.
 - Any such implementation must be handled in a separately scoped task, must inspect the live repository tree first, must create only required paths and must preserve all existing records.
 
+
+## Owner-Directed Canonical Repository Routing and Task Workspace Invariants — 2026-11-28
+
+This section records the owner's explicit requirement that the established White-P repository layout, Task workspace shape, role identifiers, file ownership and path-routing rules must remain stable during future development. These are mandatory structural constraints, not examples, suggestions or optional conventions. They supplement the existing responsive-UI and dual-distribution rules above.
+
+The Senior Engineer prompt remains the operational source for task orchestration, fixed role IDs, task selection, agent activation and ownership of graph/catalog records. This overall-vision document is the durable structural policy for applying those rules to the real repository tree. If a future prompt, task instruction, generated plan or existing file appears to conflict with these invariants, do not silently invent a new layout or overwrite existing material. Preserve the current repository state, identify the exact conflict and obtain an explicit resolution from the Senior Engineer/project owner before making the affected structural change.
+
+### 1. Repository boundaries and authoritative roots
+
+1. All application construction and its associated development artifacts must remain inside Production/Development/. This includes application source, architecture, design, implementation, configuration, build assets, tests, technical documentation, planning records, agent prompts, Task workspaces, work logs, review evidence and development tools.
+2. The exact directory spelling is Production/Development/. Preserve the capital D. Do not create alternatives such as Production/development/, production/development/, Development/ at repository root or a second project root.
+3. The only platform-required path exception for development automation is the repository-root .github/workflows/quality.yml, because GitHub Actions discovers workflow definitions there. That workflow may orchestrate checks, but the scripts, tests, graph, Task records and project implementation it invokes remain under Production/Development/.
+4. Production/task-decomposition/main-document.md is the authoritative, read-only product specification. Do not move it, copy it into Development, rename it, split it, rewrite it or edit it unless the owner explicitly authorizes that exact source change.
+5. Preserve existing material outside Production/Development/, including Production/task-decomposition/agents/collaboration.md. Its existence does not authorize creating additional development artifacts beside it.
+6. Production/Development/ is the complete and authoritative developer workspace. Production/open-source/, as defined in the dual-distribution policy above, is only a curated public-release output location; it is not a second development workspace and must not receive internal Task histories, private planning, agent prompts or developer-only files.
+7. Repository visibility is not a path-level security boundary. Never treat a file as private merely because it is placed in Production/Development/, a private-looking directory, a branch or a release folder. Apply the existing information-classification and public-release approval rules.
+
+### 2. Canonical development structure and fixed names
+
+The following layout defines the fixed process structure. Angle-bracketed names are placeholders only where explicitly indicated; all fixed names and spellings must otherwise be used exactly.
+
+~~~text
+.github/
+└── workflows/
+    └── quality.yml                 # sole platform-required path exception
+
+Production/
+├── Development/
+│   ├── agents/
+│   │   ├── senior-engineer.md
+│   │   ├── execution-engineer.md
+│   │   ├── qa-testing-engineer.md
+│   │   ├── safety-engineer.md
+│   │   ├── project-structure-engineer.md
+│   │   ├── design-engineer.md
+│   │   ├── ux-interaction-engineer.md
+│   │   ├── feasibility-engineer.md
+│   │   ├── idea-alignment-engineer.md
+│   │   └── project-mapping-engineer.md
+│   │
+│   ├── Tasks/
+│   │   └── <TASK_ID>/
+│   │       ├── task-status.md
+│   │       ├── senior-engineer/
+│   │       │   └── work-log.md
+│   │       ├── execution-engineer/
+│   │       │   └── work-log.md
+│   │       ├── qa-testing-engineer/
+│   │       │   └── work-log.md
+│   │       ├── safety-engineer/
+│   │       │   └── work-log.md
+│   │       ├── project-structure-engineer/
+│   │       │   └── work-log.md
+│   │       ├── design-engineer/
+│   │       │   └── work-log.md
+│   │       ├── ux-interaction-engineer/
+│   │       │   └── work-log.md
+│   │       ├── feasibility-engineer/
+│   │       │   └── work-log.md
+│   │       ├── idea-alignment-engineer/
+│   │       │   └── work-log.md
+│   │       └── project-mapping-engineer/
+│   │           └── work-log.md
+│   │
+│   ├── base-documents/
+│   │   ├── safety-engineer/
+│   │   │   ├── task-reports.md
+│   │   │   └── overall-vision.md
+│   │   ├── project-structure-engineer/
+│   │   │   ├── task-reports.md
+│   │   │   └── overall-vision.md
+│   │   ├── design-engineer/
+│   │   │   ├── task-reports.md
+│   │   │   └── overall-vision.md
+│   │   ├── ux-interaction-engineer/
+│   │   │   ├── task-reports.md
+│   │   │   └── overall-vision.md
+│   │   └── project-mapping-engineer/
+│   │       ├── task-reports.md
+│   │       └── overall-vision.md
+│   │
+│   ├── dependency-graph.json
+│   ├── task-catalog.md
+│   ├── task-status-template.md
+│   ├── tools/
+│   │   └── graph_guard.py
+│   └── tests/
+│       └── test_graph_guard.py
+│
+└── task-decomposition/
+    ├── main-document.md             # read-only source
+    └── agents/
+        └── collaboration.md         # preserve existing file
+~~~
+
+This is the fixed process-and-coordination structure, not a demand to create every shown item again. The repository already contains established, purpose-specific Development locations such as execution-work-breakdown/. Preserve those existing locations. Application-specific source, module, asset, configuration, build and test subdirectories must follow the actual implementation tree and approved task needs; this diagram does not authorize speculative directories.
+
+### 3. Immutable Task workspace layout
+
+For every Task that the Senior Engineer actually selects for execution, its workspace root is exactly:
+
+Production/Development/Tasks/<TASK_ID>/
+
+For example, the WP-INIT-001 workspace is rooted at:
+
+Production/Development/Tasks/WP-INIT-001/
+
+The Task ID must be copied exactly from the canonical graph/catalog identity. Do not invent a local directory ID, change letter casing, add a descriptive suffix, shorten the ID, renumber a Task or create a second directory for the same Task.
+
+Every selected Task workspace must contain the following required structural items:
+
+- One root-level task-status.md.
+- Ten direct child directories, one for each fixed role ID listed below.
+- Exactly one required work-log.md inside each of those ten role directories.
+
+The ten required role directories are, with exact spelling:
+
+1. senior-engineer/
+2. execution-engineer/
+3. qa-testing-engineer/
+4. safety-engineer/
+5. project-structure-engineer/
+6. design-engineer/
+7. ux-interaction-engineer/
+8. feasibility-engineer/
+9. idea-alignment-engineer/
+10. project-mapping-engineer/
+
+The required work-log path for a role is always:
+
+Production/Development/Tasks/<TASK_ID>/<role-id>/work-log.md
+
+These ten role directories and their work-log files are part of the fixed Task workspace skeleton even when a role is marked not_scheduled or not_applicable for that Task. Their presence does not mean that every role must be activated. The Senior Engineer evaluates all ten roles, records the applicable lifecycle state and reason, and activates only the roles required by the Task.
+
+Do not alter this skeleton by:
+- removing a role directory because the role is not selected;
+- using a different folder name, abbreviation, translated name or alternate role ID;
+- placing several agents' logs in one shared file;
+- creating multiple normal work logs for the same role in the same Task;
+- creating a second task-status.md under a role directory;
+- putting agent prompts, base-document files or product source code inside the Task workspace;
+- adding arbitrary README, notes, summary, evidence, output, archive or convenience files to the Task root or role folders;
+- changing a role's work-log.md into a differently named file; or
+- creating a duplicate Task workspace to avoid reconciling an existing one.
+
+The Task workspace is a controlled execution-history and coordination area. It is not the application's source-code directory and it is not a general dumping ground for deliverables.
+
+### 4. Responsibility of the files inside a Task
+
+#### 4.1 task-status.md — the single Task control record
+
+Tasks/<TASK_ID>/task-status.md is the single live control record for that selected Task. The Senior Engineer creates it from Production/Development/task-status-template.md when it is missing, replaces every placeholder, preserves the template's required sections and maintains the record throughout execution.
+
+It contains the Task-specific orchestration and verification information required by the template and Senior Engineer prompt, including:
+- Task identity, title, objective, source references, scope and exclusions;
+- graph status and execution phase, with the graph remaining authoritative for graph-owned identity, direct prerequisites and status;
+- verification of every direct prerequisite and the evidence inspected;
+- expected deliverables, acceptance checks, actual output paths and evidence;
+- complete intended role sequence, assigned scope, prompt path, work-log path, state and base-document destination;
+- the lifecycle state and normal activation count of all ten roles;
+- each role's required fixed and task-specific parameter checks and their individual evidence/statuses;
+- consultations, requests, responses, decisions and resulting state;
+- blockers, decisions, integration contracts, actual changed paths, tests and final acceptance.
+
+Do not create a second Task-control file to store a subset of this information. Do not use a role work-log as a substitute for task-status.md. Do not add these execution details to dependency-graph.json.
+
+#### 4.2 work-log.md — one append-only history per role per Task
+
+Each role's work-log.md records only that role's activity and hand-offs for the corresponding Task. It records the Task ID and role, dated start/resume/end entries, assigned scope, sources and files inspected, actions and decisions, exact paths affected, checks actually run and observed results, evidence, consultations, limitations, blockers and hand-off.
+
+Work logs are append-only. Continue an existing log; never truncate, replace, rewrite or delete earlier entries to make the history shorter or cleaner. A consultation response is recorded in the relevant role log and referenced in the Task's task-status.md; it does not create a second normal work-log file or reopen completed normal work.
+
+### 5. Shared base-document routing — outside Task workspaces
+
+The five durable base-document destinations are located only under:
+
+Production/Development/base-documents/
+
+Their fixed role directory IDs are:
+- safety-engineer/
+- project-structure-engineer/
+- design-engineer/
+- ux-interaction-engineer/
+- project-mapping-engineer/
+
+Each of these five directories contains exactly two canonical files:
+- task-reports.md — append-only records of completed task-specific specialist work assigned to that destination.
+- overall-vision.md — the durable, cumulative role-specific understanding and structural/design/safety/UX/mapping rules.
+
+These two files are not copied into each Task workspace. They are shared role-level records across Tasks. Never create overall-vision.md or task-reports.md inside Tasks/<TASK_ID>/.
+
+Every selected agent must be assigned exactly one of the five existing base-document destinations in that Task's task-status.md. Use the default routing below unless the Senior Engineer records a concrete Task-specific reason for selecting a different one:
+
+| Agent role | Default base-document destination |
+|---|---|
+| senior-engineer | base-documents/project-mapping-engineer/ |
+| execution-engineer | base-documents/project-structure-engineer/ |
+| qa-testing-engineer | base-documents/safety-engineer/ |
+| safety-engineer | base-documents/safety-engineer/ |
+| project-structure-engineer | base-documents/project-structure-engineer/ |
+| design-engineer | base-documents/design-engineer/ |
+| ux-interaction-engineer | base-documents/ux-interaction-engineer/ |
+| feasibility-engineer | base-documents/project-structure-engineer/ |
+| idea-alignment-engineer | base-documents/project-mapping-engineer/ |
+| project-mapping-engineer | base-documents/project-mapping-engineer/ |
+
+Before starting its assigned work, an agent reads the relevant existing overall-vision and task-reports files required by its prompt. Before declaring completion, it appends the required concise Task-labelled report and durable note to its assigned base-document files, verifies both additions and records their exact locations in its Task work-log and task-status.md. Earlier base-document content must remain unchanged.
+
+### 6. Ownership boundaries for canonical files
+
+The Project Structure Engineer must preserve these boundaries. Physical ability to edit a file does not confer ownership.
+
+- dependency-graph.json: the Senior Engineer is the sole editor/owner. It is the canonical source for Task IDs, direct prerequisite IDs and graph execution status. Each task object must retain exactly the three permitted keys: id, depends_on and status. Do not add task descriptions, paths, output lists, acceptance criteria, agent names, evidence or execution history.
+- task-catalog.md: the Senior Engineer is the sole editor/owner. It holds task-definition material such as source, scope/boundaries, deliverables and acceptance information; it does not replace the graph as the source of IDs, prerequisites or status.
+- task-status-template.md: the shared template at this exact path is the starting point for a new Task control record. Do not create a different template, place a duplicate template inside a Task or silently change the required template structure.
+- Tasks/<TASK_ID>/task-status.md: the Senior Engineer maintains the selected Task's live control and execution record using the canonical template.
+- Tasks/<TASK_ID>/<role-id>/work-log.md: each assigned role maintains only its own append-only history for that Task.
+- agents/<role-id>.md: the canonical role prompt is stored once under Production/Development/agents/. A Task workspace references the prompt; it does not contain a copied prompt.
+- base-documents/<one-of-five-role-ids>/task-reports.md and overall-vision.md: shared role-level durable records; keep them in their existing base-document folders.
+- tools/graph_guard.py and tests/test_graph_guard.py: retain the canonical validation tool and its tests at their established paths. Do not create shadow copies or alternate validators in Task folders.
+- Application source, configuration, tests, assets and build files: place them in the appropriate existing or explicitly approved product-source locations inside Production/Development/, never in Task work-log folders.
+
+The Project Structure Engineer may inspect these files and verify their path relationships, but must not edit dependency-graph.json or task-catalog.md. It may not take over Senior Engineer orchestration or change a Task's scope, graph status, prerequisite relations or role activation decisions.
+
+### 7. Task selection, workspace creation and lifecycle routing
+
+1. The Senior Engineer first reads the current graph, catalog, source sections, template, relevant Task histories, all role prompts and the five overall-vision files, then inspects the live repository tree.
+2. Only a Task selected by the Senior Engineer may receive a Task workspace. Do not pre-create workspaces for future, unselected, merely planned, blocked or downstream Tasks.
+3. Before creating a selected Task workspace, inspect Tasks/<TASK_ID>/ and all of its existing contents. If the folder already exists, resume and reconcile it; do not create a parallel folder.
+4. If the selected Task's task-status.md is absent, create it from the canonical template. If it already exists, preserve it and continue from its actual state.
+5. Ensure all ten fixed role directories and their work-log.md files exist. Create only missing items. Never overwrite, truncate or replace an existing work log.
+6. A Task folder must correspond to a real Task ID in the canonical graph. An orphan Task folder or a Task folder without its canonical status record is a structural inconsistency that must be reported and reconciled, not ignored.
+7. Preserve the normal execution controls defined by the Senior Engineer prompt: ordinarily one selected Task is in progress at a time and one specialist has the active normal turn at a time. A topological wave or a role's presence in the folder is not permission for parallel execution.
+8. Keep the agent lifecycle values exactly as defined: not_scheduled, queued, active, completed, not_applicable and blocked. Do not invent synonyms or use graph task-status values as agent lifecycle values.
+9. A role receives at most one normal activation for a Task. Resuming an already active role continues its existing run and log; it does not create another activation. After completion, the role may respond only to a precise, recorded consultation request within its specialty.
+10. A consultation does not authorize a new normal activation, a third-agent consultation chain or unrelated changes. The Senior Engineer records the request, response, evidence, decision and result in task-status.md; the involved roles add references to their own logs.
+11. When graph identity/status and a Task record disagree, preserve the history and reconcile the discrepancy under Senior Engineer ownership before further execution. Do not silently rewrite the graph or delete history to make the records appear consistent.
+
+### 8. Mandatory structural preflight and output-path routing
+
+The Project Structure Engineer is the first specialist activated for the mandatory structural gate of every selected Task, as specified in agents/senior-engineer.md. The Senior Engineer prepares the Task's orchestration record and a complete Structural Handoff Brief before substantive deliverable construction begins.
+
+The handoff must identify:
+- exact Task ID and catalog title;
+- approved source inputs and relevant sections;
+- the nature of the work and the intended outcome;
+- scope, exclusions and constraints;
+- required deliverables without assuming their paths;
+- genuine prerequisite outputs, interfaces and references;
+- the intended distribution track, if already established;
+- known information classification and publication restrictions.
+
+The Project Structure Engineer then:
+1. Reads this overall-vision document and its required task history/base-document records.
+2. Inspects the real repository tree and relevant files at the current main commit or the exact approved Task baseline.
+3. Determines the correct location of every required output and identifies the responsible owner.
+4. Reuses a valid existing path whenever possible; creating a new directory is not an objective by itself.
+5. Creates only genuinely missing, necessary, Task-authorized directory paths. It does not create speculative folders, future Task workspaces, placeholder files, extra READMEs or unrelated artifacts.
+6. Reports explicitly which paths were inspected, reused, created or changed, and which were intentionally not created, with reasons.
+7. Checks relevant naming, ownership, duplicate-path, case-sensitivity, import, link, configuration, asset and documentation references.
+8. Appends its Task-labelled report and durable note to its assigned base-document files and verifies both additions.
+
+The Senior Engineer independently verifies the structural result and records gate acceptance in task-status.md. No other specialist may independently invent, create or change Task-specific deliverable paths or begin substantive artifact construction before this gate passes. The fixed Task-control/work-log scaffolding is governed by the Senior Engineer's workspace-creation procedure; the structural gate governs the Task's substantive output paths and artifact placement.
+
+If an existing path is suitable, record the reuse decision and its evidence. Do not create a new directory simply to demonstrate activity. If a path conflict, duplicate, ambiguous owner, naming violation, unsafe distribution placement or broken reference cannot be resolved within the authorization, record the blocker and stop the affected work.
+
+### 9. Product-source and implementation-path rules
+
+1. Task workspaces store coordination and history; they do not store the actual application implementation. Real source files, modules, assets, configuration, migrations, tests and build inputs belong in the appropriate product-source locations inside Production/Development/.
+2. Do not invent a new src/, app/, client/, server/, frontend/, backend/ or other source root before inspecting the repository and the existing implementation conventions. Use the current coherent source location when one exists.
+3. Keep one canonical implementation of each source module, shared component, configuration definition and asset. Do not create parallel copies, shadow implementations, alternate versions or duplicate sources to avoid updating references.
+4. Keep concerns in their established ownership boundaries. Shared foundations belong in shared locations; route- or feature-specific implementation belongs in its feature/module location; tests remain in the established test organization. Do not move shared resources into a single Task history folder.
+5. Do not hardcode a second location for a value or convention that already has a canonical configuration, design token, schema, route, API contract or shared component. Reuse the canonical definition and update consumers through an explicitly scoped Task.
+6. Preserve stable paths and public/internal interfaces where possible. A move, rename, deletion, split or consolidation requires explicit scope, impact analysis, updated references, verification and authorization. Do not perform opportunistic path cleanup during unrelated implementation.
+7. Do not create a directory or file merely because a tool, agent or framework commonly uses that name. A path must solve a demonstrated requirement in this repository and have a clear owner and lifecycle.
+8. Keep generated output, temporary files, caches, local environments, backups and build artifacts out of canonical source/documentation locations unless a specific approved workflow requires them and their retention is defined.
+9. Do not store credentials, real private keys, tokens, recovery phrases or production secrets in repository files. Use the approved secret-management/runtime mechanism. A private Git repository is not an acceptable plaintext secret store.
+
+### 10. Naming, references and preservation rules
+
+- Preserve the exact fixed capitalization of Production, Development, Tasks, task-status.md, work-log.md, agents, base-documents, task-reports.md and overall-vision.md.
+- Use the exact ten lowercase-kebab-case role IDs everywhere: directory names, prompt filenames, status records, work-log paths, consultation records and hand-offs.
+- Use the exact Task ID from the graph as the Task folder name. Never derive a different ID from the title or rename an existing Task directory to make it more descriptive.
+- For any genuinely new non-fixed directory or file, use lowercase-kebab-case unless an approved external tool/framework requires a different exact name.
+- Before creating a path, check for case-only duplicates, spelling variants, plural/singular variants, old aliases, duplicate content and existing references.
+- Do not create symlinks, aliases, shortcuts, duplicate mirrors or copied files as a substitute for proper ownership and routing.
+- When an authorized move or rename is unavoidable, inventory and update every affected link, import, asset reference, build/configuration path, test fixture, workflow, documentation reference and Task record. Verify the old path is no longer referenced unless an intentional compatibility reference is documented.
+- Preserve all existing files, history, identifiers and evidence by default. Never delete or overwrite a file merely because it appears obsolete, duplicated or inconvenient. Report the suspected issue and obtain the authorization required for remediation.
+- Keep all logs and durable base-document records append-only. Corrections should be made through a dated addendum that preserves the earlier record and explains the correction.
+
+### 11. Structural verification checklist before hand-off or acceptance
+
+For every Task workspace creation, structural change or implementation-path decision, verify and record the relevant items below. A planned path is not evidence that the path exists; a directory existing is not evidence that it contains the required files.
+
+1. The Task ID matches one real graph node exactly and the Task workspace is not a duplicate or orphan.
+2. The Task root is exactly Production/Development/Tasks/<TASK_ID>/.
+3. The Task root has its canonical task-status.md.
+4. All ten exact role directories exist and each contains its required work-log.md.
+5. No alternate role folder, duplicate log, extra Task-control file or unapproved convenience file has been introduced.
+6. Every agent prompt path resolves to the one canonical file under Production/Development/agents/.
+7. Every selected agent has one valid base-document destination among the five existing base-document folders.
+8. Each base-document folder retains its two canonical files, task-reports.md and overall-vision.md; Task-specific shared reports were not copied into the Task workspace.
+9. The task-status record was created from the canonical template and its required sections were preserved.
+10. Graph and catalog ownership boundaries remain intact; the structural change did not add details to graph nodes or let the Project Structure Engineer edit Senior-owned records.
+11. Actual application outputs are outside Task history folders and inside the approved Development boundary.
+12. The developer/open-source distinction and information classification are respected; no internal, sensitive or secret-bearing item has been routed into a public release location without the required approval.
+13. Existing source paths were reused where appropriate and no duplicate source, component, configuration, asset or document was created.
+14. Relevant imports, internal links, external references, asset paths, configuration, tests, build instructions and workflow references still resolve.
+15. No existing path, file, identifier, log, report or evidence was moved, renamed, truncated or deleted without explicit authorization.
+16. The actual paths inspected/reused/created/changed, checks run, observed results, evidence and unresolved blockers are recorded in the correct work-log, task-status and base-document records.
+17. Where repository graph/workspace validation applies, run the canonical repository guard and resolve every reported structural inconsistency before acceptance. Do not create a second validator or claim a check passed if it was not run.
+
+A structural hand-off is complete only when the exact real repository state has been inspected, path decisions are justified, required records are updated and verified, references have been checked, and unresolved issues are stated honestly. The Project Structure Engineer must never claim completion based only on a proposed directory tree or an unverified list of intended paths.
+
+### 12. Change control for these invariants
+
+These rules are permanent defaults for White-P development. Any proposed change to the Task workspace skeleton, fixed role IDs, base-document routing, canonical filenames, repository boundary, file ownership or path layout requires explicit owner authorization and a Task-scoped impact assessment before implementation.
+
+An approved change must:
+- identify the exact rule and paths being changed;
+- explain why the existing convention is insufficient;
+- identify all existing Tasks, prompts, templates, records, tools, tests and references affected;
+- preserve historical records and IDs unless the owner separately authorizes a migration;
+- define a backward-compatible migration or a clear cut-over where required;
+- update the relevant canonical prompt/template and this overall-vision document consistently;
+- verify the actual tree and all affected references; and
+- append a Task-labelled report/note without rewriting prior durable history.
+
+Until such approval exists, the Task workspace layout and routing rules in this section remain fixed. No agent may simplify, expand, reorder, rename, reinterpret or replace the defined structure on its own.
