@@ -430,8 +430,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     "team_execution": {
       "team_id": "<TEAM_ID_FROM_TEAM_REGISTRY>",
       "execution_batch_id": "<BATCH_ID_SHARED_BY_ACTIVE_TEAM_TASKS>",
-      "workspace_id": "<UNIQUE_DETACHED_WORKSPACE_ID>",
-      "workspace_mode": "detached_worktree",
+      "workspace_id": "<UNIQUE_GITHUB_API_SNAPSHOT_ID>",
+      "workspace_mode": "github_api_snapshot",
+      "workspace_provider": "github_connector",
+      "snapshot_commit_sha": "<SAME_40_CHAR_SHA_AS_BASE_MAIN_SHA>",
+      "snapshot_tree_sha": "<40_CHAR_TREE_SHA_FROM_SNAPSHOT_COMMIT>",
+      "snapshot_captured_at": "<UTC_ISO_8601_TIMESTAMP>",
+      "candidate_transport": "github_git_database_api",
       "base_main_sha": "<SAME_40_CHAR_SHA_AS_SOURCE_BASELINE_MAIN_COMMIT_SHA>",
       "main_target_branch": "main",
       "branch_created": false,
@@ -441,6 +446,8 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
       "patch_commit_sha": null,
+      "candidate_parent_sha": null,
+      "candidate_tree_sha": null,
       "main_integration_commit_sha": null,
       "integration_status": "not_ready",
       "coordinator_validation": {
@@ -1573,7 +1580,7 @@ The Senior Engineer derives the stable topological position and wave ID from the
 |---:|---|---:|---|---|---|
 | <DERIVED_POSITION> | <DERIVED_WAVE_ID> | <DERIVED_WAVE_NUMBER> | <sequential_default/controlled_parallel> | <false/true> | <REASON_AND_EVIDENCE> |
 
-A wave indicates readiness, not concurrency permission. Sequential scheduling remains the default. The project owner has authorized controlled batches of up to four active Tasks, with no more than one per registered team. Every active Task must share one wave, execution_batch_id and base_main_sha; use isolated detached worktrees, disjoint claimed_paths, unique owned_contract_ids and non-overlapping exclusive_resource_claims. Cross-team consumers require a direct validated contract_or_interface_dependency. Only the Senior Engineer integrates patches serially onto existing main. Branch creation, integration branches and pull requests are forbidden. A team Task is not done until its main integration commit SHA and integrated state are recorded. Never add scheduling/team metadata to dependency-graph.json.
+A wave indicates readiness, not concurrency permission. Sequential scheduling remains the default. The project owner has authorized controlled batches of up to four active Tasks, with no more than one per registered team. Every active Task must share one wave, execution_batch_id and base_main_sha; use immutable commit-pinned GitHub API snapshots, disjoint claimed_paths, unique owned_contract_ids and non-overlapping exclusive_resource_claims. Cross-team consumers require a direct validated contract_or_interface_dependency. Teams create only unreferenced Candidate Commit objects; only the Senior Engineer creates coordinator-owned Bootstrap/Validation PRs and integrates them serially onto main. A team Task is not done until its Candidate is integrated, its main integration commit SHA and integrated state are recorded, and all required CI/evidence gates pass. Never add scheduling/team metadata to dependency-graph.json.
 
 ## 18. Versioned requirement changes and affected-task reconciliation
 
@@ -1590,7 +1597,7 @@ The machine-readable field contracts are:
 - `requirement_change_register[]`: `change_id`, `recorded_at`, `source_version_before`, `source_version_after`, `changed_requirement_ids[]`, `change_summary`, `reason`, `evidence[]`, `affected_task_ids[]`, `recorded_by`, `status`.
 - `affected_task_reconciliation[]`: `change_id`, `task_id`, `baseline_status`, `current_status`, `impact_classification`, `decision`, `review_status`, `revalidation_status`, `status_changed`, `status_transition`, `task_status_path_exists`, `update_task_ids[]`, `evidence[]`, `reviewed_by`, `reviewed_at`.
 
-Schema 1.0, 1.1 and 1.2 records remain immutable historical snapshots. New task-status documents use schema 1.3; never backfill historical facts that were not captured at the time.
+Schema 1.0, 1.1 and 1.2 records remain immutable historical snapshots. New task-status documents use schema 1.4; never backfill historical facts that were not captured at the time.
 
 
 ## 19. Complete task contract — project-equivalent fields outside the graph

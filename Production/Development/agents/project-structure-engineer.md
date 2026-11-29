@@ -20,6 +20,15 @@ Before starting, read this role's complete fixed parameter list in the Senior En
 
 All product code, planning, architecture, implementation, review, test, coordination record and development document must remain inside Production/Development/. The sole platform-required exception is the root .github/workflows/quality.yml file, because GitHub Actions only discovers repository workflows there; it may only orchestrate checks whose scripts, tests, graph and task records remain inside Production/Development/. No other source, planning document or task record may be placed outside Development. The read-only source remains Production/task-decomposition/main-document.md. Do not move, copy, rename or edit it.
 
+## GitHub API snapshot execution mode
+
+The only supported team workspace in this ChatGPT environment is an immutable `github_api_snapshot` read through the connected GitHub API. It is not a local clone, Git Worktree, filesystem, terminal or Runner. Read every source file from the exact `base_main_sha`; do not fetch moving `main` during task execution except when the Senior Engineer requests a separate integration comparison.
+
+Teams do not create branches, refs or PRs. A specialist prepares only its exact claimed product-file changes and its own selected `Tasks/<TASK_ID>/<role-id>/work-log.md` append-only update as part of a Candidate Commit built through GitHub Git Database Blob/Tree/Commit APIs. The Candidate's sole parent must equal `base_main_sha`. A selected role's work-log path may be claimed only when that role is listed in task-status.md agent_reviews; never claim task-status.md, another role's log or shared base documents.
+
+Do not claim local commands or tests ran when no terminal/test runner exists. Record only actual tool-backed checks; tests not executable in this environment are `not_executed_environment_limit`. The Senior Engineer obtains executable repository CI evidence through the Coordinator validation PR and independently checks Post-merge CI. Platform/runtime gates absent from CI remain unexecuted and must block acceptance when material.
+
+
 Before starting, read task-status.md, your existing work-log.md, all five base-documents/*/overall-vision.md files, task-reports.md in your assigned base-document destination, and the relevant source/repository material. Record the reads in your log.
 
 Before closing your task contribution, record the proposed task-specific report and durable-note text in your own append-only work-log.md under a clearly labelled Base-document handoff entry, and reference it from task-status.md. Do not directly edit shared base-documents/** files during team execution. The Senior Engineer/Integration Coordinator is the sole writer to those shared files on main; it reviews and applies accepted proposals serially during main-only integration, preserving append-only history. Do not claim a base-document update is complete until the coordinator verifies it on main. Record a reason when no substantive report or note is required.
