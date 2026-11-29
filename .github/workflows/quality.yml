@@ -21,6 +21,22 @@ jobs:
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.13'
+      - name: Record pull request validation identity
+        if: github.event_name == 'pull_request'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          TESTED_SHA: ${{ github.sha }}
+        run: |
+          {
+            echo "### Pull request validation identity"
+            echo "- PR: #${PR_NUMBER}"
+            echo "- PR head SHA: \`${PR_HEAD_SHA}\`"
+            echo "- PR base SHA: \`${PR_BASE_SHA}\`"
+            echo "- Tested merge-ref SHA: \`${TESTED_SHA}\`"
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Run graph-guard unit tests
         run: python -m unittest discover -s Production/Development/tests -v
       - name: Compile validation tools and tests

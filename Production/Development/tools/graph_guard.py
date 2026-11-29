@@ -39,7 +39,7 @@ FIXED_PARAMETER_IDS={
  "project-mapping-engineer":[f"PM-{i:02d}" for i in range(1,8)],
 }
 LEGACY_FIXED_PARAMETER_IDS={**FIXED_PARAMETER_IDS,"senior-engineer":[f"SE-{i:02d}" for i in range(1,8)]}
-SUPPORTED_SCHEMA_VERSIONS={"1.0","1.1","1.2","1.3"}
+SUPPORTED_SCHEMA_VERSIONS={"1.0","1.1","1.2","1.3","1.4"}
 VERIFICATION_GATE_KINDS={"static_analysis","unit","integration","security","product_build","runtime","manual_acceptance","documentation"}
 SCHEDULING_MODES={"sequential_default","controlled_parallel"}
 MAX_ACTIVE_TEAM_TASKS=4
@@ -666,7 +666,7 @@ def validate_record(task,by_id,record,markdown,root,out,plan_by_id):
  tid=task["id"]; ctx=f"{tid} task-status"
  schema_version=record.get("schema_version")
  if schema_version not in SUPPORTED_SCHEMA_VERSIONS: out.append(Finding("ERROR","STATUS_SCHEMA_VERSION",f"{ctx}: schema_version must be one of {sorted(SUPPORTED_SCHEMA_VERSIONS)}."))
- if schema_version in {"1.1","1.2","1.3"}: validate_schema_11_record(task,by_id,record,plan_by_id,root,out,ctx)
+ if schema_version in {"1.1","1.2","1.3","1.4"}: validate_schema_11_record(task,by_id,record,plan_by_id,root,out,ctx)
  if record.get("task_id")!=tid: out.append(Finding("ERROR","STATUS_TASK_ID_MISMATCH",f"{ctx}: record task_id differs from graph."))
  if record.get("graph_status")!=task.get("status"): out.append(Finding("ERROR","STATUS_GRAPH_STATE_MISMATCH",f"{ctx}: record graph_status differs from graph."))
 
@@ -855,9 +855,9 @@ def validate_record(task,by_id,record,markdown,root,out,plan_by_id):
  if code_outputs and task["status"]=="done" and not any(isinstance(x,str) and (x.startswith("tests/") or x.startswith("test/")) for x in evidence):
   out.append(Finding("ERROR","DONE_WITHOUT_TEST_SOURCE_EVIDENCE",f"{ctx}: code outputs require test source evidence under tests/ or test/."))
 
- if schema_version in {"1.2","1.3"}:
+ if schema_version in {"1.2","1.3","1.4"}:
   validate_schema_12_record(task,by_id,record,markdown,root,out)
- if schema_version=="1.3":
+ if schema_version in {"1.3","1.4"}:
   validate_schema_13_record(task,by_id,record,markdown,root,out)
 
 
@@ -1115,6 +1115,79 @@ def _team_string_list(value:Any,ctx:str,field:str,out:list[Finding])->list[str]:
  if len(value)!=len(set(value)): out.append(Finding("ERROR","DUPLICATE_TEAM_LIST_ITEM",f"{ctx}: {field} contains duplicates."))
  return value
 
+def validate_coordinator_validation(task:dict[str,Any],te:dict[str,Any],out:list[Finding])->None:
+ """Validate the Senior Engineer-only validation PR lifecycle for schema 1.4."""
+ tid=task.get("id"); ctx=f"{tid} coordinator_validation"; cv=te.get("coordinator_validation")
+ if not isinstance(cv,dict):
+  out.append(Finding("ERROR","MISSING_COORDINATOR_VALIDATION",f"{ctx}: schema 1.4 requires coordinator_validation.")); return
+ if cv.get("created_by_role")!="senior-engineer":
+  out.append(Finding("ERROR","INVALID_COORDINATOR_ROLE",f"{ctx}: created_by_role must be 'senior-engineer'."))
+ if cv.get("base_branch")!="main":
+  out.append(Finding("ERROR","INVALID_COORDINATOR_BASE_BRANCH",f"{ctx}: validation PR must target main."))
+ pr_state=cv.get("pull_request_state"); ci_status=cv.get("ci_status"); integration=te.get("integration_status")
+ if pr_state not in {"not_created","open","merged"}:
+  out.append(Finding("ERROR","INVALID_COORDINATOR_PR_STATE",f"{ctx}: invalid pull_request_state."))
+ if ci_status not in {"not_run","pending","passed","failed"}:
+  out.append(Finding("ERROR","INVALID_COORDINATOR_CI_STATE",f"{ctx}: invalid ci_status."))
+ def valid_sha(value):
+  return isinstance(value,str) and re.fullmatch(r"[0-9a-f]{40}",value) is not None
+ def empty_pr_metadata():
+  return all(cv.get(k) is None for k in ("branch_name","pull_request_number","pull_request_url","head_sha","base_sha","ci_run_id","ci_url","merge_commit_sha","merged_at"))
+ if pr_state=="not_created":
+  if integration!="not_ready" or ci_status!="not_run" or not empty_pr_metadata():
+   out.append(Finding("ERROR","INCONSISTENT_UNCREATED_PR",f"{ctx}: not_created requires not_ready, not_run and empty PR metadata."))
+  return
+ branch=cv.get("branch_name"); number=cv.get("pull_request_number"); url=cv.get("pull_request_url")
+ if not isinstance(branch,str) or re.fullmatch(rf"senior-validation/{re.escape(str(tid))}/attempt-[0-9]{{3}}",branch) is None:
+  out.append(Finding("ERROR","INVALID_COORDINATOR_BRANCH",f"{ctx}: branch must use senior-validation/<TASK_ID>/attempt-NNN."))
+ if not isinstance(number,int) or isinstance(number,bool) or number<1:
+  out.append(Finding("ERROR","INVALID_COORDINATOR_PR_NUMBER",f"{ctx}: pull_request_number must be a positive integer."))
+ if not isinstance(url,str) or re.fullmatch(r"https://github\.com/[^/\s]+/[^/\s]+/pull/[1-9][0-9]*",url) is None or (isinstance(number,int) and not url.endswith(f"/pull/{number}")):
+  out.append(Finding("ERROR","INVALID_COORDINATOR_PR_URL",f"{ctx}: pull_request_url must identify this GitHub PR."))
+ if not valid_sha(cv.get("head_sha")):
+  out.append(Finding("ERROR","INVALID_COORDINATOR_HEAD_SHA",f"{ctx}: head_sha must be a full Git SHA."))
+ if not valid_sha(cv.get("base_sha")):
+  out.append(Finding("ERROR","INVALID_COORDINATOR_BASE_SHA",f"{ctx}: base_sha must be a full Git SHA."))
+ run_id=cv.get("ci_run_id"); ci_url=cv.get("ci_url")
+ if ci_status in {"passed","failed"}:
+  if not isinstance(run_id,str) or re.fullmatch(r"[1-9][0-9]*",run_id) is None:
+   out.append(Finding("ERROR","INVALID_COORDINATOR_CI_RUN_ID",f"{ctx}: passed/failed CI requires a numeric ci_run_id."))
+  if not isinstance(ci_url,str) or re.fullmatch(r"https://github\.com/[^/\s]+/[^/\s]+/actions/runs/[1-9][0-9]*",ci_url) is None or (isinstance(run_id,str) and not ci_url.endswith(f"/{run_id}")):
+   out.append(Finding("ERROR","INVALID_COORDINATOR_CI_URL",f"{ctx}: passed/failed CI requires the matching GitHub Actions run URL."))
+ elif ci_status=="pending":
+  if run_id is not None and (not isinstance(run_id,str) or re.fullmatch(r"[1-9][0-9]*",run_id) is None):
+   out.append(Finding("ERROR","INVALID_COORDINATOR_CI_RUN_ID",f"{ctx}: pending ci_run_id must be null or numeric text."))
+  if ci_url is not None and (not isinstance(ci_url,str) or not ci_url.startswith("https://github.com/")):
+   out.append(Finding("ERROR","INVALID_COORDINATOR_CI_URL",f"{ctx}: pending ci_url must be an HTTPS GitHub Actions URL or null."))
+ if pr_state=="open":
+  if integration=="validation_pending" and ci_status not in {"not_run","pending"}:
+   out.append(Finding("ERROR","COORDINATOR_PENDING_STATE_MISMATCH",f"{ctx}: validation_pending requires CI not_run or pending."))
+  elif integration=="validation_failed" and ci_status!="failed":
+   out.append(Finding("ERROR","COORDINATOR_FAILED_STATE_MISMATCH",f"{ctx}: validation_failed requires failed CI."))
+  elif integration=="ready_for_integration" and ci_status!="passed":
+   out.append(Finding("ERROR","COORDINATOR_READY_WITHOUT_CI",f"{ctx}: ready_for_integration requires passed CI."))
+  elif integration not in {"validation_pending","validation_failed","ready_for_integration"}:
+   out.append(Finding("ERROR","COORDINATOR_PR_INTEGRATION_STATE",f"{ctx}: an open PR requires validation_pending, validation_failed or ready_for_integration."))
+ elif pr_state=="merged":
+  merge_sha=cv.get("merge_commit_sha"); merged_at=cv.get("merged_at")
+  if integration!="integrated" or ci_status!="passed":
+   out.append(Finding("ERROR","COORDINATOR_MERGE_STATE_MISMATCH",f"{ctx}: merged PR requires integrated status and passed CI."))
+  if not valid_sha(merge_sha) or te.get("main_integration_commit_sha")!=merge_sha:
+   out.append(Finding("ERROR","COORDINATOR_MERGE_SHA_MISMATCH",f"{ctx}: merge_commit_sha must equal main_integration_commit_sha."))
+  if not isinstance(merged_at,str):
+   out.append(Finding("ERROR","COORDINATOR_MERGE_TIME_MISSING",f"{ctx}: merged_at is required."))
+  else:
+   try:
+    dt=datetime.fromisoformat(merged_at.replace("Z","+00:00"))
+    if dt.tzinfo is None: raise ValueError("timezone required")
+   except ValueError:
+    out.append(Finding("ERROR","COORDINATOR_MERGE_TIME_INVALID",f"{ctx}: merged_at must be timezone-aware ISO-8601."))
+ if integration=="integrated" and pr_state!="merged":
+  out.append(Finding("ERROR","COORDINATOR_INTEGRATION_WITHOUT_MERGE",f"{ctx}: integrated requires a merged coordinator PR."))
+ if integration=="ready_for_integration" and pr_state!="open":
+  out.append(Finding("ERROR","COORDINATOR_READY_PR_NOT_OPEN",f"{ctx}: ready_for_integration requires an open PR."))
+
+
 def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:list[tuple[str,dict[str,Any],dict[str,Any]]],tracked_records:list[tuple[str,dict[str,Any],dict[str,Any]]]|None=None)->list[Finding]:
  """Validate four-team ownership, branchless workspaces and controlled parallel batches."""
  out=[]; tracked_records=tracked_records or []
@@ -1125,8 +1198,8 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  try: registry=json.loads(registry_path.read_text(encoding="utf-8"))
  except (OSError,UnicodeError,json.JSONDecodeError) as exc:
   return [Finding("ERROR","TEAM_REGISTRY_READ",f"Cannot read team-registry.json: {exc}.")]
- if not isinstance(registry,dict) or registry.get("schema_version")!="1.0":
-  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.0.")]
+ if not isinstance(registry,dict) or registry.get("schema_version")!="1.1":
+  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.1.")]
  authorization=registry.get("authorization")
  if not isinstance(authorization,dict) or authorization.get("approved") is not True or not isinstance(authorization.get("approved_by"),str) or not authorization.get("approved_by").strip():
   out.append(Finding("ERROR","TEAM_PARALLEL_AUTHORIZATION_MISSING","Controlled four-team execution requires explicit owner authorization."))
@@ -1150,10 +1223,18 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  expected={"max_concurrent_tasks":4,"max_active_tasks_per_team":1,"default_scheduling_mode":"sequential_default",
   "parallel_scheduling_mode":"controlled_parallel","require_same_execution_wave":True,
   "require_same_execution_batch_id":True,"require_same_base_main_sha":True,"workspace_mode":"detached_worktree",
-  "main_target_branch":"main","branch_creation_allowed":False,"pull_requests_allowed":False,
+  "main_target_branch":"main","team_branch_creation_allowed":False,"team_pull_requests_allowed":False,
   "require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,"require_disjoint_exclusive_resources":True}
  for field,value in expected.items():
   if policy.get(field)!=value: out.append(Finding("ERROR","TEAM_REGISTRY_POLICY",f"execution_policy.{field} must equal {value!r}."))
+ coordinator=registry.get("coordinator_integration")
+ expected_coordinator={"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
+  "target_branch":"main","max_open_pull_requests":1,"merge_method":"squash","require_successful_ci":True,
+  "require_current_main_base":True,"delete_validation_branch_after_merge":True}
+ if not isinstance(coordinator,dict):
+  out.append(Finding("ERROR","COORDINATOR_INTEGRATION_POLICY","coordinator_integration must be an object.")); coordinator={}
+ for field,value in expected_coordinator.items():
+  if coordinator.get(field)!=value: out.append(Finding("ERROR","COORDINATOR_INTEGRATION_POLICY",f"coordinator_integration.{field} must equal {value!r}."))
  reserved=policy.get("shared_paths_serialized",[])
  if not isinstance(reserved,list) or any(not isinstance(x,str) or not x.strip() for x in reserved):
   out.append(Finding("ERROR","TEAM_REGISTRY_RESERVED_PATHS","shared_paths_serialized must be a string array.")); reserved=[]
@@ -1175,13 +1256,20 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  claims=[]; contract_owners={}; resource_owners={}; records=[]
  for tid,node,record in tracked_records:
   plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
+  if record.get("schema_version")=="1.4" and not isinstance(te,dict):
+   out.append(Finding("ERROR","MISSING_TEAM_EXECUTION",f"{tid}: schema 1.4 requires execution_plan.team_execution."))
   if isinstance(te,dict): records.append((tid,node,record,te))
  for tid,node,record in active:
   plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
   if not isinstance(te,dict): out.append(Finding("ERROR","MISSING_TEAM_EXECUTION",f"{tid}: active Task requires execution_plan.team_execution.")); continue
   if not any(x[0]==tid for x in records): records.append((tid,node,record,te))
+ open_validation_prs=[]
  for tid,node,record,te in records:
   ctx=f"{tid} team_execution"; owner=team_for_task.get(tid); team=te.get("team_id")
+  if record.get("schema_version")=="1.4":
+   validate_coordinator_validation(node,te,out)
+   cv=te.get("coordinator_validation")
+   if isinstance(cv,dict) and cv.get("pull_request_state")=="open": open_validation_prs.append(tid)
   if team not in team_by_id: out.append(Finding("ERROR","INVALID_TEAM_ASSIGNMENT",f"{ctx}: invalid team_id {team!r}."))
   elif owner is not None and team!=owner: out.append(Finding("ERROR","TEAM_ASSIGNMENT_MISMATCH",f"{tid}: registry owner is {owner}, not {team}."))
   if te.get("workspace_mode")!="detached_worktree" or te.get("main_target_branch")!="main" or te.get("branch_created") is not False or te.get("branch_name") is not None:
@@ -1193,10 +1281,10 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
   if isinstance(record.get("source_baseline"),dict) and record["source_baseline"].get("main_commit_sha")!=base:
    out.append(Finding("ERROR","TEAM_BASELINE_MISMATCH",f"{ctx}: team base SHA differs from source_baseline.main_commit_sha."))
   status=te.get("integration_status"); patch=te.get("patch_commit_sha"); integrated=te.get("main_integration_commit_sha")
-  if status not in {"not_ready","ready_for_integration","integrated"}: out.append(Finding("ERROR","INVALID_TEAM_INTEGRATION_STATUS",f"{ctx}: invalid integration status."))
+  if status not in {"not_ready","validation_pending","validation_failed","ready_for_integration","integrated"}: out.append(Finding("ERROR","INVALID_TEAM_INTEGRATION_STATUS",f"{ctx}: invalid integration status."))
   if patch is not None and (not isinstance(patch,str) or not re.fullmatch(r"[0-9a-f]{40}",patch)): out.append(Finding("ERROR","TEAM_PATCH_SHA_INVALID",f"{ctx}: invalid patch commit SHA."))
   if integrated is not None and (not isinstance(integrated,str) or not re.fullmatch(r"[0-9a-f]{40}",integrated)): out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_INVALID",f"{ctx}: invalid main integration SHA."))
-  if status=="ready_for_integration" and patch is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: ready_for_integration needs patch_commit_sha."))
+  if status in {"validation_pending","validation_failed","ready_for_integration"} and patch is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: validation/integration readiness needs patch_commit_sha."))
   if status=="integrated" and integrated is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: integrated requires main_integration_commit_sha."))
   if node.get("status")=="done" and (status!="integrated" or integrated is None): out.append(Finding("ERROR","TEAM_DONE_BEFORE_MAIN_INTEGRATION",f"{tid}: done requires an integrated main commit."))
   paths=te.get("claimed_paths")
@@ -1248,6 +1336,8 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
   if len(waves)!=1: out.append(Finding("ERROR","TEAM_WAVE_MISMATCH","All active Tasks must share one graph-derived wave."))
   if len(bases)!=1: out.append(Finding("ERROR","TEAM_BASELINE_MISMATCH","All active Tasks must share one main baseline SHA."))
  if len(workspaces)!=len(active): out.append(Finding("ERROR","TEAM_WORKSPACE_COLLISION","Every active Task must have a unique workspace_id."))
+ max_open_prs=coordinator.get("max_open_pull_requests",1) if isinstance(coordinator,dict) else 1
+ if len(open_validation_prs)>max_open_prs: out.append(Finding("ERROR","COORDINATOR_OPEN_PR_LIMIT",f"At most {max_open_prs} coordinator validation PR may be open; found {open_validation_prs}."))
  for tid,node,record,te in records:
   for cid in te.get("consumed_contract_ids",[]) if isinstance(te.get("consumed_contract_ids",[]),list) else []:
    provider=contract_owners.get(cid)
@@ -1309,7 +1399,7 @@ def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
     except (OSError,UnicodeError,ValueError,json.JSONDecodeError) as exc: out.append(Finding("ERROR","TASK_STATUS_READ",f"{tid}: {exc}.")); continue
     tracked_records.append((tid,node,record))
     if node.get("status")=="in_progress": active_records.append((tid,node,record))
-    if record.get("schema_version") in {"1.2","1.3"}:
+    if record.get("schema_version") in {"1.2","1.3","1.4"}:
      definition=record.get("task_definition")
      actual_title=definition.get("title") if isinstance(definition,dict) else None
      expected_title=catalog_titles.get(tid)

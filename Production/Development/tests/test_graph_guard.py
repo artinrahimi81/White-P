@@ -174,7 +174,8 @@ class ExecutionWaveTests(unittest.TestCase):
 
 class TeamExecutionTests(unittest.TestCase):
  def registry(self):
-  return {"schema_version":"1.0","authorization":{"approved":True,"approved_by":"project-owner"},
+  return {"schema_version":"1.1","authorization":{"approved":True,"approved_by":"project-owner",
+   "branch_policy":"Team workspaces remain detached and branchless; only the Senior Engineer may create temporary validation branches and pull requests targeting main."},
    "teams":[{"team_id":"team-01-app-ux","task_id_prefixes":["WP-APP-"]},
     {"team_id":"team-02-ai-compute","task_id_prefixes":["WP-MODEL-"]},
     {"team_id":"team-03-platform","task_id_prefixes":["WP-ORDER-"]},
@@ -182,10 +183,13 @@ class TeamExecutionTests(unittest.TestCase):
    "execution_policy":{"max_concurrent_tasks":4,"max_active_tasks_per_team":1,
     "default_scheduling_mode":"sequential_default","parallel_scheduling_mode":"controlled_parallel",
     "require_same_execution_wave":True,"require_same_execution_batch_id":True,"require_same_base_main_sha":True,
-    "workspace_mode":"detached_worktree","main_target_branch":"main","branch_creation_allowed":False,
-    "pull_requests_allowed":False,"require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,
+    "workspace_mode":"detached_worktree","main_target_branch":"main","team_branch_creation_allowed":False,
+    "team_pull_requests_allowed":False,"require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,
     "require_disjoint_exclusive_resources":True,
-    "shared_paths_serialized":["Production/Development/dependency-graph.json","Production/Development/base-documents","Production/Development/Tasks"]}}
+    "shared_paths_serialized":["Production/Development/dependency-graph.json","Production/Development/base-documents","Production/Development/Tasks"]},
+   "coordinator_integration":{"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
+    "target_branch":"main","max_open_pull_requests":1,"merge_method":"squash","require_successful_ci":True,
+    "require_current_main_base":True,"delete_validation_branch_after_merge":True}}
  def entry(self,tid,team_id,path,status="in_progress",base="a"*40):
   task=node(tid,status=status)
   te={"team_id":team_id,"execution_batch_id":"BATCH-001","workspace_id":tid+"-WORKSPACE",
@@ -227,6 +231,44 @@ class TeamExecutionTests(unittest.TestCase):
   e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")]
   e[0][1]["execution_plan"]["team_execution"]["branch_created"]=True
   self.assertIn("TEAM_BRANCH_POLICY_VIOLATION",self.validate_entries(e))
+ def schema14(self,e,status="validation_pending",ci="pending",pr_state="open"):
+  record=e[1]; record["schema_version"]="1.4"
+  te=record["execution_plan"]["team_execution"]; te["integration_status"]=status; te["patch_commit_sha"]="b"*40
+  te["coordinator_validation"]={"created_by_role":"senior-engineer","branch_name":"senior-validation/"+record["task_id"]+"/attempt-001",
+   "base_branch":"main","pull_request_number":42,"pull_request_url":"https://github.com/example/white-p/pull/42",
+   "pull_request_state":pr_state,"head_sha":"d"*40,"base_sha":"e"*40,"ci_status":ci,"ci_run_id":None,"ci_url":None,
+   "merge_commit_sha":None,"merged_at":None}
+  if ci in {"passed","failed"}:
+   te["coordinator_validation"]["ci_run_id"]="12345"
+   te["coordinator_validation"]["ci_url"]="https://github.com/example/white-p/actions/runs/12345"
+  return e
+ def test_schema14_accepts_coordinator_owned_validation_pr(self):
+  e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
+  self.assertEqual(set(),self.validate_entries([e]))
+ def test_schema14_rejects_non_coordinator_branch_prefix(self):
+  e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
+  e[1]["execution_plan"]["team_execution"]["coordinator_validation"]["branch_name"]="team-01/WP-APP-001"
+  self.assertIn("INVALID_COORDINATOR_BRANCH",self.validate_entries([e]))
+ def test_schema14_ready_for_integration_requires_successful_ci(self):
+  e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),status="ready_for_integration",ci="failed")
+  self.assertIn("COORDINATOR_READY_WITHOUT_CI",self.validate_entries([e]))
+ def test_schema14_integrated_requires_merged_pr(self):
+  e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),status="integrated",ci="passed",pr_state="open")
+  te=e[1]["execution_plan"]["team_execution"]; te["main_integration_commit_sha"]="c"*40
+  self.assertIn("COORDINATOR_INTEGRATION_WITHOUT_MERGE",self.validate_entries([e]))
+ def test_schema14_merged_pr_sha_must_match_main_integration_sha(self):
+  e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),status="integrated",ci="passed",pr_state="merged")
+  te=e[1]["execution_plan"]["team_execution"]; cv=te["coordinator_validation"]
+  te["main_integration_commit_sha"]="c"*40; cv["merge_commit_sha"]="d"*40; cv["merged_at"]="2026-11-30T10:00:00Z"
+  self.assertIn("COORDINATOR_MERGE_SHA_MISMATCH",self.validate_entries([e]))
+ def test_only_one_coordinator_validation_pr_may_be_open(self):
+  a=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
+  b=self.schema14(self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/a.py"))
+  self.assertIn("COORDINATOR_OPEN_PR_LIMIT",self.validate_entries([a,b]))
+ def test_team_branch_policy_stays_restricted_when_coordinator_pr_is_open(self):
+  e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
+  e[1]["execution_plan"]["team_execution"]["branch_created"]=True
+  self.assertIn("TEAM_BRANCH_POLICY_VIOLATION",self.validate_entries([e]))
  def test_contract_owner_collision_is_rejected(self):
   es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
    self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py")]
