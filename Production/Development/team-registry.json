@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "authorization": {
     "approved": true,
     "approved_by": "project-owner",
     "approved_on": "2026-11-29",
     "scope": "Controlled execution of up to four independent team-owned tasks from one canonical dependency graph.",
-    "branch_policy": "Team workspaces remain detached and branchless; only the Senior Engineer may create temporary validation branches and pull requests targeting main."
+    "branch_policy": "Teams use immutable GitHub API snapshots and unreferenced Git Database Candidate commits; only the Senior Engineer creates bootstrap and task-validation branches/PRs targeting main."
   },
   "teams": [
     {
@@ -73,7 +73,7 @@
     "require_same_execution_wave": true,
     "require_same_execution_batch_id": true,
     "require_same_base_main_sha": true,
-    "workspace_mode": "detached_worktree",
+    "workspace_mode": "github_api_snapshot",
     "main_target_branch": "main",
     "require_disjoint_claimed_paths": true,
     "require_unique_contract_owners": true,
@@ -84,17 +84,23 @@
       "Production/Development/task-status-template.md",
       "Production/Development/team-registry.json",
       "Production/Development/main-only-integration-protocol.md",
-      "Production/Development/Tasks",
       "Production/Development/agents",
       "Production/Development/tools",
       "Production/Development/tests",
       "Production/Development/base-documents",
       "Production/Development/execution-work-breakdown",
       "Production/task-decomposition",
-      ".github/workflows"
+      ".github/workflows",
+      "Production/Development/team-readiness-history.md",
+      "Production/Development/github-api-snapshot-execution.md"
     ],
     "team_branch_creation_allowed": false,
-    "team_pull_requests_allowed": false
+    "team_pull_requests_allowed": false,
+    "workspace_provider": "github_connector",
+    "candidate_transport": "github_git_database_api",
+    "require_pinned_commit_reads": true,
+    "require_candidate_parent_equals_base": true,
+    "local_worktree_required": false
   },
   "coordinator_integration": {
     "enabled": true,
@@ -105,6 +111,12 @@
     "merge_method": "squash",
     "require_successful_ci": true,
     "require_current_main_base": true,
-    "delete_validation_branch_after_merge": true
+    "delete_validation_branch_after_merge": true,
+    "bootstrap_enabled": true,
+    "bootstrap_branch_prefix": "senior-validation/bootstrap/",
+    "bootstrap_target_branch": "main",
+    "bootstrap_merge_method": "squash",
+    "governance_changes_enabled": true,
+    "governance_branch_prefix": "senior-validation/governance/"
   }
 }

@@ -1189,7 +1189,7 @@ def validate_coordinator_validation(task:dict[str,Any],te:dict[str,Any],out:list
 
 
 def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:list[tuple[str,dict[str,Any],dict[str,Any]]],tracked_records:list[tuple[str,dict[str,Any],dict[str,Any]]]|None=None)->list[Finding]:
- """Validate four-team ownership, branchless workspaces and controlled parallel batches."""
+ """Validate four-team ownership, immutable API snapshots and controlled parallel batches."""
  out=[]; tracked_records=tracked_records or []
  registry_path=root/"Production"/"Development"/"team-registry.json"
  if not registry_path.is_file():
@@ -1198,8 +1198,8 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  try: registry=json.loads(registry_path.read_text(encoding="utf-8"))
  except (OSError,UnicodeError,json.JSONDecodeError) as exc:
   return [Finding("ERROR","TEAM_REGISTRY_READ",f"Cannot read team-registry.json: {exc}.")]
- if not isinstance(registry,dict) or registry.get("schema_version")!="1.1":
-  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.1.")]
+ if not isinstance(registry,dict) or registry.get("schema_version")!="1.2":
+  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.2.")]
  authorization=registry.get("authorization")
  if not isinstance(authorization,dict) or authorization.get("approved") is not True or not isinstance(authorization.get("approved_by"),str) or not authorization.get("approved_by").strip():
   out.append(Finding("ERROR","TEAM_PARALLEL_AUTHORIZATION_MISSING","Controlled four-team execution requires explicit owner authorization."))
@@ -1222,7 +1222,9 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  if not isinstance(policy,dict): out.append(Finding("ERROR","TEAM_REGISTRY_POLICY","execution_policy must be an object.")); policy={}
  expected={"max_concurrent_tasks":4,"max_active_tasks_per_team":1,"default_scheduling_mode":"sequential_default",
   "parallel_scheduling_mode":"controlled_parallel","require_same_execution_wave":True,
-  "require_same_execution_batch_id":True,"require_same_base_main_sha":True,"workspace_mode":"detached_worktree",
+  "require_same_execution_batch_id":True,"require_same_base_main_sha":True,"workspace_mode":"github_api_snapshot",
+  "workspace_provider":"github_connector","candidate_transport":"github_git_database_api",
+  "require_pinned_commit_reads":True,"require_candidate_parent_equals_base":True,"local_worktree_required":False,
   "main_target_branch":"main","team_branch_creation_allowed":False,"team_pull_requests_allowed":False,
   "require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,"require_disjoint_exclusive_resources":True}
  for field,value in expected.items():
@@ -1230,7 +1232,9 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  coordinator=registry.get("coordinator_integration")
  expected_coordinator={"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
   "target_branch":"main","max_open_pull_requests":1,"merge_method":"squash","require_successful_ci":True,
-  "require_current_main_base":True,"delete_validation_branch_after_merge":True}
+  "require_current_main_base":True,"delete_validation_branch_after_merge":True,
+  "bootstrap_enabled":True,"bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main",
+  "bootstrap_merge_method":"squash","governance_changes_enabled":True,"governance_branch_prefix":"senior-validation/governance/"}
  if not isinstance(coordinator,dict):
   out.append(Finding("ERROR","COORDINATOR_INTEGRATION_POLICY","coordinator_integration must be an object.")); coordinator={}
  for field,value in expected_coordinator.items():
@@ -1272,17 +1276,42 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
    if isinstance(cv,dict) and cv.get("pull_request_state")=="open": open_validation_prs.append(tid)
   if team not in team_by_id: out.append(Finding("ERROR","INVALID_TEAM_ASSIGNMENT",f"{ctx}: invalid team_id {team!r}."))
   elif owner is not None and team!=owner: out.append(Finding("ERROR","TEAM_ASSIGNMENT_MISMATCH",f"{tid}: registry owner is {owner}, not {team}."))
-  if te.get("workspace_mode")!="detached_worktree" or te.get("main_target_branch")!="main" or te.get("branch_created") is not False or te.get("branch_name") is not None:
-   out.append(Finding("ERROR","TEAM_BRANCH_POLICY_VIOLATION",f"{ctx}: detached worktree on main with no branch is required."))
+  if (te.get("workspace_mode")!="github_api_snapshot" or te.get("workspace_provider")!="github_connector"
+      or te.get("candidate_transport")!="github_git_database_api" or te.get("main_target_branch")!="main"
+      or te.get("branch_created") is not False or te.get("branch_name") is not None):
+   out.append(Finding("ERROR","TEAM_BRANCH_POLICY_VIOLATION",f"{ctx}: GitHub API snapshot mode on main with no team branch is required."))
   for field in ("execution_batch_id","workspace_id"):
    if not isinstance(te.get(field),str) or not te[field].strip(): out.append(Finding("ERROR","INVALID_TEAM_FIELD",f"{ctx}: {field} must be non-empty text."))
   base=te.get("base_main_sha")
   if not isinstance(base,str) or not re.fullmatch(r"[0-9a-f]{40}",base): out.append(Finding("ERROR","INVALID_TEAM_SHA",f"{ctx}: base_main_sha must be a full Git SHA."))
   if isinstance(record.get("source_baseline"),dict) and record["source_baseline"].get("main_commit_sha")!=base:
    out.append(Finding("ERROR","TEAM_BASELINE_MISMATCH",f"{ctx}: team base SHA differs from source_baseline.main_commit_sha."))
+  if te.get("snapshot_commit_sha")!=base:
+   out.append(Finding("ERROR","TEAM_SNAPSHOT_BASE_MISMATCH",f"{ctx}: snapshot_commit_sha must equal base_main_sha."))
+  snapshot_tree=te.get("snapshot_tree_sha")
+  if not isinstance(snapshot_tree,str) or re.fullmatch(r"[0-9a-f]{40}",snapshot_tree) is None:
+   out.append(Finding("ERROR","TEAM_SNAPSHOT_TREE_SHA_INVALID",f"{ctx}: snapshot_tree_sha must be a full Git SHA."))
+  captured_at=te.get("snapshot_captured_at")
+  if not isinstance(captured_at,str):
+   out.append(Finding("ERROR","TEAM_SNAPSHOT_TIME_INVALID",f"{ctx}: snapshot_captured_at must be timezone-aware ISO-8601."))
+  else:
+   try:
+    snapshot_dt=datetime.fromisoformat(captured_at.replace("Z","+00:00"))
+    if snapshot_dt.tzinfo is None: raise ValueError("timezone required")
+   except ValueError:
+    out.append(Finding("ERROR","TEAM_SNAPSHOT_TIME_INVALID",f"{ctx}: snapshot_captured_at must be timezone-aware ISO-8601."))
   status=te.get("integration_status"); patch=te.get("patch_commit_sha"); integrated=te.get("main_integration_commit_sha")
   if status not in {"not_ready","validation_pending","validation_failed","ready_for_integration","integrated"}: out.append(Finding("ERROR","INVALID_TEAM_INTEGRATION_STATUS",f"{ctx}: invalid integration status."))
   if patch is not None and (not isinstance(patch,str) or not re.fullmatch(r"[0-9a-f]{40}",patch)): out.append(Finding("ERROR","TEAM_PATCH_SHA_INVALID",f"{ctx}: invalid patch commit SHA."))
+  candidate_parent=te.get("candidate_parent_sha"); candidate_tree=te.get("candidate_tree_sha")
+  if patch is None:
+   if candidate_parent is not None or candidate_tree is not None:
+    out.append(Finding("ERROR","TEAM_CANDIDATE_METADATA_WITHOUT_PATCH",f"{ctx}: candidate parent/tree metadata must be null until a Candidate Commit exists."))
+  else:
+   if candidate_parent!=base:
+    out.append(Finding("ERROR","TEAM_CANDIDATE_PARENT_BASE_MISMATCH",f"{ctx}: Candidate Commit parent must equal base_main_sha."))
+   if not isinstance(candidate_tree,str) or re.fullmatch(r"[0-9a-f]{40}",candidate_tree) is None:
+    out.append(Finding("ERROR","TEAM_CANDIDATE_TREE_SHA_INVALID",f"{ctx}: candidate_tree_sha must be a full Git SHA."))
   if integrated is not None and (not isinstance(integrated,str) or not re.fullmatch(r"[0-9a-f]{40}",integrated)): out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_INVALID",f"{ctx}: invalid main integration SHA."))
   if status in {"validation_pending","validation_failed","ready_for_integration"} and patch is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: validation/integration readiness needs patch_commit_sha."))
   if status=="integrated" and integrated is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: integrated requires main_integration_commit_sha."))
@@ -1297,6 +1326,13 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
     out.append(Finding("ERROR","INVALID_TEAM_CLAIM_PATH",f"{ctx}: path must be a normalized literal POSIX path.")); continue
    if not raw.startswith("Production/Development/") or raw=="Production/Development/":
     out.append(Finding("ERROR","INVALID_TEAM_CLAIM_PATH",f"{ctx}: claimed paths must be specific paths inside Production/Development/.")); continue
+   if raw.startswith("Production/Development/Tasks/"):
+    log_match=re.fullmatch(rf"Production/Development/Tasks/{re.escape(tid)}/([a-z-]+)/work-log\.md",raw)
+    reviews=record.get("agent_reviews",[])
+    selected_roles={item.get("role_id") for item in reviews if isinstance(item,dict) and item.get("state") in {"queued","active","completed"}} if isinstance(reviews,list) else set()
+    role_id=log_match.group(1) if log_match else None
+    if role_id not in ROLE_IDS or role_id=="senior-engineer" or role_id not in selected_roles:
+     out.append(Finding("ERROR","PROTECTED_TEAM_TASK_PATH",f"{ctx}: only the selected non-coordinator specialist work-log for this exact Task may be claimed.")); continue
    protected=[x for x in reserved if _team_paths_overlap(raw,x)]
    if protected: out.append(Finding("ERROR","PROTECTED_TEAM_PATH",f"{ctx}: {raw!r} overlaps serialized paths {protected}."))
    claims.append((tid,raw))

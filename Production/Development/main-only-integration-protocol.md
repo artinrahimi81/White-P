@@ -17,34 +17,84 @@ Sequential execution remains the default. An owner-authorized batch may have at 
 
 If any gate fails, do not start the conflicting Task. Keep it not_started or record the real blocker. Never invent an edge or weaken dependency rules just to occupy all four teams.
 
-## Detached team workspaces; coordinator-only validation branches and PRs
+## GitHub API snapshot team workspaces; coordinator-only validation branches and PRs
 
-The only branch used by team workspaces is a detached checkout of the exact `main` baseline. Team-owned remote branches and team-created Pull Requests are forbidden. The team policy remains `team_branch_creation_allowed=false` and `team_pull_requests_allowed=false`; `team_execution.workspace_mode` remains `detached_worktree`, `main_target_branch` remains `main`, `branch_created=false` and `branch_name=null`.
+The current ChatGPT GitHub Connector execution mode is an immutable, commit-pinned API snapshot, not a local checkout. Registry and Task Status must therefore use:
 
-Each Task starts from the same live `main` SHA recorded in both `source_baseline.main_commit_sha` and `team_execution.base_main_sha`. Teams use separate detached worktrees, for example:
+- `workspace_mode=github_api_snapshot`
+- `workspace_provider=github_connector`
+- `candidate_transport=github_git_database_api`
+- `snapshot_commit_sha=base_main_sha`
+- `snapshot_tree_sha=<tree SHA read from that exact commit>`
+- `snapshot_captured_at=<timezone-aware UTC timestamp>`
+- `main_target_branch=main`
+- `branch_created=false`
+- `branch_name=null`
 
-```bash
-git worktree add --detach <worktree-path> <base-main-sha>
-```
+Never claim that this is a Git clone, mutable filesystem, terminal, runner or Git Worktree. Do not invoke or assume `git worktree`, a local shell, GitHub CLI, SSH, local credentials or a local test runner. A Scratch or conversation file is not a repository checkout.
 
-Never use `git switch -c`, `git checkout -b` or a branch-creating API from a team workspace. A team changes only its declared `claimed_paths`. It may create local commits on detached HEAD, but must hand over the exact patch/commit SHA, changed paths, checks, evidence, contracts, resources and unresolved issues to the Senior Engineer. Do not push a named team branch or open a team-owned PR.
+### Automatic Coordinator bootstrap when a team prompt is invoked
 
-## Coordinator-owned validation PR and serialized merge
+The Senior Engineer is always the Integration Coordinator. When the project owner invokes any one of the four team prompts, that invocation authorizes the Senior Engineer to perform the coordinator preflight and, when needed, one NEW_BATCH bootstrap for that same run. Do not ask the owner to separately nominate a Coordinator. The team specialist role itself still cannot change graph/control files, create branches or open PRs.
 
-Only the Senior Engineer/Integration Coordinator may create the reserved `senior-validation/` branch namespace or open/merge a validation PR. The coordinator holds one integration lock and may have at most one open validation PR in the repository. For each accepted team patch:
+At startup, the Senior Engineer must:
+1. Verify the actual GitHub login, repository owner, repository permissions, current `main` SHA, commit/tree metadata and all open PRs.
+2. Read the full canonical graph, registry, catalog, Task Status template, Graph Guard, tests, protocol, source, role prompts, task histories and existing `team-readiness-history.md` from the same pinned SHA.
+3. Derive readiness and conservative execution waves using the exact algorithm in the checked-in `derive_execution_waves` function. In an API-only session, reproduce that pure algorithm over the fetched graph; do not report that a local function/command was executed. Bootstrap PR CI must independently run Graph Guard on the exact proposed commit.
+4. Evaluate all four teams and every direct prerequisite, contract owner/provider, claimed path, serialized resource, role, structural gate and acceptance criterion. Use Registry as the sole team-ownership source.
+5. For NEW_BATCH, select only eligible tasks. Sequential mode remains default and selects only the invoking team's next eligible Task; controlled parallel mode is allowed only when owner authorization and all recorded collision/resource/contract gates are satisfied. Never create tasks or weaken dependencies to fill capacity.
+6. Create/append the Batch Manifest and readiness record in `Production/Development/team-readiness-history.md`; create selected Task Status record(s) from Schema 1.4; update selected graph nodes to `in_progress`; and prepare a Bootstrap Validation PR using `senior-validation/bootstrap/<BATCH_ID>/attempt-NNN`. It is Senior Engineer-only, targets `main`, uses Squash, obeys the one-open-PR limit and must pass exact PR CI before merge. It records only control-plane Batch/Task initialization, not product completion.
+7. After Bootstrap merge, read the actual returned merge SHA and current `main` again. Each Task's `base_main_sha` and immutable API snapshot remain the pre-bootstrap SHA captured in the Manifest; do not silently rebase it. A later Task Candidate must be replayed by the Coordinator onto the then-current `main` before its own validation PR.
+8. For EXISTING_BATCH, resume its recorded Task/Batch only. Never generate a new Batch ID or reserve a second version for an existing attempt.
 
-1. Verify the task owner, declared path claims, contracts, patch SHA and local acceptance evidence. Confirm the current live `main` SHA.
-2. If the team baseline is stale, replay/cherry-pick the patch onto current `main` and rerun every affected local gate before creating the validation branch.
-3. Create `senior-validation/<TASK_ID>/attempt-NNN` from that exact current `main` SHA. Apply the accepted patch on this branch; do not force-push or reuse a stale validation branch.
-4. Open one Pull Request from the validation branch into `main`. Record the branch, PR number/URL, exact PR head SHA, PR base SHA, latest CI status/run ID/run URL and coordinator role in `task-status.md` under `team_execution.coordinator_validation`.
-5. Wait for the quality workflow triggered by `pull_request`. The exact latest PR head must pass all required checks. A green run for an earlier head SHA is not evidence for a later commit.
-6. Immediately before merging, verify the PR still targets `main`, its recorded base SHA is still the live `main` head, its latest head SHA is unchanged, all required checks remain successful and the Senior Engineer has accepted the diff. Merge only by Squash and only as the Senior Engineer/Integration Coordinator.
-7. If `main` advances before merge, do not merge and do not force-push. Close the stale PR, delete its temporary branch, replay the patch onto the new `main`, create a new numbered attempt/branch/PR and rerun CI. Never merge a stale-base validation PR.
-8. After merge, record the returned squash-merge commit SHA as both `coordinator_validation.merge_commit_sha` and `team_execution.main_integration_commit_sha`, record the timezone-aware `merged_at`, rerun required post-merge repository gates on `main`, and delete the temporary validation branch.
+If the Bootstrap PR cannot be created, validated or merged with the available GitHub APIs, stop before task execution. Do not write protected control files directly to `main` as a workaround.
 
-The `branch_created` and `branch_name` fields in `team_execution` describe only the team's detached workspace and must remain `false`/`null`. Coordinator branch evidence belongs only in the separate `coordinator_validation` object. A Task cannot become `done` until its coordinator PR is merged, `integration_status=integrated`, PR/CI/merge evidence is complete and all required post-merge gates pass. A detached workspace or an open PR is not completion.
+### Reading and changing a team snapshot
 
-Once any Task in a batch is integrated, do not add new Tasks to that batch. Finish/stop remaining members, then create a new batch from the new live main SHA. Old worktrees must be replayed and revalidated before integration.
+Every repository read for a Task must be pinned to the exact `base_main_sha`, never the moving name `main`. Read the source Commit and its Tree first; record full Commit SHA, Tree SHA, graph/catalog/source blob SHAs and capture time. Fetch task inputs, code, configuration, tests and relevant history at that SHA. A later main change does not mutate this snapshot.
+
+Team-owned product files and selected specialist work logs are prepared as a proposed file map in the assistant's execution context. During Bootstrap, the Coordinator creates task-status.md and all ten canonical role work-log paths that are missing, each with a truthful initialization-only note (Task ID, role ID, UTC time, not yet activated; no execution claim). After Bootstrap, a team may claim exact product output paths within `Production/Development/` and only the work-log paths of its selected non-coordinator roles: `Production/Development/Tasks/<TASK_ID>/<selected-role-id>/work-log.md`.
+
+The team may not claim `task-status.md`, another Task's work log, an unselected role's work log, the Senior Engineer work log or any other serialized path. The Senior Engineer alone writes Task Status, graph, catalog, Registry, readiness history and shared base documents.
+
+### Candidate Commit construction — no team branch or PR
+
+After specialist work and path/diff review, construct the Candidate with GitHub Git Database APIs:
+1. Create one Blob for each changed UTF-8 text file (use base64 only when actual content bytes are available and verified).
+2. Create a Tree based on the Tree of the exact `base_main_sha`, with only claimed path additions/updates/deletions. Preserve existing modes and do not modify unreadable binary, symlink, submodule or permission entries.
+3. Create a Commit whose sole parent is exactly `base_main_sha`. Record `patch_commit_sha`, `candidate_parent_sha` and `candidate_tree_sha`.
+4. Re-fetch the Candidate Commit and compare `base_main_sha...candidate_sha`. Independently verify Parent, Tree, full changed-path set and exact correspondence to claims.
+5. Do not create a Ref, Branch or PR for a team. Do not move `main`. A Candidate Commit object without a Ref is the team's handoff; it is not merged or accepted.
+
+This allows multiple assistants to prepare independent Candidate objects from the same immutable base without shared writable worktrees. Claimed paths, contracts and resources must still be disjoint; default scheduling remains sequential. Distinct snapshot IDs do not prove concurrency safety.
+
+### Test and verification boundary in this ChatGPT session
+
+There is no local shell or local test runner in this execution mode. Do not claim a test command ran locally, and do not mark static reasoning, code review or file inspection as an executed test. Team QA records actual tool-backed checks or `not_executed_environment_limit` with the missing environment and reason.
+
+The Senior Engineer's validation PR triggers GitHub Actions. Only a completed run for the exact latest PR Head (with PR Head SHA, PR Base SHA and tested Merge-Ref SHA checked) counts as PR CI evidence. After merge, independently inspect the push workflow for the exact merge SHA. Required Windows/GPU/network/database/service/runtime checks that the current workflow does not run remain unexecuted and block acceptance when material.
+
+### Coordinator-owned task Validation PR and serialized merge
+
+Only the Senior Engineer may create:
+- Task validation: `senior-validation/<TASK_ID>/attempt-NNN`
+- Batch bootstrap: `senior-validation/bootstrap/<BATCH_ID>/attempt-NNN`
+- Explicit owner-authorized governance maintenance: `senior-validation/governance/<CHANGE_ID>/attempt-NNN`
+
+All are Coordinator-owned, target `main`, use Squash and count against the single-open-PR limit. A team cannot create any of them.
+
+For each accepted Task Candidate:
+1. Verify its exact parent, Tree and diff. Re-read live `main` and all open PRs.
+2. If Candidate parent is no longer current `main`, replay only the verified Candidate delta onto the latest main Tree using GitHub Blob/Tree/Commit APIs. Do not reuse a stale Candidate as a branch head. Re-check every changed file and claimed path after replay.
+3. Create the Task validation branch from exact current `main`; construct a new commit on that branch with the replayed patch plus Coordinator-owned Task Status/graph updates, as appropriate.
+4. Open exactly one PR into `main`. Record attempt, branch, PR number/URL, exact Head/Base SHA and CI metadata in Task Status and append the event to readiness history. If PR metadata changes the Head, the new Head must receive a new CI run.
+5. Wait for successful CI on the latest PR Head. Verify PR Head, PR Base and tested Merge-Ref identity.
+6. Immediately before merge, re-read live `main`, PR metadata and open PRs. PR Base must equal live `main`; PR Head must equal the tested Head; checks and Senior acceptance must be complete.
+7. Merge only via Pull Request API with `merge_method=squash` and `expected_head_sha=<exact-tested-PR-head>`.
+8. Re-read refs/heads/main and compare it with the returned merge SHA. Inspect Post-merge CI for that exact SHA. If pending or failing, do not mark Task done.
+9. Delete the temporary branch only when a real delete-ref tool confirms success. Otherwise report `CLEANUP_PENDING` and its exact name. Never claim cleanup succeeded without evidence.
+
+No direct write to `main`, force update, force push, history rewrite or unverified fast-forward is allowed.
 
 ## Shared files and agent hand-offs
 

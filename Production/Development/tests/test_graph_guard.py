@@ -174,7 +174,7 @@ class ExecutionWaveTests(unittest.TestCase):
 
 class TeamExecutionTests(unittest.TestCase):
  def registry(self):
-  return {"schema_version":"1.1","authorization":{"approved":True,"approved_by":"project-owner",
+  return {"schema_version":"1.2","authorization":{"approved":True,"approved_by":"project-owner",
    "branch_policy":"Team workspaces remain detached and branchless; only the Senior Engineer may create temporary validation branches and pull requests targeting main."},
    "teams":[{"team_id":"team-01-app-ux","task_id_prefixes":["WP-APP-"]},
     {"team_id":"team-02-ai-compute","task_id_prefixes":["WP-MODEL-"]},
@@ -183,19 +183,25 @@ class TeamExecutionTests(unittest.TestCase):
    "execution_policy":{"max_concurrent_tasks":4,"max_active_tasks_per_team":1,
     "default_scheduling_mode":"sequential_default","parallel_scheduling_mode":"controlled_parallel",
     "require_same_execution_wave":True,"require_same_execution_batch_id":True,"require_same_base_main_sha":True,
-    "workspace_mode":"detached_worktree","main_target_branch":"main","team_branch_creation_allowed":False,
+    "workspace_mode":"github_api_snapshot","workspace_provider":"github_connector","candidate_transport":"github_git_database_api",
+    "require_pinned_commit_reads":True,"require_candidate_parent_equals_base":True,"local_worktree_required":False,
+    "main_target_branch":"main","team_branch_creation_allowed":False,
     "team_pull_requests_allowed":False,"require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,
     "require_disjoint_exclusive_resources":True,
-    "shared_paths_serialized":["Production/Development/dependency-graph.json","Production/Development/base-documents","Production/Development/Tasks"]},
+    "shared_paths_serialized":["Production/Development/dependency-graph.json","Production/Development/base-documents","Production/Development/team-readiness-history.md","Production/Development/github-api-snapshot-execution.md"]},
    "coordinator_integration":{"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
     "target_branch":"main","max_open_pull_requests":1,"merge_method":"squash","require_successful_ci":True,
-    "require_current_main_base":True,"delete_validation_branch_after_merge":True}}
+    "require_current_main_base":True,"delete_validation_branch_after_merge":True,"bootstrap_enabled":True,
+    "bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main","bootstrap_merge_method":"squash",
+    "governance_changes_enabled":True,"governance_branch_prefix":"senior-validation/governance/"}}
  def entry(self,tid,team_id,path,status="in_progress",base="a"*40):
   task=node(tid,status=status)
   te={"team_id":team_id,"execution_batch_id":"BATCH-001","workspace_id":tid+"-WORKSPACE",
-   "workspace_mode":"detached_worktree","base_main_sha":base,"main_target_branch":"main",
+   "workspace_mode":"github_api_snapshot","workspace_provider":"github_connector","snapshot_commit_sha":base,
+   "snapshot_tree_sha":"f"*40,"snapshot_captured_at":"2026-11-30T00:00:00Z","candidate_transport":"github_git_database_api",
+   "base_main_sha":base,"main_target_branch":"main",
    "branch_created":False,"branch_name":None,"claimed_paths":[path],"owned_contract_ids":[],
-   "consumed_contract_ids":[],"exclusive_resource_claims":[],"patch_commit_sha":None,
+   "consumed_contract_ids":[],"exclusive_resource_claims":[],"patch_commit_sha":None,"candidate_parent_sha":None,"candidate_tree_sha":None,
    "main_integration_commit_sha":None,"integration_status":"not_ready"}
   record={"schema_version":"1.3","task_id":tid,"graph_status":status,"source_baseline":{"main_commit_sha":base},
    "execution_plan":{"wave_id":"WAVE-001","scheduling_mode":"controlled_parallel","parallelism_authorized":True,
@@ -227,6 +233,44 @@ class TeamExecutionTests(unittest.TestCase):
  def test_shared_serialized_paths_are_protected(self):
   e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/base-documents/project-mapping-engineer/task-reports.md")]
   self.assertIn("PROTECTED_TEAM_PATH",self.validate_entries(e))
+
+ def test_github_api_snapshot_workspace_is_accepted(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")
+  self.assertEqual(set(),self.validate_entries([e]))
+ def test_detached_worktree_mode_is_rejected_by_chatgpt_api_policy(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")
+  e[1]["execution_plan"]["team_execution"]["workspace_mode"]="detached_worktree"
+  self.assertIn("TEAM_BRANCH_POLICY_VIOLATION",self.validate_entries([e]))
+ def test_snapshot_must_be_pinned_to_task_base(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")
+  e[1]["execution_plan"]["team_execution"]["snapshot_commit_sha"]="b"*40
+  self.assertIn("TEAM_SNAPSHOT_BASE_MISMATCH",self.validate_entries([e]))
+ def test_snapshot_tree_sha_must_be_valid(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")
+  e[1]["execution_plan"]["team_execution"]["snapshot_tree_sha"]="not-a-sha"
+  self.assertIn("TEAM_SNAPSHOT_TREE_SHA_INVALID",self.validate_entries([e]))
+ def test_snapshot_timestamp_requires_timezone(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")
+  e[1]["execution_plan"]["team_execution"]["snapshot_captured_at"]="2026-11-30T00:00:00"
+  self.assertIn("TEAM_SNAPSHOT_TIME_INVALID",self.validate_entries([e]))
+ def test_candidate_parent_must_equal_snapshot_base(self):
+  e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
+  e[1]["execution_plan"]["team_execution"]["candidate_parent_sha"]="c"*40
+  self.assertIn("TEAM_CANDIDATE_PARENT_BASE_MISMATCH",self.validate_entries([e]))
+ def test_selected_specialist_work_log_is_claimable(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md")
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued"}]
+  self.assertNotIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
+ def test_unselected_or_control_task_path_is_rejected(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/task-status.md")
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued"}]
+  self.assertIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
+
+
+ def test_unselected_specialist_work_log_is_rejected(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/qa-testing-engineer/work-log.md")
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued"}]
+  self.assertIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
  def test_branch_creation_is_rejected(self):
   e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")]
   e[0][1]["execution_plan"]["team_execution"]["branch_created"]=True
@@ -234,6 +278,7 @@ class TeamExecutionTests(unittest.TestCase):
  def schema14(self,e,status="validation_pending",ci="pending",pr_state="open"):
   record=e[1]; record["schema_version"]="1.4"
   te=record["execution_plan"]["team_execution"]; te["integration_status"]=status; te["patch_commit_sha"]="b"*40
+  te["candidate_parent_sha"]=te["base_main_sha"]; te["candidate_tree_sha"]="f"*40
   te["coordinator_validation"]={"created_by_role":"senior-engineer","branch_name":"senior-validation/"+record["task_id"]+"/attempt-001",
    "base_branch":"main","pull_request_number":42,"pull_request_url":"https://github.com/example/white-p/pull/42",
    "pull_request_state":pr_state,"head_sha":"d"*40,"base_sha":"e"*40,"ci_status":ci,"ci_run_id":None,"ci_url":None,
