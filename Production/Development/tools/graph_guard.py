@@ -42,6 +42,7 @@ LEGACY_FIXED_PARAMETER_IDS={**FIXED_PARAMETER_IDS,"senior-engineer":[f"SE-{i:02d
 SUPPORTED_SCHEMA_VERSIONS={"1.0","1.1","1.2","1.3"}
 VERIFICATION_GATE_KINDS={"static_analysis","unit","integration","security","product_build","runtime","manual_acceptance","documentation"}
 SCHEDULING_MODES={"sequential_default","controlled_parallel"}
+MAX_ACTIVE_TEAM_TASKS=4
 CHANGE_REGISTER_STATES={"identified","impact_mapped","reconciliation_in_progress","accepted","rejected"}
 IMPACT_CLASSIFICATIONS={"direct","transitive","contract","behavioral","documentation","none"}
 RECONCILIATION_DECISIONS={"unchanged","re_review_required","superseded","split","merged","not_affected","reopened","blocked"}
@@ -1104,13 +1105,169 @@ def validate_deferred_final_queue(root:Path,graph_by_id:dict[str,Any],out:list[F
      out.append(Finding("ERROR","DEFERRED_QUEUE_PREREQUISITE_ORDER",f"{tid} must follow a completed or earlier deferred prerequisite {pred}."))
  return out
 
+
+def _team_paths_overlap(left:str,right:str)->bool:
+ return left==right or left.startswith(right+"/") or right.startswith(left+"/")
+
+def _team_string_list(value:Any,ctx:str,field:str,out:list[Finding])->list[str]:
+ if not isinstance(value,list) or any(not isinstance(x,str) or not x.strip() for x in value):
+  out.append(Finding("ERROR","INVALID_TEAM_LIST",f"{ctx}: {field} must be an array of non-empty strings.")); return []
+ if len(value)!=len(set(value)): out.append(Finding("ERROR","DUPLICATE_TEAM_LIST_ITEM",f"{ctx}: {field} contains duplicates."))
+ return value
+
+def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:list[tuple[str,dict[str,Any],dict[str,Any]]],tracked_records:list[tuple[str,dict[str,Any],dict[str,Any]]]|None=None)->list[Finding]:
+ """Validate four-team ownership, branchless workspaces and controlled parallel batches."""
+ out=[]; tracked_records=tracked_records or []
+ registry_path=root/"Production"/"Development"/"team-registry.json"
+ if not registry_path.is_file():
+  if len(active_records)>1: out.append(Finding("ERROR","MISSING_TEAM_REGISTRY","Multiple active Tasks require team-registry.json."))
+  return out
+ try: registry=json.loads(registry_path.read_text(encoding="utf-8"))
+ except (OSError,UnicodeError,json.JSONDecodeError) as exc:
+  return [Finding("ERROR","TEAM_REGISTRY_READ",f"Cannot read team-registry.json: {exc}.")]
+ if not isinstance(registry,dict) or registry.get("schema_version")!="1.0":
+  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.0.")]
+ authorization=registry.get("authorization")
+ if not isinstance(authorization,dict) or authorization.get("approved") is not True or not isinstance(authorization.get("approved_by"),str) or not authorization.get("approved_by").strip():
+  out.append(Finding("ERROR","TEAM_PARALLEL_AUTHORIZATION_MISSING","Controlled four-team execution requires explicit owner authorization."))
+ teams=registry.get("teams")
+ if not isinstance(teams,list) or len(teams)!=4:
+  out.append(Finding("ERROR","TEAM_REGISTRY_TEAM_COUNT","Exactly four teams must be registered.")); teams=teams if isinstance(teams,list) else []
+ team_by_id={}; prefix_owner={}
+ for team in teams:
+  if not isinstance(team,dict): out.append(Finding("ERROR","TEAM_REGISTRY_INVALID_TEAM","Every team entry must be an object.")); continue
+  tid=team.get("team_id"); prefixes=team.get("task_id_prefixes")
+  if not isinstance(tid,str) or not tid.strip() or tid in team_by_id:
+   out.append(Finding("ERROR","TEAM_REGISTRY_DUPLICATE_ID",f"Invalid or duplicate team_id {tid!r}.")); continue
+  if not isinstance(prefixes,list) or not prefixes or any(not isinstance(x,str) or not x.strip() for x in prefixes):
+   out.append(Finding("ERROR","TEAM_REGISTRY_INVALID_PREFIXES",f"{tid}: task_id_prefixes must be a non-empty string array.")); prefixes=[]
+  team_by_id[tid]=team
+  for prefix in prefixes:
+   if prefix in prefix_owner: out.append(Finding("ERROR","TEAM_REGISTRY_DUPLICATE_PREFIX",f"Task prefix {prefix!r} has multiple owners."))
+   else: prefix_owner[prefix]=tid
+ policy=registry.get("execution_policy")
+ if not isinstance(policy,dict): out.append(Finding("ERROR","TEAM_REGISTRY_POLICY","execution_policy must be an object.")); policy={}
+ expected={"max_concurrent_tasks":4,"max_active_tasks_per_team":1,"default_scheduling_mode":"sequential_default",
+  "parallel_scheduling_mode":"controlled_parallel","require_same_execution_wave":True,
+  "require_same_execution_batch_id":True,"require_same_base_main_sha":True,"workspace_mode":"detached_worktree",
+  "main_target_branch":"main","branch_creation_allowed":False,"pull_requests_allowed":False,
+  "require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,"require_disjoint_exclusive_resources":True}
+ for field,value in expected.items():
+  if policy.get(field)!=value: out.append(Finding("ERROR","TEAM_REGISTRY_POLICY",f"execution_policy.{field} must equal {value!r}."))
+ reserved=policy.get("shared_paths_serialized",[])
+ if not isinstance(reserved,list) or any(not isinstance(x,str) or not x.strip() for x in reserved):
+  out.append(Finding("ERROR","TEAM_REGISTRY_RESERVED_PATHS","shared_paths_serialized must be a string array.")); reserved=[]
+ for raw in reserved:
+  if "\\" in raw or PurePosixPath(raw).is_absolute() or any(part in {"",".",".."} for part in PurePosixPath(raw).parts):
+   out.append(Finding("ERROR","TEAM_REGISTRY_RESERVED_PATHS",f"Invalid serialized path {raw!r}."))
+ team_for_task={}
+ for node in tasks:
+  if not isinstance(node,dict) or not isinstance(node.get("id"),str): continue
+  tid=node["id"]; matches=[owner for prefix,owner in prefix_owner.items() if tid.startswith(prefix)]
+  if len(matches)==0: out.append(Finding("ERROR","UNKNOWN_TASK_TEAM_ASSIGNMENT",f"{tid}: no registered team owns this Task."))
+  elif len(matches)>1: out.append(Finding("ERROR","AMBIGUOUS_TASK_TEAM_ASSIGNMENT",f"{tid}: multiple team prefixes match."))
+  else: team_for_task[tid]=matches[0]
+ active=active_records
+ limit=policy.get("max_concurrent_tasks",MAX_ACTIVE_TEAM_TASKS)
+ if not isinstance(limit,int) or isinstance(limit,bool) or limit<1: limit=MAX_ACTIVE_TEAM_TASKS
+ if len(active)>limit: out.append(Finding("ERROR","TEAM_ACTIVE_TASK_LIMIT",f"At most {limit} Tasks may be active; found {[x[0] for x in active]}."))
+ team_active={}; batches=set(); waves=set(); bases=set(); workspaces=set()
+ claims=[]; contract_owners={}; resource_owners={}; records=[]
+ for tid,node,record in tracked_records:
+  plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
+  if isinstance(te,dict): records.append((tid,node,record,te))
+ for tid,node,record in active:
+  plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
+  if not isinstance(te,dict): out.append(Finding("ERROR","MISSING_TEAM_EXECUTION",f"{tid}: active Task requires execution_plan.team_execution.")); continue
+  if not any(x[0]==tid for x in records): records.append((tid,node,record,te))
+ for tid,node,record,te in records:
+  ctx=f"{tid} team_execution"; owner=team_for_task.get(tid); team=te.get("team_id")
+  if team not in team_by_id: out.append(Finding("ERROR","INVALID_TEAM_ASSIGNMENT",f"{ctx}: invalid team_id {team!r}."))
+  elif owner is not None and team!=owner: out.append(Finding("ERROR","TEAM_ASSIGNMENT_MISMATCH",f"{tid}: registry owner is {owner}, not {team}."))
+  if te.get("workspace_mode")!="detached_worktree" or te.get("main_target_branch")!="main" or te.get("branch_created") is not False or te.get("branch_name") is not None:
+   out.append(Finding("ERROR","TEAM_BRANCH_POLICY_VIOLATION",f"{ctx}: detached worktree on main with no branch is required."))
+  for field in ("execution_batch_id","workspace_id"):
+   if not isinstance(te.get(field),str) or not te[field].strip(): out.append(Finding("ERROR","INVALID_TEAM_FIELD",f"{ctx}: {field} must be non-empty text."))
+  base=te.get("base_main_sha")
+  if not isinstance(base,str) or not re.fullmatch(r"[0-9a-f]{40}",base): out.append(Finding("ERROR","INVALID_TEAM_SHA",f"{ctx}: base_main_sha must be a full Git SHA."))
+  if isinstance(record.get("source_baseline"),dict) and record["source_baseline"].get("main_commit_sha")!=base:
+   out.append(Finding("ERROR","TEAM_BASELINE_MISMATCH",f"{ctx}: team base SHA differs from source_baseline.main_commit_sha."))
+  status=te.get("integration_status"); patch=te.get("patch_commit_sha"); integrated=te.get("main_integration_commit_sha")
+  if status not in {"not_ready","ready_for_integration","integrated"}: out.append(Finding("ERROR","INVALID_TEAM_INTEGRATION_STATUS",f"{ctx}: invalid integration status."))
+  if patch is not None and (not isinstance(patch,str) or not re.fullmatch(r"[0-9a-f]{40}",patch)): out.append(Finding("ERROR","TEAM_PATCH_SHA_INVALID",f"{ctx}: invalid patch commit SHA."))
+  if integrated is not None and (not isinstance(integrated,str) or not re.fullmatch(r"[0-9a-f]{40}",integrated)): out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_INVALID",f"{ctx}: invalid main integration SHA."))
+  if status=="ready_for_integration" and patch is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: ready_for_integration needs patch_commit_sha."))
+  if status=="integrated" and integrated is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: integrated requires main_integration_commit_sha."))
+  if node.get("status")=="done" and (status!="integrated" or integrated is None): out.append(Finding("ERROR","TEAM_DONE_BEFORE_MAIN_INTEGRATION",f"{tid}: done requires an integrated main commit."))
+  paths=te.get("claimed_paths")
+  if not isinstance(paths,list) or not paths: out.append(Finding("ERROR","INVALID_TEAM_CLAIMED_PATHS",f"{ctx}: claimed_paths must be a non-empty array.")); paths=[]
+  if len(paths)!=len(set(x for x in paths if isinstance(x,str))): out.append(Finding("ERROR","DUPLICATE_TEAM_CLAIM_PATH",f"{ctx}: duplicate claimed path."))
+  for raw in paths:
+   if not isinstance(raw,str) or not raw.strip() or "\\" in raw: out.append(Finding("ERROR","INVALID_TEAM_CLAIM_PATH",f"{ctx}: invalid path {raw!r}.")); continue
+   path=PurePosixPath(raw)
+   if path.is_absolute() or path.as_posix()!=raw or any(part in {"",".",".."} for part in path.parts) or any(ch in raw for ch in "*?[]{}"):
+    out.append(Finding("ERROR","INVALID_TEAM_CLAIM_PATH",f"{ctx}: path must be a normalized literal POSIX path.")); continue
+   if not raw.startswith("Production/Development/") or raw=="Production/Development/":
+    out.append(Finding("ERROR","INVALID_TEAM_CLAIM_PATH",f"{ctx}: claimed paths must be specific paths inside Production/Development/.")); continue
+   protected=[x for x in reserved if _team_paths_overlap(raw,x)]
+   if protected: out.append(Finding("ERROR","PROTECTED_TEAM_PATH",f"{ctx}: {raw!r} overlaps serialized paths {protected}."))
+   claims.append((tid,raw))
+  for field in ("owned_contract_ids","consumed_contract_ids","exclusive_resource_claims"):
+   values=_team_string_list(te.get(field),ctx,field,out)
+   if field=="owned_contract_ids":
+    for cid in values:
+     if cid in contract_owners and contract_owners[cid]!=tid: out.append(Finding("ERROR","ACTIVE_CONTRACT_OWNER_COLLISION",f"Contract {cid!r} has multiple Task owners."))
+     else: contract_owners[cid]=tid
+   if field=="exclusive_resource_claims" and node.get("status")=="in_progress":
+    for resource in values:
+     if resource in resource_owners and resource_owners[resource]!=tid: out.append(Finding("ERROR","ACTIVE_RESOURCE_COLLISION",f"Exclusive resource {resource!r} is claimed by multiple active Tasks."))
+     else: resource_owners[resource]=tid
+  if node.get("status")=="in_progress":
+   if team in team_active: out.append(Finding("ERROR","DUPLICATE_ACTIVE_TEAM",f"Team {team!r} has multiple active Tasks."))
+   else: team_active[team]=tid
+   plan=record.get("execution_plan")
+   if isinstance(plan,dict):
+    if plan.get("scheduling_mode") not in SCHEDULING_MODES: out.append(Finding("ERROR","INVALID_TEAM_SCHEDULING_MODE",f"{tid}: invalid scheduling mode."))
+    if len(active)>1 and (plan.get("scheduling_mode")!="controlled_parallel" or plan.get("parallelism_authorized") is not True or not plan.get("parallelism_evidence")):
+     out.append(Finding("ERROR","TEAM_PARALLELISM_NOT_AUTHORIZED",f"{tid}: concurrent execution requires controlled_parallel authorization and evidence."))
+    wave=plan.get("wave_id")
+    if isinstance(wave,str) and wave: waves.add(wave)
+    else: out.append(Finding("ERROR","TEAM_WAVE_MISSING",f"{tid}: active Task requires a derived wave ID."))
+   batch=te.get("execution_batch_id"); workspace=te.get("workspace_id")
+   if isinstance(batch,str) and batch: batches.add(batch)
+   if isinstance(base,str) and re.fullmatch(r"[0-9a-f]{40}",base): bases.add(base)
+   if isinstance(workspace,str) and workspace: workspaces.add(workspace)
+ for i,(task_a,path_a) in enumerate(claims):
+  if not any(x[0]==task_a for x in active): continue
+  for task_b,path_b in claims[i+1:]:
+   if task_a!=task_b and any(x[0]==task_b for x in active) and _team_paths_overlap(path_a,path_b):
+    out.append(Finding("ERROR","TEAM_PATH_COLLISION",f"{task_a} and {task_b} claim overlapping paths."))
+ if len(active)>1:
+  if len(team_active)!=len(active): out.append(Finding("ERROR","DUPLICATE_ACTIVE_TEAM","Concurrent Tasks must belong to distinct teams."))
+  if len(batches)!=1: out.append(Finding("ERROR","TEAM_BATCH_MISMATCH","All active Tasks must share one execution_batch_id."))
+  if len(waves)!=1: out.append(Finding("ERROR","TEAM_WAVE_MISMATCH","All active Tasks must share one graph-derived wave."))
+  if len(bases)!=1: out.append(Finding("ERROR","TEAM_BASELINE_MISMATCH","All active Tasks must share one main baseline SHA."))
+ if len(workspaces)!=len(active): out.append(Finding("ERROR","TEAM_WORKSPACE_COLLISION","Every active Task must have a unique workspace_id."))
+ for tid,node,record,te in records:
+  for cid in te.get("consumed_contract_ids",[]) if isinstance(te.get("consumed_contract_ids",[]),list) else []:
+   provider=contract_owners.get(cid)
+   if provider is None: out.append(Finding("ERROR","UNKNOWN_CONSUMED_CONTRACT",f"{tid}: consumed contract {cid!r} has no recorded owner.")); continue
+   if provider==tid: out.append(Finding("ERROR","SELF_CONSUMED_CONTRACT",f"{tid}: cannot consume its own contract.")); continue
+   if node.get("status")!="in_progress": continue
+   if provider not in node.get("depends_on",[]): out.append(Finding("ERROR","CONTRACT_PROVIDER_NOT_DIRECT",f"{tid}: provider {provider} must be a direct graph prerequisite."))
+   reviews=record.get("prerequisite_reviews",[])
+   review=next((x for x in reviews if isinstance(x,dict) and x.get("task_id")==provider),None) if isinstance(reviews,list) else None
+   if not isinstance(review,dict) or review.get("classification")!="contract_or_interface_dependency" or review.get("validation_status")!="validated":
+    out.append(Finding("ERROR","CONTRACT_PROVIDER_EDGE_NOT_VALIDATED",f"{tid}: provider {provider} must have a validated contract_or_interface_dependency review."))
+ return out
+
 def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
  out=[]
  if not isinstance(graph,dict) or set(graph)!={"tasks"} or not isinstance(graph.get("tasks"),list):
   return [Finding("ERROR","INVALID_GRAPH_DOCUMENT","graph must contain only a tasks array.")]
  tasks=graph["tasks"]; ids=[]; by_id={}
  active_tasks=[x.get("id") for x in tasks if isinstance(x,dict) and x.get("status")=="in_progress"]
- if len(active_tasks)>1: out.append(Finding("ERROR","MULTIPLE_IN_PROGRESS_TASKS",f"White-P serial execution permits one active task; found {active_tasks}."))
+ if len(active_tasks)>MAX_ACTIVE_TEAM_TASKS: out.append(Finding("ERROR","PARALLEL_TASK_LIMIT",f"At most {MAX_ACTIVE_TEAM_TASKS} Tasks may be active; found {active_tasks}."))
  for index,node in enumerate(tasks):
   if not isinstance(node,dict): out.append(Finding("ERROR","INVALID_NODE",f"Task index {index} is not an object.")); continue
   if set(node)!={"id","depends_on","status"}: out.append(Finding("ERROR","INVALID_NODE_SHAPE",f"Task index {index} must have exactly id, depends_on, status.")); continue
@@ -1139,6 +1296,7 @@ def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
  try: plan_by_id,waves=derive_execution_waves(graph)
  except ValueError: plan_by_id,waves={},[]
  if repo_root is not None:
+  active_records=[]; tracked_records=[]
   resolved_root=repo_root.resolve()
   validate_deferred_final_queue(resolved_root,by_id,out)
   catalog_titles=validate_repository_planning_contract(resolved_root,by_id,out)
@@ -1149,6 +1307,8 @@ def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
     if not status_path.is_file(): out.append(Finding("ERROR","MISSING_TASK_STATUS",f"{tid}: task-status.md is required.")); continue
     try: markdown=status_path.read_text(encoding="utf-8"); record=extract_status_record(markdown)
     except (OSError,UnicodeError,ValueError,json.JSONDecodeError) as exc: out.append(Finding("ERROR","TASK_STATUS_READ",f"{tid}: {exc}.")); continue
+    tracked_records.append((tid,node,record))
+    if node.get("status")=="in_progress": active_records.append((tid,node,record))
     if record.get("schema_version") in {"1.2","1.3"}:
      definition=record.get("task_definition")
      actual_title=definition.get("title") if isinstance(definition,dict) else None
@@ -1156,6 +1316,7 @@ def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
      if expected_title is not None and actual_title!=expected_title:
       out.append(Finding("ERROR","TASK_TITLE_CATALOG_MISMATCH",f"{tid}: schema 1.2 task_definition.title differs from catalog title."))
     validate_record(node,by_id,record,markdown,resolved_root,out,plan_by_id)
+  out.extend(validate_team_execution(resolved_root,tasks,active_records,tracked_records))
  return out
 
 def main(argv=None):

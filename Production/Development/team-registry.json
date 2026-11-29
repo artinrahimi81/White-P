@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "authorization": {
+    "approved": true,
+    "approved_by": "project-owner",
+    "approved_on": "2026-11-29",
+    "scope": "Controlled execution of up to four independent team-owned tasks from one canonical dependency graph.",
+    "branch_policy": "main-only; no branch creation and no pull requests"
+  },
+  "teams": [
+    {
+      "team_id": "team-01-app-ux",
+      "name": "Application & User Experience",
+      "responsibility": "Project initialization, product architecture boundaries, Windows desktop application, navigation, interaction and user experience.",
+      "task_id_prefixes": [
+        "WP-INIT-",
+        "WP-ARCH-",
+        "WP-APP-"
+      ]
+    },
+    {
+      "team_id": "team-02-ai-compute",
+      "name": "AI & Distributed Computing",
+      "responsibility": "Model catalogue and provenance, local inference, AI task execution and history, distributed compute network creation, joining and operations.",
+      "task_id_prefixes": [
+        "WP-MODEL-",
+        "WP-AI-LOCAL-",
+        "WP-AI-TASK-",
+        "WP-AI-HISTORY-",
+        "WP-NET-CREATE-",
+        "WP-NET-JOIN-",
+        "WP-NET-OPS-"
+      ]
+    },
+    {
+      "team_id": "team-03-platform",
+      "name": "Platform & Marketplace",
+      "responsibility": "Marketplace, provider discovery, orders, delivery, customer feedback, identity and reputation workflows.",
+      "task_id_prefixes": [
+        "WP-MARKET-",
+        "WP-ORDER-",
+        "WP-DELIVERY-",
+        "WP-FEEDBACK-",
+        "WP-IDENTITY-",
+        "WP-REPUTATION-"
+      ]
+    },
+    {
+      "team_id": "team-04-blockchain-financial",
+      "name": "Blockchain & Financial Infrastructure",
+      "responsibility": "Reward accounting, blockchain core, wallet, validators, task verification committees, settlement, protocol rewards, security and mainnet readiness.",
+      "task_id_prefixes": [
+        "WP-REWARD-",
+        "WP-CHAIN-",
+        "WP-WALLET-",
+        "WP-VALIDATOR-",
+        "WP-VERIFY-NODES-",
+        "WP-SETTLEMENT-RECORD-",
+        "WP-VERIFY-STAGE1-",
+        "WP-VERIFY-STAGE2-",
+        "WP-SETTLEMENT-FINAL-",
+        "WP-PROTOCOL-REWARDS-",
+        "WP-SECURITY-",
+        "WP-MAINNET-READINESS-"
+      ]
+    }
+  ],
+  "execution_policy": {
+    "max_concurrent_tasks": 4,
+    "max_active_tasks_per_team": 1,
+    "default_scheduling_mode": "sequential_default",
+    "parallel_scheduling_mode": "controlled_parallel",
+    "require_same_execution_wave": true,
+    "require_same_execution_batch_id": true,
+    "require_same_base_main_sha": true,
+    "workspace_mode": "detached_worktree",
+    "main_target_branch": "main",
+    "branch_creation_allowed": false,
+    "pull_requests_allowed": false,
+    "require_disjoint_claimed_paths": true,
+    "require_unique_contract_owners": true,
+    "require_disjoint_exclusive_resources": true,
+    "shared_paths_serialized": [
+      "Production/Development/dependency-graph.json",
+      "Production/Development/task-catalog.md",
+      "Production/Development/task-status-template.md",
+      "Production/Development/team-registry.json",
+      "Production/Development/main-only-integration-protocol.md",
+      "Production/Development/Tasks",
+      "Production/Development/agents",
+      "Production/Development/tools",
+      "Production/Development/tests",
+      "Production/Development/base-documents",
+      "Production/Development/execution-work-breakdown",
+      "Production/task-decomposition",
+      ".github/workflows"
+    ]
+  }
+}

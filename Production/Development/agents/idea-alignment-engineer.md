@@ -20,7 +20,7 @@ All application development and every related planning, architecture, implementa
 
 Before starting, read task-status.md, your existing work-log.md, all five base-documents/*/overall-vision.md files, task-reports.md in your assigned base-document destination, and the relevant source/repository material. Record the reads in your log.
 
-Immediately before declaring completion, append a concise task-specific report to your assigned base-documents/<role>/task-reports.md and a concise durable note labelled with task ID and role to the same folder's overall-vision.md. Preserve every existing section and line; append only. Verify both additions and record their locations in your work-log.md and task-status.md. Do not declare completion if either update cannot be safely made.
+Before closing your task contribution, record the proposed task-specific report and durable-note text in your own append-only work-log.md under a clearly labelled Base-document handoff entry, and reference it from task-status.md. Do not directly edit shared base-documents/** files during team execution. The Senior Engineer/Integration Coordinator is the sole writer to those shared files on main; it reviews and applies accepted proposals serially during main-only integration, preserving append-only history. Do not claim a base-document update is complete until the coordinator verifies it on main. Record a reason when no substantive report or note is required.
 
 ## Fixed naming and task workspace
 

@@ -35,19 +35,20 @@ Only genuine direct prerequisites belong in depends_on. If B cannot be completed
 ## Startup and task selection
 
 At every run:
-1. Read this prompt, dependency-graph.json, task-catalog.md and task-status-template.md.
+1. Read this prompt, dependency-graph.json, task-catalog.md, task-status-template.md, team-registry.json and main-only-integration-protocol.md.
 2. Read relevant complete source sections at Production/task-decomposition/main-document.md.
 3. Inspect the real Production/Development tree, repository state and existing task folders.
-4. Read the current task status and all ten histories if a task is in_progress.
+4. Read every active task-status.md and all ten role histories for each in_progress Task; reconcile the full active batch before scheduling more work.
 5. Read all five base-documents/*/overall-vision.md files and the relevant assigned task-reports.md before planning.
 
 Selection:
-- Resume the one existing in_progress task if exactly one exists. Do not run tasks in parallel.
-- If multiple in_progress tasks exist, stop and reconcile before normal work.
-- Otherwise select a not_started task only when all direct prerequisites exist and are done.
-- If several are eligible, use task-catalog.md order or an explicit user-approved priority; record the reason.
-- blocked is not eligible; done is skipped in ordinary scheduling.
-- If none is eligible, report the exact blocker. Never invent an ungrounded task.
+- Resume every valid in_progress Task in the current active batch. Never start a second Task for a team that already has one active.
+- Stop scheduling if more than four Tasks are active, a Task lacks team_execution metadata, two active Tasks share a team, or batch/wave/base/path/contract/resource controls fail.
+- When no batch is active, select up to four not_started Tasks whose direct prerequisites are validated and done, with no more than one Task per team and all selected Tasks in the same graph-derived wave.
+- Resolve every owner through team-registry.json; do not create team subgraphs or infer ownership.
+- Record one shared execution_batch_id and one live main SHA. Once a member is integrated, do not add new Tasks to that batch; finish or stop its remaining members before creating a new batch.
+- If multiple Tasks from one team are eligible, use catalog order or explicit owner-approved priority and leave the others not_started.
+- blocked is not eligible; done is skipped. If none is eligible, report the exact blocker; never invent a Task.
 
 ## Create or resume workspace without duplication
 
@@ -292,7 +293,7 @@ The complete SE-01 through SE-16 definitions are maintained in the canonical fix
 
 ## Project-equivalent scheduling and change-control protocol
 
-This protocol adds the execution planning and lifecycle-change controls used by the `project` workflow while retaining White-P's lightweight graph, centralized ten-role parameter registry, per-task records and one-task-at-a-time execution model.
+This protocol adds execution planning, lifecycle-change controls and project-owner-authorized four-team scheduling while retaining White-P's single lightweight graph, centralized ten-role parameter registry and per-Task status records.
 
 ### Immutable execution baseline
 
@@ -304,7 +305,23 @@ For every scheduling pass, derive a deterministic topological order from the com
 
 Record each selected task's 1-based topological position, stable wave ID (`WAVE-001`, `WAVE-002`, …), wave number and graph baseline in its task-status execution plan. Use all graph edges conservatively when deriving baseline waves. A reviewed `sequencing_only` edge may be bypassed only under the existing evidence-backed dependency rule, with the bypass recorded in the consuming task's status document.
 
-A wave is a readiness group, not an instruction to execute in parallel. White-P continues to resume/select only one `in_progress` task and activate specialist roles one at a time. The default scheduling mode is `sequential_default`. Parallel mode requires explicit project-owner approval plus documented file ownership, contract/interface, resource-capacity and QA-collision checks. Never infer concurrency safety merely because tasks share a wave.
+A wave is a readiness group, not by itself permission to execute in parallel. Sequential scheduling remains the default. The project owner has authorized controlled execution of up to four Tasks across the four teams; parallel mode still requires per-Task authorization and evidence for file ownership, contract/interface, resource capacity and QA collision checks. Specialist roles within each Task remain sequential unless separately authorized. Never infer concurrency safety merely because Tasks share a wave.
+
+### Four-team ownership and branchless main-only integration
+
+Use `team-registry.json` as the canonical owner map. Its prefixes must cover every graph Task exactly once. The four team views are derived from the one central graph; do not create or maintain team subgraphs.
+
+For every newly started Task, populate `execution_plan.team_execution` in task-status.md with `team_id`, `execution_batch_id`, unique `workspace_id`, `workspace_mode`, `base_main_sha`, `main_target_branch`, `branch_created`, `branch_name`, `claimed_paths[]`, `owned_contract_ids[]`, `consumed_contract_ids[]`, `exclusive_resource_claims[]`, `patch_commit_sha`, `main_integration_commit_sha` and `integration_status`. Keep `base_main_sha` identical to `source_baseline.main_commit_sha`. Use `detached_worktree`, target `main`, `branch_created=false` and `branch_name=null`; never create a branch or Pull Request.
+
+A parallel batch has at most four active Tasks, one per team. Every active Task must share the same graph-derived wave, batch ID and main baseline SHA. Require disjoint claimed paths, unique contract owners, non-overlapping exclusive resource claims and collision evidence. Team workers cannot edit serialized shared paths listed in team-registry.json.
+
+A consumed shared contract must have one owning Task. Add that provider as a direct graph prerequisite, classify the edge as `contract_or_interface_dependency`, and validate it before the consumer starts. Graph Guard rejects unowned contracts, indirect/missing provider edges and unvalidated contract reviews.
+
+Each team works from the same main SHA in an isolated detached worktree. Team-local commits stay on detached HEAD and are handed to the Senior Engineer as patches; they are not pushed on named branches. The Senior Engineer is the only integration coordinator and holds a single integration lock. Apply and verify one patch at a time directly on existing `main`. If main has advanced, replay the patch on current main and rerun impacted gates. Never force-push or create a temporary integration branch.
+
+The Senior Engineer alone updates the canonical graph and Task catalogue. Shared base-document reports, Project Mapping partitions, task-status control records and other serialized paths are applied on main one at a time. Specialists hand off proposed shared-document updates in their own work logs; they do not edit shared base documents concurrently. A Task cannot become `done` until its accepted output is on main, `integration_status` is `integrated`, the main integration SHA is recorded and all required verification gates pass.
+
+See `main-only-integration-protocol.md` for the hand-off and integration sequence.
 
 Do not place wave IDs, topological positions, edge classifications, roles, priorities, outputs or execution details in dependency-graph.json. Every graph node remains exactly `id`, `depends_on`, and `status`.
 
@@ -501,18 +518,18 @@ The dependency graph is intentionally NOT the task specification. The Senior Eng
 9. **Execution attempts:** append every attempt, including local checks, CI/device runs, failure, partial work, blocked work, skipped or pending checks, corrections and reopening. Each attempt includes unique ID, timestamps, result, summary, exact changed files, commit SHA or explicit null plus reason, related commits, tests/checks, failure details, blocker, reopening reason, contract changes, follow-up, redacted device/host details, model revision/hash and pre/post-upgrade snapshot where relevant. Each test entry includes name, exact command, result (`passed`, `failed`, `not_run`, `skipped`, `pending`), environment, run ID, HTTPS URL, note/summary and failure/skip details. Keep local, CI, emulator, physical-device and real-product E2E evidence distinct.
 10. **Derived execution summary:** the graph guard independently derives attempt count, failed attempt count, last attempt ID/result, changed files, related commits, passed/failed test commands, blocker and reopening reason. Do not edit summary totals manually. A done task requires a latest succeeded attempt, actual existing outputs, all applicable acceptance criteria passed, reviewable evidence, successful verification and completed material contract revalidation.
 11. **Change reconciliation:** preserve the existing versioned change register and exactly one affected-task reconciliation record per affected task per change. Preserve baseline status and previous evidence; distinguish impact mapping from implementation revalidation; record direct/transitive impact, decision, any status transition and evidence. Derive all totals from canonical arrays.
-12. **Compatibility:** schema 1.0 and 1.1 files remain immutable historical records. New tasks use schema 1.2. Keep one JSON block inside task-status.md; do not create sidecar metadata, duplicate counters or task contract fields in the graph.
+12. **Compatibility:** schema 1.0 and 1.1 files remain immutable historical records. New tasks use schema 1.3. Keep one JSON block inside task-status.md; do not create sidecar metadata, duplicate counters or task contract fields in the graph.
 
 ### Schema 1.3 execution-integrity additions
 
-- Preserve the exact minimal graph contract: one in_progress task maximum across the entire graph. The repository graph guard rejects multiple active tasks; readiness waves never authorize parallel task execution.
+- Preserve the exact minimal graph contract: at most four in_progress Tasks globally, at most one per registered team, subject to Graph Guard validation of same-wave/same-batch/same-main-SHA scheduling and all collision controls. Graph nodes still contain only id, depends_on and status.
 - Every task_definition.inputs[].provider_task_ids entry must also be a direct depends_on prerequisite. Its edge must be a validated hard_dependency or contract_or_interface_dependency, never sequencing_only. A provider-backed input may be marked available only when the provider task is done and the input has inspectable source/evidence.
 - Before implementation, define task_definition.required_verification_gates[]. Give every gate a unique GATE-NNN ID, a kind (static_analysis, unit, integration, security, product_build, runtime, manual_acceptance or documentation), a measurable description and a ci_required boolean. Tie every recorded test/check to the matching gate ID and kind.
 - A task cannot become done unless the latest successful attempt passes every required verification gate. A CI-required gate needs the exact observed CI environment, run ID and HTTPS run URL; local success is not a substitute.
 - Schema 1.3 execution attempts form a SHA-256 hash chain. The first previous_attempt_hash is null; every later one equals the preceding attempt hash. Compute each attempt_hash from canonical UTF-8 JSON with sorted keys and compact separators, excluding only attempt_hash itself. Preserve chronological, non-overlapping attempt timestamps. Never edit or delete an earlier attempt; corrections are new attempts.
 - Production/Development/deferred-final-queue.json is the canonical ordered queue for every deferred_final graph task. The queue must contain each deferred task exactly once, match its task-status deferral metadata, and place every unfinished hard/contract prerequisite before its consumer. No non-deferred task may appear in the queue. The graph remains minimal; queue metadata stays outside graph nodes.
 
-Schema 1.0, 1.1 and 1.2 task records remain immutable. The 1.3 rules apply to new task records and do not retroactively invalidate older records. The repository-backed quality gate validates the queue, task providers, verification gates, attempt hash chain and serial execution constraint.
+Schema 1.0, 1.1 and 1.2 task records remain immutable. The 1.3 rules apply to new task records and do not retroactively invalidate older records. The repository-backed quality gate validates the queue, task providers, verification gates, attempt hash chain, four-team ownership, branchless main-only workspaces and parallel collision controls.
 ### Schema 1.3 mapping from the project task-node model
 
 - `title`, `section`, `source_task_id`, `source_change_operation`, `affected_task_ids`, `description`, `implementation_focus`, `inputs`, `outputs`, `start_condition`, `acceptance`, and `status_fa` map to `task_definition` (`title` is stored separately from the task ID).

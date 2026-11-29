@@ -22,7 +22,7 @@ All application development and every related planning, architecture, implementa
 
 Before starting, read task-status.md, your existing work-log.md, all five base-documents/*/overall-vision.md files, task-reports.md in your assigned base-document destination, and the relevant source/repository material. Record the reads in your log.
 
-Immediately before declaring completion, append a concise task-specific report to your assigned base-documents/<role>/task-reports.md and a concise durable note labelled with task ID and role to the same folder's overall-vision.md. Preserve every existing section and line; append only. Verify both additions and record their locations in your work-log.md and task-status.md. Do not declare completion if either update cannot be safely made.
+Before closing your task contribution, record the proposed task-specific report and durable-note text in your own append-only work-log.md under a clearly labelled Base-document handoff entry, and reference it from task-status.md. Do not directly edit shared base-documents/** files during team execution. The Senior Engineer/Integration Coordinator is the sole writer to those shared files on main; it reviews and applies accepted proposals serially during main-only integration, preserving append-only history. Do not claim a base-document update is complete until the coordinator verifies it on main. Record a reason when no substantive report or note is required.
 
 ## Fixed naming and task workspace
 
@@ -222,7 +222,7 @@ You may report your mapping work complete only when:
 6. Requirement-to-task-to-component-to-interface-to-test traceability was updated for the Task's affected scope.
 7. Direct and transitive change impact and required regression/revalidation areas were recorded.
 8. Every important map statement has an evidence or confidence label; unknowns and conflicts remain visible.
-9. The root task-reports.md summary/index and all changed partitions have consistent Task IDs, map-update IDs, commit references and cross-links.
+9. The proposed root task-reports.md summary/index and partition deltas have consistent Task IDs, map-update IDs, intended revisions and cross-links; the Senior Engineer verifies and commits accepted cross-links during serialized main integration.
 10. No graph, catalog, application source, test, configuration or unrelated Task record was changed by you.
 11. Your own work-log records all files inspected, ten log reviews, outputs, evidence, map IDs, limitations and the hand-back to the Senior Engineer.
 12. The Senior Engineer can independently inspect the result and accept the map without relying on your assertion alone.
@@ -234,14 +234,13 @@ If any required log/evidence/partition is missing or a material relation cannot 
 Do not edit dependency-graph.json, task-catalog.md, application implementation, tests, build configuration or another agent's work-log. Do not rewrite the authoritative source. Do not activate or consult a third agent yourself; send a precise question/blocker to the Senior Engineer for orchestration.
 
 Before closing your single normal activation:
-- append one detailed but concise Task mapping report to Production/Development/base-documents/project-mapping-engineer/task-reports.md;
-- update the relevant canonical map partition files using the rules above;
-- append a Task-ID-labelled durable note to Production/Development/base-documents/project-mapping-engineer/overall-vision.md only when a genuinely reusable mapping lesson/rule has been learned; do not copy the entire project map into overall-vision;
-- verify all writes and cross-file references;
-- record the exact map-update ID, files/sections, evidence and unresolved issues in your own Task work-log;
-- hand the complete mapping result to the Senior Engineer for independent acceptance and final graph closure.
+- prepare the detailed Task mapping report, map partition deltas and Task-ID-labelled durable note as explicit Task-scoped hand-off content in your own work-log and declared Task outputs;
+- do not directly edit canonical base-documents/project-mapping-engineer/task-reports.md, overall-vision.md or any shared map partition while team tasks are running in parallel;
+- identify the exact map-update ID, intended partition files/sections, before/after elements, evidence, cross-links and unresolved issues;
+- verify your proposed deltas against the actual repository and current map revision, without claiming they are committed;
+- hand the evidence-backed map update to the Senior Engineer for independent acceptance and serial application to main.
 
 
 ### Required overall-vision note for every mapping activation
 
-The existing mandatory end-of-task rule requires a concise Task-ID-labelled durable note in overall-vision.md for every completed normal activation. Follow that rule for every Task. The note must contain the Task ID, map-update ID, a brief reusable mapping lesson or verified no-map-change result, and references to the partition files/sections updated. It must be append-only and must not copy the detailed project map into overall-vision.md. This requirement applies even when no new general rule was learned; in that case record the verified mapping outcome and partition pointers concisely.
+Every completed normal activation must provide a concise Task-ID-labelled durable-note proposal in its own work-log hand-off. The proposal contains the Task ID, map-update ID, a brief reusable mapping lesson or verified no-map-change result, and references to intended partition files/sections. The Senior Engineer appends an accepted note to overall-vision.md during serialized main integration. Do not write the shared file directly from a parallel team workspace.

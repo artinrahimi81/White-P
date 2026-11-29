@@ -425,8 +425,25 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     "wave_index": 1,
     "scheduling_mode": "sequential_default",
     "parallelism_authorized": false,
-    "parallelism_reason": "White-P retains one active task by default.",
-    "parallelism_evidence": []
+    "parallelism_reason": "Sequential scheduling remains the default; controlled four-team batches require explicit authorization and collision evidence.",
+    "parallelism_evidence": [],
+    "team_execution": {
+      "team_id": "<TEAM_ID_FROM_TEAM_REGISTRY>",
+      "execution_batch_id": "<BATCH_ID_SHARED_BY_ACTIVE_TEAM_TASKS>",
+      "workspace_id": "<UNIQUE_DETACHED_WORKSPACE_ID>",
+      "workspace_mode": "detached_worktree",
+      "base_main_sha": "<SAME_40_CHAR_SHA_AS_SOURCE_BASELINE_MAIN_COMMIT_SHA>",
+      "main_target_branch": "main",
+      "branch_created": false,
+      "branch_name": null,
+      "claimed_paths": ["<EXCLUSIVE_PRODUCT_OUTPUT_PATH_INSIDE_PRODUCTION_DEVELOPMENT>"],
+      "owned_contract_ids": [],
+      "consumed_contract_ids": [],
+      "exclusive_resource_claims": [],
+      "patch_commit_sha": null,
+      "main_integration_commit_sha": null,
+      "integration_status": "not_ready"
+    }
   },
   "prerequisite_reviews": [],
   "acceptance_criteria": [],
@@ -1533,7 +1550,7 @@ The ten role entries below are mandatory. Update each entry's state, activation 
 
 At task creation, capture the live `main` commit SHA, source document version/revision, source blob SHA, graph blob SHA, catalog blob SHA and UTC timestamp. Never use a remembered revision. Do not change the initial baseline when a later requirement or contract changes; append a new change record instead. Use `not_versioned` only when the source has no declared version.
 
-## 17. Derived topological order and execution wave
+## 17. Derived topological order, execution wave and team execution
 
 The Senior Engineer derives the stable topological position and wave ID from the complete graph. The graph guard derives the same result independently and rejects mismatches. Use graph array order as the tie-breaker. All graph edges are included conservatively in the baseline wave calculation.
 
@@ -1541,7 +1558,7 @@ The Senior Engineer derives the stable topological position and wave ID from the
 |---:|---|---:|---|---|---|
 | <DERIVED_POSITION> | <DERIVED_WAVE_ID> | <DERIVED_WAVE_NUMBER> | <sequential_default/controlled_parallel> | <false/true> | <REASON_AND_EVIDENCE> |
 
-A wave indicates readiness, not concurrency permission. One active task and sequential specialist roles remain the default. Parallel task execution requires explicit project-owner approval and documented file, interface, resource and QA collision controls. Never add wave metadata to dependency-graph.json.
+A wave indicates readiness, not concurrency permission. Sequential scheduling remains the default. The project owner has authorized controlled batches of up to four active Tasks, with no more than one per registered team. Every active Task must share one wave, execution_batch_id and base_main_sha; use isolated detached worktrees, disjoint claimed_paths, unique owned_contract_ids and non-overlapping exclusive_resource_claims. Cross-team consumers require a direct validated contract_or_interface_dependency. Only the Senior Engineer integrates patches serially onto existing main. Branch creation, integration branches and pull requests are forbidden. A team Task is not done until its main integration commit SHA and integrated state are recorded. Never add scheduling/team metadata to dependency-graph.json.
 
 ## 18. Versioned requirement changes and affected-task reconciliation
 
@@ -1558,7 +1575,7 @@ The machine-readable field contracts are:
 - `requirement_change_register[]`: `change_id`, `recorded_at`, `source_version_before`, `source_version_after`, `changed_requirement_ids[]`, `change_summary`, `reason`, `evidence[]`, `affected_task_ids[]`, `recorded_by`, `status`.
 - `affected_task_reconciliation[]`: `change_id`, `task_id`, `baseline_status`, `current_status`, `impact_classification`, `decision`, `review_status`, `revalidation_status`, `status_changed`, `status_transition`, `task_status_path_exists`, `update_task_ids[]`, `evidence[]`, `reviewed_by`, `reviewed_at`.
 
-Schema 1.0 records remain immutable historical snapshots. New task-status documents use schema 1.2; never backfill historical facts that were not captured at the time.
+Schema 1.0, 1.1 and 1.2 records remain immutable historical snapshots. New task-status documents use schema 1.3; never backfill historical facts that were not captured at the time.
 
 
 ## 19. Complete task contract — project-equivalent fields outside the graph

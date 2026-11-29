@@ -3,7 +3,7 @@ import hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from tools.graph_guard import FIXED_PARAMETER_IDS,ROLE_IDS,STATUS_END,STATUS_START,derive_execution_waves,extract_status_record,fixed_ids_from_prompt,fixed_parameter_definitions_from_prompt,valid_task_parameter_id,validate_deferred_final_queue,validate_graph,validate_parameter_registry,validate_repository_planning_contract
+from tools.graph_guard import FIXED_PARAMETER_IDS,ROLE_IDS,STATUS_END,STATUS_START,derive_execution_waves,extract_status_record,fixed_ids_from_prompt,fixed_parameter_definitions_from_prompt,valid_task_parameter_id,validate_deferred_final_queue,validate_graph,validate_parameter_registry,validate_repository_planning_contract,validate_team_execution
 
 def node(tid,deps=None,status="not_started"): return {"id":tid,"depends_on":deps or [],"status":status}
 def graph_fixture(): return {"tasks":[node("WP-INIT-001"),node("WP-INIT-002",["WP-INIT-001"])]}
@@ -57,9 +57,12 @@ class CentralParameterRegistryTests(unittest.TestCase):
 
 class GraphStructureTests(unittest.TestCase):
  def test_valid_graph(self): self.assertEqual(validate_graph(graph_fixture()),[])
- def test_only_one_task_may_be_in_progress(self):
-  graph={"tasks":[node("WP-A",status="in_progress"),node("WP-B",status="in_progress")]}
-  self.assertIn("MULTIPLE_IN_PROGRESS_TASKS",{x.code for x in validate_graph(graph)})
+ def test_graph_allows_four_active_tasks_before_team_records_are_loaded(self):
+  graph={"tasks":[node("WP-A",status="in_progress"),node("WP-B",status="in_progress"),node("WP-C",status="in_progress"),node("WP-D",status="in_progress")]}
+  self.assertNotIn("PARALLEL_TASK_LIMIT",{x.code for x in validate_graph(graph)})
+ def test_graph_rejects_more_than_four_active_tasks(self):
+  graph={"tasks":[node(f"WP-{x}",status="in_progress") for x in "ABCDE"]}
+  self.assertIn("PARALLEL_TASK_LIMIT",{x.code for x in validate_graph(graph)})
  def test_only_tasks_root_key(self):
   g=graph_fixture(); g["metadata"]={}
   self.assertIn("INVALID_GRAPH_DOCUMENT",{x.code for x in validate_graph(g)})
@@ -167,6 +170,91 @@ class ExecutionWaveTests(unittest.TestCase):
  def test_cycle_has_no_execution_wave_plan(self):
   graph={"tasks":[node("WP-A",["WP-B"]),node("WP-B",["WP-A"])]}
   with self.assertRaises(ValueError): derive_execution_waves(graph)
+
+
+class TeamExecutionTests(unittest.TestCase):
+ def registry(self):
+  return {"schema_version":"1.0","authorization":{"approved":True,"approved_by":"project-owner"},
+   "teams":[{"team_id":"team-01-app-ux","task_id_prefixes":["WP-APP-"]},
+    {"team_id":"team-02-ai-compute","task_id_prefixes":["WP-MODEL-"]},
+    {"team_id":"team-03-platform","task_id_prefixes":["WP-ORDER-"]},
+    {"team_id":"team-04-blockchain-financial","task_id_prefixes":["WP-CHAIN-"]}],
+   "execution_policy":{"max_concurrent_tasks":4,"max_active_tasks_per_team":1,
+    "default_scheduling_mode":"sequential_default","parallel_scheduling_mode":"controlled_parallel",
+    "require_same_execution_wave":True,"require_same_execution_batch_id":True,"require_same_base_main_sha":True,
+    "workspace_mode":"detached_worktree","main_target_branch":"main","branch_creation_allowed":False,
+    "pull_requests_allowed":False,"require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,
+    "require_disjoint_exclusive_resources":True,
+    "shared_paths_serialized":["Production/Development/dependency-graph.json","Production/Development/base-documents","Production/Development/Tasks"]}}
+ def entry(self,tid,team_id,path,status="in_progress",base="a"*40):
+  task=node(tid,status=status)
+  te={"team_id":team_id,"execution_batch_id":"BATCH-001","workspace_id":tid+"-WORKSPACE",
+   "workspace_mode":"detached_worktree","base_main_sha":base,"main_target_branch":"main",
+   "branch_created":False,"branch_name":None,"claimed_paths":[path],"owned_contract_ids":[],
+   "consumed_contract_ids":[],"exclusive_resource_claims":[],"patch_commit_sha":None,
+   "main_integration_commit_sha":None,"integration_status":"not_ready"}
+  record={"schema_version":"1.3","task_id":tid,"graph_status":status,"source_baseline":{"main_commit_sha":base},
+   "execution_plan":{"wave_id":"WAVE-001","scheduling_mode":"controlled_parallel","parallelism_authorized":True,
+    "parallelism_reason":"Owner-authorized batch with collision checks.",
+    "parallelism_evidence":["Production/Development/main-only-integration-protocol.md"],"team_execution":te},
+   "prerequisite_reviews":[]}
+  return task,record
+ def validate_entries(self,entries):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); p=root/"Production"/"Development"/"team-registry.json"
+   p.parent.mkdir(parents=True);p.write_text(json.dumps(self.registry()),encoding="utf-8")
+   tasks=[x[0] for x in entries]; records=[(x[0]["id"],x[0],x[1]) for x in entries]
+   active=[x for x in records if x[1]["status"]=="in_progress"]
+   return {f.code for f in validate_team_execution(root,tasks,active,records)}
+ def test_four_different_teams_with_disjoint_claims_pass(self):
+  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/main.py"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/engine.py"),
+   self.entry("WP-ORDER-001","team-03-platform","Production/Development/src/platform/orders.py"),
+   self.entry("WP-CHAIN-001","team-04-blockchain-financial","Production/Development/src/chain/core.py")]
+  self.assertEqual(set(),self.validate_entries(entries))
+ def test_duplicate_active_team_is_rejected(self):
+  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
+   self.entry("WP-APP-002","team-01-app-ux","Production/Development/src/app/b.py")]
+  self.assertIn("DUPLICATE_ACTIVE_TEAM",self.validate_entries(entries))
+ def test_overlapping_paths_are_rejected(self):
+  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/shared"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/shared/model.py")]
+  self.assertIn("TEAM_PATH_COLLISION",self.validate_entries(entries))
+ def test_shared_serialized_paths_are_protected(self):
+  e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/base-documents/project-mapping-engineer/task-reports.md")]
+  self.assertIn("PROTECTED_TEAM_PATH",self.validate_entries(e))
+ def test_branch_creation_is_rejected(self):
+  e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")]
+  e[0][1]["execution_plan"]["team_execution"]["branch_created"]=True
+  self.assertIn("TEAM_BRANCH_POLICY_VIOLATION",self.validate_entries(e))
+ def test_contract_owner_collision_is_rejected(self):
+  es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py")]
+  for _,r in es:r["execution_plan"]["team_execution"]["owned_contract_ids"]=["API-v1"]
+  self.assertIn("ACTIVE_CONTRACT_OWNER_COLLISION",self.validate_entries(es))
+ def test_exclusive_resource_collision_is_rejected(self):
+  es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py")]
+  for _,r in es:r["execution_plan"]["team_execution"]["exclusive_resource_claims"]=["GPU-0"]
+  self.assertIn("ACTIVE_RESOURCE_COLLISION",self.validate_entries(es))
+ def test_main_baseline_must_match_across_active_teams(self):
+  es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",base="b"*40)]
+  self.assertIn("TEAM_BASELINE_MISMATCH",self.validate_entries(es))
+ def test_consumed_contract_requires_direct_validated_provider(self):
+  p=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/api.py",status="done")
+  pt=p[1]["execution_plan"]["team_execution"];pt["owned_contract_ids"]=["APP-API-v1"]
+  pt["integration_status"]="integrated";pt["patch_commit_sha"]="b"*40;pt["main_integration_commit_sha"]="c"*40
+  c=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/client.py")
+  c[0]["depends_on"]=["WP-APP-001"]
+  c[1]["prerequisite_reviews"]=[{"task_id":"WP-APP-001","classification":"contract_or_interface_dependency","validation_status":"validated",
+   "rationale":"The consumer depends on the provider API.","evidence":["contract-evidence.md"]}]
+  c[1]["execution_plan"]["team_execution"]["consumed_contract_ids"]=["APP-API-v1"]
+  self.assertNotIn("UNKNOWN_CONSUMED_CONTRACT",self.validate_entries([p,c]))
+ def test_unknown_consumed_contract_is_rejected(self):
+  e=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/client.py")
+  e[1]["execution_plan"]["team_execution"]["consumed_contract_ids"]=["MISSING"]
+  self.assertIn("UNKNOWN_CONSUMED_CONTRACT",self.validate_entries([e]))
 
 class Schema11TaskStatusTests(unittest.TestCase):
  def make_record(self):
