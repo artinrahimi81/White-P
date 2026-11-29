@@ -407,7 +407,7 @@ The ten role entries below are mandatory. Update each entry's state, activation 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "task_id": "<TASK_ID>",
   "graph_status": "<not_started|in_progress|done|blocked|deferred_final>",
   "source_baseline": {
@@ -442,7 +442,22 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "exclusive_resource_claims": [],
       "patch_commit_sha": null,
       "main_integration_commit_sha": null,
-      "integration_status": "not_ready"
+      "integration_status": "not_ready",
+      "coordinator_validation": {
+        "created_by_role": "senior-engineer",
+        "branch_name": null,
+        "base_branch": "main",
+        "pull_request_number": null,
+        "pull_request_url": null,
+        "pull_request_state": "not_created",
+        "head_sha": null,
+        "base_sha": null,
+        "ci_status": "not_run",
+        "ci_run_id": null,
+        "ci_url": null,
+        "merge_commit_sha": null,
+        "merged_at": null
+      }
     }
   },
   "prerequisite_reviews": [],

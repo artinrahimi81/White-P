@@ -17,9 +17,9 @@ Sequential execution remains the default. An owner-authorized batch may have at 
 
 If any gate fails, do not start the conflicting Task. Keep it not_started or record the real blocker. Never invent an edge or weaken dependency rules just to occupy all four teams.
 
-## Detached workspaces; no branches
+## Detached team workspaces; coordinator-only validation branches and PRs
 
-The only remote branch is `main`. Creating team, integration, staging or release branches is forbidden; pull requests are not used.
+The only branch used by team workspaces is a detached checkout of the exact `main` baseline. Team-owned remote branches and team-created Pull Requests are forbidden. The team policy remains `team_branch_creation_allowed=false` and `team_pull_requests_allowed=false`; `team_execution.workspace_mode` remains `detached_worktree`, `main_target_branch` remains `main`, `branch_created=false` and `branch_name=null`.
 
 Each Task starts from the same live `main` SHA recorded in both `source_baseline.main_commit_sha` and `team_execution.base_main_sha`. Teams use separate detached worktrees, for example:
 
@@ -27,13 +27,22 @@ Each Task starts from the same live `main` SHA recorded in both `source_baseline
 git worktree add --detach <worktree-path> <base-main-sha>
 ```
 
-Never use `git switch -c`, `git checkout -b` or any branch-creating API. A team changes only its declared `claimed_paths`. It may create local commits on detached HEAD, but must hand over the exact patch/commit SHA, changed paths, checks, evidence, contracts, resources and unresolved issues. Do not push a named branch.
+Never use `git switch -c`, `git checkout -b` or a branch-creating API from a team workspace. A team changes only its declared `claimed_paths`. It may create local commits on detached HEAD, but must hand over the exact patch/commit SHA, changed paths, checks, evidence, contracts, resources and unresolved issues to the Senior Engineer. Do not push a named team branch or open a team-owned PR.
 
-## Serialized integration onto main
+## Coordinator-owned validation PR and serialized merge
 
-Only the Senior Engineer/Integration Coordinator writes shared control files and integrates team patches. It holds one main-integration lock and integrates one patch at a time directly onto existing `main`. Before integration, verify current main, declared path claims, base SHA and contracts. If main advanced, replay/cherry-pick onto current main and rerun affected checks. On conflicts, unclaimed paths, contract drift or failed gates, stop and return the patch to its owner. Never force-push or create a temporary branch.
+Only the Senior Engineer/Integration Coordinator may create the reserved `senior-validation/` branch namespace or open/merge a validation PR. The coordinator holds one integration lock and may have at most one open validation PR in the repository. For each accepted team patch:
 
-After each accepted patch, rerun required tests/build/security/integration gates on the resulting main state. Record the resulting main SHA in `team_execution.main_integration_commit_sha` and set `integration_status=integrated`. Only then may the Senior Engineer update graph status to done. A task is not done merely because a detached workspace passed local tests.
+1. Verify the task owner, declared path claims, contracts, patch SHA and local acceptance evidence. Confirm the current live `main` SHA.
+2. If the team baseline is stale, replay/cherry-pick the patch onto current `main` and rerun every affected local gate before creating the validation branch.
+3. Create `senior-validation/<TASK_ID>/attempt-NNN` from that exact current `main` SHA. Apply the accepted patch on this branch; do not force-push or reuse a stale validation branch.
+4. Open one Pull Request from the validation branch into `main`. Record the branch, PR number/URL, exact PR head SHA, PR base SHA, latest CI status/run ID/run URL and coordinator role in `task-status.md` under `team_execution.coordinator_validation`.
+5. Wait for the quality workflow triggered by `pull_request`. The exact latest PR head must pass all required checks. A green run for an earlier head SHA is not evidence for a later commit.
+6. Immediately before merging, verify the PR still targets `main`, its recorded base SHA is still the live `main` head, its latest head SHA is unchanged, all required checks remain successful and the Senior Engineer has accepted the diff. Merge only by Squash and only as the Senior Engineer/Integration Coordinator.
+7. If `main` advances before merge, do not merge and do not force-push. Close the stale PR, delete its temporary branch, replay the patch onto the new `main`, create a new numbered attempt/branch/PR and rerun CI. Never merge a stale-base validation PR.
+8. After merge, record the returned squash-merge commit SHA as both `coordinator_validation.merge_commit_sha` and `team_execution.main_integration_commit_sha`, record the timezone-aware `merged_at`, rerun required post-merge repository gates on `main`, and delete the temporary validation branch.
+
+The `branch_created` and `branch_name` fields in `team_execution` describe only the team's detached workspace and must remain `false`/`null`. Coordinator branch evidence belongs only in the separate `coordinator_validation` object. A Task cannot become `done` until its coordinator PR is merged, `integration_status=integrated`, PR/CI/merge evidence is complete and all required post-merge gates pass. A detached workspace or an open PR is not completion.
 
 Once any Task in a batch is integrated, do not add new Tasks to that batch. Finish/stop remaining members, then create a new batch from the new live main SHA. Old worktrees must be replayed and revalidated before integration.
 
