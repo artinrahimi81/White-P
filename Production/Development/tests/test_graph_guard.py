@@ -266,6 +266,11 @@ class TeamExecutionTests(unittest.TestCase):
   e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued"}]
   self.assertIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
 
+
+ def test_unselected_specialist_work_log_is_rejected(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/qa-testing-engineer/work-log.md")
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued"}]
+  self.assertIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
  def test_branch_creation_is_rejected(self):
   e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")]
   e[0][1]["execution_plan"]["team_execution"]["branch_created"]=True

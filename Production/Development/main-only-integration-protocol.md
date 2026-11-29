@@ -53,7 +53,7 @@ If the Bootstrap PR cannot be created, validated or merged with the available Gi
 
 Every repository read for a Task must be pinned to the exact `base_main_sha`, never the moving name `main`. Read the source Commit and its Tree first; record full Commit SHA, Tree SHA, graph/catalog/source blob SHAs and capture time. Fetch task inputs, code, configuration, tests and relevant history at that SHA. A later main change does not mutate this snapshot.
 
-Team-owned product files and selected specialist work logs are prepared as a proposed file map in the assistant's execution context. The team may claim exact product output paths within `Production/Development/` and only its selected non-coordinator specialist path: `Production/Development/Tasks/<TASK_ID>/<selected-role-id>/work-log.md`.
+Team-owned product files and selected specialist work logs are prepared as a proposed file map in the assistant's execution context. During Bootstrap, the Coordinator creates task-status.md and all ten canonical role work-log paths that are missing, each with a truthful initialization-only note (Task ID, role ID, UTC time, not yet activated; no execution claim). After Bootstrap, a team may claim exact product output paths within `Production/Development/` and only the work-log paths of its selected non-coordinator roles: `Production/Development/Tasks/<TASK_ID>/<selected-role-id>/work-log.md`.
 
 The team may not claim `task-status.md`, another Task's work log, an unselected role's work log, the Senior Engineer work log or any other serialized path. The Senior Engineer alone writes Task Status, graph, catalog, Registry, readiness history and shared base documents.
 

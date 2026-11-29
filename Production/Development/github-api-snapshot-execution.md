@@ -49,7 +49,7 @@ Fetch the Commit and Tree for the Task's exact baseline. For every file, use tha
 
 ## 5. Specialist edits and allowed work-log writes
 
-The Task's `claimed_paths` lists exact product output paths plus only selected non-coordinator role log paths:
+During Coordinator Bootstrap, create all ten canonical role work-log files that do not yet exist. Each starts with a factual initialization note only (Task ID, role ID, UTC time, not yet activated) and is not evidence that the role ran. After Bootstrap, the Task's `claimed_paths` lists exact product output paths plus only selected non-coordinator role log paths:
 
 `Production/Development/Tasks/<TASK_ID>/<selected-role-id>/work-log.md`
 
