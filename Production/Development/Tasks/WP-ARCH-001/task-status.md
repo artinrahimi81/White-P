@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T10:14:42.286Z
-- Current normal specialist turn: idea-alignment-engineer completed its single normal activation and Candidate review; Coordinator integration validation is pending; every later specialist remains queued.
+- Last updated at: 2026-11-30T10:17:55.961Z
+- Current normal specialist turn: idea-alignment-engineer is completed and integrated; feasibility-engineer remains queued for a separate Senior Engineer activation; every later specialist remains queued.
 - Orchestration state: active
 
 
@@ -318,7 +318,7 @@ Not-applicable rationale: WP-ARCH-001 has no UI journey, interaction-control or 
 | IA-T01 | 2 | Preserve Windows-first, English-UI, open-source local/distributed AI purpose without unapproved capability. | Every architecture statement traces to source or is labelled proposal/unknown. | Source §§1,2,14,17,29,32 and output. | passed |
 | IA-T02 | 2 | Keep AI compute and blockchain distinct but interacting; do not conflate Compute Node, Full Node, Validator and AI Task Verification Node. | System, identity, authority and role boundaries remain distinct. | Actor/boundary map and source references. | passed |
 | IA-T03 | 2 | Keep unresolved technology, custody, consensus, economics, committee, fees/FX, retention and legal decisions open unless source approves. | No proposal/assumption is represented as approved. | Open-decision register and traceability. | passed |
-- Candidate handoff: 0932f0d93d02b22074e06dc32841b29497a8af51; sole parent 01df7fc76be4bb6801b38649033830ee6a94ce48; Tree 62c98229627b2c98438e4c09a6d4326e8f6d8ece; only this role Work Log added. Coordinator integration is not_ready pending Task Validation PR.
+- Candidate integrated: team Candidate 0932f0d93d02b22074e06dc32841b29497a8af51 (Parent 01df7fc76be4bb6801b38649033830ee6a94ce48; Tree 62c98229627b2c98438e4c09a6d4326e8f6d8ece); Coordinator PR #8 Squash merged to 6eeda0c237e4fd76d11991dbac334f99db442265; exact-Head PR CI run #35 and exact-SHA Post-merge CI run #36 passed.
 
 
 ### project-mapping-engineer
@@ -379,16 +379,17 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 
 ## 9. Final acceptance and graph decision
 
-- Selected agents completed: no; project-structure-engineer and idea-alignment-engineer role reviews are completed; idea-alignment Candidate integration is pending; feasibility-engineer, safety-engineer, qa-testing-engineer and project-mapping-engineer remain queued.
+- Selected agents completed: no; project-structure-engineer and idea-alignment-engineer role reviews are integrated; feasibility-engineer, safety-engineer, qa-testing-engineer and project-mapping-engineer remain queued.
 - Group 1 reviewed: partial; PS-01 through PS-07 and IA-01 through IA-06 reviewed (six PS passes, PS-06 not_applicable with task-specific reason; five IA passes and IA-03 issue_found); remaining selected roles pending.
 - Group 2 reviewed: partial; PS-T01 through PS-T03 and IA-T01 through IA-T03 reviewed; 12 task-specific checks for later selected roles remain pending.
 - Consultations: none.
-- Actual deliverable: absent.
+- Actual deliverable: absent; only the Idea Alignment Work Log is integrated.
+- Work Log integration: PR #8 merged at 2026-11-30T10:16:33Z to 6eeda0c237e4fd76d11991dbac334f99db442265; PR CI #35 / 46398362012 and Post-merge CI #36 / 46398465949 succeeded.
 - Acceptance criteria: all seven pending.
 - Independent QA: pending; no independent agent execution claimed.
 - Safety: pending; no control claimed implemented.
-- Remaining work: architecture product output, feasibility and safety reviews, QA, final Project Mapping, resolution/owner disposition of IA-03 as needed, and all seven acceptance criteria; Graph remains in_progress.
-- Senior decision: accept the completed Idea Alignment role review with IA-03 retained as an evidence-backed requirements gap; do not infer approval or user research; integrate its Work Log through Coordinator PR/CI; keep Task and Graph in_progress.
+- Remaining work: architecture product output, feasibility and safety reviews, QA, final Project Mapping, owner disposition of IA-03 as needed, and all seven acceptance criteria; Graph remains in_progress.
+- Senior decision: accept the completed Idea Alignment review and its Work Log integration through PR #8; preserve IA-03 as an evidence-backed requirements gap; PR CI run #35 and exact-SHA Post-merge CI run #36 passed; keep Task and Graph in_progress and do not activate the next role in this record.
 - Graph status: in_progress.
 
 
@@ -404,6 +405,8 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 | 2026-11-30T09:58:17.116Z | senior-engineer | Activate idea-alignment-engineer once after accepting the completed structural gate; retain WP-ARCH-001 as in_progress and reserve v 0.1.23 for this role attempt. | Current main 541c9679dc3b668ad3bd3a2fe54844543132e004; prior Candidate 71d7f2a0a37a99e40e5258bcef2d19eb2d904413 integrated via PR #5; PR #6 finalization and exact-SHA CI verified; Batch/Base/Workspace unchanged. |
 
 | 2026-11-30T10:14:42.286Z | senior-engineer | Accept Idea Alignment Engineer normal activation 1; record eight passed checks and IA-03 issue_found; attach Candidate metadata; keep Coordinator integration not_ready and WP-ARCH-001 in_progress. | Work Log Candidate 0932f0d93d02b22074e06dc32841b29497a8af51; sole parent 01df7fc76be4bb6801b38649033830ee6a94ce48; tree 62c98229627b2c98438e4c09a6d4326e8f6d8ece; one added Work Log path; source blob 5253d29bd2f70043719777d6335200b498c81ffb; reserved v 0.1.23. |
+
+| 2026-11-30T10:17:55.961Z | senior-engineer | Finalize Idea Alignment integration metadata; mark only this role Candidate integrated; keep Graph in_progress and later roles queued. | PR #8 Head 127373742b81d59876365ab0462442ec701b3fcc / Base 0e41a484913a42efc5210bb42cb6059da965fbfd; PR CI #35 46398362012 success; merge 6eeda0c237e4fd76d11991dbac334f99db442265; Post-merge #36 46398465949 success. |
 
 ## 11. Dependency-edge review register
 
@@ -490,22 +493,22 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "patch_commit_sha": "0932f0d93d02b22074e06dc32841b29497a8af51",
       "candidate_parent_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
       "candidate_tree_sha": "62c98229627b2c98438e4c09a6d4326e8f6d8ece",
-      "main_integration_commit_sha": null,
-      "integration_status": "not_ready",
+      "main_integration_commit_sha": "6eeda0c237e4fd76d11991dbac334f99db442265",
+      "integration_status": "integrated",
       "coordinator_validation": {
         "created_by_role": "senior-engineer",
-        "branch_name": null,
+        "branch_name": "senior-validation/WP-ARCH-001/attempt-004",
         "base_branch": "main",
-        "pull_request_number": null,
-        "pull_request_url": null,
-        "pull_request_state": "not_created",
-        "head_sha": null,
-        "base_sha": null,
-        "ci_status": "not_run",
-        "ci_run_id": null,
-        "ci_url": null,
-        "merge_commit_sha": null,
-        "merged_at": null
+        "pull_request_number": 8,
+        "pull_request_url": "https://github.com/artinrahimi81/White-P/pull/8",
+        "pull_request_state": "merged",
+        "head_sha": "127373742b81d59876365ab0462442ec701b3fcc",
+        "base_sha": "0e41a484913a42efc5210bb42cb6059da965fbfd",
+        "ci_status": "passed",
+        "ci_run_id": "46398362012",
+        "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46398362012",
+        "merge_commit_sha": "6eeda0c237e4fd76d11991dbac334f99db442265",
+        "merged_at": "2026-11-30T10:16:33Z"
       }
     }
   },
@@ -602,7 +605,11 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     "https://github.com/artinrahimi81/White-P/actions/runs/46388132462",
     "https://github.com/artinrahimi81/White-P/commit/f8c240a5a746bcbb78b17b604176b2a7218763a9",
     "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
-    "https://github.com/artinrahimi81/White-P/commit/0932f0d93d02b22074e06dc32841b29497a8af51"
+    "https://github.com/artinrahimi81/White-P/commit/0932f0d93d02b22074e06dc32841b29497a8af51",
+    "https://github.com/artinrahimi81/White-P/pull/8",
+    "https://github.com/artinrahimi81/White-P/actions/runs/46398362012",
+    "https://github.com/artinrahimi81/White-P/actions/runs/46398465949",
+    "https://github.com/artinrahimi81/White-P/commit/6eeda0c237e4fd76d11991dbac334f99db442265"
   ],
   "execution_history": [],
   "execution_summary": {
