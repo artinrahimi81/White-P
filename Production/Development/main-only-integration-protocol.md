@@ -102,6 +102,17 @@ The serialized paths in `team-registry.json` are coordinator-owned. Team `claime
 
 Specialists append their own work logs and place exact proposed shared-document reports, notes and mapping deltas there. They do not concurrently edit shared `base-documents/**` files. The Senior Engineer reviews and appends accepted updates serially on main. Project Mapping Engineer hands over evidence-backed partition deltas; the coordinator applies them.
 
+### Project Mapping ownership and final-stage sequencing
+
+Project Mapping Engineer is the final normal specialist by default. In the default `final_mapping_only` mode, it starts only after all substantive outputs, applicable acceptance criteria and required verification gates are complete and independently evidenced.
+
+A narrowly scoped `primary_owner_authoring_and_mapping` mode is permitted only when the canonical Task Catalog names `project-mapping-engineer` as the Task's primary owner, assigns that role the exact missing substantive output, and that output itself causes the otherwise circular final-mapping readiness condition. The Senior Engineer must record the mode, Catalog evidence, exact output IDs/approved paths, Project Structure gate evidence, dependent acceptance-criterion IDs and all independent pre-activation checks in the existing Task Status role assignment. The label is descriptive prose, not a new schema field or Enum.
+
+In that mode, the one normal Project Mapping activation performs two ordered duties: (1) author only the exact owned output(s) at approved `claimed_paths`; then (2) perform the final mapping/traceability review against the authored artifact and all required evidence. The hard prerequisites, earlier specialist hand-offs, all non-Mapping outputs, independent acceptance criteria, mandatory QA/safety/security checks and tests must still be complete before activation. Only acceptance criteria that directly depend on the missing Mapper-owned output may be evaluated after authorship. This is not permission to bypass a failed check, unrelated blocker, existing-contract revalidation or critical/high risk.
+
+If the Task is creating a previously unregistered baseline, missing contract IDs, versions, schemas or owner decisions may be recorded as explicit open decisions only when no existing registered contract is awaiting revalidation. The Mapper must not invent or imply these facts, and the affected acceptance criteria remain pending/issue_found until evidence and owner decisions exist. Completing the Mapper's one role activation does not mean the Task is accepted or done. The Senior Engineer independently reviews the output and all criteria; the Graph remains `in_progress` (or `blocked` for a genuine blocker) until every required gate passes. Do not reactivate the Mapper: further work requires a separately approved, bounded follow-up Task/change-control entry.
+
+
 A consumed contract must have one owning Task. Its provider must be a direct graph prerequisite and the consumer's prerequisite review must classify the edge as `contract_or_interface_dependency` and mark it validated. Contract text in an unaccepted work log is not an approved interface.
 
 A team failure blocks only that Task and its actual dependants; independent teams continue only while all batch gates remain valid. Record attempts, conflicts, revalidation and main integration evidence append-only.

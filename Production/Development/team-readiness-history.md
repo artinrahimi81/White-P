@@ -337,3 +337,36 @@ At initialization: 58 fixed controls pending; 23 N/A with explicit reasons; all 
 - Task Graph remains `in_progress`; all seven ACC criteria remain pending; OUT-001 architecture baseline absent; `actual_output_paths=[]`; Project Mapping stays queued/count 0 because the required baseline, acceptance evidence, contract records and authoring-owner decision are unresolved.
 - No product application code, architecture output, Windows/UI, GPU/model-runtime, network/P2P, storage, wallet or blockchain product test was created or executed by this QA integration.
 - Finalization Coordinator branch namespace: `senior-validation/WP-ARCH-001/attempt-014`; this PR will only finalize the already-merged PR #17 evidence. Reserved version remains `v 0.1.26`; no new Batch, Task, Team activation or version reservation.
+
+
+## 2026-11-30T17:48:02.260Z — Coordinator resolution of WP-ARCH-001 authoring/mapping sequence — attempt-015
+
+- Account/repository: artinrahimi81 / artinrahimi81/White-P; live main before this Coordinator change: f24c2097b4fc3c8cf3996e15600a8be3ec35339e.
+- Existing Batch/Snapshot remain unchanged: BATCH-20261130-001; Task WP-ARCH-001; immutable Base 01df7fc76be4bb6801b38649033830ee6a94ce48; Workspace WP-ARCH-001-01df7fc7-API-SNAPSHOT-001.
+- Canonical ownership evidence: task-catalog.md identifies project-mapping-engineer as the primary owner of WP-ARCH-001, a Domain baseline/specification Task; OUT-001 is its sole architecture-baseline document output.
+- Root cause: the generic Project Mapping final-stage trigger required the output and acceptance items that this primary owner is responsible for producing to exist before its only normal activation. The Task Status had no separate authoring role and had incorrectly marked the QA row queued in the sequence table despite its canonical state being completed.
+- Resolution for this Task only: keep project-mapping-engineer as the final selected specialist and primary owner. Its one normal activation is explicitly assigned both authoring of OUT-001 and final mapping/traceability. ACC-001..ACC-007 that depend on OUT-001 are evaluated during that activation, not as pre-activation gates. QA's human-readable sequence table is corrected to completed; its Activation Count remains one.
+- Safety boundary: the Mapper must not invent contract IDs, interface versions, schemas, runtime behavior, owner approvals or product technology. Unregistered provider/consumer relationships and decisions remain open with evidence and responsible domain ownership distinguished from a confirmed contract owner. Criteria unsupported by evidence remain pending/issue_found; Graph status remains in_progress until the Senior Engineer independently accepts all outputs and gates.
+- Role state remains project-mapping-engineer=queued, normal_activation_count=0; this is a sequencing/assignment correction only, not an activation or completion claim.
+- Reserved Coordinator version for this attempt: v 0.1.27 (latest live main message was v 0.1.26). No Team Candidate is created by this Coordinator change.
+
+
+## 2026-11-30T17:52:18.959Z — Coordinator correction after PR #19 CI failure — attempt-015
+
+- PR #19 CI Run #58 / ID 46477673284 executed for exact Head `572d3ce53fba2a6fbf8ceb6b8e3493a9f0f67ad9` and failed at the final repository Task-integrity check.
+- Observed failure: `TASK_STATUS_READ` — WP-ARCH-001 task-status.md must contain exactly one canonical execution record block. The preceding attempt assembled the modified Markdown around stale JSON offsets; this Coordinator formatting error removed the opening marker. The graph-only validation and unit tests had passed, but the Task Status integrity check failed.
+- Correction: reconstruct task-status.md from the last valid main version `740408bb7384e35afd3efb87ae03182b3b935090`, recompute the JSON block boundaries after Markdown edits, and verify exactly one begin marker, one end marker and one JSON fence before creating the corrected Blob. No Task fields other than the approved authoring/mapping assignment, note and QA sequence display are changed.
+- The same PR #19, Coordinator branch `senior-validation/WP-ARCH-001/attempt-015`, and reserved version `v 0.1.27` are reused. No new Batch, Task, Candidate, branch, PR, role activation or version reservation is created.
+- Original main and immutable Task Base remain unchanged while the existing PR is corrected. Project Mapping remains queued/count 0; all seven acceptance criteria remain pending; Graph stays in_progress.
+
+
+## 2026-11-30T18:19:10.039Z — Canonical primary-owner authoring/mapping gate added — WP-ARCH-001 / attempt-015
+
+- Existing coordinator PR #19 and reserved version v 0.1.27 are reused; no new Batch, Task, Candidate, branch, PR or version reservation is created.
+- Root cause was a role-purpose cycle: the Catalog assigns WP-ARCH-001 and sole output OUT-001 to project-mapping-engineer, while the generic final-mapping trigger required OUT-001 and all dependent acceptance criteria to exist before that role could activate.
+- Governance correction adds a narrow primary_owner_authoring_and_mapping mode to the Senior Engineer prompt, Project Mapping Engineer prompt and shared main-only integration protocol. The default final_mapping_only rule for other Tasks is unchanged.
+- The exception requires explicit Catalog ownership/output evidence, an accepted Project Structure gate, completed direct prerequisites and earlier specialist work, ten readable role logs, all non-Mapping outputs, passing independent acceptance/QA/safety/test gates, and no unrelated blocker or unresolved revalidation of an existing contract.
+- In the single normal activation, the Mapper authors only its exact Catalog-owned/claimed output first and then performs final mapping. Only criteria that directly depend on that output are evaluated after authorship. The Mapper cannot self-approve, alter Graph/Catalog or close the Task.
+- For WP-ARCH-001, ACC-001..ACC-007 depend on OUT-001. FE-T02/QA-T02 contract records, IA-03 persona evidence and SAF-06 product-control effectiveness remain explicit issues; no IDs, owners, versions, schemas, behavior or test results are invented. The Graph remains in_progress until independent Senior acceptance and every required criterion/gate passes.
+- No Task Status schema, Graph Guard, Graph node, dependency, role Enum or fixed 81-control definition is changed. The existing Project Mapping role remains queued/count 0; the authoring output remains absent.
+- Prior PR CI Run #59 validated the previous PR Head 51c4d9d0a03c2beb191457ad77195a6cd4e31e37, not this governance update. A new exact-Head PR CI and, after merge, exact-SHA Post-merge CI are required before specialist activation.
