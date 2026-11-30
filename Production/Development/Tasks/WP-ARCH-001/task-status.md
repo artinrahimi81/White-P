@@ -500,7 +500,13 @@ No product implementation attempt is recorded. Specialist reviews are tracked in
 
 Keep exactly one JSON block between the markers below. It belongs inside this task-status.md; do not create a separate metadata file. The block is the machine-readable source for the graph guard. Keep it synchronized with the human-readable sections above.
 
-All paths are repository-relative POSIX paths. Use o{
+All paths are repository-relative POSIX paths. Use only verified actual files in actual_output_paths; expected paths stay in the acceptance section and never count as actual outputs. Use HTTPS for external evidence. Use null when a commit SHA was not recorded and explain that in the attempt summary.
+
+The ten role entries below are mandatory. Update each entry's state, activation count, destination and parameter IDs from the completed Markdown registers. For selected/completed roles, list every fixed parameter ID from the canonical registry in agents/senior-engineer.md and all task-specific parameter IDs. For not_applicable roles, provide a concrete reason.
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
+```json
+{
   "schema_version": "1.4",
   "task_id": "WP-ARCH-001",
   "graph_status": "in_progress",
@@ -2299,24 +2305,6 @@ All paths are repository-relative POSIX paths. Use o{
       "group": "task_specific",
       "check": "Map every cross-domain interface to provider, consumers, version, owner, artifact and evidence-backed dependency type.",
       "expected_result": "No interface is ownerless/unversioned; no dependency asserted without evidence.",
-      "evidence_required": "Provider-consumer register and Graph/Catalog references.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
-    },
-    {
-      "role_id": "project-mapping-engineer",
-      "parameter_id": "PM-T03",
-      "group": "task_specific",
-      "check": "Inspect all ten work logs and preserve actual-versus-target status and impact history.",
-      "expected_result": "All logs inspected; protected changes handed to Coordinator; no protected file Team-written.",
-      "evidence_required": "Ten logs and final handoff.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
-    }
-  ]
-} evidence.",
       "evidence_required": "Provider-consumer register and Graph/Catalog references.",
       "status": "pending",
       "evidence": [],

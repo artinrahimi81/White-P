@@ -349,3 +349,12 @@ At initialization: 58 fixed controls pending; 23 N/A with explicit reasons; all 
 - Safety boundary: the Mapper must not invent contract IDs, interface versions, schemas, runtime behavior, owner approvals or product technology. Unregistered provider/consumer relationships and decisions remain open with evidence and responsible domain ownership distinguished from a confirmed contract owner. Criteria unsupported by evidence remain pending/issue_found; Graph status remains in_progress until the Senior Engineer independently accepts all outputs and gates.
 - Role state remains project-mapping-engineer=queued, normal_activation_count=0; this is a sequencing/assignment correction only, not an activation or completion claim.
 - Reserved Coordinator version for this attempt: v 0.1.27 (latest live main message was v 0.1.26). No Team Candidate is created by this Coordinator change.
+
+
+## 2026-11-30T17:52:18.959Z — Coordinator correction after PR #19 CI failure — attempt-015
+
+- PR #19 CI Run #58 / ID 46477673284 executed for exact Head `572d3ce53fba2a6fbf8ceb6b8e3493a9f0f67ad9` and failed at the final repository Task-integrity check.
+- Observed failure: `TASK_STATUS_READ` — WP-ARCH-001 task-status.md must contain exactly one canonical execution record block. The preceding attempt assembled the modified Markdown around stale JSON offsets; this Coordinator formatting error removed the opening marker. The graph-only validation and unit tests had passed, but the Task Status integrity check failed.
+- Correction: reconstruct task-status.md from the last valid main version `740408bb7384e35afd3efb87ae03182b3b935090`, recompute the JSON block boundaries after Markdown edits, and verify exactly one begin marker, one end marker and one JSON fence before creating the corrected Blob. No Task fields other than the approved authoring/mapping assignment, note and QA sequence display are changed.
+- The same PR #19, Coordinator branch `senior-validation/WP-ARCH-001/attempt-015`, and reserved version `v 0.1.27` are reused. No new Batch, Task, Candidate, branch, PR, role activation or version reservation is created.
+- Original main and immutable Task Base remain unchanged while the existing PR is corrected. Project Mapping remains queued/count 0; all seven acceptance criteria remain pending; Graph stays in_progress.
