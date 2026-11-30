@@ -8,7 +8,7 @@ This catalog defines the detailed work breakdown for the Windows-first distribut
 
 - WP-INIT-001 remains completed and unchanged.
 - WP-INIT-002 is the follow-up that deepens the first decomposition.
-- The 27 original domain IDs ending in -001 remain immutable. Their role is now the domain-baseline/specification gate; implementation, verification, security and operations are represented by child tasks.
+- The original decomposition introduced 27 domain IDs ending in -001; their historical definitions and identifiers remain preserved. Following change CHG-20261201-001, 26 remain active domain-baseline/specification gates. WP-ARCH-001 is retired from active scheduling and retained only as archived provenance; its project-wide architecture responsibility is now maintained by the twelve canonical Project Mapping partitions. The remaining WP-ARCH-002–006 architecture packages and WP-ARCH-007–019 execution children remain active.
 - New tasks continue the WP-DOMAIN-NNN namespace with unused sequence numbers. No ID is reused or renamed.
 - This is a plan only. All domain and child tasks remain not_started; defining them does not claim implementation.
 
@@ -2252,7 +2252,7 @@ Each decision needs owner, alternatives, evidence, impact, state and approval da
 - **Exclusions:** Reopening or rewriting WP-INIT-001/WP-INIT-002; modifying the source specification; implementing application/runtime/blockchain features; creating child workspaces; choosing unapproved technologies, licensing, custody, consensus, economic, legal or governance policy; inventing estimates.
 - **Output:** Four execution-level work-breakdown files with 280 new work packages, 447-node task graph, expanded catalog and WP-INIT-003 status/role records.
 - **Acceptance:** All 137 existing granular packages are represented in the parent map; all 280 new IDs are unique and catalog/graph-equal; exact three-key graph schema; no unknown/self/duplicate prerequisite or cycle; parent roll-ups wait for all their leaf tasks; every leaf's direct prerequisites exclude its own parent grouping and include WP-INIT-003; all open decisions remain open; only Production/Development paths change.
-- **Task model:** The 27 `WP-DOMAIN-001` IDs remain domain specification gates. Existing 137 `WP-DOMAIN-NNN` children become intermediate roll-up packages. The 280 new `WP-DOMAIN-NNN` leaves are the next execution level. A parent/child membership is not itself a prerequisite; the parent depends on every child for completion, while each child depends on the actual domain prerequisite(s) plus WP-INIT-003.
+- **Task model at WP-INIT-003 acceptance:** The original decomposition had 27 `WP-DOMAIN-001` domain specification gates. After CHG-20261201-001, 26 remain active; the central architecture gate WP-ARCH-001 is archived and is not an active prerequisite. Its cross-domain architecture context is maintained in the twelve Project Mapping partitions, while domain-specific architecture remains in WP-ARCH-002–006 and their children. Existing 137 `WP-DOMAIN-NNN` children remain intermediate roll-up packages. The 280 `WP-DOMAIN-NNN` leaves remain the execution level. A parent/child membership is not itself a prerequisite; each roll-up depends on its children for completion, and each leaf depends on the actual domain prerequisite(s) plus WP-INIT-003.
 - **Initial execution state:** All 280 new tasks are `not_started`; defining a task is not evidence that it has started or been implemented.
 
 ## Execution-level work breakdown files
