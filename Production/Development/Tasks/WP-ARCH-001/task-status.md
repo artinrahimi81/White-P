@@ -1,0 +1,2118 @@
+# Task Status — WP-ARCH-001
+
+> Create this file only after the Senior Engineer selects the task. Replace every placeholder, retain all required sections, and keep this document as the task's live control record. The graph remains authoritative for task ID, direct prerequisites and graph status.
+
+## 1. Task identity and control
+
+- Task ID: WP-ARCH-001
+- Task title: Product architecture boundaries and shared contracts
+- Objective: Produce approved architecture, contracts and acceptance baseline before implementation.
+- Graph status: in_progress
+- Execution phase: planning
+- Selected by: senior-engineer
+- Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
+- Created at: 2026-11-30T03:20:03.279Z
+- Last updated at: 2026-11-30T03:20:03.279Z
+- Current normal specialist turn: none; after Bootstrap/Post-merge CI, project-structure-engineer is first.
+- Orchestration state: active
+
+
+## 2. Source interpretation and task boundaries
+
+- Authoritative source: Production/task-decomposition/main-document.md §§1,2,14,17,29,32; task-catalog WP-ARCH-001; execution-work-breakdown/01-architecture-desktop-and-ai.md.
+- In scope: Windows-first English desktop; local/distributed AI compute; distinct but interacting blockchain; actor/node/identity/trust boundaries; source-grounded interfaces; quality attributes; risks/open decisions; child-Task traceability.
+- Out of scope: product code/features/UI/service/runtime; unapproved technology, consensus, custody, tokenomics, stake, committee selection, fees/FX, retention/legal decisions; protected planning-source edits.
+- Verified current state: pinned Base Tree contains planning/process artifacts and quality workflow; no Windows app source tree or implemented product feature files at 01df7fc76be4bb6801b38649033830ee6a94ce48.
+- Intended target: one architecture baseline at structurally approved Task path; specification is not implementation.
+- Assumptions: none promoted to approved fact.
+- Open decisions: runtime, custody, consensus, tokenomics, stake/committee, fees/FX, retention, legal obligations and numeric quality targets remain open unless source resolves.
+
+
+## 3. Direct prerequisite verification
+
+| Prerequisite task ID | Graph status observed | Required output/contract | Evidence inspected | Ready |
+|---|---|---|---|---|
+| WP-INIT-002 | done | Accepted decomposition, source/domain map, Task ownership and child work-package baseline. | WP-INIT-002/task-status.md; task-catalog.md; dependency-graph.json at 01df7fc76be4bb6801b38649033830ee6a94ce48. | yes |
+
+The sole incoming edge is a hard dependency, not a sequencing preference.
+
+
+## 4. Deliverables and acceptance criteria
+
+| ID | Required output / acceptance check | Expected result | Actual output path | Verification method | Evidence | Status |
+|---|---|---|---|---|---|---|
+| ACC-001 | Produce a source-traceable architecture context and actor/component map covering major domains and subsystems. | All source-defined domains, actors, components and relationships are mapped; unknowns are labelled. | Production/Development/architecture/product-architecture-baseline.md (pending) | Review source §§1,2,14,17,29,32 and domain work-breakdown files. | pending | pending |
+| ACC-002 | Define system/authority boundaries for local/distributed AI compute and separate blockchain infrastructure. | AI compute and blockchain remain distinct but interacting; Compute Node, Full Node, Validator and AI Task Verification Node are not conflated; Pipeline Parallelism differs from Tensor Parallelism. | Production/Development/architecture/product-architecture-baseline.md (pending) | Inspect context, boundaries, roles/authority matrix and terminology. | pending | pending |
+| ACC-003 | Define cross-domain interfaces with provider, consumer, owner, version and contract status. | Every asserted interface is versioned/owner-assigned; unspecified schemas, policies or behavior remain unresolved. | Production/Development/architecture/product-architecture-baseline.md (pending) | Review provider-consumer register and trace to source, Task owner and evidence. | pending | pending |
+| ACC-004 | Record architecture quality attributes and operational constraints without unsupported numeric targets. | Latency, hardware heterogeneity, resilience, scalability, availability, maintainability and observability concerns are identified; unknown thresholds remain unknown. | Production/Development/architecture/product-architecture-baseline.md (pending) | Review quality register and absence of fabricated metrics. | pending | pending |
+| ACC-005 | Map security/privacy/misuse/failure boundaries across actors, nodes, prompts, intermediate data, private delivery and blockchain records. | Trust boundaries, sensitive data flows, plausible failures and residual risks are explicit; proposed controls are not called implemented/effective. | Production/Development/architecture/product-architecture-baseline.md (pending) | Safety review of data-flow and risk register. | pending | pending |
+| ACC-006 | Maintain decisions separating approved choices, proposals, assumptions and unresolved owner decisions. | Custody, consensus, tokenomics, stake, committee selection, fees/FX, retention and legal matters remain open unless source resolves them. | Production/Development/architecture/product-architecture-baseline.md (pending) | Inspect decision register against source/approval evidence. | pending | pending |
+| ACC-007 | Trace architecture outputs to authoritative source and child Tasks while separating observed state from target architecture. | Major statements link to source and child Tasks; planned components are not called implemented without code/runtime evidence. | Production/Development/architecture/product-architecture-baseline.md (pending) | Bidirectional source-to-Task-to-domain traceability and final Mapping review. | pending | pending |
+
+OUT-001 is the sole output. Path absent at Base and requires Project Structure approval. No product output exists at Bootstrap.
+
+
+## 5. Agent execution order
+
+One normal specialist at a time. Project Structure Engineer first; Project Mapping Engineer last after substantive work and acceptance.
+
+| Order | Role | Scope | Work-log path | State |
+|---:|---|---|---|---|
+| 0 | senior-engineer | Coordinator: preflight, Bootstrap and acceptance. | Tasks/WP-ARCH-001/senior-engineer/work-log.md | coordinator active; specialist not_scheduled |
+| 1 | project-structure-engineer | First structural gate: validate output/work-log paths, ownership and protected boundaries. | Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | queued |
+| 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | queued |
+| 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | queued |
+| 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | queued |
+| 5 | qa-testing-engineer | Map acceptance criteria to objective document, traceability and CI checks. | Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | queued |
+| 6 | project-mapping-engineer | Final specialist: inspect all ten work logs and complete source-to-Task-to-component traceability. | Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | queued |
+| — | execution-engineer | N/A: no implementation. | Tasks/WP-ARCH-001/execution-engineer/work-log.md | not_applicable |
+| — | design-engineer | N/A: no visual output. | Tasks/WP-ARCH-001/design-engineer/work-log.md | not_applicable |
+| — | ux-interaction-engineer | N/A: no UI journey/interaction output. | Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md | not_applicable |
+
+
+## 6. Agent lifecycle and parameter registers
+
+Agent states: not_scheduled, queued, active, completed, not_applicable, blocked.
+
+For every role, retain one Markdown Group 1 row per fixed parameter from the Senior Engineer's canonical registry. Do not replace several checks with one summary row. Before activation, selected roles' fixed checks start as pending; a role judged not applicable must show every fixed check as not_applicable and include the reason. Every row records the exact check text, expected result, evidence required and status.
+
+Parameter review states: pending, passed, issue_found, not_applicable, needs_consultation.
+
+Normal activation_count is 0 before starting and exactly 1 after the role begins its one normal turn. Resuming an already active role from its work-log does not increment the count. Consultation-only replies do not increment it. A completed role cannot be reactivated for normal work.
+
+### senior-engineer — mandatory coordinator; specialist review is separate
+
+- Orchestration state: active for Coordinator preflight/Bootstrap only.
+- Specialist-work state: not_scheduled; Coordinator is not a substitute for specialist execution.
+- Normal specialist activation_count: 0.
+- Start / end: 2026-11-30T03:20:03.279Z; Bootstrap integration pending.
+- Assigned scope: four-team readiness, NEW_BATCH, Snapshot metadata, Schema 1.4 Task record, ten initial logs and Coordinator-only Bootstrap PR/CI/Merge.
+- Result: WP-ARCH-001 selected; no specialist activated.
+- Work log: Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-mapping-engineer/
+
+| Parameter ID | Fixed check | Expected result | Evidence | Status |
+|---|---|---|---|---|
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred. | Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence. | pending |
+
+**Group 2:** No separate Senior Engineer specialist parameter.
+
+### execution-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded.
+- Work log: Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-structure-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| EX-01 | 1 | Conform to approved requirements and the exact task scope. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| EX-02 | 1 | Verify implementation logic and relevant state transitions. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| EX-03 | 1 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| EX-04 | 1 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| EX-05 | 1 | Keep changes within scope; avoid unrelated refactors and features. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| EX-06 | 1 | Follow existing project conventions and maintain readable, supportable code. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| EX-07 | 1 | Record exact changed paths and run appropriate initial checks; report only observed results. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+
+Not-applicable rationale: WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded.
+
+
+### qa-testing-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: Map acceptance criteria to objective document, traceability and CI checks.
+- Work log: Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/safety-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| QA-01 | 1 | Map every acceptance criterion to a check. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| QA-02 | 1 | Verify valid and normal/positive workflows. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| QA-03 | 1 | Test invalid, malformed, missing or unauthorized inputs where relevant. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| QA-04 | 1 | Test boundary values and state transitions. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| QA-05 | 1 | Verify relevant component integration and contracts. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| QA-06 | 1 | Check for regressions in related existing behavior. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| QA-07 | 1 | Record reproducible commands, environment assumptions and actual results. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| QA-08 | 1 | Record defects, severity, evidence, and retest results. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+
+**Group 2 — Task-specific parameters:**
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| QA-T01 | 2 | Map each acceptance criterion to document inspection, traceability check or automated validation gate. | Every criterion has objective method and evidence requirement. | Acceptance-to-verification matrix. | pending |
+| QA-T02 | 2 | Check provider-consumer ownership, version, source, schema/state obligations and direct dependency validity. | Interfaces are owned/versioned or explicitly unresolved; no false contract claim. | Contract register, owner map and dependencies. | pending |
+| QA-T03 | 2 | Separate source-defined, observed, approved target, proposed-unapproved and unknown states. | No planned component is called implemented without evidence. | Source mapping and status labels. | pending |
+
+
+### safety-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks.
+- Work log: Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/safety-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| SAF-01 | 1 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| SAF-02 | 1 | Identify realistic threats, misuse, failures and harm scenarios. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| SAF-03 | 1 | Assess likelihood and impact/severity separately and explain uncertainty. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| SAF-04 | 1 | Identify preventive controls. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| SAF-05 | 1 | Identify detection, containment, correction, rollback and recovery controls. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| SAF-06 | 1 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| SAF-07 | 1 | Record residual risk, assumptions, owners and decisions requiring approval. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+
+**Group 2 — Task-specific parameters:**
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| SAF-T01 | 2 | Map protected assets, actors, identities, privileges and trust boundaries across AI and blockchain. | Actors and privilege boundaries are explicit; shared hardware is not shared authority. | Asset/actor/trust-boundary map. | pending |
+| SAF-T02 | 2 | Review prompts, private files, intermediate model data, node visibility, wallet/settlement data and public/private-chain boundaries. | Exposure/privacy limits explicit; transport encryption is not described as hiding plaintext from participating compute nodes. | Security/privacy section, data flow and Safety vision. | pending |
+| SAF-T03 | 2 | Separate implemented controls from proposed mitigations and record residual risks/owner decisions. | No unimplemented control is called effective; risks and uncertainty are explicit. | Risk register and role handoff. | pending |
+
+
+### project-structure-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: First structural gate: validate output/work-log paths, ownership and protected boundaries.
+- Work log: Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-structure-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| PS-01 | 1 | Verify every path exists at the intended location and serves a defined purpose. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PS-02 | 1 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PS-03 | 1 | Detect duplicate, ambiguous, shadow or misleading paths. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PS-04 | 1 | Keep structure consistent with repository conventions and the Production/Development boundary. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PS-05 | 1 | Verify links, imports, config paths and documentation references. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PS-06 | 1 | Assess reference and migration risk before any authorized move or rename. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PS-07 | 1 | Preserve existing files and verify final repository integrity. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+
+**Group 2 — Task-specific parameters:**
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| PS-T01 | 2 | Validate the proposed output path against the pinned Tree, path ownership and naming conventions. | Path is approved for this Task/Base SHA or a precise alternative is proposed before content is written. | Pinned Tree, path-ownership review and structural-gate result. | pending |
+| PS-T02 | 2 | Keep Graph, Catalog, Task Status, Template, Registry, Protocol, Agents, Tools, Tests, Base Documents, Work Breakdown, Workflows and main-document.md outside Team writes. | No protected or Coordinator-owned path appears in Team edits or claimed_paths. | Claimed paths and canonical protocol. | pending |
+| PS-T03 | 2 | Check duplicate, ambiguous, shadow, unsafe or orphaned paths and preserve exact paths/modes. | All proposed paths are unique and references/modes are consistent. | Pinned Tree and path/mode review. | pending |
+
+
+### design-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable.
+- Work log: Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/design-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| DE-01 | 1 | Maintain coherent visual identity. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| DE-02 | 1 | Ensure shared components and patterns are consistent. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| DE-03 | 1 | Define consistent colors, tokens, contrast and semantic states. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| DE-04 | 1 | Specify readable typography and hierarchy. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| DE-05 | 1 | Check layout, spacing, alignment, density and content priority. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| DE-06 | 1 | Specify relevant loading, empty, success, warning, error, disabled, selected and focus states. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| DE-07 | 1 | Consider Windows desktop sizes, resizing and scaling. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| DE-08 | 1 | Provide measurable, implementation-ready specifications. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+
+Not-applicable rationale: WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable.
+
+
+### ux-interaction-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable.
+- Work log: Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/ux-interaction-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| UX-01 | 1 | Map the user goal and complete interaction flow. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| UX-02 | 1 | Ensure controls, terms, decisions and feedback are understandable. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| UX-03 | 1 | Remove unnecessary steps and cognitive load without weakening safety. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| UX-04 | 1 | Prevent avoidable user errors through clear constraints and feedback. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| UX-05 | 1 | Address loading, empty, progress, success, error, cancellation and timeout states. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| UX-06 | 1 | Provide suitable retry, resume, undo and recovery paths. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| UX-07 | 1 | Consider keyboard use, focus, readability and accessibility. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+| UX-08 | 1 | Preserve terminology, navigation and predictable state transitions. | Not applicable; no deliverable for this role in WP-ARCH-001. | Task scope exclusion and explicit N/A rationale. | not_applicable |
+
+Not-applicable rationale: WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable.
+
+
+### feasibility-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: Assess genuine dependencies, feasibility, constraints and uncertainty.
+- Work log: Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-structure-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| FE-01 | 1 | Assess technical feasibility and platform/architecture constraints. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| FE-02 | 1 | Assess effort, duration and sequencing realistically. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| FE-03 | 1 | Identify economic, hardware, service, skill and maintenance resources. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| FE-04 | 1 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| FE-05 | 1 | List assumptions and evidence required to validate them. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| FE-06 | 1 | State estimate confidence, uncertainty and missing information. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| FE-07 | 1 | Compare realistic alternatives and fallbacks. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+
+**Group 2 — Task-specific parameters:**
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| FE-T01 | 2 | Assess architecture feasibility and constraints without selecting unapproved technology. | Material feasibility statements are evidence-backed or labelled unknown/assumption. | Domain map, source and feasibility review. | pending |
+| FE-T02 | 2 | Identify real providers, consumers, external dependencies, hardware/network/service constraints and resources. | Each asserted dependency has an owner and required artifact; unknown owners remain explicit. | Provider-consumer matrix and dependency map. | pending |
+| FE-T03 | 2 | Do not invent schedules, costs, throughput, capacity, latency targets or reliability percentages. | No unsupported numeric estimate or guarantee appears. | Quality-attribute register and output review. | pending |
+
+
+### idea-alignment-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: Preserve source intent, product boundaries and unresolved decisions.
+- Work log: Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-mapping-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| IA-01 | 1 | Check alignment with the approved product purpose. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| IA-02 | 1 | Preserve the intended value proposition. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| IA-03 | 1 | Check fit with target users and documented needs. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| IA-04 | 1 | Respect approved scope, exclusions and decisions. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| IA-05 | 1 | Detect feature creep, assumption-driven changes and goal substitution. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| IA-06 | 1 | Explain long-term impact and fidelity to user intent. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+
+**Group 2 — Task-specific parameters:**
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| IA-T01 | 2 | Preserve Windows-first, English-UI, open-source local/distributed AI purpose without unapproved capability. | Every architecture statement traces to source or is labelled proposal/unknown. | Source §§1,2,14,17,29,32 and output. | pending |
+| IA-T02 | 2 | Keep AI compute and blockchain distinct but interacting; do not conflate Compute Node, Full Node, Validator and AI Task Verification Node. | System, identity, authority and role boundaries remain distinct. | Actor/boundary map and source references. | pending |
+| IA-T03 | 2 | Keep unresolved technology, custody, consensus, economics, committee, fees/FX, retention and legal decisions open unless source approves. | No proposal/assumption is represented as approved. | Open-decision register and traceability. | pending |
+
+
+### project-mapping-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Start / end / result: No normal activation has occurred at Bootstrap.
+- Assigned scope: Final specialist: inspect all ten work logs and complete source-to-Task-to-component traceability.
+- Work log: Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-mapping-engineer/
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| PM-01 | 1 | Identify all relevant current and planned components. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PM-02 | 1 | Inspect and state actual current status from real files, code or behavior. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PM-03 | 1 | Trace inputs, outputs, owners and consumers. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PM-04 | 1 | Map component links, contracts, data flows and control flows. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PM-05 | 1 | Reference actual repository paths, source sections and evidence. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PM-06 | 1 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PM-07 | 1 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+
+**Group 2 — Task-specific parameters:**
+
+| Parameter ID | Group | Check/action | Expected result | Evidence | Status |
+|---|---|---|---|---|---|
+| PM-T01 | 2 | Trace source requirements to domain boundaries, actors/components, architecture outputs and child Task IDs. | Applicable source areas and child Tasks map bidirectionally or gaps are recorded. | Source-to-Task-to-component trace matrix. | pending |
+| PM-T02 | 2 | Map every cross-domain interface to provider, consumers, version, owner, artifact and evidence-backed dependency type. | No interface is ownerless/unversioned; no dependency asserted without evidence. | Provider-consumer register and Graph/Catalog references. | pending |
+| PM-T03 | 2 | Inspect all ten work logs and preserve actual-versus-target status and impact history. | All logs inspected; protected changes handed to Coordinator; no protected file Team-written. | Ten logs and final handoff. | pending |
+
+
+## 7. Consultation register
+
+No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-001-NNN.
+
+| ID | Requester | Recipient | Date/order | Exact question | Reason and context | Evidence/paths | Requested answer | Actual response | Response evidence | Requester's decision/use | Result | State |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+
+## 8. Integration and hand-off
+
+| From | To | Information | Evidence | Accepted | Follow-up |
+|---|---|---|---|---|---|
+| senior-engineer | project-structure-engineer | Task scope, pinned Snapshot, output path and protected boundary. | Task Status, Base 01df7fc76be4bb6801b38649033830ee6a94ce48, Structure vision and Tree. | pending | First activation after Bootstrap merge/Post-merge CI. |
+
+- Product outputs: none at Bootstrap.
+- Baseline CI run #26 / 46324196844 passed on exact Base 01df7fc76be4bb6801b38649033830ee6a94ce48; baseline only.
+- WP-ARCH-001 tests: none executed.
+- Blockers: Bootstrap PR/CI then structural gate.
+- No local runtime/build runner assumed.
+
+
+## 9. Final acceptance and graph decision
+
+- Selected agents completed: no; six queued.
+- Group 1 reviewed: no; selected/Coordinator pending, N/A justified.
+- Group 2 reviewed: no; 18 pending.
+- Consultations: none.
+- Actual deliverable: absent.
+- Acceptance criteria: all seven pending.
+- Independent QA: pending; no independent agent execution claimed.
+- Safety: pending; no control claimed implemented.
+- Blockers: Bootstrap PR/Post-merge CI, Structure gate, specialist reviews.
+- Senior decision: remain in_progress; Bootstrap is not product acceptance.
+- Graph status: in_progress.
+
+
+## 10. Append-only change record
+
+| Date/time | Author | Change | Evidence |
+|---|---|---|---|
+| 2026-11-30T03:20:03.279Z | senior-engineer | Initialize Schema 1.4 WP-ARCH-001 record; no specialist or product output. | NEW_BATCH; Team 01; WP-INIT-002 done at 01df7fc76be4bb6801b38649033830ee6a94ce48. |
+
+
+## 11. Dependency-edge review register
+
+| Prerequisite | Type | Classification | Validation | Status | Artifact | Consumer reason | Evidence | Reviewer/time | Effect |
+|---|---|---|---|---|---|---|---|---|---|
+| WP-INIT-002 | blocks | hard_dependency | validated | done | Accepted decomposition, ownership and child package baseline. | Build on canonical decomposition. | WP-INIT-002/task-status.md; catalog; graph. | senior-engineer / 2026-11-30T03:20:03.279Z | must be done |
+
+
+## 12. Task-level execution attempt ledger
+
+No specialist attempt exists at Bootstrap. Coordinator initialization is not Task execution.
+
+| Attempt ID | Start/end | Result | Changed files | Commit SHA | Related commits | Tests/checks | Failure/blocker | Follow-up |
+|---|---|---|---|---|---|---|---|---|
+
+
+## 13. Contract revalidation and external deferral
+
+- Contract revalidation: not_required; no existing shared contract changed.
+- Triggering changes: none.
+- Affected tasks: none recorded.
+- Future approved changes require append-only impact mapping and consumer revalidation.
+- Bootstrap PR and Post-merge CI pending; no graph prerequisite is missing.
+- Final-stage deferral: not applicable.
+
+
+## 14. Canonical machine-readable task-status record
+
+Keep exactly one JSON block between the markers below. It belongs inside this task-status.md; do not create a separate metadata file. The block is the machine-readable source for the graph guard. Keep it synchronized with the human-readable sections above.
+
+All paths are repository-relative POSIX paths. Use only verified actual files in actual_output_paths; expected paths stay in the acceptance section and never count as actual outputs. Use HTTPS for external evidence. Use null when a commit SHA was not recorded and explain that in the attempt summary.
+
+The ten role entries below are mandatory. Update each entry's state, activation count, destination and parameter IDs from the completed Markdown registers. For selected/completed roles, list every fixed parameter ID from the canonical registry in agents/senior-engineer.md and all task-specific parameter IDs. For not_applicable roles, provide a concrete reason.
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
+```json
+{
+  "schema_version": "1.4",
+  "task_id": "WP-ARCH-001",
+  "graph_status": "in_progress",
+  "source_baseline": {
+    "source_path": "Production/task-decomposition/main-document.md",
+    "source_version": "1.0",
+    "main_commit_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
+    "source_blob_sha": "5253d29bd2f70043719777d6335200b498c81ffb",
+    "graph_blob_sha": "fb76699684908c8a6774186a709515509c46eee6",
+    "catalog_blob_sha": "44d2ae5fa81ab3bb48dae2a6ff30a45bd3f4751d",
+    "captured_at": "2026-11-30T03:20:03.279Z"
+  },
+  "execution_plan": {
+    "topological_order": 3,
+    "wave_id": "WAVE-003",
+    "wave_index": 3,
+    "scheduling_mode": "sequential_default",
+    "parallelism_authorized": false,
+    "parallelism_reason": "Only Team 01 has an eligible Task; Teams 02–04 have no Task whose hard direct prerequisites are all done. Sequential default applies.",
+    "parallelism_evidence": [],
+    "team_execution": {
+      "team_id": "team-01-app-ux",
+      "execution_batch_id": "BATCH-20261130-001",
+      "workspace_id": "WP-ARCH-001-01df7fc7-API-SNAPSHOT-001",
+      "workspace_mode": "github_api_snapshot",
+      "workspace_provider": "github_connector",
+      "snapshot_commit_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
+      "snapshot_tree_sha": "09c8d9daf35a1f2df6254a2dc500ae5d77265641",
+      "snapshot_captured_at": "2026-11-30T03:20:03.279Z",
+      "candidate_transport": "github_git_database_api",
+      "base_main_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
+      "main_target_branch": "main",
+      "branch_created": false,
+      "branch_name": null,
+      "claimed_paths": [
+        "Production/Development/architecture/product-architecture-baseline.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "owned_contract_ids": [],
+      "consumed_contract_ids": [],
+      "exclusive_resource_claims": [],
+      "patch_commit_sha": null,
+      "candidate_parent_sha": null,
+      "candidate_tree_sha": null,
+      "main_integration_commit_sha": null,
+      "integration_status": "not_ready",
+      "coordinator_validation": {
+        "created_by_role": "senior-engineer",
+        "branch_name": null,
+        "base_branch": "main",
+        "pull_request_number": null,
+        "pull_request_url": null,
+        "pull_request_state": "not_created",
+        "head_sha": null,
+        "base_sha": null,
+        "ci_status": "not_run",
+        "ci_run_id": null,
+        "ci_url": null,
+        "merge_commit_sha": null,
+        "merged_at": null
+      }
+    }
+  },
+  "prerequisite_reviews": [
+    {
+      "task_id": "WP-INIT-002",
+      "edge_type": "blocks",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "observed_predecessor_status": "done",
+      "required_artifact": "Accepted WP-INIT-002 product decomposition, source/domain map, Task ownership and child package baseline.",
+      "consumer_reason": "WP-ARCH-001 must build on canonical decomposition and domain/child ownership.",
+      "rationale": "The sole incoming edge is a required provider artifact, not a preferred sequence.",
+      "evidence": [
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "reviewed_by": "senior-engineer",
+      "reviewed_at": "2026-11-30T03:20:03.279Z"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ACC-001",
+      "description": "Produce a source-traceable architecture context and actor/component map covering major domains and subsystems.",
+      "expected_result": "All source-defined domains, actors, components and relationships are mapped; unknowns are labelled.",
+      "verification_method": "Review source §§1,2,14,17,29,32 and domain work-breakdown files.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-002",
+      "description": "Define system/authority boundaries for local/distributed AI compute and separate blockchain infrastructure.",
+      "expected_result": "AI compute and blockchain remain distinct but interacting; Compute Node, Full Node, Validator and AI Task Verification Node are not conflated; Pipeline Parallelism differs from Tensor Parallelism.",
+      "verification_method": "Inspect context, boundaries, roles/authority matrix and terminology.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-003",
+      "description": "Define cross-domain interfaces with provider, consumer, owner, version and contract status.",
+      "expected_result": "Every asserted interface is versioned/owner-assigned; unspecified schemas, policies or behavior remain unresolved.",
+      "verification_method": "Review provider-consumer register and trace to source, Task owner and evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-004",
+      "description": "Record architecture quality attributes and operational constraints without unsupported numeric targets.",
+      "expected_result": "Latency, hardware heterogeneity, resilience, scalability, availability, maintainability and observability concerns are identified; unknown thresholds remain unknown.",
+      "verification_method": "Review quality register and absence of fabricated metrics.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-005",
+      "description": "Map security/privacy/misuse/failure boundaries across actors, nodes, prompts, intermediate data, private delivery and blockchain records.",
+      "expected_result": "Trust boundaries, sensitive data flows, plausible failures and residual risks are explicit; proposed controls are not called implemented/effective.",
+      "verification_method": "Safety review of data-flow and risk register.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-006",
+      "description": "Maintain decisions separating approved choices, proposals, assumptions and unresolved owner decisions.",
+      "expected_result": "Custody, consensus, tokenomics, stake, committee selection, fees/FX, retention and legal matters remain open unless source resolves them.",
+      "verification_method": "Inspect decision register against source/approval evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-007",
+      "description": "Trace architecture outputs to authoritative source and child Tasks while separating observed state from target architecture.",
+      "expected_result": "Major statements link to source and child Tasks; planned components are not called implemented without code/runtime evidence.",
+      "verification_method": "Bidirectional source-to-Task-to-domain traceability and final Mapping review.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ],
+  "actual_output_paths": [],
+  "evidence": [],
+  "execution_history": [],
+  "execution_summary": {
+    "attempt_count": 0,
+    "failed_attempt_count": 0,
+    "last_attempt_id": null,
+    "last_attempt_result": null,
+    "changed_files": [],
+    "related_commits": [],
+    "tests_passed": [],
+    "tests_failed": [],
+    "blocked_reason": null,
+    "reopened_reason": null
+  },
+  "agent_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "state": "not_scheduled",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [
+        "SE-01",
+        "SE-02",
+        "SE-03",
+        "SE-04",
+        "SE-05",
+        "SE-06",
+        "SE-07",
+        "SE-08",
+        "SE-09",
+        "SE-10",
+        "SE-11",
+        "SE-12",
+        "SE-13",
+        "SE-14",
+        "SE-15",
+        "SE-16"
+      ],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [
+        "QA-01",
+        "QA-02",
+        "QA-03",
+        "QA-04",
+        "QA-05",
+        "QA-06",
+        "QA-07",
+        "QA-08"
+      ],
+      "task_specific_parameter_ids": [
+        "QA-T01",
+        "QA-T02",
+        "QA-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "SAF-05",
+        "SAF-06",
+        "SAF-07"
+      ],
+      "task_specific_parameter_ids": [
+        "SAF-T01",
+        "SAF-T02",
+        "SAF-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PS-T01",
+        "PS-T02",
+        "PS-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "design-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/design-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/ux-interaction-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [
+        "FE-01",
+        "FE-02",
+        "FE-03",
+        "FE-04",
+        "FE-05",
+        "FE-06",
+        "FE-07"
+      ],
+      "task_specific_parameter_ids": [
+        "FE-T01",
+        "FE-T02",
+        "FE-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [
+        "IA-01",
+        "IA-02",
+        "IA-03",
+        "IA-04",
+        "IA-05",
+        "IA-06"
+      ],
+      "task_specific_parameter_ids": [
+        "IA-T01",
+        "IA-T02",
+        "IA-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [
+        "PM-01",
+        "PM-02",
+        "PM-03",
+        "PM-04",
+        "PM-05",
+        "PM-06",
+        "PM-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PM-T01",
+        "PM-T02",
+        "PM-T03"
+      ],
+      "not_applicable_reason": null
+    }
+  ],
+  "consultations": [],
+  "requirement_change_register": [],
+  "affected_task_reconciliation": [],
+  "edge_change_log": [],
+  "contract_revalidation": {
+    "state": "not_required",
+    "triggering_contracts": [],
+    "affected_task_ids": [],
+    "reason": "Task creation modifies no existing shared contract/source requirement; future approved changes require append-only impact mapping and consumer revalidation.",
+    "evidence": []
+  },
+  "blocked_reason": null,
+  "deferral": null,
+  "task_definition": {
+    "title": "Product architecture boundaries and shared contracts",
+    "section": "Production/task-decomposition/main-document.md §§1,2,14,17,29,32",
+    "source_task_id": null,
+    "source_change_operation": null,
+    "affected_task_ids": [],
+    "description": "Produce a source-traceable architecture baseline before implementation. Define context, domains, actors, components, boundaries, ownership, cross-domain interfaces, quality attributes, security/privacy and failure concerns, unresolved decisions and child-Task traceability. Preserve Windows-first English desktop product, local/distributed AI computation, distinct but interacting blockchain infrastructure, Pipeline Parallelism and source-defined trust/role boundaries. Specification only; no feature implementation or approval of unresolved decisions.",
+    "implementation_focus": "Architecture/contract specification only. Map source to domains, actors/components, ownership, flows, versioned interfaces, quality attributes, security/privacy, risks, open decisions and child tasks. Distinguish observed state from target/proposal/unknown. Do not select unapproved technology or invent behavior.",
+    "inputs": [
+      {
+        "input_id": "IN-001",
+        "description": "Authoritative product intent and source requirements for architecture, network boundaries, actor roles, privacy, risks and open decisions.",
+        "source_refs": [
+          "Production/task-decomposition/main-document.md §1",
+          "Production/task-decomposition/main-document.md §2",
+          "Production/task-decomposition/main-document.md §14",
+          "Production/task-decomposition/main-document.md §17",
+          "Production/task-decomposition/main-document.md §29",
+          "Production/task-decomposition/main-document.md §32"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Complete owner-authored source specification at pinned Base SHA.",
+        "availability": "available",
+        "evidence": [],
+        "notes": "Source is read-only; proposals/open decisions are not approvals."
+      },
+      {
+        "input_id": "IN-002",
+        "description": "Completed decomposition, Task ownership/scope, domain work-package map and dependency baseline.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md",
+          "Production/Development/dependency-graph.json",
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+        ],
+        "provider_task_ids": [
+          "WP-INIT-002"
+        ],
+        "required_artifact": "Accepted WP-INIT-002 Task Status and canonical Catalog/Graph decomposition.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md"
+        ],
+        "notes": "WP-INIT-002 is the validated hard direct prerequisite and is done."
+      },
+      {
+        "input_id": "IN-003",
+        "description": "Canonical role visions for Safety, Design, UX, Structure and Mapping.",
+        "source_refs": [
+          "Production/Development/base-documents/safety-engineer/overall-vision.md",
+          "Production/Development/base-documents/design-engineer/overall-vision.md",
+          "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+          "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+          "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Five canonical visions at pinned Base SHA to be read before role activation.",
+        "availability": "available",
+        "evidence": [],
+        "notes": "Visions govern review; they do not prove features are implemented."
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "OUT-001",
+        "description": "Architecture baseline containing context, actor/component map, boundaries, ownership, interfaces, quality attributes, risks, open decisions and source-to-child-Task traceability.",
+        "output_type": "document",
+        "expected_path": "Production/Development/architecture/product-architecture-baseline.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      }
+    ],
+    "required_verification_gates": [
+      {
+        "gate_id": "GATE-001",
+        "kind": "documentation",
+        "description": "Review source coverage, boundaries, terminology, open decisions and traceable references.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-002",
+        "kind": "static_analysis",
+        "description": "Validate Schema 1.4, 81 fixed controls, Task/Catalog/Graph alignment, edge reviews, path ownership and Graph Guard on exact PR Head.",
+        "ci_required": true
+      },
+      {
+        "gate_id": "GATE-003",
+        "kind": "security",
+        "description": "Review actors, privileges, trust boundaries, data flows, misuse/failure and residual risks; separate proposed from verified controls.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-004",
+        "kind": "manual_acceptance",
+        "description": "Senior Engineer verifies seven criteria and final Project Mapping traceability against pinned source/output.",
+        "ci_required": false
+      }
+    ],
+    "start_condition": "WP-INIT-002 remains done; Bootstrap PR merged; Post-merge CI passes on exact merge SHA; Project Structure Engineer first approves output path; reads remain pinned to base_main_sha.",
+    "acceptance_summary": "Source-traceable architecture baseline exists at approved path; domains/actors/authority boundaries complete; AI compute and blockchain distinct but interacting; Pipeline Parallelism distinct from Tensor Parallelism; interfaces have versioned owners; quality attributes/risks explicit without invented metrics; open decisions remain open; criteria/gates evidenced; final Mapping inspects all ten logs.",
+    "status_label_fa": "در حال انجام",
+    "notes": [
+      "Bootstrap creates control metadata and initial logs only; no architecture output is created.",
+      "Base Tree contains planning/process artifacts and no Windows application source tree or implemented product features; this applies only to Base SHA.",
+      "Output path requires Project Structure gate before content is written.",
+      "Latency, hardware heterogeneity, management-data centralization and two 100-member committee requirements remain source risks; no performance target inferred.",
+      "Custody, consensus, tokenomics, stake, committee selection, fees/FX, retention and legal matters remain unresolved unless source approves."
+    ]
+  },
+  "expected_output_paths": [
+    "Production/Development/architecture/product-architecture-baseline.md"
+  ],
+  "parameter_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-01",
+      "group": "fixed",
+      "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-02",
+      "group": "fixed",
+      "check": "Select or resume only a task whose genuine direct prerequisites are satisfied.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-03",
+      "group": "fixed",
+      "check": "Keep graph nodes to exactly three keys and validate true direct acyclic dependencies.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-04",
+      "group": "fixed",
+      "check": "Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-05",
+      "group": "fixed",
+      "check": "Choose relevant roles and their order, task-specific parameters and baseline destinations before activation.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-06",
+      "group": "fixed",
+      "check": "Enforce one normal activation per role and bounded consultation-only responses.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-07",
+      "group": "fixed",
+      "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-08",
+      "group": "fixed",
+      "check": "Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-09",
+      "group": "fixed",
+      "check": "Derive a deterministic topological order and conservative execution waves from the complete current graph.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-10",
+      "group": "fixed",
+      "check": "Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-11",
+      "group": "fixed",
+      "check": "Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-12",
+      "group": "fixed",
+      "check": "Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-13",
+      "group": "fixed",
+      "check": "Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-14",
+      "group": "fixed",
+      "check": "Reconcile every affected historical task individually while preserving its baseline status and previous evidence.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-15",
+      "group": "fixed",
+      "check": "Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-16",
+      "group": "fixed",
+      "check": "Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals.",
+      "expected_result": "Coordinator preflight/Batch/integration decisions are recorded truthfully; no specialist completion is inferred.",
+      "evidence_required": "Pinned GitHub API sources, Registry, Graph, Catalog, Task Status, Batch history and actual PR/CI evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-01",
+      "group": "fixed",
+      "check": "Conform to approved requirements and the exact task scope.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-02",
+      "group": "fixed",
+      "check": "Verify implementation logic and relevant state transitions.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-03",
+      "group": "fixed",
+      "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-04",
+      "group": "fixed",
+      "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-05",
+      "group": "fixed",
+      "check": "Keep changes within scope; avoid unrelated refactors and features.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-06",
+      "group": "fixed",
+      "check": "Follow existing project conventions and maintain readable, supportable code.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-07",
+      "group": "fixed",
+      "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 is an architecture/specification gate; product implementation and runtime code are excluded."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-01",
+      "group": "fixed",
+      "check": "Map every acceptance criterion to a check.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-02",
+      "group": "fixed",
+      "check": "Verify valid and normal/positive workflows.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-03",
+      "group": "fixed",
+      "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-04",
+      "group": "fixed",
+      "check": "Test boundary values and state transitions.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-05",
+      "group": "fixed",
+      "check": "Verify relevant component integration and contracts.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-06",
+      "group": "fixed",
+      "check": "Check for regressions in related existing behavior.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-07",
+      "group": "fixed",
+      "check": "Record reproducible commands, environment assumptions and actual results.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-08",
+      "group": "fixed",
+      "check": "Record defects, severity, evidence, and retest results.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-01",
+      "group": "fixed",
+      "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-02",
+      "group": "fixed",
+      "check": "Identify realistic threats, misuse, failures and harm scenarios.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-03",
+      "group": "fixed",
+      "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-04",
+      "group": "fixed",
+      "check": "Identify preventive controls.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-05",
+      "group": "fixed",
+      "check": "Identify detection, containment, correction, rollback and recovery controls.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-06",
+      "group": "fixed",
+      "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-07",
+      "group": "fixed",
+      "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-01",
+      "group": "fixed",
+      "check": "Verify every path exists at the intended location and serves a defined purpose.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-02",
+      "group": "fixed",
+      "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-03",
+      "group": "fixed",
+      "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-04",
+      "group": "fixed",
+      "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-05",
+      "group": "fixed",
+      "check": "Verify links, imports, config paths and documentation references.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-06",
+      "group": "fixed",
+      "check": "Assess reference and migration risk before any authorized move or rename.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-07",
+      "group": "fixed",
+      "check": "Preserve existing files and verify final repository integrity.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-01",
+      "group": "fixed",
+      "check": "Maintain coherent visual identity.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-02",
+      "group": "fixed",
+      "check": "Ensure shared components and patterns are consistent.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-03",
+      "group": "fixed",
+      "check": "Define consistent colors, tokens, contrast and semantic states.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-04",
+      "group": "fixed",
+      "check": "Specify readable typography and hierarchy.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-05",
+      "group": "fixed",
+      "check": "Check layout, spacing, alignment, density and content priority.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-06",
+      "group": "fixed",
+      "check": "Specify relevant loading, empty, success, warning, error, disabled, selected and focus states.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-07",
+      "group": "fixed",
+      "check": "Consider Windows desktop sizes, resizing and scaling.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-08",
+      "group": "fixed",
+      "check": "Provide measurable, implementation-ready specifications.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no visual-design, UI-token, branding or screen-design deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-01",
+      "group": "fixed",
+      "check": "Map the user goal and complete interaction flow.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-02",
+      "group": "fixed",
+      "check": "Ensure controls, terms, decisions and feedback are understandable.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-03",
+      "group": "fixed",
+      "check": "Remove unnecessary steps and cognitive load without weakening safety.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-04",
+      "group": "fixed",
+      "check": "Prevent avoidable user errors through clear constraints and feedback.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-05",
+      "group": "fixed",
+      "check": "Address loading, empty, progress, success, error, cancellation and timeout states.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-06",
+      "group": "fixed",
+      "check": "Provide suitable retry, resume, undo and recovery paths.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-07",
+      "group": "fixed",
+      "check": "Consider keyboard use, focus, readability and accessibility.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-08",
+      "group": "fixed",
+      "check": "Preserve terminology, navigation and predictable state transitions.",
+      "expected_result": "Not applicable; no deliverable for this role in WP-ARCH-001.",
+      "evidence_required": "Task scope exclusion and explicit N/A rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-ARCH-001 has no UI journey, interaction-control or application-state deliverable."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-01",
+      "group": "fixed",
+      "check": "Assess technical feasibility and platform/architecture constraints.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-02",
+      "group": "fixed",
+      "check": "Assess effort, duration and sequencing realistically.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-03",
+      "group": "fixed",
+      "check": "Identify economic, hardware, service, skill and maintenance resources.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-04",
+      "group": "fixed",
+      "check": "Identify third-party, approval, licensing, infrastructure and availability dependencies.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-05",
+      "group": "fixed",
+      "check": "List assumptions and evidence required to validate them.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-06",
+      "group": "fixed",
+      "check": "State estimate confidence, uncertainty and missing information.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-07",
+      "group": "fixed",
+      "check": "Compare realistic alternatives and fallbacks.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-01",
+      "group": "fixed",
+      "check": "Check alignment with the approved product purpose.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-02",
+      "group": "fixed",
+      "check": "Preserve the intended value proposition.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-03",
+      "group": "fixed",
+      "check": "Check fit with target users and documented needs.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-04",
+      "group": "fixed",
+      "check": "Respect approved scope, exclusions and decisions.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-05",
+      "group": "fixed",
+      "check": "Detect feature creep, assumption-driven changes and goal substitution.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-06",
+      "group": "fixed",
+      "check": "Explain long-term impact and fidelity to user intent.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-01",
+      "group": "fixed",
+      "check": "Identify all relevant current and planned components.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-02",
+      "group": "fixed",
+      "check": "Inspect and state actual current status from real files, code or behavior.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-03",
+      "group": "fixed",
+      "check": "Trace inputs, outputs, owners and consumers.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-04",
+      "group": "fixed",
+      "check": "Map component links, contracts, data flows and control flows.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-05",
+      "group": "fixed",
+      "check": "Reference actual repository paths, source sections and evidence.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-06",
+      "group": "fixed",
+      "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-07",
+      "group": "fixed",
+      "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
+      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
+      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T01",
+      "group": "task_specific",
+      "check": "Validate the proposed output path against the pinned Tree, path ownership and naming conventions.",
+      "expected_result": "Path is approved for this Task/Base SHA or a precise alternative is proposed before content is written.",
+      "evidence_required": "Pinned Tree, path-ownership review and structural-gate result.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T02",
+      "group": "task_specific",
+      "check": "Keep Graph, Catalog, Task Status, Template, Registry, Protocol, Agents, Tools, Tests, Base Documents, Work Breakdown, Workflows and main-document.md outside Team writes.",
+      "expected_result": "No protected or Coordinator-owned path appears in Team edits or claimed_paths.",
+      "evidence_required": "Claimed paths and canonical protocol.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T03",
+      "group": "task_specific",
+      "check": "Check duplicate, ambiguous, shadow, unsafe or orphaned paths and preserve exact paths/modes.",
+      "expected_result": "All proposed paths are unique and references/modes are consistent.",
+      "evidence_required": "Pinned Tree and path/mode review.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-T01",
+      "group": "task_specific",
+      "check": "Preserve Windows-first, English-UI, open-source local/distributed AI purpose without unapproved capability.",
+      "expected_result": "Every architecture statement traces to source or is labelled proposal/unknown.",
+      "evidence_required": "Source §§1,2,14,17,29,32 and output.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-T02",
+      "group": "task_specific",
+      "check": "Keep AI compute and blockchain distinct but interacting; do not conflate Compute Node, Full Node, Validator and AI Task Verification Node.",
+      "expected_result": "System, identity, authority and role boundaries remain distinct.",
+      "evidence_required": "Actor/boundary map and source references.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-T03",
+      "group": "task_specific",
+      "check": "Keep unresolved technology, custody, consensus, economics, committee, fees/FX, retention and legal decisions open unless source approves.",
+      "expected_result": "No proposal/assumption is represented as approved.",
+      "evidence_required": "Open-decision register and traceability.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T01",
+      "group": "task_specific",
+      "check": "Assess architecture feasibility and constraints without selecting unapproved technology.",
+      "expected_result": "Material feasibility statements are evidence-backed or labelled unknown/assumption.",
+      "evidence_required": "Domain map, source and feasibility review.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T02",
+      "group": "task_specific",
+      "check": "Identify real providers, consumers, external dependencies, hardware/network/service constraints and resources.",
+      "expected_result": "Each asserted dependency has an owner and required artifact; unknown owners remain explicit.",
+      "evidence_required": "Provider-consumer matrix and dependency map.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T03",
+      "group": "task_specific",
+      "check": "Do not invent schedules, costs, throughput, capacity, latency targets or reliability percentages.",
+      "expected_result": "No unsupported numeric estimate or guarantee appears.",
+      "evidence_required": "Quality-attribute register and output review.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T01",
+      "group": "task_specific",
+      "check": "Map protected assets, actors, identities, privileges and trust boundaries across AI and blockchain.",
+      "expected_result": "Actors and privilege boundaries are explicit; shared hardware is not shared authority.",
+      "evidence_required": "Asset/actor/trust-boundary map.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T02",
+      "group": "task_specific",
+      "check": "Review prompts, private files, intermediate model data, node visibility, wallet/settlement data and public/private-chain boundaries.",
+      "expected_result": "Exposure/privacy limits explicit; transport encryption is not described as hiding plaintext from participating compute nodes.",
+      "evidence_required": "Security/privacy section, data flow and Safety vision.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T03",
+      "group": "task_specific",
+      "check": "Separate implemented controls from proposed mitigations and record residual risks/owner decisions.",
+      "expected_result": "No unimplemented control is called effective; risks and uncertainty are explicit.",
+      "evidence_required": "Risk register and role handoff.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T01",
+      "group": "task_specific",
+      "check": "Map each acceptance criterion to document inspection, traceability check or automated validation gate.",
+      "expected_result": "Every criterion has objective method and evidence requirement.",
+      "evidence_required": "Acceptance-to-verification matrix.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T02",
+      "group": "task_specific",
+      "check": "Check provider-consumer ownership, version, source, schema/state obligations and direct dependency validity.",
+      "expected_result": "Interfaces are owned/versioned or explicitly unresolved; no false contract claim.",
+      "evidence_required": "Contract register, owner map and dependencies.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T03",
+      "group": "task_specific",
+      "check": "Separate source-defined, observed, approved target, proposed-unapproved and unknown states.",
+      "expected_result": "No planned component is called implemented without evidence.",
+      "evidence_required": "Source mapping and status labels.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T01",
+      "group": "task_specific",
+      "check": "Trace source requirements to domain boundaries, actors/components, architecture outputs and child Task IDs.",
+      "expected_result": "Applicable source areas and child Tasks map bidirectionally or gaps are recorded.",
+      "evidence_required": "Source-to-Task-to-component trace matrix.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T02",
+      "group": "task_specific",
+      "check": "Map every cross-domain interface to provider, consumers, version, owner, artifact and evidence-backed dependency type.",
+      "expected_result": "No interface is ownerless/unversioned; no dependency asserted without evidence.",
+      "evidence_required": "Provider-consumer register and Graph/Catalog references.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Inspect all ten work logs and preserve actual-versus-target status and impact history.",
+      "expected_result": "All logs inspected; protected changes handed to Coordinator; no protected file Team-written.",
+      "evidence_required": "Ten logs and final handoff.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ]
+}
+```
+<!-- WHITEP_TASK_STATUS_RECORD_END -->
+
+## 15. Completion and preservation rules
+
+- The canonical record and Markdown tables must agree; the graph guard rejects mismatched graph/task status, missing incoming-edge reviews, missing role records, invalid activation counts, incomplete acceptance, missing outputs/evidence, inconsistent attempt summaries and invalid deferral metadata.
+- Completed tasks need actual existing output files, passing acceptance criteria, reviewable evidence, a succeeded attempt, and at least one recorded passing verification.
+- A completed role must have exactly one normal activation and an existing work log; a not_applicable role must have zero activations and an explicit reason. Do not describe sequential same-assistant passes as independent agents.
+- For code outputs, evidence must include test source under tests/ or test/. Known TODO, NotImplemented, mock, placeholder and simulated-response markers are rejected from code files claimed as actual outputs.
+- Keep task-status history append-only. Correct earlier information by adding a dated clarification or a new attempt; never silently erase it.
+
+
+## 16. Immutable planning baseline
+
+- Base main SHA: 01df7fc76be4bb6801b38649033830ee6a94ce48
+- Snapshot Tree SHA: 09c8d9daf35a1f2df6254a2dc500ae5d77265641
+- Source version: 1.0
+- Source Blob SHA: 5253d29bd2f70043719777d6335200b498c81ffb
+- Graph Blob SHA: fb76699684908c8a6774186a709515509c46eee6
+- Catalog Blob SHA: 44d2ae5fa81ab3bb48dae2a6ff30a45bd3f4751d
+- Captured at UTC: 2026-11-30T03:20:03.279Z
+- Workspace ID: WP-ARCH-001-01df7fc7-API-SNAPSHOT-001; logical Snapshot/change-set only, not a Worktree.
+
+
+## 17. Derived topological order, execution wave and team execution
+
+| Topological order | Wave ID | Wave index | Scheduling | Parallel authorized | Reason/evidence |
+|---:|---|---:|---|---|---|
+| 3 | WAVE-003 | 3 | sequential_default | false | Only Team 01 has an eligible Task; Teams 02–04 do not. |
+
+- Batch: BATCH-20261130-001
+- Team: team-01-app-ux
+- Workspace: WP-ARCH-001-01df7fc7-API-SNAPSHOT-001; github_api_snapshot pinned to Base 01df7fc76be4bb6801b38649033830ee6a94ce48 and Tree 09c8d9daf35a1f2df6254a2dc500ae5d77265641.
+- Candidate transport: github_git_database_api.
+- Target: main; no Team branch/PR.
+- Claimed paths: Production/Development/architecture/product-architecture-baseline.md; Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md
+- Owned/consumed contract IDs: none registered at initialization.
+- Exclusive resources: none.
+- Planned Coordinator branch: senior-validation/bootstrap/BATCH-20261130-001/attempt-001.
+- Task Validation state: not_created / not_run / not_ready.
+
+
+## 18. Versioned requirement changes and affected-task reconciliation
+
+Append every approved source/contract change to `requirement_change_register`. Each entry has a unique change ID, before/after source versions, exact changed requirement/section IDs, summary, reason, evidence, affected task IDs, author, timestamp and state.
+
+For every affected task, append exactly one `affected_task_reconciliation` entry for that change. Preserve its baseline status and prior acceptance evidence; record impact classification, decision, impact-review state, implementation-revalidation state and any justified status transition. Impact mapping marked reviewed does not mean implementation revalidation passed.
+
+A task status must never change merely because the task was listed as affected. A transition requires explicit from/to status, reason, evidence, Senior Engineer reviewer and timestamp. Do not create future task workspaces only to hold impact markers. Record whether an affected task-status.md exists and carry the reference into that task when it is selected.
+
+All impact totals and status counts are derived from the arrays in this task-status record. Do not manually maintain a second summary counter or duplicate global change map.
+
+The machine-readable field contracts are:
+
+- `requirement_change_register[]`: `change_id`, `recorded_at`, `source_version_before`, `source_version_after`, `changed_requirement_ids[]`, `change_summary`, `reason`, `evidence[]`, `affected_task_ids[]`, `recorded_by`, `status`.
+- `affected_task_reconciliation[]`: `change_id`, `task_id`, `baseline_status`, `current_status`, `impact_classification`, `decision`, `review_status`, `revalidation_status`, `status_changed`, `status_transition`, `task_status_path_exists`, `update_task_ids[]`, `evidence[]`, `reviewed_by`, `reviewed_at`.
+
+Schema 1.0, 1.1 and 1.2 records remain immutable historical snapshots. New task-status documents use schema 1.4; never backfill historical facts that were not captured at the time.
+
+
+## 19. Complete task contract — project-equivalent fields outside the graph
+
+Every newly selected task must have a complete `task_definition` in the canonical JSON record. Detailed task fields belong in this task's `task-status.md`, populated by the Senior Engineer from the authoritative task catalog/source; they must never be copied into dependency-graph.json.
+
+| Project task-node field | White-P task-status location |
+|---|---|
+| `id` / `title` / `section` | `task_id`, `task_definition.title` and `task_definition.section` |
+| `source_task_id` / `source_change_operation` / `affected_task_ids` | Matching fields in `task_definition` |
+| `description` / `implementation_focus` / `start_condition` | Matching fields in `task_definition` |
+| `inputs` / `outputs` | Structured `task_definition.inputs[]` and `task_definition.outputs[]` |
+| `acceptance` / `acceptance_criteria` | `task_definition.acceptance_summary` and detailed `acceptance_criteria[]` |
+| `status` / `status_fa` | `graph_status` plus `task_definition.status_label_fa` |
+| `expected_output_paths` / `actual_output_paths` | Separate arrays; expected paths never prove that files exist |
+| `evidence` / `notes` | Canonical `evidence[]` and `task_definition.notes[]` |
+| `execution_summary` / `execution_history` | Derived summary plus append-only attempt ledger |
+
+Inputs identify their source/reference, provider task (when applicable), exact required artifact, availability state and evidence. Outputs identify type, expected path, linked acceptance IDs, creation/verification state, actual paths and evidence. Every actual path must exist at the captured commit; an expected path is never evidence.
+
+## 20. Machine-readable parameter audit
+
+The canonical `parameter_reviews[]` array contains one record for every fixed parameter in all ten roles (81 records), using the exact check text from agents/senior-engineer.md. It also contains each task-specific parameter defined for a selected role. Every record has role, parameter ID, group, exact check/action, expected result, evidence required, review status, evidence and rationale.
+
+The Markdown role tables and `parameter_reviews[]` are two representations of the same register and must agree. Every fixed ID appears exactly once. A passed parameter requires evidence; not_applicable requires a task-specific reason; pending or needs_consultation must never be presented as passed. A not-applicable role has zero activations and all its fixed checks visibly marked not_applicable. The graph guard validates this register against the canonical Senior Engineer prompt and the human-readable table.
+
+## 21. Reproducible attempt and verification record
+
+- Task attempts: 0.
+- Specialist/product tests, builds and runtime commands: none executed.
+- Baseline CI: run #26 / 46324196844 / exact Base 01df7fc76be4bb6801b38649033830ee6a94ce48 / success; baseline only.
+- Bootstrap PR CI: pending exact Head/Base.
+- Post-merge CI: pending exact Merge SHA.
+- No Windows/GPU/network/runtime behavior is claimed tested.
+
