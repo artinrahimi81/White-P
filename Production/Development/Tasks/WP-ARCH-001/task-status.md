@@ -12,7 +12,7 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T17:06:04.611Z
+- Last updated at: 2026-11-30T17:09:39.308Z
 - Current normal specialist turn: qa-testing-engineer is completed (normal activation 1); project-mapping-engineer remains queued because OUT-001, acceptance and contract gates are unresolved.
 - Orchestration state: active
 
@@ -559,7 +559,7 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "integration_status": "not_ready",
       "coordinator_validation": {
         "created_by_role": "senior-engineer",
-        "branch_name": "senior-validation/WP-ARCH-001/attempt-013",
+        "branch_name": null,
         "base_branch": "main",
         "pull_request_number": null,
         "pull_request_url": null,

@@ -309,3 +309,12 @@ At initialization: 58 fixed controls pending; 23 N/A with explicit reasons; all 
 - Product output `Production/Development/architecture/product-architecture-baseline.md` remains absent; actual_output_paths remains empty; ACC-001..ACC-007 remain pending; Graph remains in_progress.
 - Four findings remain explicit: QA-F01 missing OUT-001 architecture baseline; QA-F02 unregistered Provider/Consumer contracts (FE-T02); QA-F03 no product runtime test environment; QA-F04 no clearly authorized authoring turn for OUT-001 aligned with Project Mapping's final-stage trigger. Project Mapping remains queued; do not activate it until Coordinator/owner resolves output authorship and its full entry gate is met.
 - Reserved version remains `v 0.1.26`; no new Batch, Task or Role Activation was created. Candidate delta is replayed only onto the exact current-main tree. The validation branch namespace is `senior-validation/WP-ARCH-001/attempt-013`; Squash only.
+
+
+### Coordinator validation correction — PR #17 / QA Candidate / 2026-11-30T17:09:39.308Z
+
+- PR #17 is open on branch `senior-validation/WP-ARCH-001/attempt-013`; its initial Head was `0c5f472f0d995c6fa3f833d0cedb35c09e41e538`, Base `60d5cbfb819032541206b8a01099901950aa5ddd`. Main did not change.
+- PR CI Run #53 / ID `46469730792` failed only at repository Task-integrity validation with the exact Graph Guard diagnostic: `INCONSISTENT_UNCREATED_PR: WP-ARCH-001 coordinator_validation: not_created requires not_ready, not_run and empty PR metadata.`
+- Root cause: the Task Status recorded `coordinator_validation.branch_name=senior-validation/WP-ARCH-001/attempt-013` while `pull_request_state=not_created`, violating the canonical Schema 1.4 lifecycle validator. Graph shape, unit tests, Python compile, and initial Graph structure validation succeeded before this final Task-integrity check.
+- Correction: clear `branch_name` to null and preserve the canonical `not_created` / `not_run` / `not_ready` initialization with every PR metadata field empty. This follows `validate_coordinator_validation` in Graph Guard Blob `d67cc5f6d6683b8228fbe6c3a1085cb8391059fc`; PR identity will be recorded in the serialized post-merge finalization record, as required by the guard's lifecycle.
+- Retry uses the existing PR #17, existing branch/attempt-013 and same reserved version `v 0.1.26`; no new PR, branch, Batch, Task, Candidate or Role Activation is created. The branch head will be advanced by a normal fast-forward update from the exact previous Head.
