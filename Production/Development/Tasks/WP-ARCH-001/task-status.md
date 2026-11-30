@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T17:14:37.890Z
-- Current normal specialist turn: qa-testing-engineer is completed and integrated (normal activation 1); project-mapping-engineer remains queued because OUT-001, acceptance and contract gates are unresolved.
+- Last updated at: 2026-11-30T18:19:10.039Z
+- Current normal specialist turn: project-mapping-engineer remains queued (normal activation 0). The Catalog-backed primary_owner_authoring_and_mapping assignment is recorded but not activated; activation requires the merged canonical governance rule, exact revision preflight and Senior Engineer verification of all independent pre-activation gates. ACC-001..ACC-007 and the FE-T02/QA-T02 contract gaps remain unresolved until post-authorship evidence and owner decisions are reviewed.
 - Orchestration state: active
 
 
@@ -64,11 +64,22 @@ One normal specialist at a time. Project Structure Engineer first; Project Mappi
 | 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | completed |
 | 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | completed |
 | 5 | qa-testing-engineer | Map acceptance criteria to objective document, traceability and CI checks. | Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | completed |
-| 6 | project-mapping-engineer | Final specialist and primary owner: author OUT-001, then complete source-to-Task-to-component traceability and final mapping in the same one normal activation. | Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | queued |
+| 6 | project-mapping-engineer | Final specialist and Catalog primary owner (mode: primary_owner_authoring_and_mapping): author OUT-001, assess ACC-001..ACC-007 after authorship, then complete final mapping in the same single normal activation. | Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | queued |
 | — | execution-engineer | N/A: no implementation. | Tasks/WP-ARCH-001/execution-engineer/work-log.md | not_applicable |
 | — | design-engineer | N/A: no visual output. | Tasks/WP-ARCH-001/design-engineer/work-log.md | not_applicable |
 | — | ux-interaction-engineer | N/A: no UI journey/interaction output. | Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md | not_applicable |
 
+
+## 5.1 Task-specific Project Mapping execution mode
+
+- Assigned mode: `primary_owner_authoring_and_mapping` (descriptive assignment text only; no new Task Status field or Enum).
+- Catalog authority: `Production/Development/task-catalog.md` identifies `project-mapping-engineer` as the primary owner of WP-ARCH-001; OUT-001 is its sole substantive deliverable.
+- Circularity: OUT-001 is absent and all seven acceptance rows ACC-001..ACC-007 require inspection of that exact output. Requiring those output-dependent criteria to pass before activating their sole primary author would make the Task impossible to execute.
+- Approved path: `Production/Development/architecture/product-architecture-baseline.md`; Project Structure Engineer approved this as the expected path. It is not an actual path until the Candidate creates and verifies the file.
+- Pre-activation conditions: this mode may be activated only after PR #19 and exact-SHA Post-merge CI succeed; the direct prerequisite WP-INIT-002 remains done; the Project Structure, Idea Alignment, Feasibility, Safety and QA roles remain completed exactly once; all ten role logs are present/readable; no non-Mapping output remains missing; and the Senior Engineer verifies that no independent failed mandatory check, existing-contract revalidation or unrelated critical/high blocker exists.
+- In-activation sequence: author OUT-001 first using only approved source and specialist evidence; then evaluate ACC-001..ACC-007 against the actual artifact and complete final mapping in the same one normal activation. Do not mark a criterion passed unless its full expected result is evidenced.
+- Preserved open issues: FE-T02/QA-T02 have no registered Provider/Consumer contract IDs, versions, schemas or owner-assigned artifacts; IA-03 lacks approved detailed personas/user-success evidence; SAF-06 cannot demonstrate product control effectiveness because no product implementation/test target exists. These findings are not waived or converted to passes. Unknown ownership/contracts and unverified controls must remain open and may block Task closure.
+- Acceptance boundary: Project Mapping role completion records completion of its single assigned contribution only. The Graph remains `in_progress` until the Senior Engineer independently accepts OUT-001, each applicable acceptance criterion, mapping, evidence and all required verification/integration gates. Do not reactivate Project Mapping; any additional work requires separate approved follow-up Task/change control.
 
 ## 6. Agent lifecycle and parameter registers
 
@@ -329,7 +340,7 @@ Not-applicable rationale: WP-ARCH-001 has no UI journey, interaction-control or 
 - State: queued
 - Normal activation_count: 0
 - Start / end / result: No normal activation has occurred at Bootstrap.
-- Assigned scope: Final specialist: inspect all ten work logs and complete source-to-Task-to-component traceability.
+- Assigned scope: Mode: primary_owner_authoring_and_mapping (explicitly assigned, not yet activated). Catalog primary owner is project-mapping-engineer and OUT-001 is the sole substantive Task output at Production/Development/architecture/product-architecture-baseline.md. In the one normal activation, first author only OUT-001 at this approved claimed path from the pinned source and accepted specialist evidence; then inspect all ten work logs and complete source-to-Task-to-component-to-interface-to-evidence mapping. ACC-001..ACC-007 all depend on the absent OUT-001 and are assessed only after authorship. FE-T02/QA-T02, IA-03, SAF-06 and all unverified contracts/controls must remain explicit gaps; do not invent IDs, owners, versions, schemas, product behavior or test results. Role completion does not close the Task; Senior Engineer independently reviews all outputs and criteria.
 - Work log: Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/project-mapping-engineer/
 
@@ -1036,7 +1047,8 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "Output path requires Project Structure gate before content is written.",
       "Latency, hardware heterogeneity, management-data centralization and two 100-member committee requirements remain source risks; no performance target inferred.",
       "Custody, consensus, tokenomics, stake, committee selection, fees/FX, retention and legal matters remain unresolved unless source approves.",
-      "Coordinator sequencing resolution (2026-11-30): task-catalog.md identifies project-mapping-engineer as the primary owner of WP-ARCH-001, a Domain baseline/specification Task whose sole output OUT-001 is the product architecture baseline. The generic final-mapping trigger would otherwise require OUT-001 and its dependent acceptance criteria to exist before the sole primary owner can create them. Therefore, for this Task only, project-mapping-engineer remains the final and only remaining normal specialist, but its single activation includes both authoring OUT-001 and completing the final mapping/traceability review. ACC-001..ACC-007 that depend on OUT-001 are evaluated within that activation, not used as pre-activation conditions. This does not waive evidence, tests, contract ownership, approval or Senior Engineer acceptance. Unregistered provider/consumer contracts, versions, schemas, behavior and accountable owners must remain explicitly unresolved; no identifiers or decisions may be invented. Any criterion not supported by evidence remains pending/issue_found and the Graph Task remains in_progress."
+      "Coordinator sequencing resolution (2026-11-30): task-catalog.md identifies project-mapping-engineer as the primary owner of WP-ARCH-001, a Domain baseline/specification Task whose sole output OUT-001 is the product architecture baseline. The generic final-mapping trigger would otherwise require OUT-001 and its dependent acceptance criteria to exist before the sole primary owner can create them. Therefore, for this Task only, project-mapping-engineer remains the final and only remaining normal specialist, but its single activation includes both authoring OUT-001 and completing the final mapping/traceability review. ACC-001..ACC-007 that depend on OUT-001 are evaluated within that activation, not used as pre-activation conditions. This does not waive evidence, tests, contract ownership, approval or Senior Engineer acceptance. Unregistered provider/consumer contracts, versions, schemas, behavior and accountable owners must remain explicitly unresolved; no identifiers or decisions may be invented. Any criterion not supported by evidence remains pending/issue_found and the Graph Task remains in_progress.",
+      "Governance sequencing decision (2026-11-30T18:19:10.039Z): canonical Senior Engineer, Project Mapping Engineer and shared integration protocol define primary_owner_authoring_and_mapping as a narrow descriptive execution mode, not a new schema field or Enum. It applies here because the live Catalog names project-mapping-engineer as primary owner and OUT-001 as the sole substantive output; ACC-001..ACC-007 depend on that output. After governance PR #19 merges and exact-SHA Post-merge CI passes, the Senior Engineer must verify all hard prerequisites, structural gate, prior role hand-offs, ten readable logs, non-Mapping outputs and independent safety/QA/test gates before the one activation. The Mapper authors only OUT-001 then performs final mapping in that same activation. It may not invent contract IDs/owners/versions/schemas or claim unverified product controls. FE-T02, QA-T02, IA-03 and SAF-06 remain open; dependent criteria without evidence remain pending/issue_found. Role completion is not Task acceptance; Graph stays in_progress until independent Senior review and all criteria/gates pass."
     ]
   },
   "expected_output_paths": [

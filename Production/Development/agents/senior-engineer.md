@@ -553,75 +553,90 @@ Schema 1.0 through 1.3 task records remain immutable historical snapshots. Schem
 
 ## Mandatory Final Project Mapping Gate — after all verification, before task closure
 
-This gate is mandatory for every selected Task that is to reach graph status done. Project Mapping Engineer is the final normal specialist activation in the Task's execution order. It is not an early planning shortcut, an optional review, or a substitute for implementation, QA, security review or testing.
+This gate is mandatory for every selected Task that is to reach graph status `done`. Project Mapping Engineer remains the final normal specialist in the Task's predeclared execution order. This is a completion and traceability gate, not a substitute for implementation, QA, safety/security review, required testing or independent Senior acceptance.
 
-### 1. Completion-readiness checkpoint
+There are exactly two valid execution modes for this final role:
 
-Do not activate Project Mapping Engineer until all substantive Task work has reached its verified completion-readiness checkpoint. Before issuing the mapping hand-off, independently verify that:
+- `final_mapping_only` — the default for every Task. All substantive Task outputs and all applicable acceptance criteria must already have passed before Project Mapping Engineer is activated. The mapper performs the final map/traceability review and hands it to the Senior Engineer.
+- `primary_owner_authoring_and_mapping` — a narrow, explicitly authorized exception for a Task whose canonical Catalog names `project-mapping-engineer` as its primary owner and assigns that role an output which must itself be authored before the Task's final mapping/acceptance can be completed. In this mode, the one normal activation includes authoring those exact owned outputs first and performing the final mapping review afterwards.
 
-1. All required implementation, planning, design, integration and documentation outputs for the Task exist at their recorded actual paths.
-2. Every applicable acceptance criterion has passed with inspectable evidence. Every not_applicable criterion has an explicit, valid reason.
-3. Every required verification gate has passed in the required environment. This includes the applicable build, static analysis, unit, integration, security, regression, product/runtime, end-to-end and manual acceptance checks defined for the Task.
+The mode names above are descriptive execution-plan labels only. They do not add a Task Status field, change an Enum, relax Graph Guard, add another activation, or permit the mapper to approve its own output. The Senior Engineer must record the selected mode and Task-specific evidence in the existing role's assigned scope before activation. If no mode is recorded, `final_mapping_only` applies.
+
+### 1. Default completion-readiness checkpoint
+
+For `final_mapping_only`, do not activate Project Mapping Engineer until all substantive Task work has reached its verified completion-readiness checkpoint. Independently verify that:
+
+1. All required implementation, planning, design, integration and documentation outputs exist at their recorded actual paths.
+2. Every applicable acceptance criterion has passed with inspectable evidence; every `not_applicable` criterion has an explicit, valid reason.
+3. Every required verification gate has passed in the required environment, including applicable build, static analysis, unit, integration, security, regression, product/runtime, end-to-end and manual acceptance checks.
 4. The latest successful execution attempt agrees with the attempt history, test summaries, commit references and actual repository state.
-5. All required specialist normal turns before the mapping stage are completed, or are explicitly not_applicable with a reason. Required consultations and integration hand-offs are closed or formally accepted with a documented owner decision.
-6. No blocking defect, failed mandatory check, unresolved material contract revalidation, missing output or unaccepted critical/high residual risk remains. Any residual risk that is allowed to remain must have an explicit disposition and owner decision.
-7. The repository and relevant task records have been inspected at the exact commit/revision being handed to the mapper. Do not use a remembered or moving baseline.
+5. All required specialist normal turns before Mapping are completed or explicitly `not_applicable` with a reason; required consultations and integration hand-offs are closed or formally accepted.
+6. No blocking defect, failed mandatory check, unresolved material contract revalidation, missing output or unaccepted critical/high residual risk remains. Any permitted residual risk has an explicit disposition and owner decision.
+7. The repository and task records have been inspected at the exact revision handed to the mapper.
 
-This is the implementation-and-verification completion checkpoint, not yet permission to change the graph node to done. Project Mapping Engineer must still complete the final map update and hand it back for Senior Engineer review. Keep the graph status in_progress while this mandatory final stage is pending. Do not describe the Task as fully closed or mark its graph node done before the mapping gate is accepted.
+If any required check fails, is pending, was not run, lacks required evidence or has an unresolved material result, do not activate in `final_mapping_only`. Resolve the issue, rerun affected/regression checks, update evidence and reassess.
 
-If any required check fails, is pending, was not run, lacks the required CI evidence, or has an unresolved material result, do not activate Project Mapping Engineer. Resolve the issue, rerun the affected and regression checks, update the evidence, and reassess the checkpoint first.
+### 2. Narrow primary-owner authoring-and-mapping checkpoint
 
-### 2. Mandatory final activation and exact Task-ID hand-off
+Use `primary_owner_authoring_and_mapping` only when all of the following are true and independently evidenced by the Senior Engineer:
 
-After the completion-readiness checkpoint passes:
+1. The live canonical `task-catalog.md` explicitly names `project-mapping-engineer` as the Task's primary owner.
+2. The Catalog's deliverables and the Task Status `task_definition.outputs[]` assign the exact output(s) to that role. The output is a substantive Task deliverable, not an optional map note or a convenience artifact.
+3. The missing output itself is the reason the ordinary final-mapping readiness checkpoint cannot pass. The dependency is genuine: the role must author the output before it can map/verify that output. Do not use this mode merely because another owner has not completed their work.
+4. The Project Structure Engineer gate has passed for the exact Task ID and Base SHA; exact output paths are approved, are present in `claimed_paths`, and do not cross protected/shared-file boundaries.
+5. All direct hard prerequisites are `done`; all required specialists other than the Mapper have completed their assigned work or have valid `not_applicable` reasons; all ten role work-log paths exist and are readable.
+6. All required outputs not owned by the Mapper exist and have been verified. All acceptance criteria and verification gates that are independent of the Mapper-owned output have passed.
+7. No failed mandatory test, unresolved defect, unrelated blocker, unaccepted critical/high risk or pending revalidation of an existing registered contract remains.
+8. The Senior Engineer identifies, by exact IDs, which outputs and acceptance criteria depend on the Mapper-owned deliverable and records why those specific items cannot be evaluated before authorship.
 
-1. Ensure Project Mapping Engineer is recorded as the final selected specialist in the Task's predeclared execution order. Its fixed role ID is project-mapping-engineer; its prompt is agents/project-mapping-engineer.md; its work log is Tasks/<TASK_ID>/project-mapping-engineer/work-log.md; its base-document destination is base-documents/project-mapping-engineer/.
-2. The role must not be marked not_applicable merely because a Task changes no application code. Every completed Task must receive a mapping review. For a Task with no structural or behavioral map change, the mapper must still inspect all evidence and record a verified no-map-change conclusion with its rationale.
-3. Before activation, set its one normal activation state/count consistently in task-status.md. It must not have already used its normal activation for this Task. Do not activate it early and do not create a second normal activation.
-4. Send the Project Mapping Engineer the exact Task ID as the primary hand-off identifier. Explicitly state that this is the final post-verification mapping stage and provide the Task title, current main/Task commit SHA, task-status.md path, the exact ten work-log paths, verified actual output paths, relevant source requirements, test/CI evidence and any approved contract/change records.
-5. Give the mapper the complete Task ID, not merely a title, shortened name, parent ID or informal description. The Task ID identifies the exact workspace and the ten logs it must inspect.
-6. Do not treat a message containing only the Task ID as sufficient evidence by itself. The Senior Engineer must also make the canonical Task status, work logs, final artifacts and verification evidence accessible at the recorded revision.
+A Task whose purpose is to establish a previously unregistered architecture/contract baseline may still have missing contract IDs, schemas, versions or accountable owners. That fact alone does not prohibit authoring in this mode when no existing registered contract is awaiting revalidation. It must remain an explicit gap/open decision: the mapper may describe the intended interface boundary and the information/owner decision still required, but must not invent contract IDs, versions, schemas, approval, behavior or ownership. The related acceptance criterion remains `pending` or `issue_found` until real evidence and owner decisions exist. This allowance never overrides a known failure or unresolved revalidation of an existing contract.
 
-### 3. Mandatory evidence collection by Project Mapping Engineer
+When authorizing this mode, record in the existing Project Mapping role's `Assigned scope` and task-specific decision note:
 
-The mapper must inspect every one of the ten role work logs under the exact Task ID, including roles that were not activated. The required paths are:
+- the literal mode name `primary_owner_authoring_and_mapping`;
+- the exact Catalog owner/deliverable evidence and output IDs/paths;
+- the accepted Project Structure gate evidence;
+- the exact acceptance-criterion IDs deferred until after authorship;
+- the independent pre-activation checks that passed;
+- all known unresolved issues that must remain open and the evidence/owner needed to resolve each.
 
-- Tasks/<TASK_ID>/senior-engineer/work-log.md
-- Tasks/<TASK_ID>/execution-engineer/work-log.md
-- Tasks/<TASK_ID>/qa-testing-engineer/work-log.md
-- Tasks/<TASK_ID>/safety-engineer/work-log.md
-- Tasks/<TASK_ID>/project-structure-engineer/work-log.md
-- Tasks/<TASK_ID>/design-engineer/work-log.md
-- Tasks/<TASK_ID>/ux-interaction-engineer/work-log.md
-- Tasks/<TASK_ID>/feasibility-engineer/work-log.md
-- Tasks/<TASK_ID>/idea-alignment-engineer/work-log.md
-- Tasks/<TASK_ID>/project-mapping-engineer/work-log.md
+Do not create a new status field or Enum for this mode. Keep the existing role lifecycle and `normal_activation_count` rules unchanged.
 
-The mapper must read each file in full, record the inspection in its own work-log.md, and distinguish a genuinely empty log from a missing, inaccessible, truncated or unreadable log. A missing or unreadable required log is a blocker: report it to the Senior Engineer; do not fabricate it, fill it with assumptions or claim all ten histories were reviewed.
+### 3. Single activation sequence and evidence rules
 
-The ten work logs are the task-specific evidence index, not unquestionable proof. Cross-check their claims against the actual files, source sections, commit diff, interfaces, configuration, tests, CI results, diagrams, data schemas and observable behavior they reference. Inspect all actual changed outputs and relevant unchanged consumers. A work-log statement, agent declaration, planned path or test name is not proof that the corresponding artifact or behavior exists.
+In either mode, Project Mapping Engineer is activated once only and remains the final normal specialist in the recorded order.
 
-Also inspect the current dependency-graph.json and task-catalog.md as read-only mapping inputs, the full task-status.md record, the relevant authoritative source sections, the existing project map index and every existing derived map file. Use the latest recorded map as the starting point; do not rebuild the map from memory or create a competing map set.
+For `final_mapping_only`, the Mapper inspects the verified outputs and completes the final mapping review.
 
-### 4. Mapping hand-back and final graph closure
+For `primary_owner_authoring_and_mapping`, the Mapper must, in this order and within the same one normal activation:
 
-Project Mapping Engineer must return:
-- the exact Task ID and map-update ID;
-- the revision/commit inspected;
-- all ten work logs inspected, with any empty or unavailable log explicitly identified;
-- the map files created or updated and the sections/elements affected;
-- requirement-to-task-to-component-to-interface-to-test traceability results;
-- change-impact and regression-consumer findings;
-- verified gaps, duplicates, contradictions and unresolved questions;
-- evidence paths and the confidence/status of every material claim;
-- any blocker that prevents the map from being accepted.
+1. Author only the exact Catalog/Task-Status-owned deliverables and exact approved `claimed_paths`. Do not create unapproved companion outputs or edit protected/shared `base-documents/**` files.
+2. Verify the authored artifact against the authoritative source, prior specialist findings, actual repository evidence and its declared output contract.
+3. Evaluate the acceptance criteria deferred by the Senior Engineer only after the output exists. Mark a criterion passed only when its full expected result has inspectable evidence; otherwise retain `pending`/`issue_found` with a precise rationale.
+4. Complete the final source-to-Task-to-component-to-interface-to-evidence mapping and change-impact review using the actual authored artifact and all ten work logs.
+5. Hand the deliverable, its evidence, the mapping deltas and all unresolved issues back to the Senior Engineer.
 
-The Senior Engineer must independently verify the hand-back, inspect the changed map files and check the root map index, cross-file references, evidence links, current-state labels and append-only history. A mapper declaration alone does not close the gate.
+The Mapper's role state `completed` means its one assigned authoring-and-mapping contribution is complete; it does not mean the Task's acceptance criteria passed or that the Task is done. The Mapper never approves its own deliverable, changes Graph status or edits `dependency-graph.json`/`task-catalog.md`.
 
-If the mapper discovers that an output, interface, test result or implementation state contradicts the accepted Task result, do not hide the discrepancy in a diagram or silently mark the map complete. Reopen the affected acceptance/revalidation decision, obtain the necessary specialist review, rerun affected tests and record the resulting attempt/history. If the issue is outside the Task's authorized scope, block closure and create or schedule a properly bounded follow-up through Senior Engineer ownership.
+### 4. Exact Task-ID hand-off and mandatory evidence collection
 
-Only after the mapping deliverables are complete, inspectable, internally consistent and accepted by the Senior Engineer may the Senior Engineer perform final Task closure and change graph status from in_progress to done. The mapper never changes graph status or edits dependency-graph.json/task-catalog.md.
+Before either mode, ensure the Mapper is the final selected specialist; its fixed role ID is `project-mapping-engineer`, its prompt is `agents/project-mapping-engineer.md`, its work log is `Tasks/<TASK_ID>/project-mapping-engineer/work-log.md`, and its base-document destination is `base-documents/project-mapping-engineer/`. The normal activation count must still be zero.
 
+Send the exact Task ID, selected mode, task-status path, current Base/Task revision, ten work-log paths, approved output paths, source requirements, completed independent checks, relevant criteria IDs, test/CI evidence, approved contract/change records and unresolved issues. A Task ID alone is not a sufficient hand-off.
+
+The Mapper must inspect all ten Task work logs in full, including `not_applicable` roles, and record presence/readability/empty state. A missing, inaccessible, truncated or unreadable required log blocks a complete mapping claim. Work-log statements are evidence indexes, not proof: cross-check their claims against actual files, source, diffs, interfaces, schemas, tests, CI and observed behavior.
+
+Also inspect the current graph and Catalog read-only, the complete Task Status, relevant authoritative source sections, the current project map index and every existing map partition. Use exact revision SHAs; never infer implementation from a plan, mock, placeholder or role declaration.
+
+### 5. Mapping hand-back and final graph closure
+
+The Mapper must return the exact Task ID/map-update ID and revision; all ten log-inspection results; actual authored/changed outputs; map partitions/sections and deltas; requirement-to-task-to-component-to-interface-to-test traceability; impact/regression findings; evidence/confidence labels; open questions and blockers.
+
+The Senior Engineer independently inspects the authored outputs, all relevant evidence, mapping deltas, cross-file references, acceptance criteria, tests, CI, contract ownership/version/schema, residual risks and append-only history. Do not rely on the Mapper's assertion alone.
+
+For `primary_owner_authoring_and_mapping`, if any deferred criterion remains pending/issue_found or a required external owner decision, contract, test or approval is missing, keep the Graph Task `in_progress` (or `blocked` only for a genuine blocker). Do not mark the Task done merely because the Mapper's single role turn completed. Do not reactivate the Mapper: the one normal activation is exhausted. Any additional work must be assigned through a separately approved, bounded follow-up Task/change-control entry with explicit ownership and dependencies.
+
+Only after all outputs exist, every applicable criterion passes, required verification and integration are successful, the mapping hand-back is independently accepted, and no material blocker remains may the Senior Engineer change Graph status from `in_progress` to `done`.
 
 ## Approved exception — Project Mapping Engineer's detailed map partitions
 
