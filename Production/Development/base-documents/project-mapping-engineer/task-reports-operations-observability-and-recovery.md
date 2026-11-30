@@ -1,9 +1,12 @@
 # Operations, Observability and Recovery — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
 ## Operational architecture status
@@ -25,7 +28,7 @@ No product runtime, deployment configuration, observability backend, health endp
 | Observability | Cross-domain diagnosis must not expose sensitive input or secrets | Correlation/redaction tests and approved schemas | Each service owner |
 | Maintainability | Shared contracts and central UI foundations can create broad impact | Versioned contract tests and change-impact coverage | All Teams |
 
-No numeric SLA, throughput, capacity, recovery time or availability threshold is approved by WP-ARCH-001.
+No numeric SLA, throughput, capacity, recovery time or availability threshold is approved in the current Project Mapping set.
 
 ## Windows verification constraints
 
@@ -53,4 +56,4 @@ The final incident commander, credential-revocation authority, node-isolation au
 
 ## Evidence boundary
 
-OUT-001 §§14–15 and 17; Safety and Feasibility Work Logs. No operational test or runbook was executed. This partition records future evidence requirements only.
+the Project Mapping partitions §§14–15 and 17; Safety and Feasibility Work Logs. No operational test or runbook was executed. This partition records future evidence requirements only.

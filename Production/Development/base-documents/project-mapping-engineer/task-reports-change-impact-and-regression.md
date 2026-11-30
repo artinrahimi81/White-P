@@ -1,9 +1,12 @@
 # Change Impact and Regression — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
 ## Impact-analysis rule
@@ -45,7 +48,7 @@ Do not remove a component or contract from the map solely because it appears unu
 
 ## Current Task impact result
 
-WP-ARCH-001 is a documentation/specification baseline. It creates a source-traceable architecture document and Mapping record; it does not change product code, APIs, schemas, runtime state or deployment. The likely future consumers are the WP-ARCH child packages and later implementation Tasks listed in OUT-001 §16. No existing product module consumer was observed because product code was not present in the inspected Tree.
+The original project-level architecture work was documentation/specification only. Its current content is maintained by this twelve-part Project Mapping set; no product code, APIs, schemas, runtime state or deployment were changed. Domain-specific architecture packages and later implementation Tasks consume the relevant partitions. No existing product module consumer was observed because product code was not present in the inspected Tree.
 
 ## Regression scope and evidence
 
@@ -56,4 +59,4 @@ WP-ARCH-001 is a documentation/specification baseline. It creates a source-trace
 
 ## References
 
-OUT-001 §§16–20; Work Breakdown Blob a19bb904b0d75958d592d4b289eabe9cbbd1cab2; Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39.
+the Project Mapping partitions §§16–20; Work Breakdown Blob a19bb904b0d75958d592d4b289eabe9cbbd1cab2; Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39.

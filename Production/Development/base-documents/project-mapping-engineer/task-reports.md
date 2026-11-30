@@ -136,3 +136,12 @@ The root index is append-only. Each partition owns its detailed map content and 
 - Change impact: documentation and architecture planning only; no product source, runtime, API, database or deployment behavior changed. The relevant child Tasks are WP-ARCH-002..WP-ARCH-006 and WP-ARCH-007..WP-ARCH-019 as mapped in OUT-001 §16.
 - Evidence: OUT-001 §§3–20; Candidate Commit above; Task Status and the ten Work Logs at the exact inspected revisions. Product/runtime/security/performance tests remain unexecuted.
 - Senior Engineer hand-back: review OUT-001, the twelve partitions, parameter results and acceptance statuses. Graph remains in_progress until all required gates and contract/owner decisions are resolved.
+
+
+## 2026-12-01 — Distributed architecture authority migration — CHG-20261201-001
+
+- Current authority: the twelve canonical Project Mapping partitions listed above, indexed by this file. They now serve as the living project-level architecture record; no standalone project-wide architecture document or central architecture gate Task is required for execution.
+- Active execution model: domain-specific architecture packages remain in the Catalog/Graph. Their leaf work packages depend directly on the accepted decomposition baseline and on their actual provider/consumer prerequisites; roll-up packages wait for their own execution children.
+- Coordination: each Task reads the relevant Project Mapping partitions and records its own interfaces/contracts in Task Status. Actual contracts still require unique owners, provider/consumer Tasks, versions, schemas/state obligations and evidence. MAP identifiers remain stable mapping references, not Contract IDs.
+- Historical preservation: the original architecture mapping update and stable MAP element identifiers are retained as provenance. The prior central task/workspace is archived outside the active Tasks directory; the standalone document is removed from current main. These historical records are not active prerequisites or current source-of-truth artifacts.
+- No product implementation, API schema, database, runtime, network protocol or technology choice is inferred or introduced by this migration.

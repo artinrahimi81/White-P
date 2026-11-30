@@ -1,9 +1,12 @@
 # System Architecture and Deployment — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
 ## Logical system context
@@ -53,4 +56,4 @@ A future implementation map must identify:
 
 ## Evidence state
 
-This partition is source_defined / approved_planned, not verified_implemented. OUT-001 Sections 4, 6–7 and 14–17 define the logical decomposition and explicitly report that the inspected Tree contains no product application, local runtime, node runtime, blockchain core, private storage or deployment configuration.
+This partition is source_defined / approved_planned, not verified_implemented. the Project Mapping partitions Sections 4, 6–7 and 14–17 define the logical decomposition and explicitly report that the inspected Tree contains no product application, local runtime, node runtime, blockchain core, private storage or deployment configuration.

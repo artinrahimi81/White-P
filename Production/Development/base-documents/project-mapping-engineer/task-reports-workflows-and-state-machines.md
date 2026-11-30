@@ -1,9 +1,12 @@
 # Workflows and State Machines — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
 ## Workflow evidence status
@@ -70,4 +73,4 @@ Satisfied, Not Satisfied and No Feedback are separate. No Feedback is not consen
 
 ## Evidence
 
-OUT-001 §12; source §§5–13, 18–26. These are source-derived flows only; no runtime sequence or state transition was executed.
+the Project Mapping partitions §12; source §§5–13, 18–26. These are source-derived flows only; no runtime sequence or state transition was executed.

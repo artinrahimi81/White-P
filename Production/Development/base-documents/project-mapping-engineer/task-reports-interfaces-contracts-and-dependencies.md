@@ -1,14 +1,17 @@
 # Interfaces, Contracts and Dependencies — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
 ## Canonical contract status
 
-At the WP-ARCH-001 Task Status revision, owned_contract_ids and consumed_contract_ids are both empty. No Provider/Consumer contract artifact with a real Contract ID, accountable owner, version and schema is registered. No contract is awaiting revalidation. FE-T02 and QA-T02 remain issue_found.
+At the original mapping snapshot, owned_contract_ids and consumed_contract_ids are both empty. No Provider/Consumer contract artifact with a real Contract ID, accountable owner, version and schema is registered. No contract is awaiting revalidation. FE-T02 and QA-T02 remain issue_found.
 
 The MAP identifiers below identify documentation-only boundary candidates. They are not Contract IDs, API endpoints, event names, protocol identifiers or executable schemas.
 
@@ -53,4 +56,4 @@ ACC-003 and PM-T02 remain issue_found. The absence of concrete contract artifact
 
 ## Evidence
 
-Task Status at main e0e3cbed1a713b0e9696aa586fd0d5e21d103cca; Task Base Graph and Catalog; OUT-001 §11; FE-T02 and QA-T02 role Work Logs.
+Task Status at main e0e3cbed1a713b0e9696aa586fd0d5e21d103cca; Task Base Graph and Catalog; the Project Mapping partitions §11; FE-T02 and QA-T02 role Work Logs.
