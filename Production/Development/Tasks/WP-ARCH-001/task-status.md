@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T03:20:03.279Z
-- Current normal specialist turn: none; after Bootstrap/Post-merge CI, project-structure-engineer is first.
+- Last updated at: 2026-11-30T09:07:39.764Z
+- Current normal specialist turn: project-structure-engineer completed its single structural-gate activation; Coordinator validation and post-merge CI are pending. idea-alignment-engineer remains queued until that integration is accepted.
 - Orchestration state: active
 
 
@@ -59,7 +59,7 @@ One normal specialist at a time. Project Structure Engineer first; Project Mappi
 | Order | Role | Scope | Work-log path | State |
 |---:|---|---|---|---|
 | 0 | senior-engineer | Coordinator: preflight, Bootstrap and acceptance. | Tasks/WP-ARCH-001/senior-engineer/work-log.md | coordinator active; specialist not_scheduled |
-| 1 | project-structure-engineer | First structural gate: validate output/work-log paths, ownership and protected boundaries. | Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | queued |
+| 1 | project-structure-engineer | First structural gate: validate output/work-log paths, ownership and protected boundaries. | Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | completed |
 | 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | queued |
 | 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | queued |
 | 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | queued |
@@ -193,30 +193,30 @@ Not-applicable rationale: WP-ARCH-001 is an architecture/specification gate; pro
 
 ### project-structure-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Start / end / result: No normal activation has occurred at Bootstrap.
+- State: completed
+- Normal activation_count: 1
+- Start / end / result: started 2026-11-30T03:25:30.848Z; completed 2026-11-30T03:25:30.848Z; PASS — exact future architecture output path approved; no product file created.
 - Assigned scope: First structural gate: validate output/work-log paths, ownership and protected boundaries.
 - Work log: Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/project-structure-engineer/
 
 | Parameter ID | Group | Check/action | Expected result | Evidence | Status |
 |---|---|---|---|---|---|
-| PS-01 | 1 | Verify every path exists at the intended location and serves a defined purpose. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
-| PS-02 | 1 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
-| PS-03 | 1 | Detect duplicate, ambiguous, shadow or misleading paths. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
-| PS-04 | 1 | Keep structure consistent with repository conventions and the Production/Development boundary. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
-| PS-05 | 1 | Verify links, imports, config paths and documentation references. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
-| PS-06 | 1 | Assess reference and migration risk before any authorized move or rename. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
-| PS-07 | 1 | Preserve existing files and verify final repository integrity. | Selected specialist verifies this check and records a concrete result before handoff. | Specialist work log plus pinned paths, output sections and observed evidence. | pending |
+| PS-01 | 1 | Verify every path exists at the intended location and serves a defined purpose. | All existing Task, role, vision and report paths are present and purposeful; the proposed architecture document is explicitly treated as a future output, not an existing file. | Candidate Work Log and the Base/Merge Tree inspections establish existing paths; the proposed product document remains absent by design. | passed |
+| PS-02 | 1 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | The proposed new directory and file use lowercase-kebab-case; required fixed role/task names retain exact canonical spelling. | Candidate Work Log records the literal proposed path and naming inspection. | passed |
+| PS-03 | 1 | Detect duplicate, ambiguous, shadow or misleading paths. | No duplicate, ambiguous, shadow, case-alias or competing architecture output path was found in the pinned and merged Trees. | Candidate Work Log and Candidate/Base Tree comparison for the exact proposed output path. | passed |
+| PS-04 | 1 | Keep structure consistent with repository conventions and the Production/Development boundary. | The proposed architecture output is within Production/Development and outside Task history, shared base documents and protected Coordinator paths. | Candidate Work Log, canonical path ownership protocol and claimed_paths in Task Status. | passed |
+| PS-05 | 1 | Verify links, imports, config paths and documentation references. | All existing source, prompt, vision, Task, Catalog, Graph and Work Breakdown references inspected for this gate resolve; no current import/config consumer points to the not-yet-created document. | Candidate Work Log records the full path inspection and absence of current consumers. | passed |
+| PS-06 | 1 | Assess reference and migration risk before any authorized move or rename. | No path migration, move, rename or deletion is part of this structural gate. | Candidate Work Log documents that no existing path is migrated, moved, renamed or deleted. | not_applicable |
+| PS-07 | 1 | Preserve existing files and verify final repository integrity. | Existing files and paths are preserved; the Candidate changes only this selected Work Log. Bootstrap PR CI and Post-merge CI both passed on their exact verified SHAs. | Candidate compare proves one added Work Log and zero deletions; Bootstrap PR CI run 27 and Post-merge CI run 28 both succeeded. | passed |
 
 **Group 2 — Task-specific parameters:**
 
 | Parameter ID | Group | Check/action | Expected result | Evidence | Status |
 |---|---|---|---|---|---|
-| PS-T01 | 2 | Validate the proposed output path against the pinned Tree, path ownership and naming conventions. | Path is approved for this Task/Base SHA or a precise alternative is proposed before content is written. | Pinned Tree, path-ownership review and structural-gate result. | pending |
-| PS-T02 | 2 | Keep Graph, Catalog, Task Status, Template, Registry, Protocol, Agents, Tools, Tests, Base Documents, Work Breakdown, Workflows and main-document.md outside Team writes. | No protected or Coordinator-owned path appears in Team edits or claimed_paths. | Claimed paths and canonical protocol. | pending |
-| PS-T03 | 2 | Check duplicate, ambiguous, shadow, unsafe or orphaned paths and preserve exact paths/modes. | All proposed paths are unique and references/modes are consistent. | Pinned Tree and path/mode review. | pending |
+| PS-T01 | 2 | Validate the proposed output path against the pinned Tree, path ownership and naming conventions. | The exact future output path is approved for WP-ARCH-001 at Base SHA 01df7fc76be4bb6801b38649033830ee6a94ce48; no content is created by this gate. | Candidate Work Log contains the PASS — PATH APPROVED decision and exact path. | passed |
+| PS-T02 | 2 | Keep Graph, Catalog, Task Status, Template, Registry, Protocol, Agents, Tools, Tests, Base Documents, Work Breakdown, Workflows and main-document.md outside Team writes. | Team claimed_paths exclude all Graph/Catalog/Task Status/Template/Registry/Protocol/Agents/Tools/Tests/Base Documents/Work Breakdown/Workflow/source protected paths. | Task Status claimed_paths and the Candidate's one-file compare were checked against the canonical protocol. | passed |
+| PS-T03 | 2 | Check duplicate, ambiguous, shadow, unsafe or orphaned paths and preserve exact paths/modes. | All claimed paths are exact literal paths; no duplicates, aliases, unsafe paths, renames or mode changes are proposed. | Candidate Work Log and Base/Candidate Tree path/mode review. | passed |
 
 
 ### design-engineer
@@ -360,27 +360,28 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 
 | From | To | Information | Evidence | Accepted | Follow-up |
 |---|---|---|---|---|---|
-| senior-engineer | project-structure-engineer | Task scope, pinned Snapshot, output path and protected boundary. | Task Status, Base 01df7fc76be4bb6801b38649033830ee6a94ce48, Structure vision and Tree. | pending | First activation after Bootstrap merge/Post-merge CI. |
+| senior-engineer | project-structure-engineer | Task scope, pinned Snapshot, output path and protected boundary. | Task Status, Base 01df7fc76be4bb6801b38649033830ee6a94ce48, Structure vision and Tree. | yes | First specialist handoff completed once; Coordinator integration still pending. |
 
 - Product outputs: none at Bootstrap.
+- Structural gate: completed once; exact future path Production/Development/architecture/product-architecture-baseline.md approved but still absent; Candidate Work Log replay is pending Coordinator integration.
 - Baseline CI run #26 / 46324196844 passed on exact Base 01df7fc76be4bb6801b38649033830ee6a94ce48; baseline only.
 - WP-ARCH-001 tests: none executed.
-- Blockers: Bootstrap PR/CI then structural gate.
+- Blockers: Task Validation PR and its exact-Head CI, merge, and exact-SHA Post-merge CI; the architecture deliverable remains absent.
 - No local runtime/build runner assumed.
 
 
 ## 9. Final acceptance and graph decision
 
-- Selected agents completed: no; six queued.
-- Group 1 reviewed: no; selected/Coordinator pending, N/A justified.
-- Group 2 reviewed: no; 18 pending.
+- Selected agents completed: no; project-structure-engineer completed; idea-alignment-engineer, feasibility-engineer, safety-engineer, qa-testing-engineer and project-mapping-engineer remain queued.
+- Group 1 reviewed: partial; PS-01 through PS-07 reviewed (six passed, PS-06 not_applicable with task-specific reason); other selected roles remain pending.
+- Group 2 reviewed: partial; PS-T01 through PS-T03 reviewed; 15 other task-specific checks remain pending.
 - Consultations: none.
 - Actual deliverable: absent.
 - Acceptance criteria: all seven pending.
 - Independent QA: pending; no independent agent execution claimed.
 - Safety: pending; no control claimed implemented.
 - Blockers: Bootstrap PR/Post-merge CI, Structure gate, specialist reviews.
-- Senior decision: remain in_progress; Bootstrap is not product acceptance.
+- Senior decision: accept only the completed structural path gate; keep the Task in_progress and do not activate the next specialist until Coordinator merge and Post-merge CI succeed.
 - Graph status: in_progress.
 
 
@@ -389,6 +390,7 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 | Date/time | Author | Change | Evidence |
 |---|---|---|---|
 | 2026-11-30T03:20:03.279Z | senior-engineer | Initialize Schema 1.4 WP-ARCH-001 record; no specialist or product output. | NEW_BATCH; Team 01; WP-INIT-002 done at 01df7fc76be4bb6801b38649033830ee6a94ce48. |
+| 2026-11-30T09:07:39.764Z | senior-engineer | Accept the single Project Structure Engineer activation and record the verified Candidate/structural-gate handoff; keep Graph in_progress and product output absent. | Work Log Candidate 71d7f2a0a37a99e40e5258bcef2d19eb2d904413; sole changed path is the selected Project Structure Work Log; Parent 01df7fc76be4bb6801b38649033830ee6a94ce48; Tree 9d425ce00a34090096ea41ac87f1e396fa406815; exact path approved but not created. |
 
 
 ## 11. Dependency-edge review register
@@ -473,9 +475,9 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
-      "patch_commit_sha": null,
-      "candidate_parent_sha": null,
-      "candidate_tree_sha": null,
+      "patch_commit_sha": "71d7f2a0a37a99e40e5258bcef2d19eb2d904413",
+      "candidate_parent_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
+      "candidate_tree_sha": "9d425ce00a34090096ea41ac87f1e396fa406815",
       "main_integration_commit_sha": null,
       "integration_status": "not_ready",
       "coordinator_validation": {
@@ -580,7 +582,10 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     }
   ],
   "actual_output_paths": [],
-  "evidence": [],
+  "evidence": [
+    "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+    "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+  ],
   "execution_history": [],
   "execution_summary": {
     "attempt_count": 0,
@@ -683,9 +688,9 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
       "fixed_parameter_ids": [
@@ -1355,10 +1360,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-01",
       "group": "fixed",
       "check": "Verify every path exists at the intended location and serves a defined purpose.",
-      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
-      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "All existing Task, role, vision and report paths are present and purposeful; the proposed architecture document is explicitly treated as a future output, not an existing file.",
+      "evidence_required": "Candidate Work Log and the Base/Merge Tree inspections establish existing paths; the proposed product document remains absent by design.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {
@@ -1366,10 +1374,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-02",
       "group": "fixed",
       "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
-      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
-      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "The proposed new directory and file use lowercase-kebab-case; required fixed role/task names retain exact canonical spelling.",
+      "evidence_required": "Candidate Work Log records the literal proposed path and naming inspection.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {
@@ -1377,10 +1388,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-03",
       "group": "fixed",
       "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
-      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
-      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "No duplicate, ambiguous, shadow, case-alias or competing architecture output path was found in the pinned and merged Trees.",
+      "evidence_required": "Candidate Work Log and Candidate/Base Tree comparison for the exact proposed output path.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {
@@ -1388,10 +1402,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-04",
       "group": "fixed",
       "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
-      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
-      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "The proposed architecture output is within Production/Development and outside Task history, shared base documents and protected Coordinator paths.",
+      "evidence_required": "Candidate Work Log, canonical path ownership protocol and claimed_paths in Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {
@@ -1399,10 +1416,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-05",
       "group": "fixed",
       "check": "Verify links, imports, config paths and documentation references.",
-      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
-      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "All existing source, prompt, vision, Task, Catalog, Graph and Work Breakdown references inspected for this gate resolve; no current import/config consumer points to the not-yet-created document.",
+      "evidence_required": "Candidate Work Log records the full path inspection and absence of current consumers.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {
@@ -1410,21 +1430,29 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-06",
       "group": "fixed",
       "check": "Assess reference and migration risk before any authorized move or rename.",
-      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
-      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "No path migration, move, rename or deletion is part of this structural gate.",
+      "evidence_required": "Candidate Work Log documents that no existing path is migrated, moved, renamed or deleted.",
+      "status": "not_applicable",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
+      "rationale": "WP-ARCH-001's first structural gate approves one new future output location; it does not move, rename, migrate or delete any existing path."
     },
     {
       "role_id": "project-structure-engineer",
       "parameter_id": "PS-07",
       "group": "fixed",
       "check": "Preserve existing files and verify final repository integrity.",
-      "expected_result": "Selected specialist verifies this check and records a concrete result before handoff.",
-      "evidence_required": "Specialist work log plus pinned paths, output sections and observed evidence.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "Existing files and paths are preserved; the Candidate changes only this selected Work Log. Bootstrap PR CI and Post-merge CI both passed on their exact verified SHAs.",
+      "evidence_required": "Candidate compare proves one added Work Log and zero deletions; Bootstrap PR CI run 27 and Post-merge CI run 28 both succeeded.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413",
+        "https://github.com/artinrahimi81/White-P/actions/runs/46346613426",
+        "https://github.com/artinrahimi81/White-P/actions/runs/46346676183"
+      ],
       "rationale": null
     },
     {
@@ -1828,10 +1856,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-T01",
       "group": "task_specific",
       "check": "Validate the proposed output path against the pinned Tree, path ownership and naming conventions.",
-      "expected_result": "Path is approved for this Task/Base SHA or a precise alternative is proposed before content is written.",
-      "evidence_required": "Pinned Tree, path-ownership review and structural-gate result.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "The exact future output path is approved for WP-ARCH-001 at Base SHA 01df7fc76be4bb6801b38649033830ee6a94ce48; no content is created by this gate.",
+      "evidence_required": "Candidate Work Log contains the PASS — PATH APPROVED decision and exact path.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {
@@ -1839,10 +1870,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-T02",
       "group": "task_specific",
       "check": "Keep Graph, Catalog, Task Status, Template, Registry, Protocol, Agents, Tools, Tests, Base Documents, Work Breakdown, Workflows and main-document.md outside Team writes.",
-      "expected_result": "No protected or Coordinator-owned path appears in Team edits or claimed_paths.",
-      "evidence_required": "Claimed paths and canonical protocol.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "Team claimed_paths exclude all Graph/Catalog/Task Status/Template/Registry/Protocol/Agents/Tools/Tests/Base Documents/Work Breakdown/Workflow/source protected paths.",
+      "evidence_required": "Task Status claimed_paths and the Candidate's one-file compare were checked against the canonical protocol.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {
@@ -1850,10 +1884,13 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "parameter_id": "PS-T03",
       "group": "task_specific",
       "check": "Check duplicate, ambiguous, shadow, unsafe or orphaned paths and preserve exact paths/modes.",
-      "expected_result": "All proposed paths are unique and references/modes are consistent.",
-      "evidence_required": "Pinned Tree and path/mode review.",
-      "status": "pending",
-      "evidence": [],
+      "expected_result": "All claimed paths are exact literal paths; no duplicates, aliases, unsafe paths, renames or mode changes are proposed.",
+      "evidence_required": "Candidate Work Log and Base/Candidate Tree path/mode review.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/71d7f2a0a37a99e40e5258bcef2d19eb2d904413"
+      ],
       "rationale": null
     },
     {

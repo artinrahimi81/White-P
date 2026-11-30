@@ -80,3 +80,12 @@ At initialization: 58 fixed controls pending; 23 N/A with explicit reasons; all 
 - Ten initialization-only work logs.
 - New append-only team-readiness-history.md.
 - No protected Agents/Base Documents/Tools/Tests/Catalog/Template/Registry/Protocol/Work Breakdown/Workflow/main-document files modified.
+
+
+## 2026-11-30T09:07:39.764Z — Coordinator version reservation — WP-ARCH-001 / attempt-001
+
+- Reserved version: `v 0.1.22`.
+- Version basis: latest actual main integration is `v 0.1.21` at `0af267e778515aa49b24ecb9a2d5ac8c96610d9b`; no later version is recorded on main.
+- Reserved by: `senior-engineer` for the existing WP-ARCH-001 structural-gate attempt only.
+- Existing Team Candidate: `71d7f2a0a37a99e40e5258bcef2d19eb2d904413`; sole parent `01df7fc76be4bb6801b38649033830ee6a94ce48`; tree `9d425ce00a34090096ea41ac87f1e396fa406815`.
+- Reuse this reservation for the Candidate's Coordinator replay and final metadata record for the same Task attempt; do not reserve another version on retry.
