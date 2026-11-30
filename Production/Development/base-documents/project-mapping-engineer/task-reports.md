@@ -172,3 +172,10 @@ The former standalone architecture output has been retired from the active tree.
 | Historical source/evidence identities and retired-task provenance | This root index, the append-only readiness history and `archive/retired-task-history/WP-ARCH-001/` |
 
 This mapping is a location/traceability index, not a claim that every domain decision or interface is approved. Real Provider/Consumer contracts, owners, versions, schemas, operational thresholds, validated personas, runtime choices, legal/custody decisions and product-test evidence remain open until their responsible Tasks produce evidence. Stable `MAP-WP-ARCH-001-*` values are preserved as historical documentation identifiers; they are not Task IDs or API Contract IDs.
+
+
+## Historical-reference boundary after CHG-20261201-001
+
+The earlier `MAP-WP-ARCH-001-001` report above predates the retirement migration. Its references to `WP-ARCH-001`, `OUT-001` and the former standalone architecture-file path describe only the initial mapping execution and its historical candidate output in earlier Git revisions. They are retained as immutable provenance because this index and the readiness history are append-only. They do **not** identify an active Task, active output, current source path, Graph prerequisite, registered Contract ID or current read target.
+
+For current planning and execution, use the twelve canonical Project Mapping partitions indexed above and the content-coverage table in `CHG-20261201-002`. The active Graph, Task Catalog and Tasks workspace contain no `WP-ARCH-001` Task; the standalone architecture document is absent from the current Tree. Stable `MAP-WP-ARCH-001-*` values remain documentation-history identifiers only.
