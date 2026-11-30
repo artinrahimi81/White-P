@@ -337,3 +337,15 @@ At initialization: 58 fixed controls pending; 23 N/A with explicit reasons; all 
 - Task Graph remains `in_progress`; all seven ACC criteria remain pending; OUT-001 architecture baseline absent; `actual_output_paths=[]`; Project Mapping stays queued/count 0 because the required baseline, acceptance evidence, contract records and authoring-owner decision are unresolved.
 - No product application code, architecture output, Windows/UI, GPU/model-runtime, network/P2P, storage, wallet or blockchain product test was created or executed by this QA integration.
 - Finalization Coordinator branch namespace: `senior-validation/WP-ARCH-001/attempt-014`; this PR will only finalize the already-merged PR #17 evidence. Reserved version remains `v 0.1.26`; no new Batch, Task, Team activation or version reservation.
+
+
+## 2026-11-30T17:48:02.260Z — Coordinator resolution of WP-ARCH-001 authoring/mapping sequence — attempt-015
+
+- Account/repository: artinrahimi81 / artinrahimi81/White-P; live main before this Coordinator change: f24c2097b4fc3c8cf3996e15600a8be3ec35339e.
+- Existing Batch/Snapshot remain unchanged: BATCH-20261130-001; Task WP-ARCH-001; immutable Base 01df7fc76be4bb6801b38649033830ee6a94ce48; Workspace WP-ARCH-001-01df7fc7-API-SNAPSHOT-001.
+- Canonical ownership evidence: task-catalog.md identifies project-mapping-engineer as the primary owner of WP-ARCH-001, a Domain baseline/specification Task; OUT-001 is its sole architecture-baseline document output.
+- Root cause: the generic Project Mapping final-stage trigger required the output and acceptance items that this primary owner is responsible for producing to exist before its only normal activation. The Task Status had no separate authoring role and had incorrectly marked the QA row queued in the sequence table despite its canonical state being completed.
+- Resolution for this Task only: keep project-mapping-engineer as the final selected specialist and primary owner. Its one normal activation is explicitly assigned both authoring of OUT-001 and final mapping/traceability. ACC-001..ACC-007 that depend on OUT-001 are evaluated during that activation, not as pre-activation gates. QA's human-readable sequence table is corrected to completed; its Activation Count remains one.
+- Safety boundary: the Mapper must not invent contract IDs, interface versions, schemas, runtime behavior, owner approvals or product technology. Unregistered provider/consumer relationships and decisions remain open with evidence and responsible domain ownership distinguished from a confirmed contract owner. Criteria unsupported by evidence remain pending/issue_found; Graph status remains in_progress until the Senior Engineer independently accepts all outputs and gates.
+- Role state remains project-mapping-engineer=queued, normal_activation_count=0; this is a sequencing/assignment correction only, not an activation or completion claim.
+- Reserved Coordinator version for this attempt: v 0.1.27 (latest live main message was v 0.1.26). No Team Candidate is created by this Coordinator change.

@@ -54,7 +54,7 @@ OUT-001 is the sole output. Path absent at Base and requires Project Structure a
 
 ## 5. Agent execution order
 
-One normal specialist at a time. Project Structure Engineer first; Project Mapping Engineer last after substantive work and acceptance.
+One normal specialist at a time. Project Structure Engineer first; Project Mapping Engineer remains the final specialist. For this primary-owner baseline Task, its single activation includes OUT-001 authorship plus final mapping; dependent acceptance is assessed during that activation.
 
 | Order | Role | Scope | Work-log path | State |
 |---:|---|---|---|---|
@@ -63,8 +63,8 @@ One normal specialist at a time. Project Structure Engineer first; Project Mappi
 | 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | completed |
 | 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | completed |
 | 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | completed |
-| 5 | qa-testing-engineer | Map acceptance criteria to objective document, traceability and CI checks. | Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | queued |
-| 6 | project-mapping-engineer | Final specialist: inspect all ten work logs and complete source-to-Task-to-component traceability. | Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | queued |
+| 5 | qa-testing-engineer | Map acceptance criteria to objective document, traceability and CI checks. | Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | completed |
+| 6 | project-mapping-engineer | Final specialist and primary owner: author OUT-001, then complete source-to-Task-to-component traceability and final mapping in the same one normal activation. | Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | queued |
 | — | execution-engineer | N/A: no implementation. | Tasks/WP-ARCH-001/execution-engineer/work-log.md | not_applicable |
 | — | design-engineer | N/A: no visual output. | Tasks/WP-ARCH-001/design-engineer/work-log.md | not_applicable |
 | — | ux-interaction-engineer | N/A: no UI journey/interaction output. | Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md | not_applicable |
@@ -139,7 +139,7 @@ Not-applicable rationale: WP-ARCH-001 is an architecture/specification gate; pro
 - State: completed
 - Normal activation_count: 1
 - Start / end / result: Normal activation 1 started at 2026-11-30T16:53:24.349Z; completed at 2026-11-30T17:03:08.499Z; PASS — bounded acceptance/traceability review completed; product acceptance remains pending; QA-F01..QA-F04 recorded.
-- Assigned scope: Map all seven architecture acceptance criteria to objective document/traceability/CI checks; inspect current implementation absence, contract ownership and test limitations without treating planned architecture as implemented.
+- Assigned scope: Primary owner and final specialist for this Domain baseline/specification Task. In this single normal activation, author OUT-001 (the architecture baseline) from approved source and accepted specialist evidence, record all unresolved provider/consumer contracts and owner decisions without inventing IDs/schemas/versions, then complete the final source-to-Task-to-component-to-interface-to-evidence mapping and handoff. Criteria produced by OUT-001 are evaluated during this activation, not treated as pre-activation gates. If evidence does not satisfy a criterion, preserve it as pending/issue_found and block Task closure; Senior Engineer independently accepts the output.
 - Reserved version: v 0.1.26.
 - Candidate Commit: e670bc5a678c3c45dabd8c499b284ebae5067faa; sole parent: 01df7fc76be4bb6801b38649033830ee6a94ce48; Tree: 828a830fbd67a876da251dd8142effa39e7a9841.
 - Integration: integrated through PR #17; Head cbfc6ec7f7135e67b95ff3d136330418ee1f1e89; Base 60d5cbfb819032541206b8a01099901950aa5ddd; PR CI Run #54 / 46470506200 passed; Merge SHA 3569dd6c885e303ee8264d8d7175bdc2687cd59b; exact-SHA Post-merge Run #55 / 46470630786 passed.
@@ -500,13 +500,7 @@ No product implementation attempt is recorded. Specialist reviews are tracked in
 
 Keep exactly one JSON block between the markers below. It belongs inside this task-status.md; do not create a separate metadata file. The block is the machine-readable source for the graph guard. Keep it synchronized with the human-readable sections above.
 
-All paths are repository-relative POSIX paths. Use only verified actual files in actual_output_paths; expected paths stay in the acceptance section and never count as actual outputs. Use HTTPS for external evidence. Use null when a commit SHA was not recorded and explain that in the attempt summary.
-
-The ten role entries below are mandatory. Update each entry's state, activation count, destination and parameter IDs from the completed Markdown registers. For selected/completed roles, list every fixed parameter ID from the canonical registry in agents/senior-engineer.md and all task-specific parameter IDs. For not_applicable roles, provide a concrete reason.
-
-<!-- WHITEP_TASK_STATUS_RECORD_START -->
-```json
-{
+All paths are repository-relative POSIX paths. Use o{
   "schema_version": "1.4",
   "task_id": "WP-ARCH-001",
   "graph_status": "in_progress",
@@ -1035,7 +1029,8 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "Base Tree contains planning/process artifacts and no Windows application source tree or implemented product features; this applies only to Base SHA.",
       "Output path requires Project Structure gate before content is written.",
       "Latency, hardware heterogeneity, management-data centralization and two 100-member committee requirements remain source risks; no performance target inferred.",
-      "Custody, consensus, tokenomics, stake, committee selection, fees/FX, retention and legal matters remain unresolved unless source approves."
+      "Custody, consensus, tokenomics, stake, committee selection, fees/FX, retention and legal matters remain unresolved unless source approves.",
+      "Coordinator sequencing resolution (2026-11-30): task-catalog.md identifies project-mapping-engineer as the primary owner of WP-ARCH-001, a Domain baseline/specification Task whose sole output OUT-001 is the product architecture baseline. The generic final-mapping trigger would otherwise require OUT-001 and its dependent acceptance criteria to exist before the sole primary owner can create them. Therefore, for this Task only, project-mapping-engineer remains the final and only remaining normal specialist, but its single activation includes both authoring OUT-001 and completing the final mapping/traceability review. ACC-001..ACC-007 that depend on OUT-001 are evaluated within that activation, not used as pre-activation conditions. This does not waive evidence, tests, contract ownership, approval or Senior Engineer acceptance. Unregistered provider/consumer contracts, versions, schemas, behavior and accountable owners must remain explicitly unresolved; no identifiers or decisions may be invented. Any criterion not supported by evidence remains pending/issue_found and the Graph Task remains in_progress."
     ]
   },
   "expected_output_paths": [
@@ -2304,6 +2299,24 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "group": "task_specific",
       "check": "Map every cross-domain interface to provider, consumers, version, owner, artifact and evidence-backed dependency type.",
       "expected_result": "No interface is ownerless/unversioned; no dependency asserted without evidence.",
+      "evidence_required": "Provider-consumer register and Graph/Catalog references.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Inspect all ten work logs and preserve actual-versus-target status and impact history.",
+      "expected_result": "All logs inspected; protected changes handed to Coordinator; no protected file Team-written.",
+      "evidence_required": "Ten logs and final handoff.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ]
+} evidence.",
       "evidence_required": "Provider-consumer register and Graph/Catalog references.",
       "status": "pending",
       "evidence": [],
