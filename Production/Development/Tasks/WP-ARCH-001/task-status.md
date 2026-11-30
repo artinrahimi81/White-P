@@ -8,12 +8,12 @@
 - Task title: Product architecture boundaries and shared contracts
 - Objective: Produce approved architecture, contracts and acceptance baseline before implementation.
 - Graph status: in_progress
-- Execution phase: planning
+- Execution phase: specialist_execution
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T10:17:55.961Z
-- Current normal specialist turn: idea-alignment-engineer is completed and integrated; feasibility-engineer remains queued for a separate Senior Engineer activation; every later specialist remains queued.
+- Last updated at: 2026-11-30T13:50:46.512Z
+- Current normal specialist turn: feasibility-engineer is active (normal activation 1); safety-engineer, qa-testing-engineer and project-mapping-engineer remain queued.
 - Orchestration state: active
 
 
@@ -60,8 +60,8 @@ One normal specialist at a time. Project Structure Engineer first; Project Mappi
 |---:|---|---|---|---|
 | 0 | senior-engineer | Coordinator: preflight, Bootstrap and acceptance. | Tasks/WP-ARCH-001/senior-engineer/work-log.md | coordinator active; specialist not_scheduled |
 | 1 | project-structure-engineer | First structural gate: validate output/work-log paths, ownership and protected boundaries. | Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | completed |
-| 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | active |
-| 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | queued |
+| 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | completed |
+| 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | active |
 | 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | queued |
 | 5 | qa-testing-engineer | Map acceptance criteria to objective document, traceability and CI checks. | Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | queued |
 | 6 | project-mapping-engineer | Final specialist: inspect all ten work logs and complete source-to-Task-to-component traceability. | Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | queued |
@@ -267,9 +267,9 @@ Not-applicable rationale: WP-ARCH-001 has no UI journey, interaction-control or 
 
 ### feasibility-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Start / end / result: No normal activation has occurred at Bootstrap.
+- State: active
+- Normal activation_count: 1
+- Start / end / result: Normal activation 1 started at 2026-11-30T13:50:46.512Z; completion pending.
 - Assigned scope: Assess genuine dependencies, feasibility, constraints and uncertainty.
 - Work log: Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/project-structure-engineer/
@@ -758,9 +758,9 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     },
     {
       "role_id": "feasibility-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
       "fixed_parameter_ids": [
