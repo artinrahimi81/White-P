@@ -730,27 +730,27 @@ class PlanningArtifactContractTests(unittest.TestCase):
  def make_fixture(self,root):
   dev=root/"Production"/"Development"; breakdown=dev/"execution-work-breakdown"
   breakdown.mkdir(parents=True,exist_ok=True); (dev/"Tasks").mkdir(parents=True,exist_ok=True)
-  graph={"tasks":[node("WP-INIT-003"),node("WP-ARCH-001"),
-   node("WP-ARCH-007",["WP-ARCH-001","WP-INIT-003"]),node("WP-ARCH-002",["WP-ARCH-007"])]}
+  graph={"tasks":[node("WP-INIT-003"),node("WP-PRE-001"),
+   node("WP-AREA-007",["WP-PRE-001","WP-INIT-003"]),node("WP-GROUP-002",["WP-AREA-007"])]}
   catalog=["# Fixture catalog","## WP-INIT-003 — Execution decomposition baseline",
-   "## WP-ARCH-001 — Architecture baseline","### WP-ARCH-002 — Intermediate parent package",
-   "### WP-ARCH-007 — Execution child task","","## Execution-level work breakdown files",
+   "## WP-PRE-001 — Architecture baseline","### WP-GROUP-002 — Intermediate parent package",
+   "### WP-AREA-007 — Execution child task","","## Execution-level work breakdown files",
    "| File | Scope | Parent packages | New tasks |","|---|---|---:|---:|",
    "| [part-one.md](execution-work-breakdown/part-one.md) | Fixture | 1 | 1 |","",
    "## Parent-to-execution-child roll-up register","| Parent | Children | Count |","|---|---|---:|",
-   "| WP-ARCH-002 | WP-ARCH-007 | 1 |",""]
+   "| WP-GROUP-002 | WP-AREA-007 | 1 |",""]
   (dev/"task-catalog.md").write_text("\n".join(catalog),encoding="utf-8")
   queue_path=dev/"deferred-final-queue.json"
   queue_path.write_text(json.dumps({"schema_version":"1.0","policy":{"purpose":"Test fixture final-stage queue.","rules":["Only deferred_final tasks appear in the queue."]},"queue":[]},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
   doc="""# Fixture
 
-## WP-ARCH-002 — Intermediate parent package
+## WP-GROUP-002 — Intermediate parent package
 
-### WP-ARCH-007 — Execution child task
+### WP-AREA-007 — Execution child task
 
 - **Type:** architecture.
-- **Parent work package:** WP-ARCH-002
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. Parent membership is a roll-up relation, not a child prerequisite.
+- **Parent work package:** WP-GROUP-002
+- **Direct prerequisites:** WP-PRE-001, WP-INIT-003. Parent membership is a roll-up relation, not a child prerequisite.
 - **Required output:** A verifiable child deliverable.
 """
   (breakdown/"part-one.md").write_text(doc,encoding="utf-8")
@@ -769,7 +769,7 @@ class PlanningArtifactContractTests(unittest.TestCase):
  def test_graph_task_must_exist_in_catalog(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); graph,catalog,_=self.make_fixture(root)
-   catalog.write_text(catalog.read_text(encoding="utf-8").replace("### WP-ARCH-007 — Execution child task\n",""),encoding="utf-8")
+   catalog.write_text(catalog.read_text(encoding="utf-8").replace("### WP-AREA-007 — Execution child task\n",""),encoding="utf-8")
    self.assertIn("GRAPH_TASK_MISSING_FROM_CATALOG",self.codes(root,graph))
 
  def test_child_prerequisites_must_equal_graph(self):
@@ -790,7 +790,7 @@ class PlanningArtifactContractTests(unittest.TestCase):
  def test_child_title_must_match_catalog(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); graph,_,doc=self.make_fixture(root)
-   doc.write_text(doc.read_text(encoding="utf-8").replace("### WP-ARCH-007 — Execution child task","### WP-ARCH-007 — Renamed"),encoding="utf-8")
+   doc.write_text(doc.read_text(encoding="utf-8").replace("### WP-AREA-007 — Execution child task","### WP-AREA-007 — Renamed"),encoding="utf-8")
    self.assertIn("BREAKDOWN_TITLE_CATALOG_MISMATCH",self.codes(root,graph))
 
  def test_breakdown_manifest_must_list_every_file(self):
@@ -802,20 +802,20 @@ class PlanningArtifactContractTests(unittest.TestCase):
  def test_child_must_not_depend_on_group_parent(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); graph,_,doc=self.make_fixture(root)
-   graph["tasks"][2]["depends_on"].append("WP-ARCH-002")
-   doc.write_text(doc.read_text(encoding="utf-8").replace("WP-ARCH-001, WP-INIT-003.","WP-ARCH-001, WP-INIT-003, WP-ARCH-002."),encoding="utf-8")
+   graph["tasks"][2]["depends_on"].append("WP-GROUP-002")
+   doc.write_text(doc.read_text(encoding="utf-8").replace("WP-PRE-001, WP-INIT-003.","WP-PRE-001, WP-INIT-003, WP-GROUP-002."),encoding="utf-8")
    self.assertIn("CHILD_DEPENDS_ON_GROUP_PARENT",self.codes(root,graph))
 
  def test_child_must_keep_decomposition_prerequisite(self):
   with tempfile.TemporaryDirectory() as td:
-   root=Path(td); graph,_,doc=self.make_fixture(root); graph["tasks"][2]["depends_on"]=["WP-ARCH-001"]
-   doc.write_text(doc.read_text(encoding="utf-8").replace("WP-ARCH-001, WP-INIT-003.","WP-ARCH-001."),encoding="utf-8")
+   root=Path(td); graph,_,doc=self.make_fixture(root); graph["tasks"][2]["depends_on"]=["WP-PRE-001"]
+   doc.write_text(doc.read_text(encoding="utf-8").replace("WP-PRE-001, WP-INIT-003.","WP-PRE-001."),encoding="utf-8")
    self.assertIn("MISSING_DECOMPOSITION_BASELINE_PREREQUISITE",self.codes(root,graph))
 
  def test_rollup_register_rejects_duplicate_child_mapping(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); graph,catalog,_=self.make_fixture(root)
-   catalog.write_text(catalog.read_text(encoding="utf-8").replace("| WP-ARCH-002 | WP-ARCH-007 | 1 |","| WP-ARCH-002 | WP-ARCH-007, WP-ARCH-007 | 2 |"),encoding="utf-8")
+   catalog.write_text(catalog.read_text(encoding="utf-8").replace("| WP-GROUP-002 | WP-AREA-007 | 1 |","| WP-GROUP-002 | WP-AREA-007, WP-AREA-007 | 2 |"),encoding="utf-8")
    self.assertIn("DUPLICATE_ROLLUP_CHILD_TASK",self.codes(root,graph))
 
 

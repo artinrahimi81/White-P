@@ -1,14 +1,17 @@
 # Domain Model, Data and Persistence — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
 ## Data model status
 
-The source describes domain concepts and relationships, but WP-ARCH-001 does not establish database tables, ORM entities, wire schemas, migration files, field-level API payloads or an authoritative data store. The following registry is conceptual and source-derived.
+The source describes domain concepts and relationships, but This conceptual map does not establish database tables, ORM entities, wire schemas, migration files, field-level API payloads or an authoritative data store. The following registry is conceptual and source-derived.
 
 ## Conceptual entity catalogue
 
@@ -56,7 +59,7 @@ Before an implementation relies on a data concept, the owning Task must define:
 - migration and compatibility behavior;
 - auditability and verification evidence.
 
-A shared physical store must not be interpreted as shared domain ownership. No database or persistence technology is selected by WP-ARCH-001.
+A shared physical store must not be interpreted as shared domain ownership. No database or persistence technology is selected by this conceptual map.
 
 ## Privacy invariants
 
@@ -64,4 +67,4 @@ Private prompts, customer data, files, download URLs, private keys and recovery 
 
 ## Evidence and limits
 
-OUT-001 §10 and §13; authoritative source §§9–11, 14–17, 21–29. No database, migration, schema or persistence implementation was present in the inspected Tree. All entities remain conceptual source-defined items, not verified persistence objects.
+the Project Mapping partitions §10 and §13; authoritative source §§9–11, 14–17, 21–29. No database, migration, schema or persistence implementation was present in the inspected Tree. All entities remain conceptual source-defined items, not verified persistence objects.

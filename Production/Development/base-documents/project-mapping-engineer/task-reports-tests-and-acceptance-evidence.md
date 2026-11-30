@@ -1,22 +1,25 @@
 # Tests and Acceptance Evidence — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
-## Acceptance-to-evidence register
+## Historical architecture acceptance-to-evidence register
 
 | Criterion | Required evidence | Available evidence | State |
 |---|---|---|---|
-| ACC-001 | Source-traceable architecture context and actor/component map | OUT-001 §§3–6; source references and Task map | Document content supplied for Senior review |
-| ACC-002 | Local/distributed AI, blockchain and role boundaries; Pipeline/Tensor distinction | OUT-001 §§4, 7 and 9 | Document content supplied for Senior review |
-| ACC-003 | Real interfaces with provider, consumer, owner, version and contract state | OUT-001 §11; task contract arrays currently empty | issue_found; no real contracts registered |
-| ACC-004 | Quality attributes and constraints without invented numeric targets | OUT-001 §14 | Document content supplied for Senior review |
-| ACC-005 | Security/privacy/misuse/failure boundaries and honest control status | OUT-001 §13; Safety Work Log | Architecture map supplied; no control effectiveness certified |
-| ACC-006 | Approved decisions separated from open owner decisions | OUT-001 §18 | Open-decision register supplied |
-| ACC-007 | Source-to-child-Task traceability and current/target separation | OUT-001 §§16–17, 20 | Document content supplied for Senior review |
+| ACC-001 | Source-traceable architecture context and actor/component map | the Project Mapping partitions §§3–6; source references and Task map | Document content supplied for Senior review |
+| ACC-002 | Local/distributed AI, blockchain and role boundaries; Pipeline/Tensor distinction | the Project Mapping partitions §§4, 7 and 9 | Document content supplied for Senior review |
+| ACC-003 | Real interfaces with provider, consumer, owner, version and contract state | the Project Mapping partitions §11; task contract arrays currently empty | issue_found; no real contracts registered |
+| ACC-004 | Quality attributes and constraints without invented numeric targets | the Project Mapping partitions §14 | Document content supplied for Senior review |
+| ACC-005 | Security/privacy/misuse/failure boundaries and honest control status | the Project Mapping partitions §13; Safety Work Log | Architecture map supplied; no control effectiveness certified |
+| ACC-006 | Approved decisions separated from open owner decisions | the Project Mapping partitions §18 | Open-decision register supplied |
+| ACC-007 | Source-to-child-Task traceability and current/target separation | the Project Mapping partitions §§16–17, 20 | Document content supplied for Senior review |
 
 ## Repository and CI evidence
 

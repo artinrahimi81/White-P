@@ -16,7 +16,7 @@
 - **Required output:** Actor/principal catalogue and ownership map.
 - **Acceptance checks:** Every named actor has an unambiguous definition, lifecycle and accountable owner; a human account is not silently treated as a node key.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-008 — Operating-mode capability matrix
 
@@ -30,7 +30,7 @@
 - **Required output:** Operating-mode and capability matrix.
 - **Acceptance checks:** Each mode has entry conditions, available capabilities, unavailable features and explicit transitions; blockchain participation is not a prerequisite for local inference.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ## WP-ARCH-003 — Subsystem and responsibility decomposition
 
@@ -46,7 +46,7 @@
 - **Required output:** Subsystem boundary catalogue.
 - **Acceptance checks:** Every capability has one authoritative subsystem; no subsystem is assigned conflicting ownership of the same state.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-010 — Responsibility and shared-service matrix
 
@@ -60,7 +60,7 @@
 - **Required output:** Responsibility matrix and shared-service contracts.
 - **Acceptance checks:** Every cross-cutting service has a single accountable owner, consumers and failure owner; no direct shared-database dependency is assumed.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ## WP-ARCH-004 — End-to-end data and control-flow models
 
@@ -76,7 +76,7 @@
 - **Required output:** Sequence diagrams and event list for local AI workflows.
 - **Acceptance checks:** Every workflow includes actor, input, output, state owner, validation and at least one failure/cancel path.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-012 — Compute-network formation and recovery flows
 
@@ -90,7 +90,7 @@
 - **Required output:** Network control/data-flow diagrams.
 - **Acceptance checks:** Owner and member responsibilities are separate; every transfer has source, destination, authorization and recovery behavior.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-013 — Marketplace order and payment sequence models
 
@@ -104,7 +104,7 @@
 - **Required output:** Marketplace/order sequence diagrams and event catalogue.
 - **Acceptance checks:** Order creation binds the exact listing and terms; payment pending, payment finality and external-payment verification remain distinct.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-014 — Delivery, feedback and two-stage settlement sequence models
 
@@ -118,7 +118,7 @@
 - **Required output:** Post-delivery and settlement sequence diagrams.
 - **Acceptance checks:** Each transition identifies the authoritative record version, actor, evidence, state mutation and payout-blocking conditions.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ## WP-ARCH-005 — Cross-domain interface and event contracts
 
@@ -134,7 +134,7 @@
 - **Required output:** API contract convention and examples.
 - **Acceptance checks:** Every interaction defines producer, consumer, schema version, error class and caller action; no untyped success/failure ambiguity.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-016 — Event envelope and compatibility rules
 
@@ -148,7 +148,7 @@
 - **Required output:** Event envelope specification and compatibility policy.
 - **Acceptance checks:** Duplicate delivery can be detected; old/new schema compatibility is documented; timestamps are not used as the sole ordering authority.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-017 — Idempotency and correlation contract register
 
@@ -162,7 +162,7 @@
 - **Required output:** Idempotency/correlation register.
 - **Acceptance checks:** Each retryable command has a stable key scope, uniqueness rule, retention requirement and reconciliation evidence.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ## WP-ARCH-006 — Quality attributes, failure model and decision records
 
@@ -178,7 +178,7 @@
 - **Required output:** Quality-attribute register and verification methods.
 - **Acceptance checks:** Every attribute has a measurement unit/method, affected workflow and target status; unspecified numeric thresholds remain open.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ### WP-ARCH-019 — Failure catalogue and architecture decision docket
 
@@ -192,7 +192,7 @@
 - **Required output:** Failure-mode register and ADR backlog.
 - **Acceptance checks:** Each decision has options, trade-offs, evidence needed, owner and approval state; proposals are not labelled approved.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+- **Direct prerequisites:** WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
 ## WP-APP-002 — Window shell, regions and resize behavior
 

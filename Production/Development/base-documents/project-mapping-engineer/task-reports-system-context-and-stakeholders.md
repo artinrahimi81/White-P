@@ -1,9 +1,12 @@
 # System Context and Stakeholders — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001 — Product architecture boundaries and shared contracts
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Inspected Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 - State: source-derived / approved-planned context; not an implemented topology
 
@@ -55,6 +58,6 @@ The source does not supply validated personas, per-persona needs or measurable s
 ## Evidence and limits
 
 - Source: Production/task-decomposition/main-document.md v1.0, especially §§1–3, 14, 17, 29 and 32; Blob 5253d29bd2f70043719777d6335200b498c81ffb.
-- Task: WP-ARCH-001, immutable Base 01df7fc76be4bb6801b38649033830ee6a94ce48.
-- Architecture: OUT-001, Sections 3–4.
+- Historical source snapshot: immutable Base 01df7fc76be4bb6801b38649033830ee6a94ce48.
+- Architecture: the Project Mapping partitions, Sections 3–4.
 - No deployed application, external provider or runtime interaction was observed. This partition describes source-defined context and approved planning only.

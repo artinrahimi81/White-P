@@ -40,19 +40,6 @@ This catalog defines the detailed work breakdown for the Windows-first distribut
 
 ## Domain baseline/specification tasks
 
-## WP-ARCH-001 — Product architecture boundaries and shared contracts
-
-- **Type:** Domain baseline / specification gate.
-- **Primary owner:** project-mapping-engineer.
-- **Source:** §§1,2,14,17,29,32.
-- **Objective:** Produce the approved domain architecture, contract and acceptance baseline required before implementation.
-- **Scope:** Refine requirements into domain model, data ownership, interfaces, states, failure cases, quality constraints, security/privacy boundaries and implementation acceptance. Decompose work into child tasks.
-- **Exclusions:** Product feature implementation; unapproved policy/technology decisions; duplicating child implementation ownership.
-- **Deliverables:** Architecture context, actor/component map, domain boundaries, cross-system contracts, quality attributes and open-decision register.
-- **Acceptance:** All subsystems and roles are mapped; local/distributed compute and blockchain boundaries are explicit; Pipeline Parallelism differs from Tensor Parallelism; cross-domain interfaces have owners and versioned contracts; unresolved choices are not approved by implication.
-- **Direct prerequisites:** WP-INIT-002 plus graph-listed upstream domain baselines.
-- **Child work packages:** WP-ARCH-002, WP-ARCH-003, WP-ARCH-004, WP-ARCH-005, WP-ARCH-006.
-
 ## WP-APP-001 — Windows desktop shell, navigation and dashboard
 
 - **Type:** Domain baseline / specification gate.
@@ -396,6 +383,11 @@ This catalog defines the detailed work breakdown for the Windows-first distribut
 
 A child task is independently schedulable after its domain baseline and additional direct prerequisites are done. The child is not accepted merely because a parent document or directory exists.
 
+## Architecture source and coordination model
+
+The project-level architecture is maintained as a living, distributed record in the twelve canonical Project Mapping partitions indexed by `base-documents/project-mapping-engineer/task-reports.md`. No single project-wide architecture document or central architecture Task is an execution prerequisite. Every selected Task must read the relevant current mapping partitions alongside its authoritative source and Task definition. Domain-specific architecture work remains in the catalogued domain packages and their execution children. Real cross-domain contracts must be owned and versioned by their provider Tasks, referenced by consumer Tasks, and validated through the existing Task Status and Graph dependency controls. Stable `MAP-*` identifiers are mapping references, not executable API Contract IDs.
+
+
 ### WP-ARCH-002 — System context, actors and operating modes
 
 - **Type:** architecture.
@@ -407,7 +399,7 @@ A child task is independently schedulable after its domain baseline and addition
 - **Required output:** Context diagram, actor catalogue and mode matrix.
 - **Acceptance checks:** Every actor/mode has purpose, boundary and capability; no role inherits another role's privileges.
 - **Verification evidence:** Reproducible tests/checks, schema/contract review, sample inputs/outputs and actual results appropriate to task type. A plan/empty placeholder is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001.
+- **Direct prerequisites:** None external; graph roll-up is gated by completion of the assigned execution children.
 
 ### WP-ARCH-003 — Subsystem and responsibility decomposition
 
@@ -420,7 +412,7 @@ A child task is independently schedulable after its domain baseline and addition
 - **Required output:** Subsystem map and responsibility matrix.
 - **Acceptance checks:** Each capability has one accountable subsystem; shared concerns have named interfaces; no component owns conflicting authoritative state.
 - **Verification evidence:** Reproducible tests/checks, schema/contract review, sample inputs/outputs and actual results appropriate to task type. A plan/empty placeholder is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001.
+- **Direct prerequisites:** None external; graph roll-up is gated by completion of the assigned execution children.
 
 ### WP-ARCH-004 — End-to-end data and control-flow models
 
@@ -433,7 +425,7 @@ A child task is independently schedulable after its domain baseline and addition
 - **Required output:** Sequence/data-flow diagrams and event catalogue.
 - **Acceptance checks:** Thirteen-step order flow and major AI/network/wallet flows have entry/exit, state owner, data class and failure branches.
 - **Verification evidence:** Reproducible tests/checks, schema/contract review, sample inputs/outputs and actual results appropriate to task type. A plan/empty placeholder is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001.
+- **Direct prerequisites:** None external; graph roll-up is gated by completion of the assigned execution children.
 
 ### WP-ARCH-005 — Cross-domain interface and event contracts
 
@@ -446,7 +438,7 @@ A child task is independently schedulable after its domain baseline and addition
 - **Required output:** Interface catalogue and contract schemas.
 - **Acceptance checks:** Each interaction has producer, consumer, purpose, version rule, error model and owner; no hidden shared-database assumption.
 - **Verification evidence:** Reproducible tests/checks, schema/contract review, sample inputs/outputs and actual results appropriate to task type. A plan/empty placeholder is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001.
+- **Direct prerequisites:** None external; graph roll-up is gated by completion of the assigned execution children.
 
 ### WP-ARCH-006 — Quality attributes, failure model and decision records
 
@@ -459,7 +451,7 @@ A child task is independently schedulable after its domain baseline and addition
 - **Required output:** Quality-attribute register, failure catalogue and ADR list.
 - **Acceptance checks:** Each quality attribute has rationale and verification method; open choice has options, impact and owner; no proposal is marked approved without evidence.
 - **Verification evidence:** Reproducible tests/checks, schema/contract review, sample inputs/outputs and actual results appropriate to task type. A plan/empty placeholder is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001.
+- **Direct prerequisites:** None external; graph roll-up is gated by completion of the assigned execution children.
 
 ### WP-APP-002 — Window shell, regions and resize behavior
 
@@ -2182,8 +2174,8 @@ A child task is independently schedulable after its domain baseline and addition
 
 | Source scope | Domain baseline | Granular work packages |
 |---|---|---|
-| Introductory purpose/scope | WP-ARCH-001, WP-MODEL-001, WP-SECURITY-001 | WP-ARCH-002–006; WP-MODEL-002–006; WP-SECURITY-002–008 |
-| §1 architecture/pipeline | WP-ARCH-001, WP-NET-CREATE-001 | WP-ARCH-002–006; WP-NET-CREATE-002–006 |
+| Introductory purpose/scope | WP-MODEL-001, WP-SECURITY-001 | WP-ARCH-002–006; WP-MODEL-002–006; WP-SECURITY-002–008 |
+| §1 architecture/pipeline | WP-NET-CREATE-001 | WP-ARCH-002–006; WP-NET-CREATE-002–006 |
 | §2 platform principles | WP-APP-001, WP-MODEL-001, WP-AI-LOCAL-001 | WP-APP-002–007; WP-MODEL-002–006; WP-AI-LOCAL-002–006 |
 | §3 UI/navigation | WP-APP-001, WP-WALLET-001, WP-AI-HISTORY-001 | WP-APP-002–007; WP-WALLET-007; WP-AI-HISTORY-002–004 |
 | §4 catalogue/licensing | WP-MODEL-001 | WP-MODEL-002–006 |
@@ -2196,7 +2188,7 @@ A child task is independently schedulable after its domain baseline and addition
 | §11 network operations | WP-NET-OPS-001 | WP-NET-OPS-002–007 |
 | §12 marketplace | WP-MARKET-001, WP-ORDER-001 | WP-MARKET-002–006; WP-ORDER-002–009 |
 | §13 order/delivery/feedback | WP-ORDER-001, WP-DELIVERY-001, WP-FEEDBACK-001 | WP-ORDER-002–009; WP-DELIVERY-002–007; WP-FEEDBACK-002–004 |
-| §14 network architecture | WP-ARCH-001, WP-IDENTITY-001, WP-CHAIN-001 | WP-ARCH-002–006; WP-IDENTITY-002–006; WP-CHAIN-002–007 |
+| §14 network architecture | WP-IDENTITY-001, WP-CHAIN-001 | WP-ARCH-002–006; WP-IDENTITY-002–006; WP-CHAIN-002–007 |
 | §15 blockchain/coin | WP-CHAIN-001, WP-REWARD-001, WP-WALLET-001 | WP-CHAIN-002–007; WP-REWARD-002–005; WP-WALLET-002–007 |
 | §16 wallet | WP-WALLET-001 | WP-WALLET-002–007 |
 | §17 node roles | WP-IDENTITY-001, WP-VALIDATOR-001, WP-VERIFY-NODES-001 | WP-IDENTITY-002–006; WP-VALIDATOR-002–005; WP-VERIFY-NODES-002–007 |
@@ -2211,10 +2203,10 @@ A child task is independently schedulable after its domain baseline and addition
 | §26 final settlement | WP-SETTLEMENT-FINAL-001 | WP-SETTLEMENT-FINAL-002–006 |
 | §27 incentives | WP-PROTOCOL-REWARDS-001, WP-REWARD-001 | WP-PROTOCOL-REWARDS-002–006; WP-REWARD-002–005 |
 | §28 security/privacy | WP-SECURITY-001 and feature baselines | WP-SECURITY-002–008 plus feature-specific security acceptance |
-| §29 risks | WP-ARCH-001, WP-NET-OPS-001, WP-SECURITY-001, WP-MAINNET-READINESS-001 | WP-ARCH-006; WP-NET-OPS-004–007; WP-SECURITY-002–008; WP-MAINNET-READINESS-003–006 |
+| §29 risks | WP-NET-OPS-001, WP-SECURITY-001, WP-MAINNET-READINESS-001 | WP-ARCH-006; WP-NET-OPS-004–007; WP-SECURITY-002–008; WP-MAINNET-READINESS-003–006 |
 | §30 proposed phases | WP-MAINNET-READINESS-001 | WP-MAINNET-READINESS-002–007; order advisory |
 | §31 open decisions | Relevant baselines and WP-MAINNET-READINESS-006 | Domain ADR/governance/approval child tasks |
-| §32 final vision/settlement | WP-ARCH-001, WP-SETTLEMENT-RECORD-001, WP-SETTLEMENT-FINAL-001 | WP-ARCH-004–006; WP-SETTLEMENT-RECORD-002–006; WP-SETTLEMENT-FINAL-002–006 |
+| §32 final vision/settlement | WP-SETTLEMENT-RECORD-001, WP-SETTLEMENT-FINAL-001 | WP-ARCH-004–006; WP-SETTLEMENT-RECORD-002–006; WP-SETTLEMENT-FINAL-002–006 |
 
 
 ## Consolidated open-decision register
@@ -2430,7 +2422,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Actor/principal catalogue and ownership map.
 - **Acceptance checks:** Every named actor has an unambiguous definition, lifecycle and accountable owner; a human account is not silently treated as a node key.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-008 — Operating-mode capability matrix
@@ -2445,7 +2437,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Operating-mode and capability matrix.
 - **Acceptance checks:** Each mode has entry conditions, available capabilities, unavailable features and explicit transitions; blockchain participation is not a prerequisite for local inference.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-009 — Subsystem boundary catalogue
@@ -2460,7 +2452,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Subsystem boundary catalogue.
 - **Acceptance checks:** Every capability has one authoritative subsystem; no subsystem is assigned conflicting ownership of the same state.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-010 — Responsibility and shared-service matrix
@@ -2475,7 +2467,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Responsibility matrix and shared-service contracts.
 - **Acceptance checks:** Every cross-cutting service has a single accountable owner, consumers and failure owner; no direct shared-database dependency is assumed.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-011 — Local inference and Defined Task sequence models
@@ -2490,7 +2482,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Sequence diagrams and event list for local AI workflows.
 - **Acceptance checks:** Every workflow includes actor, input, output, state owner, validation and at least one failure/cancel path.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-012 — Compute-network formation and recovery flows
@@ -2505,7 +2497,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Network control/data-flow diagrams.
 - **Acceptance checks:** Owner and member responsibilities are separate; every transfer has source, destination, authorization and recovery behavior.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-013 — Marketplace order and payment sequence models
@@ -2520,7 +2512,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Marketplace/order sequence diagrams and event catalogue.
 - **Acceptance checks:** Order creation binds the exact listing and terms; payment pending, payment finality and external-payment verification remain distinct.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-014 — Delivery, feedback and two-stage settlement sequence models
@@ -2535,7 +2527,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Post-delivery and settlement sequence diagrams.
 - **Acceptance checks:** Each transition identifies the authoritative record version, actor, evidence, state mutation and payout-blocking conditions.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-015 — Service request/response and error contract conventions
@@ -2550,7 +2542,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** API contract convention and examples.
 - **Acceptance checks:** Every interaction defines producer, consumer, schema version, error class and caller action; no untyped success/failure ambiguity.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-016 — Event envelope and compatibility rules
@@ -2565,7 +2557,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Event envelope specification and compatibility policy.
 - **Acceptance checks:** Duplicate delivery can be detected; old/new schema compatibility is documented; timestamps are not used as the sole ordering authority.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-017 — Idempotency and correlation contract register
@@ -2580,7 +2572,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Idempotency/correlation register.
 - **Acceptance checks:** Each retryable command has a stable key scope, uniqueness rule, retention requirement and reconciliation evidence.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-018 — Quality-attribute and measurable verification register
@@ -2595,7 +2587,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Quality-attribute register and verification methods.
 - **Acceptance checks:** Every attribute has a measurement unit/method, affected workflow and target status; unspecified numeric thresholds remain open.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-ARCH-019 — Failure catalogue and architecture decision docket
@@ -2610,7 +2602,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Required output:** Failure-mode register and ADR backlog.
 - **Acceptance checks:** Each decision has options, trade-offs, evidence needed, owner and approval state; proposals are not labelled approved.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
-- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
+- **Direct prerequisites:** WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-APP-008 — Window lifecycle and shell constraints

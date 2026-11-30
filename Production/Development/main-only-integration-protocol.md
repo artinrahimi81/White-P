@@ -4,6 +4,8 @@
 
 `Production/Development/dependency-graph.json` remains the only graph and the only authority for Task IDs, direct prerequisites and graph status. `task-catalog.md` remains the only Task catalogue. `team-registry.json` maps each current Task ID prefix to exactly one accountable team. Team assignment, workspace, claimed paths, contracts and integration evidence belong in the Task's `task-status.md`, never in graph nodes. Do not create team subgraphs or duplicate Task state.
 
+The current project-level architecture authority is the Project Mapping root index and its twelve canonical partitions under `Production/Development/base-documents/project-mapping-engineer/`. This distributed map replaces any single project-wide architecture document or central architecture gate Task. Before selecting or executing a Task, inspect the root index and all existing partitions; read the complete partitions relevant to that Task. Domain-specific architecture packages remain ordinary catalogued Tasks. Mapping references do not constitute API contracts: real Provider/Consumer contracts must be owned, versioned and evidenced through the existing Task Status and dependency controls.
+
 ## Four teams
 
 1. **Application & User Experience:** `WP-INIT-`, `WP-ARCH-`, `WP-APP-`.
@@ -39,7 +41,7 @@ The Senior Engineer is always the Integration Coordinator. When the project owne
 
 At startup, the Senior Engineer must:
 1. Verify the actual GitHub login, repository owner, repository permissions, current `main` SHA, commit/tree metadata and all open PRs.
-2. Read the full canonical graph, registry, catalog, Task Status template, Graph Guard, tests, protocol, source, role prompts, task histories and existing `team-readiness-history.md` from the same pinned SHA.
+2. Read the full canonical graph, registry, catalog, Task Status template, Graph Guard, tests, protocol, source, role prompts, task histories and existing `team-readiness-history.md` from the same pinned SHA. Also read the Project Mapping root index and all twelve existing canonical partitions; use these as the current project-level architecture record.
 3. Derive readiness and conservative execution waves using the exact algorithm in the checked-in `derive_execution_waves` function. In an API-only session, reproduce that pure algorithm over the fetched graph; do not report that a local function/command was executed. Bootstrap PR CI must independently run Graph Guard on the exact proposed commit.
 4. Evaluate all four teams and every direct prerequisite, contract owner/provider, claimed path, serialized resource, role, structural gate and acceptance criterion. Use Registry as the sole team-ownership source.
 5. For NEW_BATCH, select only eligible tasks. Sequential mode remains default and selects only the invoking team's next eligible Task; controlled parallel mode is allowed only when owner authorization and all recorded collision/resource/contract gates are satisfied. Never create tasks or weaken dependencies to fill capacity.

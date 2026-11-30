@@ -1,9 +1,12 @@
 # Security, Trust Boundaries and Privacy — WHITE-P
 
-## Map update MAP-WP-ARCH-001-001
-- Task: WP-ARCH-001
+> Current authority: this file is one of the canonical Project Mapping partitions indexed by `task-reports.md`. Its stable MAP identifiers are documentation references. This partition is the current map view for its subject; no separate project-wide architecture document is required.
+
+
+## Historical map update MAP-WP-ARCH-001-001 — stable origin identifier retained
+- Historical provenance: initial project-wide mapping pass; see the append-only root report.
 - Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48
-- Architecture output: Production/Development/architecture/product-architecture-baseline.md
+- Current architecture authority: the twelve canonical Project Mapping partitions indexed by task-reports.md.
 - Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39
 
 ## Security posture
@@ -60,4 +63,4 @@ No product security control was verified implemented or tested. Windows sandboxi
 
 ## Evidence
 
-Safety Work Log Blob db69773e0f9b19d2a284c2f00a5db94d66c5b267; OUT-001 §13; source §§5–6, 9–11, 14–17, 21–29.
+Safety Work Log Blob db69773e0f9b19d2a284c2f00a5db94d66c5b267; the Project Mapping partitions §13; source §§5–6, 9–11, 14–17, 21–29.
