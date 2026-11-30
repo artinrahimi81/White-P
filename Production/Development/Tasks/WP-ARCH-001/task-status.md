@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T09:14:38.693Z
-- Current normal specialist turn: project-structure-engineer completed its single structural-gate activation and is integrated; idea-alignment-engineer remains queued pending a subsequent Senior Engineer activation.
+- Last updated at: 2026-11-30T09:58:17.116Z
+- Current normal specialist turn: idea-alignment-engineer is active on its single normal activation; project-structure-engineer remains completed/integrated and every later specialist remains queued.
 - Orchestration state: active
 
 
@@ -60,7 +60,7 @@ One normal specialist at a time. Project Structure Engineer first; Project Mappi
 |---:|---|---|---|---|
 | 0 | senior-engineer | Coordinator: preflight, Bootstrap and acceptance. | Tasks/WP-ARCH-001/senior-engineer/work-log.md | coordinator active; specialist not_scheduled |
 | 1 | project-structure-engineer | First structural gate: validate output/work-log paths, ownership and protected boundaries. | Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | completed |
-| 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | queued |
+| 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | active |
 | 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | queued |
 | 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | queued |
 | 5 | qa-testing-engineer | Map acceptance criteria to objective document, traceability and CI checks. | Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | queued |
@@ -295,9 +295,9 @@ Not-applicable rationale: WP-ARCH-001 has no UI journey, interaction-control or 
 
 ### idea-alignment-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Start / end / result: No normal activation has occurred at Bootstrap.
+- State: active
+- Normal activation_count: 1
+- Start / end / result: started 2026-11-30T09:58:17.116Z; activation 1 is active; completion and result are pending.
 - Assigned scope: Preserve source intent, product boundaries and unresolved decisions.
 - Work log: Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/project-mapping-engineer/
@@ -361,8 +361,9 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 | From | To | Information | Evidence | Accepted | Follow-up |
 |---|---|---|---|---|---|
 | senior-engineer | project-structure-engineer | Task scope, pinned Snapshot, output path and protected boundary. | Task Status, Base 01df7fc76be4bb6801b38649033830ee6a94ce48, Structure vision and Tree. | yes | First specialist handoff completed once; PR #5 merged, PR CI and exact-SHA Post-merge CI both passed. |
+| senior-engineer | idea-alignment-engineer | Task scope, immutable Base, source sections §§1,2,14,17,29,32, approved architecture path, product boundaries and unresolved decisions. | Task Status at 541c9679dc3b668ad3bd3a2fe54844543132e004; Base 01df7fc76be4bb6801b38649033830ee6a94ce48; source Blob 5253d29bd2f70043719777d6335200b498c81ffb; five canonical overall-vision files and the complete Idea Alignment prompt. | yes | Normal activation 1 started; record source-grounded intent findings and keep proposals/unknowns distinct from approvals. |
 
-- Product outputs: none at Bootstrap.
+- Product output: still absent; the only integrated artifact is the Project Structure Engineer Work Log. The approved architecture path is not an actual file.
 - Structural gate: completed once; exact future path Production/Development/architecture/product-architecture-baseline.md approved but still absent; Candidate Work Log is integrated on main.
 - Baseline CI run #26 / 46324196844 passed on exact Base 01df7fc76be4bb6801b38649033830ee6a94ce48; baseline only.
 - WP-ARCH-001 tests: none executed.
@@ -372,12 +373,12 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 - PR CI: Run #29 / 46387987687; exact Head/Base confirmed in job logs; tested merge-ref 67b4f4965854ea92ce848a1a6bd959f69b44f323; completed success.
 - Squash merge: 2026-11-30T09:10:56Z; returned and verified main SHA f8c240a5a746bcbb78b17b604176b2a7218763a9.
 - Post-merge CI: Run #30 / 46388132462; event push; exact Head f8c240a5a746bcbb78b17b604176b2a7218763a9; completed success.
-- Graph remains in_progress; actual architecture output paths remain empty; next specialist remains queued.
+- Graph remains in_progress; actual architecture output paths remain empty; idea-alignment-engineer is active and every later specialist remains queued.
 
 
 ## 9. Final acceptance and graph decision
 
-- Selected agents completed: no; project-structure-engineer is integrated; idea-alignment-engineer, feasibility-engineer, safety-engineer, qa-testing-engineer and project-mapping-engineer remain queued.
+- Selected agents completed: no; project-structure-engineer is integrated; idea-alignment-engineer is active; feasibility-engineer, safety-engineer, qa-testing-engineer and project-mapping-engineer remain queued.
 - Group 1 reviewed: partial; PS-01 through PS-07 reviewed (six passed, PS-06 not_applicable with task-specific reason); other selected roles remain pending.
 - Group 2 reviewed: partial; PS-T01 through PS-T03 reviewed; 15 other task-specific checks remain pending.
 - Consultations: none.
@@ -385,8 +386,8 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 - Acceptance criteria: all seven pending.
 - Independent QA: pending; no independent agent execution claimed.
 - Safety: pending; no control claimed implemented.
-- Remaining work: architecture product output, substantive specialist reviews and final acceptance; Graph remains in_progress.
-- Senior decision: accept the completed structural path gate as integrated (PR #5; PR CI run #29; Post-merge CI run #30 on exact main SHA); keep the Task in_progress. idea-alignment-engineer remains queued for a subsequent explicit Senior Engineer activation.
+- Remaining work: architecture product output, the active Idea Alignment review, subsequent feasibility/safety/QA/Mapping reviews and final acceptance; Graph remains in_progress.
+- Senior decision: accept only the integrated structural path gate (PR #5; exact-Head PR CI run #29; Post-merge CI run #30); accept finalization record PR #6 (PR CI run #31; exact-SHA Post-merge CI run #32); activate idea-alignment-engineer once and keep the Task in_progress.
 - Graph status: in_progress.
 
 
@@ -398,6 +399,8 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 | 2026-11-30T09:07:39.764Z | senior-engineer | Accept the single Project Structure Engineer activation and record the verified Candidate/structural-gate handoff; keep Graph in_progress and product output absent. | Work Log Candidate 71d7f2a0a37a99e40e5258bcef2d19eb2d904413; sole changed path is the selected Project Structure Work Log; Parent 01df7fc76be4bb6801b38649033830ee6a94ce48; Tree 9d425ce00a34090096ea41ac87f1e396fa406815; exact path approved but not created. |
 | 2026-11-30T09:14:38.693Z | senior-engineer | Record completed Task Validation PR #5, exact-Head PR CI, Squash merge and exact-SHA Post-merge CI; mark only Candidate integration complete, not Task done. | PR #5; Run #29 46387987687; tested merge-ref 67b4f4965854ea92ce848a1a6bd959f69b44f323; main merge f8c240a5a746bcbb78b17b604176b2a7218763a9; Run #30 46388132462 success on exact merge SHA. |
 
+
+| 2026-11-30T09:58:17.116Z | senior-engineer | Activate idea-alignment-engineer once after accepting the completed structural gate; retain WP-ARCH-001 as in_progress and reserve v 0.1.23 for this role attempt. | Current main 541c9679dc3b668ad3bd3a2fe54844543132e004; prior Candidate 71d7f2a0a37a99e40e5258bcef2d19eb2d904413 integrated via PR #5; PR #6 finalization and exact-SHA CI verified; Batch/Base/Workspace unchanged. |
 
 ## 11. Dependency-edge review register
 
@@ -766,9 +769,9 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     },
     {
       "role_id": "idea-alignment-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
       "fixed_parameter_ids": [
