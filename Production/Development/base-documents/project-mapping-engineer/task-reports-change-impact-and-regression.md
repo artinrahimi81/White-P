@@ -59,4 +59,4 @@ The original project-level architecture work was documentation/specification onl
 
 ## References
 
-the Project Mapping partitions §§16–20; Work Breakdown Blob a19bb904b0d75958d592d4b289eabe9cbbd1cab2; Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39.
+Current map views: [requirements-and-task-traceability](task-reports-requirements-and-task-traceability.md), [tests-and-acceptance-evidence](task-reports-tests-and-acceptance-evidence.md), [operations-observability-and-recovery](task-reports-operations-observability-and-recovery.md), and [decisions-risks-and-open-questions](task-reports-decisions-risks-and-open-questions.md). Historical Work Breakdown Blob a19bb904b0d75958d592d4b289eabe9cbbd1cab2 and Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39 remain provenance.

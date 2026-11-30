@@ -52,7 +52,7 @@ This crosses Teams 03, 02 and 04. An application button click is not proof of or
 
 The source describes concepts including Created, Payment Locked, Processing, Delivery Uploaded, Awaiting Customer Feedback, Awaiting First Verification, First Verification Closed, Awaiting Second Verification, Audit Completed, Approved, Disputed, Rejected, Settled, Refunded and Closed. Frozen is a conditional hold concept. Exact transition triggers, authority and finality remain unapproved.
 
-The source describes two separate 100-member committees and minimum approval thresholds for each stage. If the required independent capacity is unavailable, the order must remain Pending Verification; smaller or aliased groups must not be presented as a complete committee.
+The source describes two separate committees of 100 eligible verification nodes each. The first stage requires at least 80 valid approvals from its 100-member committee; the second audit stage requires at least 90 valid approvals from its separate 100-member committee. The two committees must not overlap, and the complete two-stage process therefore requires at least 200 independent eligible nodes. If sufficient independent capacity is unavailable, the order remains Pending Verification; smaller or aliased groups must not be presented as a complete committee. These are source-defined thresholds, not evidence that committee independence, randomness, capacity or Sybil resistance is implemented.
 
 ## Wallet transaction lifecycle concepts
 
@@ -73,4 +73,4 @@ Satisfied, Not Satisfied and No Feedback are separate. No Feedback is not consen
 
 ## Evidence
 
-the Project Mapping partitions §12; source §§5–13, 18–26. These are source-derived flows only; no runtime sequence or state transition was executed.
+This partition; source §§5–13, 18–26. Related views: [interfaces-contracts-and-dependencies](task-reports-interfaces-contracts-and-dependencies.md), [domain-model-data-and-persistence](task-reports-domain-model-data-and-persistence.md), and [security-trust-boundaries-and-privacy](task-reports-security-trust-boundaries-and-privacy.md). These are source-derived flows only; no runtime sequence or state transition was executed.

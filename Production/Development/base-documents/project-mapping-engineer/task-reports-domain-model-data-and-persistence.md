@@ -11,7 +11,7 @@
 
 ## Data model status
 
-The source describes domain concepts and relationships, but This conceptual map does not establish database tables, ORM entities, wire schemas, migration files, field-level API payloads or an authoritative data store. The following registry is conceptual and source-derived.
+The source describes domain concepts and relationships, but this conceptual map does not establish database tables, ORM entities, wire schemas, migration files, field-level API payloads or an authoritative data store. The following registry is conceptual and source-derived.
 
 ## Conceptual entity catalogue
 
@@ -67,4 +67,4 @@ Private prompts, customer data, files, download URLs, private keys and recovery 
 
 ## Evidence and limits
 
-the Project Mapping partitions §10 and §13; authoritative source §§9–11, 14–17, 21–29. No database, migration, schema or persistence implementation was present in the inspected Tree. All entities remain conceptual source-defined items, not verified persistence objects.
+This partition; [Security, Trust Boundaries and Privacy](task-reports-security-trust-boundaries-and-privacy.md); authoritative source §§9–11, 14–17, 21–29. No database, migration, schema or persistence implementation was present in the inspected Tree. All entities remain conceptual source-defined items, not verified persistence objects.

@@ -63,4 +63,4 @@ No product security control was verified implemented or tested. Windows sandboxi
 
 ## Evidence
 
-Safety Work Log Blob db69773e0f9b19d2a284c2f00a5db94d66c5b267; the Project Mapping partitions §13; source §§5–6, 9–11, 14–17, 21–29.
+Safety Work Log Blob db69773e0f9b19d2a284c2f00a5db94d66c5b267; this current security/trust-boundary partition; source §§5–6, 9–11, 14–17, 21–29.

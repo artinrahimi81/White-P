@@ -145,3 +145,30 @@ The root index is append-only. Each partition owns its detailed map content and 
 - Coordination: each Task reads the relevant Project Mapping partitions and records its own interfaces/contracts in Task Status. Actual contracts still require unique owners, provider/consumer Tasks, versions, schemas/state obligations and evidence. MAP identifiers remain stable mapping references, not Contract IDs.
 - Historical preservation: the original architecture mapping update and stable MAP element identifiers are retained as provenance. The prior central task/workspace is archived outside the active Tasks directory; the standalone document is removed from current main. These historical records are not active prerequisites or current source-of-truth artifacts.
 - No product implementation, API schema, database, runtime, network protocol or technology choice is inferred or introduced by this migration.
+
+
+## 2026-12-01 — CHG-20261201-002 — Architecture content coverage reconciliation
+
+The former standalone architecture output has been retired from the active tree. Its project-level architecture content is now maintained by this twelve-part Project Mapping set. The following index records the current canonical home for each former content area; the source specification remains authoritative and read-only.
+
+| Former content area | Current canonical home |
+|---|---|
+| Scope, evidence rules, source precedence and map-ID semantics | This root index and [Overall Project Mapping Method](overall-vision.md) |
+| Product context, actors, stakeholder concerns and system context | [System Context and Stakeholders](task-reports-system-context-and-stakeholders.md) |
+| System boundaries, separate AI/Blockchain networks, logical topology, exclusions and vocabulary | [System Architecture and Deployment](task-reports-system-architecture-and-deployment.md) |
+| Windows application shell, information architecture, shared UI modules, visual palette, responsive breakpoints, Windows scaling, accessibility and interaction state | [Components and Ownership](task-reports-components-and-ownership.md), with the canonical design and UX role baselines linked from that partition |
+| Logical component catalogue, team ownership and shared-capability boundaries | [Components and Ownership](task-reports-components-and-ownership.md) |
+| Local inference, distributed Pipeline Parallelism, node roles and compute-network responsibilities | [Components and Ownership](task-reports-components-and-ownership.md), [System Architecture and Deployment](task-reports-system-architecture-and-deployment.md), and [Workflows and State Machines](task-reports-workflows-and-state-machines.md) |
+| Platform, marketplace, orders, private delivery, blockchain, wallet, verification and settlement journeys | [Workflows and State Machines](task-reports-workflows-and-state-machines.md), [Domain Model, Data and Persistence](task-reports-domain-model-data-and-persistence.md), and [Interfaces, Contracts and Dependencies](task-reports-interfaces-contracts-and-dependencies.md) |
+| Conceptual entities, information classes, privacy and data ownership | [Domain Model, Data and Persistence](task-reports-domain-model-data-and-persistence.md) and [Security, Trust Boundaries and Privacy](task-reports-security-trust-boundaries-and-privacy.md) |
+| Interface-boundary candidates, actual-contract requirements and dependency semantics | [Interfaces, Contracts and Dependencies](task-reports-interfaces-contracts-and-dependencies.md) |
+| End-to-end workflows, lifecycle concepts, failure/retry handling and two-stage verification thresholds | [Workflows and State Machines](task-reports-workflows-and-state-machines.md) |
+| Assets, trust boundaries, privacy invariants and potential risks | [Security, Trust Boundaries and Privacy](task-reports-security-trust-boundaries-and-privacy.md) |
+| Quality attributes, Windows verification constraints, operational ownership, recovery boundaries and measurable evidence | [Operations, Observability and Recovery](task-reports-operations-observability-and-recovery.md) |
+| Source-to-Task traceability and acceptance/evidence chain | [Requirements and Task Traceability](task-reports-requirements-and-task-traceability.md) and [Tests and Acceptance Evidence](task-reports-tests-and-acceptance-evidence.md) |
+| Repository observations, control-plane CI evidence and unexecuted product-test boundaries | [Tests and Acceptance Evidence](task-reports-tests-and-acceptance-evidence.md) |
+| Open decisions, owner approvals, unresolved gaps and risk disposition | [Decisions, Risks and Open Questions](task-reports-decisions-risks-and-open-questions.md) |
+| Change-impact paths, consumer revalidation and regression method | [Change Impact and Regression](task-reports-change-impact-and-regression.md) |
+| Historical source/evidence identities and retired-task provenance | This root index, the append-only readiness history and `archive/retired-task-history/WP-ARCH-001/` |
+
+This mapping is a location/traceability index, not a claim that every domain decision or interface is approved. Real Provider/Consumer contracts, owners, versions, schemas, operational thresholds, validated personas, runtime choices, legal/custody decisions and product-test evidence remain open until their responsible Tasks produce evidence. Stable `MAP-WP-ARCH-001-*` values are preserved as historical documentation identifiers; they are not Task IDs or API Contract IDs.

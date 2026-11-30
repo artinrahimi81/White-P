@@ -53,4 +53,4 @@ Each risk must retain an accountable owner, source/evidence, impact and likeliho
 
 ## Evidence
 
-the Project Mapping partitions §§13–15, 18 and 20; Feasibility, QA, Idea Alignment and Safety Work Logs. Owner approval is absent; these items remain open.
+Current risk and security view: [security-trust-boundaries-and-privacy](task-reports-security-trust-boundaries-and-privacy.md); quality/operational view: [operations-observability-and-recovery](task-reports-operations-observability-and-recovery.md); decision view: this partition; acceptance limitations: [tests-and-acceptance-evidence](task-reports-tests-and-acceptance-evidence.md). Feasibility, QA, Idea Alignment and Safety Work Logs remain historical evidence. Owner approval is absent; these items remain open.

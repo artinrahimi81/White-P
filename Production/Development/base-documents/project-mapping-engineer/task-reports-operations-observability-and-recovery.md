@@ -56,4 +56,4 @@ The final incident commander, credential-revocation authority, node-isolation au
 
 ## Evidence boundary
 
-the Project Mapping partitions §§14–15 and 17; Safety and Feasibility Work Logs. No operational test or runbook was executed. This partition records future evidence requirements only.
+This current operations/quality/failure partition; Safety and Feasibility Work Logs. Related system boundaries are in [system-architecture-and-deployment](task-reports-system-architecture-and-deployment.md). No operational test or runbook was executed. This partition records future evidence requirements only.
