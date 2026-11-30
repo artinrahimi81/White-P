@@ -56,4 +56,4 @@ ACC-003 and PM-T02 remain issue_found. The absence of concrete contract artifact
 
 ## Evidence
 
-Task Status at main e0e3cbed1a713b0e9696aa586fd0d5e21d103cca; Task Base Graph and Catalog; the Project Mapping partitions §11; FE-T02 and QA-T02 role Work Logs.
+Historical Task Status snapshot at main e0e3cbed1a713b0e9696aa586fd0d5e21d103cca; original Task Base Graph and Catalog; this current contract-boundary partition; FE-T02 and QA-T02 role Work Logs.

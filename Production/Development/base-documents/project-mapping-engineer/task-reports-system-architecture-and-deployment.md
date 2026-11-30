@@ -15,6 +15,38 @@ WHITE-P is specified as a Windows desktop product connecting users to distinct d
 
 These are logical boundaries, not evidence of deployed services, containers or processes.
 
+## Logical system boundary register
+
+| Stable boundary ID | Boundary | Inside the logical product scope | External or unresolved boundary |
+|---|---|---|---|
+| MAP-WP-ARCH-001-BND-001 | Desktop application | Windows application shell, navigation, workspace views and user-facing orchestration | Windows OS, drivers and system services |
+| MAP-WP-ARCH-001-BND-002 | Local AI execution | Local model selection and invocation experience; a local runtime is required by the target | Exact runtime, framework, model format and GPU integration |
+| MAP-WP-ARCH-001-BND-003 | Distributed AI compute | Network participation, node/stage responsibilities and pipeline execution concepts | Actual peer transport, scheduler implementation, node runtime and coordinator deployment |
+| MAP-WP-ARCH-001-BND-004 | Marketplace and platform workflows | Service discovery, task definitions, order/user-facing delivery and feedback journeys | Concrete identity, payment, order and storage services/contracts |
+| MAP-WP-ARCH-001-BND-005 | Blockchain | Ledger, transaction, consensus, native coin, wallet, validator and explorer concepts | Selected blockchain implementation, protocol, consensus and RPC |
+| MAP-WP-ARCH-001-BND-006 | Private data and delivery | Private order data, delivery manifests and access-controlled download experience | Actual private storage provider, ACL implementation, retention and deletion service |
+| MAP-WP-ARCH-001-BND-007 | Governance and legal operation | Owner decisions, protocol governance and approval gates | Jurisdiction-specific legal, custody, payment and data-protection conclusions |
+
+These boundary IDs remain stable documentation identifiers. Their presence does not establish a deployed component or an API/Contract ID.
+
+## Two related but independent networks
+
+**AI Compute Network.** The source names Compute Nodes, Model Runtime, Model Partition Manager, Task Scheduler, Node Discovery, Network Coordinator, Backup Node Manager and Task Verification System. These are source-defined responsibilities. The implementation may later divide them into processes, modules or services, but that physical separation is not established by this map.
+
+**Blockchain Network.** The source names Blockchain Core, P2P Network, Transaction System, Consensus Mechanism, Blockchain Validators, Native Coin, Wallet, Explorer, RPC/API and Network Governance. These responsibilities are separate from AI model execution.
+
+The following role/authority distinctions are mandatory:
+- Compute Node ≠ Blockchain Full Node.
+- Blockchain Full Node ≠ Blockchain Validator.
+- Blockchain Validator ≠ AI Task Verification Node.
+- AI Task Verification ≠ model-output correctness verification.
+- Compute-network membership ≠ blockchain-validator authorization.
+- One physical computer may host multiple roles only where supported, while identities, keys, privileges, eligibility, stake and reward accounting remain separate.
+
+## System-context exclusions
+
+The source does not establish a single global database, shared identity service, single trust domain, API gateway, microservice deployment, central cloud, selected P2P implementation or an always-online requirement for local inference. These cannot be mapped as implemented components.
+
 ## Logical container / subsystem view
 
 | Map ID | Logical subsystem | Responsibility | Expected owner | Evidence state |
@@ -56,4 +88,26 @@ A future implementation map must identify:
 
 ## Evidence state
 
-This partition is source_defined / approved_planned, not verified_implemented. the Project Mapping partitions Sections 4, 6–7 and 14–17 define the logical decomposition and explicitly report that the inspected Tree contains no product application, local runtime, node runtime, blockchain core, private storage or deployment configuration.
+This partition is source_defined / approved_planned, not verified_implemented. Related current views are [System Context and Stakeholders](task-reports-system-context-and-stakeholders.md), [Components and Ownership](task-reports-components-and-ownership.md), [Domain Model, Data and Persistence](task-reports-domain-model-data-and-persistence.md), and [Operations, Observability and Recovery](task-reports-operations-observability-and-recovery.md). The inspected Tree contains no product application, local runtime, node runtime, blockchain core, private storage or deployment configuration.
+
+
+## Architecture vocabulary
+
+| Term | Meaning in this map |
+|---|---|
+| AI Compute Network | Separate infrastructure that schedules and executes AI model work across participating computers |
+| Blockchain Network | Separate ledger, transaction and consensus infrastructure |
+| Compute Node | A computer role assigned AI model computation |
+| Blockchain Full Node | A node that maintains and validates ledger state |
+| Blockchain Validator | A role participating in blockchain consensus |
+| AI Task Verification Node | A role reviewing order-linked evidence and signing the prescribed verification result |
+| Pipeline Parallelism | Partitioning consecutive model layers/blocks into ordered stages across nodes |
+| Tensor Parallelism | A different parallelism technique that divides operations within layers; not the source-specified baseline |
+| Defined Task / Service | A provider-defined offering with source-described metadata and customer input requirements |
+| Order | A customer request linking service, payment, execution, delivery and later evidence |
+| Delivery Manifest | Metadata identifying files, hashes, sizes and private storage reference |
+| Project Settlement Record | The source-defined private record tying order/payment/delivery/feedback/verification/reward/settlement evidence together |
+| Contract ID | Canonical identifier for an actual owner-backed interface contract; the historical mapping snapshot had none registered |
+| Map ID | Stable documentation reference; not a Task ID or Contract ID |
+| Finality | A chain/protocol-defined state after which a transaction is considered final; the exact mechanism remains unknown |
+

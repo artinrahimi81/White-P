@@ -59,5 +59,5 @@ The source does not supply validated personas, per-persona needs or measurable s
 
 - Source: Production/task-decomposition/main-document.md v1.0, especially §§1–3, 14, 17, 29 and 32; Blob 5253d29bd2f70043719777d6335200b498c81ffb.
 - Historical source snapshot: immutable Base 01df7fc76be4bb6801b38649033830ee6a94ce48.
-- Architecture: the Project Mapping partitions, Sections 3–4.
+- Current architecture context: this partition; [System Architecture and Deployment](task-reports-system-architecture-and-deployment.md); and [Components and Ownership](task-reports-components-and-ownership.md).
 - No deployed application, external provider or runtime interaction was observed. This partition describes source-defined context and approved planning only.
