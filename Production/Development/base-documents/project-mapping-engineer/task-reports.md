@@ -104,3 +104,35 @@ Append one entry per Task containing:
 - Senior Engineer hand-back and acceptance state.
 
 The root index is append-only. Each partition owns its detailed map content and cross-references stable element IDs rather than duplicating canonical definitions. Keep current consolidated map views and append-only Task update history consistent with the method in overall-vision.md.
+
+
+---
+
+## MAP-WP-ARCH-001-001 — Product architecture and first cross-domain map
+
+- Recorded at (UTC): 2026-11-30T19:45:37.620Z
+- Task: WP-ARCH-001 — Product architecture boundaries and shared contracts.
+- Immutable Task Base: 01df7fc76be4bb6801b38649033830ee6a94ce48; Task Base Tree: 09c8d9daf35a1f2df6254a2dc500ae5d77265641.
+- Candidate: 4e56479a31a72becd2c1b6d747f9023b4c841b39; sole Parent is the immutable Task Base; Candidate Tree 32c668a7e9db058d5cc0dbf807a2441d6172cc60.
+- Main inspected at the integration preflight: e0e3cbed1a713b0e9696aa586fd0d5e21d103cca.
+- OUT-001: Production/Development/architecture/product-architecture-baseline.md; 1,073 lines, source-traceable architecture baseline.
+- All ten role Work Logs were present and readable and were inspected. Initial-only logs are distinct from missing or empty logs.
+- The twelve canonical partitions were created with substantive, evidence-backed content:
+  1. task-reports-system-context-and-stakeholders.md — system context, actors and stakeholder concerns.
+  2. task-reports-requirements-and-task-traceability.md — source-to-Task-to-component and acceptance traceability.
+  3. task-reports-system-architecture-and-deployment.md — logical architecture and explicit deployment unknowns.
+  4. task-reports-components-and-ownership.md — component responsibilities and expected Team ownership boundaries.
+  5. task-reports-domain-model-data-and-persistence.md — conceptual data objects and privacy classes; no fabricated schemas.
+  6. task-reports-interfaces-contracts-and-dependencies.md — twelve mapping-only interface references; no actual contracts are registered.
+  7. task-reports-workflows-and-state-machines.md — local, distributed, order/delivery, verification and wallet flows.
+  8. task-reports-security-trust-boundaries-and-privacy.md — potential risks, trust zones and privacy invariants.
+  9. task-reports-tests-and-acceptance-evidence.md — seven acceptance criteria and exact control-plane CI evidence/limitations.
+  10. task-reports-operations-observability-and-recovery.md — quality attributes, failure/recovery requirements and operational unknowns.
+  11. task-reports-decisions-risks-and-open-questions.md — nineteen open owner decisions and known findings.
+  12. task-reports-change-impact-and-regression.md — future direct/transitive change impact and revalidation guidance.
+- Mapping result: PM-01, PM-02, PM-04, PM-05, PM-06, PM-07, PM-T01 and PM-T03 are recommended passed; PM-03 and PM-T02 remain issue_found because actual Provider/Consumer owners, Contract IDs, versions, schemas and artifacts are not registered.
+- Acceptance hand-back: ACC-001, ACC-002, ACC-004, ACC-005, ACC-006 and ACC-007 have document content supplied for independent Senior review; ACC-003 remains issue_found because no real versioned, owner-backed contracts exist.
+- Preserved open findings: IA-03 (validated personas/user-success evidence absent), FE-T02 and QA-T02 (contracts not registered), SAF-06 (product control effectiveness cannot be tested without implementation/runtime). No API, schema, product behavior, implementation, risk acceptance or legal/technology decision was invented.
+- Change impact: documentation and architecture planning only; no product source, runtime, API, database or deployment behavior changed. The relevant child Tasks are WP-ARCH-002..WP-ARCH-006 and WP-ARCH-007..WP-ARCH-019 as mapped in OUT-001 §16.
+- Evidence: OUT-001 §§3–20; Candidate Commit above; Task Status and the ten Work Logs at the exact inspected revisions. Product/runtime/security/performance tests remain unexecuted.
+- Senior Engineer hand-back: review OUT-001, the twelve partitions, parameter results and acceptance statuses. Graph remains in_progress until all required gates and contract/owner decisions are resolved.

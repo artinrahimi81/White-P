@@ -306,3 +306,8 @@ Never create an empty placeholder map, duplicate partition, alternate map root o
 ### Mandatory append-only Task note in this overall-vision
 
 For every completed mapping activation, append one concise Task-ID-labelled durable note here, consistent with the existing role lifecycle rule. Include the Task ID, map-update ID, a reusable structural/mapping lesson or verified no-map-change result, and references to the canonical partition files/sections updated. Preserve every earlier line. Do not copy diagrams, component inventories, full traceability matrices or detailed current project-map content into this overall-vision; those belong in task-reports.md and its twelve derived map files.
+
+
+## WP-ARCH-001 — First product architecture map note
+
+The first source-traceable WHITE-P architecture baseline and its twelve detailed map partitions were established under Map Update MAP-WP-ARCH-001-001. Keep the twelve MAP-WP-ARCH-001-IF-* references distinct from actual Contract IDs: FE-T02/QA-T02 remain open until provider, consumer, accountable owner, version and schema artifacts are registered. No product implementation or runtime is proven by the architecture document or repository control-plane CI. See the accepted WP-ARCH-001 root report and the canonical partition entries. Preserve IA-03 and SAF-06 as separate evidence gaps; do not convert the architecture map into a user-research record or security certification.
