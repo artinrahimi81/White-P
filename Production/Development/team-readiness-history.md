@@ -89,3 +89,13 @@ At initialization: 58 fixed controls pending; 23 N/A with explicit reasons; all 
 - Reserved by: `senior-engineer` for the existing WP-ARCH-001 structural-gate attempt only.
 - Existing Team Candidate: `71d7f2a0a37a99e40e5258bcef2d19eb2d904413`; sole parent `01df7fc76be4bb6801b38649033830ee6a94ce48`; tree `9d425ce00a34090096ea41ac87f1e396fa406815`.
 - Reuse this reservation for the Candidate's Coordinator replay and final metadata record for the same Task attempt; do not reserve another version on retry.
+
+
+## 2026-11-30T09:14:38.693Z — WP-ARCH-001 Coordinator integration evidence
+
+- Task Validation PR: [#5](https://github.com/artinrahimi81/White-P/pull/5); branch `senior-validation/WP-ARCH-001/attempt-001`.
+- PR Head: `19023770798809f5b22072190542cc177276972a`; PR Base: `0af267e778515aa49b24ecb9a2d5ac8c96610d9b`.
+- PR CI: Run `#29`, ID `46387987687`, conclusion `success`; tested merge-ref `67b4f4965854ea92ce848a1a6bd959f69b44f323`.
+- Squash merge: `2026-11-30T09:10:56Z`; returned Merge SHA and verified main Head: `f8c240a5a746bcbb78b17b604176b2a7218763a9`.
+- Post-merge CI: Run `#30`, ID `46388132462`, event `push`, exact Head `f8c240a5a746bcbb78b17b604176b2a7218763a9`, conclusion `success`.
+- The Project Structure Engineer's one normal activation is integrated. `WP-ARCH-001` remains `in_progress`; the architecture output is still absent; no next specialist has been activated.
