@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T15:44:54.871Z
-- Current normal specialist turn: safety-engineer is completed (normal activation 1); qa-testing-engineer remains queued until this Candidate is integrated and its exact-SHA Post-merge CI is accepted.
+- Last updated at: 2026-11-30T16:53:24.349Z
+- Current normal specialist turn: qa-testing-engineer is active (normal activation 1); project-mapping-engineer remains queued.
 - Orchestration state: active
 
 
@@ -136,10 +136,11 @@ Not-applicable rationale: WP-ARCH-001 is an architecture/specification gate; pro
 
 ### qa-testing-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Start / end / result: No normal activation has occurred at Bootstrap.
-- Assigned scope: Map acceptance criteria to objective document, traceability and CI checks.
+- State: active
+- Normal activation_count: 1
+- Start / end / result: Normal activation 1 started at 2026-11-30T16:53:24.349Z; completion pending.
+- Assigned scope: Map all seven architecture acceptance criteria to objective document/traceability/CI checks; inspect current implementation absence, contract ownership and test limitations without treating planned architecture as implemented.
+- Reserved version: v 0.1.26.
 - Work log: Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/safety-engineer/
 
@@ -549,25 +550,25 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
-      "patch_commit_sha": "6c6c1708f55456335bd524e3bed9055d01e35f54",
-      "candidate_parent_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
-      "candidate_tree_sha": "a2c9f539abb297ae53e13f05fbfed3c9d44e05ee",
-      "main_integration_commit_sha": "a6cefaeadc1b93e35c057d874da84fac0728592a",
-      "integration_status": "integrated",
+      "patch_commit_sha": null,
+      "candidate_parent_sha": null,
+      "candidate_tree_sha": null,
+      "main_integration_commit_sha": null,
+      "integration_status": "not_ready",
       "coordinator_validation": {
         "created_by_role": "senior-engineer",
-        "branch_name": "senior-validation/WP-ARCH-001/attempt-010",
+        "branch_name": null,
         "base_branch": "main",
-        "pull_request_number": 14,
-        "pull_request_url": "https://github.com/artinrahimi81/White-P/pull/14",
-        "pull_request_state": "merged",
-        "head_sha": "be3370216a594623ab03ed80ce91432af6a0b4d6",
-        "base_sha": "c15a15fba4e8f4d6bd06a498a60de46dda7e0ad4",
-        "ci_status": "passed",
-        "ci_run_id": "46453521563",
-        "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46453521563",
-        "merge_commit_sha": "a6cefaeadc1b93e35c057d874da84fac0728592a",
-        "merged_at": "2026-11-30T15:43:41Z"
+        "pull_request_number": null,
+        "pull_request_url": null,
+        "pull_request_state": "not_created",
+        "head_sha": null,
+        "base_sha": null,
+        "ci_status": "not_run",
+        "ci_run_id": null,
+        "ci_url": null,
+        "merge_commit_sha": null,
+        "merged_at": null
       }
     }
   },
@@ -733,9 +734,9 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     },
     {
       "role_id": "qa-testing-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
       "fixed_parameter_ids": [
