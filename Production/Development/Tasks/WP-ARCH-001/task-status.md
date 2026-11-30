@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T15:14:23.497Z
-- Current normal specialist turn: feasibility-engineer is completed (normal activation 1); safety-engineer remains queued until this Candidate is integrated and its exact-SHA Post-merge CI is accepted.
+- Last updated at: 2026-11-30T15:22:53.976Z
+- Current normal specialist turn: safety-engineer is active (normal activation 1); qa-testing-engineer and project-mapping-engineer remain queued.
 - Orchestration state: active
 
 
@@ -62,7 +62,7 @@ One normal specialist at a time. Project Structure Engineer first; Project Mappi
 | 1 | project-structure-engineer | First structural gate: validate output/work-log paths, ownership and protected boundaries. | Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | completed |
 | 2 | idea-alignment-engineer | Preserve source intent, product boundaries and unresolved decisions. | Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | completed |
 | 3 | feasibility-engineer | Assess genuine dependencies, feasibility, constraints and uncertainty. | Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | completed |
-| 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | queued |
+| 4 | safety-engineer | Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks. | Tasks/WP-ARCH-001/safety-engineer/work-log.md | active |
 | 5 | qa-testing-engineer | Map acceptance criteria to objective document, traceability and CI checks. | Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | queued |
 | 6 | project-mapping-engineer | Final specialist: inspect all ten work logs and complete source-to-Task-to-component traceability. | Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | queued |
 | — | execution-engineer | N/A: no implementation. | Tasks/WP-ARCH-001/execution-engineer/work-log.md | not_applicable |
@@ -165,9 +165,9 @@ Not-applicable rationale: WP-ARCH-001 is an architecture/specification gate; pro
 
 ### safety-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Start / end / result: No normal activation has occurred at Bootstrap.
+- State: active
+- Normal activation_count: 1
+- Start / end / result: Normal activation 1 started at 2026-11-30T15:22:53.976Z; completion pending.
 - Assigned scope: Review actors, privileges, trust boundaries, data exposure, threats, failures and residual risks.
 - Work log: Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/safety-engineer/
@@ -369,7 +369,7 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 - Structural gate: completed once; exact future path Production/Development/architecture/product-architecture-baseline.md approved but still absent; Candidate Work Log is integrated on main.
 - Baseline CI run #26 / 46324196844 passed on exact Base 01df7fc76be4bb6801b38649033830ee6a94ce48; baseline only.
 - WP-ARCH-001 tests: none executed.
-- Remaining work: architecture deliverable creation and five queued specialist reviews; do not treat the structural-path approval as product architecture completion.
+- Remaining work: architecture product output, current Safety review, QA, final Project Mapping, owner disposition of IA-03 and FE-T02 as needed, and all seven acceptance criteria; Graph remains in_progress.
 - No local runtime/build runner assumed.
 - Task Validation PR: #5; branch senior-validation/WP-ARCH-001/attempt-001; Head 19023770798809f5b22072190542cc177276972a; Base 0af267e778515aa49b24ecb9a2d5ac8c96610d9b.
 - PR CI: Run #29 / 46387987687; exact Head/Base confirmed in job logs; tested merge-ref 67b4f4965854ea92ce848a1a6bd959f69b44f323; completed success.
@@ -380,11 +380,11 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 
 ## 9. Final acceptance and graph decision
 
-- Selected agents completed: no; project-structure-engineer, idea-alignment-engineer and feasibility-engineer role reviews are completed; safety-engineer, qa-testing-engineer and project-mapping-engineer remain queued.
-- Group 1 reviewed: partial; PS-01 through PS-07, IA-01 through IA-06 and FE-01 through FE-07 reviewed (PS-06 not_applicable with reason; IA-03 issue_found; all seven FE checks passed); Safety, QA and Mapping checks remain pending.
-- Group 2 reviewed: partial; PS-T01..PS-T03, IA-T01..IA-T03 and FE-T01..FE-T03 reviewed (FE-T02 issue_found); Safety, QA and Mapping task-specific checks remain pending.
+- Selected agents completed: no; project-structure-engineer, idea-alignment-engineer and feasibility-engineer are completed; safety-engineer is active; qa-testing-engineer and project-mapping-engineer remain queued.
+- Group 1 reviewed: partial; PS-01..PS-07, IA-01..IA-06 and FE-01..FE-07 have recorded results. Safety is active with SAF-01..SAF-07 pending review; QA and Mapping remain queued.
+- Group 2 reviewed: partial; PS-T01..PS-T03, IA-T01..IA-T03 and FE-T01..FE-T03 have recorded results. Safety is active with SAF-T01..SAF-T03 pending review; QA and Mapping remain queued.
 - Consultations: none.
-- Actual deliverable: absent; only the Idea Alignment Work Log is integrated.
+- Product architecture deliverable: absent; Project Structure, Idea Alignment and Feasibility Work Logs are integrated; no product architecture baseline file exists.
 - Work Log integration: PR #8 merged at 2026-11-30T10:16:33Z to 6eeda0c237e4fd76d11991dbac334f99db442265; PR CI #35 / 46398362012 and Post-merge CI #36 / 46398465949 succeeded.
 - Acceptance criteria: all seven pending.
 - Independent QA: pending; no independent agent execution claimed.
@@ -411,6 +411,18 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 - Canonical machine record now sets `integration_status=integrated`, `main_integration_commit_sha=0c06c5b740df46679e048f85a06e34bd86cc2d50`, and `coordinator_validation` to merged PR #11 with its exact Head/Base/PR CI/merge metadata.
 - FE-01..FE-07 and FE-T01/FE-T03 remain passed; FE-T02 remains issue_found. Graph remains in_progress; actual_output_paths empty; ACC-001..ACC-007 pending.
 - Safety Engineer remains queued until this finalization PR and its exact-Head PR CI, main verification and exact-SHA Post-merge CI have completed. No next Role is activated by this record.
+
+### 2026-11-30T15:22:53.976Z — Coordinator activation of Safety Engineer — WP-ARCH-001
+
+- Safety Engineer is selected as the next normal specialist after the Feasibility Engineer Handoff was accepted, integrated through PR #11, and finalized through PR #12 with exact-SHA Post-merge CI Run #44 success.
+- Normal activation count is set to exactly 1; state active; execution mode same_assistant_sequential_role_scoped_pass. No independent agent is claimed.
+- Group 1 fixed parameters SAF-01..SAF-07 and Group 2 task-specific parameters SAF-T01..SAF-T03 were already defined with exact canonical text and remain pending for this activation.
+- Assigned Work Log: Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md. Its existing initialization-only content must be preserved verbatim and appended to; it is not prior execution evidence.
+- Base-document destination: Production/Development/base-documents/safety-engineer/. Shared Base Documents remain Coordinator-owned and are not changed by the specialist.
+- Reserved version: v 0.1.25. Basis: latest actual main commit is v 0.1.24 at c50fd0390d7e68798927020b6e2eb1fe21c66b65; Readiness History's maximum observed Patch is 0.1.24 and no v 0.1.25 reservation exists. Reuse this reservation for this single Safety activation, Candidate and integration; do not reserve another version on retry.
+- Coordinator validation branch namespace for activation: senior-validation/WP-ARCH-001/attempt-009; main target; Squash only. Batch, Task, Team, Wave, immutable Base, Snapshot and Workspace remain unchanged.
+- Previous Feasibility integration remains in the append-only history. Current team_execution fields are reset for this new role attempt: no Candidate exists yet; integration_status is not_ready; main_integration_commit_sha is null; Coordinator PR metadata is not_created/null.
+- Product architecture document remains absent; actual_output_paths empty; ACC-001..ACC-007 pending; Graph remains in_progress. QA and Mapping remain queued.
 
 ## 10. Append-only change record
 
@@ -513,25 +525,25 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
-      "patch_commit_sha": "1c0c6ea1cbaf4d2ea7b441468893e013b6be78a4",
-      "candidate_parent_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
-      "candidate_tree_sha": "e768ab5ce1815205c672270f3b698060739bc3f6",
-      "main_integration_commit_sha": "0c06c5b740df46679e048f85a06e34bd86cc2d50",
-      "integration_status": "integrated",
+      "patch_commit_sha": null,
+      "candidate_parent_sha": null,
+      "candidate_tree_sha": null,
+      "main_integration_commit_sha": null,
+      "integration_status": "not_ready",
       "coordinator_validation": {
         "created_by_role": "senior-engineer",
-        "branch_name": "senior-validation/WP-ARCH-001/attempt-007",
+        "branch_name": null,
         "base_branch": "main",
-        "pull_request_number": 11,
-        "pull_request_url": "https://github.com/artinrahimi81/White-P/pull/11",
-        "pull_request_state": "merged",
-        "head_sha": "39cab7f9a4551e7d693efb6229e9a677170b1642",
-        "base_sha": "dce409c588d68a36db6e2e6d2003aef714373c31",
-        "ci_status": "passed",
-        "ci_run_id": "46447179497",
-        "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46447179497",
-        "merge_commit_sha": "0c06c5b740df46679e048f85a06e34bd86cc2d50",
-        "merged_at": "2026-11-30T15:11:36Z"
+        "pull_request_number": null,
+        "pull_request_url": null,
+        "pull_request_state": "not_created",
+        "head_sha": null,
+        "base_sha": null,
+        "ci_status": "not_run",
+        "ci_run_id": null,
+        "ci_url": null,
+        "merge_commit_sha": null,
+        "merged_at": null
       }
     }
   },
@@ -716,9 +728,9 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     },
     {
       "role_id": "safety-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
       "fixed_parameter_ids": [
