@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 01 Task; WP-INIT-002 done; no other active Team 01 Task; sequential_default.
 - Created at: 2026-11-30T03:20:03.279Z
-- Last updated at: 2026-11-30T19:49:34.806Z
-- Current normal specialist turn: none; Project Mapping Engineer normal activation 1 is completed and handed to the Coordinator. OUT-001 exists in the verified Team Candidate; Task validation and merge are pending.
+- Last updated at: 2026-11-30T20:07:55.494Z
+- Current normal specialist turn: none; Project Mapping Engineer normal activation 1 is completed and integrated through Coordinator PR #21. All selected roles completed or not_applicable; Task remains in_progress because ACC-003 is issue_found and owner-backed contract evidence is absent.
 - Orchestration state: active
 
 
@@ -402,24 +402,34 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 
 | From | To | Information | Evidence | Accepted | Follow-up |
 |---|---|---|---|---|---|
-| project-mapping-engineer | senior-engineer | OUT-001 architecture baseline, full Mapping review, ten-log audit, twelve partition updates and unresolved contract gaps. | Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39; architecture Blob 49bc16892bba36a34528c1ce3a25aa9a6b7dd515; Work Log Blob b6901509172abc5f22f62e9968539af612e8e9f5; Map Update MAP-WP-ARCH-001-001. | pending Coordinator validation | Replay only the two approved Team paths and apply shared mapping updates as Coordinator. Keep ACC-003 issue_found and Graph in_progress. |
+| project-mapping-engineer | senior-engineer | OUT-001 architecture baseline, Mapping review, ten-log audit and twelve partition updates; all handed to Coordinator and integrated. | Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39; Coordinator PR #21 Head 27c0ae5f5c1b305a30629d8d3e26f85a9fe079c8 / Base e0e3cbed1a713b0e9696aa586fd0d5e21d103cca; tested merge-ref 60a59665c803589fb3685dcfec0414841422b983; Merge 386e4345fee4e785701e43e3762bff9a4565822a; PR CI #64 / 46500000174; Post-merge CI #65 / 46500204431. | yes — merged and both exact-SHA CI stages passed | Preserve ACC-003/PM-03/PM-T02 and IA-03/FE-T02/QA-T02/SAF-06 as open evidence gaps; no further specialist activation or Task closure. |
 | senior-engineer | project-structure-engineer | Task scope, pinned Snapshot, output path and protected boundary. | Task Status, Base 01df7fc76be4bb6801b38649033830ee6a94ce48, Structure vision and Tree. | yes | First specialist handoff completed once; PR #5 merged, PR CI and exact-SHA Post-merge CI both passed. |
 | senior-engineer | idea-alignment-engineer | Task scope, immutable Base, source sections §§1,2,14,17,29,32, approved architecture path, product boundaries and unresolved decisions. | Task Status at 541c9679dc3b668ad3bd3a2fe54844543132e004; Base 01df7fc76be4bb6801b38649033830ee6a94ce48; source Blob 5253d29bd2f70043719777d6335200b498c81ffb; five canonical overall-vision files and the complete Idea Alignment prompt. | yes | Normal activation 1 started; record source-grounded intent findings and keep proposals/unknowns distinct from approvals. |
 | feasibility-engineer | senior-engineer | Bounded feasibility review: conditional architecture feasibility; Windows/local inference, distributed pipeline, blockchain boundary, resource, external dependency and failure analysis; FE-T02 issue_found. | Candidate 1c0c6ea1cbaf4d2ea7b441468893e013b6be78a4; sole Parent 01df7fc76be4bb6801b38649033830ee6a94ce48; Tree e768ab5ce1815205c672270f3b698060739bc3f6; Work Log Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md; one added file, 279 additions, zero deletions. | yes — Candidate content/Diff accepted; PR #11 merged; exact-Head CI and exact-SHA Post-merge CI passed; Task Status integration metadata finalized in Coordinator PR #12 | Coordinator Task Validation PR attempt-007; keep Safety queued until PR and exact-SHA Post-merge CI are accepted. |
 | safety-engineer | senior-engineer | Architecture-level safety review: assets, actors, trust boundaries, threat paths, qualitative likelihood/impact, proposed controls, detection/containment/recovery and residual risks; SAF-06 issue_found. | Candidate 6c6c1708f55456335bd524e3bed9055d01e35f54; sole Parent 01df7fc76be4bb6801b38649033830ee6a94ce48; Tree a2c9f539abb297ae53e13f05fbfed3c9d44e05ee; Work Log Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md; one added file, 275 additions, zero deletions. | yes — Candidate content/Diff accepted; PR #14 merged; exact-Head CI and exact-SHA Post-merge CI passed; Task Status integration metadata finalized in Coordinator PR #15 | Coordinator Task Validation PR attempt-010; keep QA queued until PR and exact-SHA Post-merge CI plus final Task Status recording are accepted. |
 
-- Product output: OUT-001 exists in the verified Team Candidate at Production/Development/architecture/product-architecture-baseline.md; the Coordinator replay is prepared but not yet integrated on main.
-- Structural gate: completed once for the exact Task Base/path. The architecture file is now present in the Team Candidate; this does not change main until Coordinator PR merge.
+- Product output: OUT-001 exists on main at Production/Development/architecture/product-architecture-baseline.md; exact Blob SHA 49bc16892bba36a34528c1ce3a25aa9a6b7dd515; integrated by Coordinator PR #21.
+- Structural gate: completed once for the exact Task Base/path. OUT-001 was created in the Team Candidate and independently verified on main after PR #21.
 - Baseline CI run #26 / 46324196844 passed on exact Base 01df7fc76be4bb6801b38649033830ee6a94ce48; baseline only.
 - WP-ARCH-001 tests: none executed.
-- Remaining work: Coordinator Task Validation, exact-Head PR CI, Squash merge, main-SHA verification and exact-SHA Post-merge CI; preserve ACC-003/FE-T02/QA-T02, IA-03 and SAF-06 as open evidence gaps; Graph remains in_progress.
+- Remaining work: owner-backed Provider/Consumer contracts and evidence needed for ACC-003/FE-T02/QA-T02; approved persona evidence for IA-03; product/runtime evidence for SAF-06; independent final acceptance. Graph remains in_progress.
 - No local runtime/build runner assumed.
 - Task Validation PR: #5; branch senior-validation/WP-ARCH-001/attempt-001; Head 19023770798809f5b22072190542cc177276972a; Base 0af267e778515aa49b24ecb9a2d5ac8c96610d9b.
 - PR CI: Run #29 / 46387987687; exact Head/Base confirmed in job logs; tested merge-ref 67b4f4965854ea92ce848a1a6bd959f69b44f323; completed success.
 - Squash merge: 2026-11-30T09:10:56Z; returned and verified main SHA f8c240a5a746bcbb78b17b604176b2a7218763a9.
 - Post-merge CI: Run #30 / 46388132462; event push; exact Head f8c240a5a746bcbb78b17b604176b2a7218763a9; completed success.
-- Current Graph remains in_progress. Project Mapping activation 1 is completed; actual_output_paths is set to the Candidate artifact path. Coordinator metadata remains not_created/not_run/not_ready until the validation PR lifecycle begins.
+- Current Graph remains in_progress. Project Mapping activation 1 is completed; actual_output_paths contains OUT-001 on main. Coordinator metadata records PR #21 merged, PR CI passed and Post-merge CI passed on the exact Merge SHA.
 
+
+### Coordinator integration finalization — PR #21 — 2026-11-30T20:07:55.494Z
+
+- PR #21 merged at 2026-11-30T19:53:44Z; PR URL https://github.com/artinrahimi81/White-P/pull/21.
+- Exact PR Head: 27c0ae5f5c1b305a30629d8d3e26f85a9fe079c8; exact PR Base: e0e3cbed1a713b0e9696aa586fd0d5e21d103cca.
+- PR CI Run #64 / 46500000174 completed success for that Head/Base. Tested merge-ref: 60a59665c803589fb3685dcfec0414841422b983; its parents are exactly Base then Head and its Tree equals the replayed Candidate Tree e0d30760fa38d7609502800fcd3778d0232dff1b.
+- Squash Merge Commit: 386e4345fee4e785701e43e3762bff9a4565822a; parent exactly the PR Base; live main Ref independently verified equal to this SHA.
+- Exact-SHA Post-merge Push CI Run #65 / 46500204431 completed success on 386e4345fee4e785701e43e3762bff9a4565822a.
+- Both CI Runs executed 80 Graph Guard unit tests, Python compile, graph structure and repository Task-integrity checks; 447 Tasks, 1,077 direct dependency edges, zero errors and zero warnings.
+- Candidate integration metadata is now recorded in the machine-readable Task Status record: integration_status=integrated; coordinator_validation PR #21 merged; ci_status=passed; main_integration_commit_sha=386e4345fee4e785701e43e3762bff9a4565822a.
 
 ## 9. Final acceptance and graph decision
 
@@ -496,6 +506,16 @@ No consultations requested or performed at Bootstrap. Future IDs: CONS-WP-ARCH-0
 - Mapping Base Document proposals: all twelve canonical partitions, the root task report and the Project Mapping vision note have substantive Coordinator-prepared content; they are not yet on main.
 - Coordinator validation for the Team Candidate has not yet been created. Task Status currently keeps coordinator_validation not_created/not_run/not_ready and team integration not_ready; after PR, merge and exact-SHA Post-merge CI, a separate Coordinator finalization record must capture actual integration metadata.
 - Graph status: in_progress.
+### Latest Coordinator hand-back — 2026-11-30T20:07:55.494Z
+
+- Project Mapping Engineer: completed once; 8/10 Mapping parameter checks passed and PM-03/PM-T02 remain issue_found because real Provider/Consumer IDs, owners, versions and schemas are not registered.
+- Product output: OUT-001 is present on main at Production/Development/architecture/product-architecture-baseline.md; Coordinator integration is complete and verified.
+- PR #21 / CI: Head 27c0ae5f5c1b305a30629d8d3e26f85a9fe079c8; Base e0e3cbed1a713b0e9696aa586fd0d5e21d103cca; tested merge-ref 60a59665c803589fb3685dcfec0414841422b983 with exact Base/Head parents; Squash Merge 386e4345fee4e785701e43e3762bff9a4565822a; PR CI #64 succeeded; exact-SHA Post-merge CI #65 succeeded.
+- Acceptance: ACC-001, ACC-002, ACC-004, ACC-005, ACC-006 and ACC-007 remain passed; ACC-003 remains issue_found. The graph remains in_progress; no Task closure is authorized.
+- Preserved open findings: IA-03, FE-T02, QA-T02 and SAF-06. No product implementation, Windows runtime, local/distributed inference, P2P, GPU, wallet, blockchain, payment or storage test is claimed.
+- Coordinator finalization uses the existing v 0.1.29 reservation; no new Batch, Task, Candidate, specialist activation or Version reservation is created.
+- Cleanup: branch senior-validation/WP-ARCH-001/attempt-017 remains because no supported Delete Ref tool is available; cleanup is pending.
+
 
 ## 10. Append-only change record
 
@@ -607,22 +627,22 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "patch_commit_sha": "4e56479a31a72becd2c1b6d747f9023b4c841b39",
       "candidate_parent_sha": "01df7fc76be4bb6801b38649033830ee6a94ce48",
       "candidate_tree_sha": "32c668a7e9db058d5cc0dbf807a2441d6172cc60",
-      "main_integration_commit_sha": null,
-      "integration_status": "not_ready",
+      "main_integration_commit_sha": "386e4345fee4e785701e43e3762bff9a4565822a",
+      "integration_status": "integrated",
       "coordinator_validation": {
         "created_by_role": "senior-engineer",
-        "branch_name": null,
+        "branch_name": "senior-validation/WP-ARCH-001/attempt-017",
         "base_branch": "main",
-        "pull_request_number": null,
-        "pull_request_url": null,
-        "pull_request_state": "not_created",
-        "head_sha": null,
-        "base_sha": null,
-        "ci_status": "not_run",
-        "ci_run_id": null,
-        "ci_url": null,
-        "merge_commit_sha": null,
-        "merged_at": null
+        "pull_request_number": 21,
+        "pull_request_url": "https://github.com/artinrahimi81/White-P/pull/21",
+        "pull_request_state": "merged",
+        "head_sha": "27c0ae5f5c1b305a30629d8d3e26f85a9fe079c8",
+        "base_sha": "e0e3cbed1a713b0e9696aa586fd0d5e21d103cca",
+        "ci_status": "passed",
+        "ci_run_id": "46500000174",
+        "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46500000174",
+        "merge_commit_sha": "386e4345fee4e785701e43e3762bff9a4565822a",
+        "merged_at": "2026-11-30T19:53:44Z"
       }
     }
   },
@@ -755,7 +775,12 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
-    "https://github.com/artinrahimi81/White-P/commit/4e56479a31a72becd2c1b6d747f9023b4c841b39"
+    "https://github.com/artinrahimi81/White-P/commit/4e56479a31a72becd2c1b6d747f9023b4c841b39",
+    "https://github.com/artinrahimi81/White-P/pull/21",
+    "https://github.com/artinrahimi81/White-P/actions/runs/46500000174",
+    "https://github.com/artinrahimi81/White-P/actions/runs/46500204431",
+    "https://github.com/artinrahimi81/White-P/commit/60a59665c803589fb3685dcfec0414841422b983",
+    "https://github.com/artinrahimi81/White-P/commit/386e4345fee4e785701e43e3762bff9a4565822a"
   ],
   "execution_history": [],
   "execution_summary": {
@@ -1111,7 +1136,8 @@ The ten role entries below are mandatory. Update each entry's state, activation 
       "Coordinator sequencing resolution (2026-11-30): task-catalog.md identifies project-mapping-engineer as the primary owner of WP-ARCH-001, a Domain baseline/specification Task whose sole output OUT-001 is the product architecture baseline. The generic final-mapping trigger would otherwise require OUT-001 and its dependent acceptance criteria to exist before the sole primary owner can create them. Therefore, for this Task only, project-mapping-engineer remains the final and only remaining normal specialist, but its single activation includes both authoring OUT-001 and completing the final mapping/traceability review. ACC-001..ACC-007 that depend on OUT-001 are evaluated within that activation, not used as pre-activation conditions. This does not waive evidence, tests, contract ownership, approval or Senior Engineer acceptance. Unregistered provider/consumer contracts, versions, schemas, behavior and accountable owners must remain explicitly unresolved; no identifiers or decisions may be invented. Any criterion not supported by evidence remains pending/issue_found and the Graph Task remains in_progress.",
       "Governance sequencing decision (2026-11-30T18:19:10.039Z): canonical Senior Engineer, Project Mapping Engineer and shared integration protocol define primary_owner_authoring_and_mapping as a narrow descriptive execution mode, not a new schema field or Enum. It applies here because the live Catalog names project-mapping-engineer as primary owner and OUT-001 as the sole substantive output; ACC-001..ACC-007 depend on that output. After governance PR #19 merges and exact-SHA Post-merge CI passes, the Senior Engineer must verify all hard prerequisites, structural gate, prior role hand-offs, ten readable logs, non-Mapping outputs and independent safety/QA/test gates before the one activation. The Mapper authors only OUT-001 then performs final mapping in that same activation. It may not invent contract IDs/owners/versions/schemas or claim unverified product controls. FE-T02, QA-T02, IA-03 and SAF-06 remain open; dependent criteria without evidence remain pending/issue_found. Role completion is not Task acceptance; Graph stays in_progress until independent Senior review and all criteria/gates pass.",
       "Coordinator activation authorization (2026-11-30T18:36:16.856Z): PASS for one primary_owner_authoring_and_mapping activation after evidence review at main 3f2c87e578cfbf5168c68bf1e6ff9d51561f33f9. Catalog owner/output, Task Base structural gate, done hard prerequisite, completed earlier roles, ten readable logs, five visions and absence of existing contract revalidation were verified. Governance PR #19 is merged at 3f2c87e578cfbf5168c68bf1e6ff9d51561f33f9 with PR CI Run #60 and Post-merge CI Run #61 passing. Mapper must author only OUT-001 then final-map within this one activation. ACC-001..ACC-007 remain pending until post-authorship evidence. FE-T02/QA-T02, IA-03 and SAF-06 remain unresolved; no contracts, personas, product controls, risk acceptance or runtime tests are invented. High/Critical items are potential architecture risks, remain open/unaccepted, and may block Task closure/implementation pending owner decisions. Graph remains in_progress.",
-      "OUT-001 was authored in the single Project Mapping normal activation and is present in Team Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39; its only parent is the immutable Task Base. Twelve substantive Project Mapping partitions, the append-only root Task report and a concise durable vision note are prepared for Coordinator integration. ACC-003, PM-03 and PM-T02 remain issue_found because real versioned Provider/Consumer contracts are not registered. IA-03, FE-T02, QA-T02 and SAF-06 remain open. No product implementation or runtime test is claimed."
+      "OUT-001 was authored in the single Project Mapping normal activation and is present in Team Candidate 4e56479a31a72becd2c1b6d747f9023b4c841b39; its only parent is the immutable Task Base. Twelve substantive Project Mapping partitions, the append-only root Task report and a concise durable vision note are prepared for Coordinator integration. ACC-003, PM-03 and PM-T02 remain issue_found because real versioned Provider/Consumer contracts are not registered. IA-03, FE-T02, QA-T02 and SAF-06 remain open. No product implementation or runtime test is claimed.",
+      "Coordinator integration was independently verified through PR #21. PR Head 27c0ae5f5c1b305a30629d8d3e26f85a9fe079c8 and Base e0e3cbed1a713b0e9696aa586fd0d5e21d103cca; tested merge-ref 60a59665c803589fb3685dcfec0414841422b983 has exactly those two parents in Base-then-Head order and its Tree equals the replayed Candidate Tree. PR CI Run #64 / 46500000174 passed; exact-SHA Squash merge 386e4345fee4e785701e43e3762bff9a4565822a occurred at 2026-11-30T19:53:44Z; Post-merge Push CI Run #65 / 46500204431 passed on that exact SHA. Graph stays in_progress; ACC-003 remains issue_found and open gaps IA-03, FE-T02, QA-T02 and SAF-06 remain unchanged."
     ]
   },
   "expected_output_paths": [
