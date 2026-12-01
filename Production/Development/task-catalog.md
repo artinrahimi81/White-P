@@ -2170,6 +2170,167 @@ The project-level architecture is maintained as a living, distributed record in 
 - **Direct prerequisites:** WP-MAINNET-READINESS-001.
 
 
+## Product implementation and delivery work packages
+
+These cross-cutting tasks are first-class graph tasks, not children of the domain roll-up groups. They close the gap between domain contracts, runnable application code, Windows packaging and product-level acceptance. Their source/test roots, required verification gates and release dependency rules are defined in product-delivery-contract.json. New desktop implementation does not begin until WP-ARCH-020 is owner-approved. Desktop product release is deliberately separate from blockchain mainnet activation.
+
+## WP-ARCH-020 — Windows desktop technology and build-chain decision
+
+- **Type:** architecture-decision.
+- **Primary owner:** feasibility-engineer.
+- **Objective:** Select and obtain owner approval for the concrete Windows desktop implementation and build toolchain without silently choosing technology.
+- **Scope:** Evaluate and decide the programming language, desktop UI framework/runtime, supported Windows target, app entry model, dependency strategy, test framework, packaging format, reproducible build process, CI runner and exact source/test path conventions. Record compatibility with local inference/runtime embedding, P2P networking, wallet signing boundaries and approved architecture.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Owner-approved Windows desktop technology ADR, build/test toolchain decision and exact path conventions.
+- **Acceptance:** A single approved stack and target are recorded with rationale, alternatives, licensing review, compatibility evidence and explicit owner approval. Build/test/packaging commands are reproducible. No app implementation task starts with an unresolved stack decision. No unrelated capability is added.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-ARCH-002, WP-ARCH-003, WP-ARCH-004, WP-ARCH-005, WP-ARCH-006.
+
+## WP-APP-020 — Implement Windows desktop shell and application bootstrap
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Objective:** Create the real Windows application entry point, process bootstrap and main window using the approved WP-ARCH-020 stack.
+- **Scope:** Implement application startup/shutdown, main window, shell regions, sidebar/top bar/content frame, resize and scaling behavior from WP-APP-008/009, error boundary and clean application lifecycle. Use actual framework controls and real application code; do not deliver screenshots or a shell mock as completion.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Runnable Windows desktop application shell, bootstrap source code and automated unit/integration tests.
+- **Acceptance:** The app builds and launches on the approved Windows target; the real main window and shell regions render; lifecycle and resizing rules work; failures are observable; automated tests pass on the approved Windows toolchain; no placeholder or mock shell is accepted.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-001, WP-APP-008, WP-APP-009, WP-ARCH-020.
+
+## WP-APP-021 — Implement application navigation, routes and access-aware page transitions
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Objective:** Turn the approved route map and access rules into a working navigation system.
+- **Scope:** Implement route identities, navigation tree, active selection, breadcrumbs, page history, guarded destination transitions and role-aware entries from WP-APP-010/011. Connect navigation to the real application shell.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Runnable navigation/router module and automated route, access and transition tests.
+- **Acceptance:** Every source-defined destination resolves to exactly one route; navigation state is deterministic; forbidden destinations are rejected; breadcrumbs/history work; keyboard navigation and route tests pass; no dead placeholder destination is represented as complete.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-001, WP-APP-010, WP-APP-011, WP-ARCH-020.
+
+## WP-APP-022 — Implement reusable UI components and operational visual states
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Objective:** Build the actual shared UI component library from the approved component and semantic-state specifications.
+- **Scope:** Implement reusable forms, tables, cards, status indicators, dialogs, notifications, progress, empty/loading/error/success/warning/disabled/selected/focus states, keyboard behavior and visual conventions. Respect the approved palette and desktop scaling requirements.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Reusable production UI components, component APIs and automated component/state tests.
+- **Acceptance:** Components are real framework components used by product pages; inputs/state are typed; semantic states render consistently; focus and keyboard behavior is testable; component tests and accessibility checks pass; no static mock catalogue is accepted as implementation.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-001, WP-APP-012, WP-APP-013, WP-ARCH-020.
+
+## WP-APP-023 — Implement AI Workspace, Explore and Blockchain & Wallet pages
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Objective:** Create the real primary workspace pages defined by the product specification and navigation map.
+- **Scope:** Implement AI Workspace, Explore/Marketplace and Blockchain & Wallet page composition, forms, lists, detail states, action controls, empty/loading/error states and route integration. Do not invent additional destinations or change product behavior.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Runnable primary product pages and automated page/component integration tests.
+- **Acceptance:** All three workspaces render inside the real application shell; every visible control has an implemented or explicitly disabled/blocked state; routes match the approved registry; pages use shared components and pass automated tests.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-001, WP-APP-020, WP-APP-021, WP-APP-022.
+
+## WP-APP-024 — Implement Dashboard and Settings pages with real state handling
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Objective:** Implement Dashboard and Settings using the approved data, freshness, preference and interaction contracts.
+- **Scope:** Implement dashboard metrics with source/freshness/error states, authorized dashboard actions, settings categories, preference persistence, save/reset/confirmation behavior, keyboard focus and Windows scaling. Do not fabricate unavailable metrics or report unsaved changes as saved.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Runnable Dashboard and Settings pages, preference persistence integration and automated tests.
+- **Acceptance:** Every displayed metric has a real source or an explicit unavailable state; dashboard actions navigate correctly; settings persist/reset correctly; failed writes remain recoverable; sensitive changes require confirmation; tests pass.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-001, WP-APP-005, WP-APP-014, WP-APP-015, WP-APP-006, WP-APP-016, WP-APP-017, WP-APP-018, WP-APP-019, WP-APP-020, WP-APP-021, WP-APP-022.
+
+## WP-APP-025 — Implement UI-to-service adapters and real product workflow binding
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Objective:** Connect the application pages to the actual approved AI, distributed-network, Marketplace, order, delivery, identity, reputation, wallet and blockchain services.
+- **Scope:** Implement typed service adapters, request/response mapping, cancellation, progress, retry/error mapping, authentication/authorization context, state refresh and UI lifecycle handling. Consume provider interfaces from completed domain tasks; do not create duplicate domain logic in the UI or use mock services as production behavior.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Application service-integration layer, page bindings and automated adapter/integration tests.
+- **Acceptance:** Core UI actions invoke real service implementations through approved contracts; results/errors/cancellation propagate correctly; there is no duplicated source-of-truth domain state; provider/consumer contract versions match; integration tests pass against real implementations or a clearly isolated test environment.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-023, WP-APP-024, WP-AI-LOCAL-002, WP-AI-LOCAL-004, WP-AI-LOCAL-005, WP-AI-LOCAL-006, WP-AI-TASK-003, WP-AI-TASK-004, WP-AI-HISTORY-003, WP-NET-CREATE-005, WP-NET-JOIN-005, WP-NET-OPS-003, WP-NET-OPS-005, WP-NET-OPS-006, WP-MARKET-003, WP-MARKET-005, WP-ORDER-004, WP-ORDER-005, WP-ORDER-006, WP-ORDER-007, WP-DELIVERY-002, WP-DELIVERY-004, WP-DELIVERY-005, WP-FEEDBACK-002, WP-IDENTITY-004, WP-IDENTITY-005, WP-REPUTATION-003, WP-REPUTATION-004, WP-SETTLEMENT-RECORD-003, WP-SETTLEMENT-RECORD-005, WP-SETTLEMENT-FINAL-004, WP-SETTLEMENT-FINAL-005, WP-CHAIN-003, WP-CHAIN-004, WP-CHAIN-006, WP-WALLET-003, WP-WALLET-005, WP-WALLET-006, WP-VALIDATOR-003, WP-VERIFY-NODES-005.
+
+## WP-APP-026 — Implement Windows UI automated, accessibility and interaction acceptance suite
+
+- **Type:** testing.
+- **Primary owner:** qa-testing-engineer.
+- **Objective:** Verify the real application UI and core navigation/interaction behavior on Windows.
+- **Scope:** Create executable tests for app startup, navigation/routes, all primary pages, Dashboard, Settings, shared component states, keyboard/focus, high-DPI/scaling and error/empty/loading/success paths. UI end-to-end tests must launch the actual app; test doubles are allowed only for isolated unit tests, not to claim real workflow completion.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Executable Windows UI test suite, accessibility checks and observed test report.
+- **Acceptance:** Tests run on a Windows runner against the actual application build; every critical route and action is covered; failures are reproducible; accessibility/scaling checks have measurable pass/fail results; mocks cannot satisfy end-to-end acceptance.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-007, WP-APP-020, WP-APP-021, WP-APP-022, WP-APP-023, WP-APP-024, WP-APP-025.
+
+## WP-APP-027 — Implement reproducible Windows build, packaging and CI pipeline
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Objective:** Produce a reproducible Windows build and distributable application package from the approved technology stack.
+- **Scope:** Create the Windows CI workflow, build script, dependency restore, compilation, automated test invocation, package creation, version stamping, artifact metadata and checksum generation. Select installer versus portable format only through WP-ARCH-020; do not introduce code-signing requirements without an approved owner decision.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Windows CI workflow, reproducible build/package scripts, package manifest, executable product artifact and automated build-pipeline tests.
+- **Acceptance:** A clean Windows runner can restore, build, test and package the exact source revision; the package launches in the approved target; artifact version/commit/checksum are recorded; a failed test/build prevents publishing; workflow does not claim success from a mock or cached unverified artifact.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-ARCH-020, WP-APP-020, WP-APP-021, WP-APP-022, WP-APP-023, WP-APP-024, WP-APP-025, WP-APP-026.
+
+## WP-APP-028 — Verify Windows package installation, first launch and clean-machine startup
+
+- **Type:** testing.
+- **Primary owner:** qa-testing-engineer.
+- **Objective:** Prove that the produced Windows package installs or deploys and launches on a clean supported Windows environment.
+- **Scope:** Test the selected installer/portable package, prerequisites, first launch, application startup, main window, basic navigation, clean user profile behavior, uninstall/cleanup where applicable and package integrity. Use the actual build artifact from WP-APP-027.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Executable install/launch smoke-test suite and observed clean-Windows test report.
+- **Acceptance:** The exact packaged artifact installs or runs on a clean supported Windows machine; first launch reaches the real app shell; core navigation opens; package/checksum identity matches the build; failed install/startup is a release blocker; no simulated install report is accepted.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-027.
+
+## WP-NET-OPS-020 — Verify distributed inference across two independent Windows computers
+
+- **Type:** testing.
+- **Primary owner:** qa-testing-engineer.
+- **Objective:** Validate the actual distributed model execution path across two separate Windows computers rather than a single-host or loopback simulation.
+- **Scope:** Create an owner-controlled network on one Windows PC; join a second independent Windows PC; verify peer identity/admission, model stage placement, data handoff, inference request/response, node health, interruption/recovery and observable resource/telemetry state. Record both host identities and environment details without exposing secrets.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Two-host Windows distributed-inference test suite, reproducible test protocol and observed evidence report.
+- **Acceptance:** The two endpoints are distinct physical or virtual Windows hosts with independent OS instances and network paths; a distributed inference run traverses the approved pipeline across both; interruption/recovery behavior is observed; localhost-only, single-process, mocked or simulated nodes do not satisfy acceptance. Record tests not executable in the available environment as not executed, never passed.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-NET-OPS-001, WP-NET-CREATE-005, WP-NET-JOIN-005, WP-NET-OPS-003, WP-NET-OPS-006, WP-AI-LOCAL-005, WP-AI-LOCAL-006, WP-SECURITY-001, WP-SECURITY-006.
+
+## WP-APP-029 — Run cross-domain product end-to-end acceptance on the Windows application
+
+- **Type:** integration.
+- **Primary owner:** qa-testing-engineer.
+- **Objective:** Verify that the packaged Windows application, domain services and network workflows operate together as one product.
+- **Scope:** Run real end-to-end scenarios for local model selection/load/inference/cancel/history; two-host distributed inference; Marketplace search/detail/order/payment/execution/delivery/feedback; wallet transaction construction/signing/submission/confirmation/history against the approved integration chain; page navigation and Dashboard/Settings. Keep mainnet launch separate from desktop product release.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Cross-domain end-to-end test suite, scenario evidence, integration defects and final test report.
+- **Acceptance:** Every mandatory scenario passes against real product code and the packaged application; provider/consumer contracts are compatible; no scenario is satisfied by disconnected module tests, mocked product services, screenshots or documents alone; failures remain blocking until fixed and rerun.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-025, WP-APP-026, WP-APP-028, WP-NET-OPS-020, WP-MARKET-003, WP-MARKET-005, WP-ORDER-004, WP-ORDER-006, WP-ORDER-009, WP-DELIVERY-002, WP-DELIVERY-004, WP-FEEDBACK-002, WP-IDENTITY-004, WP-REPUTATION-004, WP-CHAIN-003, WP-CHAIN-004, WP-WALLET-003, WP-WALLET-005, WP-WALLET-006, WP-SETTLEMENT-FINAL-004.
+
+## WP-APP-030 — Approve Windows desktop release candidate and product go/no-go
+
+- **Type:** operations.
+- **Primary owner:** qa-testing-engineer.
+- **Objective:** Make the final desktop release decision from independently verifiable build, installation and end-to-end evidence.
+- **Scope:** Verify exact source commit, Windows build run, artifact checksum, package identity, install/launch evidence, UI and cross-domain test reports, security findings, known limitations, rollback/revocation instructions and owner-approved residual risks. This is a desktop application release gate, not a mainnet launch gate.
+- **Out of scope:** Unapproved technology/policy decisions; changes to source requirements; unrelated refactors; new product capabilities; mocks/placeholders as final implementation.
+- **Required output:** Release-candidate evidence bundle, go/no-go decision record and artifact provenance.
+- **Acceptance:** Release is approved only when WP-APP-027/028/029 gates pass on the exact candidate; no unresolved release-blocking defect or mandatory check remains; artifact hash and source commit are traceable; owner decision is recorded. Do not require mainnet activation or invent production credentials as a condition of desktop package validation.
+- **Verification evidence:** Exact repository paths, reproducible commands, actual test results, CI run IDs/URLs where required, and runtime/manual evidence for checks that CI cannot execute. A plan or expected path is not implementation evidence.
+- **Direct prerequisites:** WP-INIT-003, WP-APP-027, WP-APP-028, WP-APP-029, WP-SECURITY-001.
+
+
 ## Source-to-work-package traceability
 
 | Source scope | Domain baseline | Granular work packages |
@@ -2250,7 +2411,7 @@ Each decision needs owner, alternatives, evidence, impact, state and approval da
 - **Source:** Production/task-decomposition/main-document.md (introductory material and all Sections 1–32); existing catalog, graph, prompts, histories, baseline reports and current repository tree.
 - **Scope:** Re-inspect online main; map each existing child package to two or more focused tasks; give every new task a unique ID, one primary owner, task type, source subsections, objective, in-scope work, exclusions, deliverable, testable acceptance, verification evidence and direct prerequisites; update parent roll-up edges; validate graph/catalog/path integrity.
 - **Exclusions:** Reopening or rewriting WP-INIT-001/WP-INIT-002; modifying the source specification; implementing application/runtime/blockchain features; creating child workspaces; choosing unapproved technologies, licensing, custody, consensus, economic, legal or governance policy; inventing estimates.
-- **Output:** Four execution-level work-breakdown files with 280 new work packages, 447-node task graph, expanded catalog and WP-INIT-003 status/role records.
+- **Output:** Four execution-level work-breakdown files with 280 new work packages, 459-task graph, expanded catalog and WP-INIT-003 status/role records.
 - **Acceptance:** All 137 existing granular packages are represented in the parent map; all 280 new IDs are unique and catalog/graph-equal; exact three-key graph schema; no unknown/self/duplicate prerequisite or cycle; parent roll-ups wait for all their leaf tasks; every leaf's direct prerequisites exclude its own parent grouping and include WP-INIT-003; all open decisions remain open; only Production/Development paths change.
 - **Task model at WP-INIT-003 acceptance:** The original decomposition had 27 `WP-DOMAIN-001` domain specification gates. After CHG-20261201-001, 26 remain active; the central architecture gate WP-ARCH-001 is archived and is not an active prerequisite. Its cross-domain architecture context is maintained in the twelve Project Mapping partitions, while domain-specific architecture remains in WP-ARCH-002–006 and their children. Existing 137 `WP-DOMAIN-NNN` children remain intermediate roll-up packages. The 280 `WP-DOMAIN-NNN` leaves remain the execution level. A parent/child membership is not itself a prerequisite; each roll-up depends on its children for completion, and each leaf depends on the actual domain prerequisite(s) plus WP-INIT-003.
 - **Initial execution state:** All 280 new tasks are `not_started`; defining a task is not evidence that it has started or been implemented.
@@ -2817,9 +2978,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-009 — Approved origin and immutable revision policy
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
+- **Consumed by implementation task:** WP-MODEL-003
 - **Source:** §§2,4.1.
 - **Objective:** Define source trust rules for model retrieval.
 - **In scope:** Specify permitted repository origins, publisher identity, revision pinning, redirect allowlist and metadata retained for each retrieval.
@@ -2832,9 +2994,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-010 — Acquisition adapter behavior and failure handling
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
+- **Consumed by implementation task:** WP-MODEL-003
 - **Source:** §§2,4.1.
 - **Objective:** Specify the download adapter contract and recoverable failure semantics.
 - **In scope:** Handle metadata lookup, redirects, rate limits, partial transfers, retries, unavailable files and source changes.
@@ -2847,9 +3010,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-011 — Streaming artifact digest and signature verification
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
+- **Consumed by implementation task:** WP-MODEL-004
 - **Source:** §§4.1,5.
 - **Objective:** Define artifact authenticity checks before model activation.
 - **In scope:** Specify digest calculation, trusted digest source, signature/key evidence, streaming verification and exact artifact identity.
@@ -2862,9 +3026,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-012 — Manifest consistency, interrupted downloads and quarantine
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
+- **Consumed by implementation task:** WP-MODEL-004
 - **Source:** §§4.1,5.
 - **Objective:** Define integrity behavior across multi-file models and partial transfers.
 - **In scope:** Verify manifest/file set consistency, resume boundaries, atomic promotion and quarantine/cleanup after failures.
@@ -2937,9 +3102,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-007 — Windows hardware capability probes
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
+- **Consumed by implementation task:** WP-AI-LOCAL-002
 - **Source:** §5.1.
 - **Objective:** Specify reliable collection of CPU, GPU, RAM, VRAM, storage, driver and runtime data.
 - **In scope:** Define supported system APIs, permission handling, missing sensors and distinction between detected and inferred capabilities.
@@ -2952,9 +3118,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-008 — Normalized hardware snapshot and provenance
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
+- **Consumed by implementation task:** WP-AI-LOCAL-002
 - **Source:** §5.1.
 - **Objective:** Normalize heterogeneous hardware reports for compatibility decisions.
 - **In scope:** Define canonical units, device identity, multi-GPU representation, driver/runtime versions and snapshot invalidation.
@@ -2997,9 +3164,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-011 — Model transfer progress, resume and cancellation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
+- **Consumed by implementation task:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
 - **Objective:** Specify reliable download behavior for large model artifacts.
 - **In scope:** Define progress stages, resumable chunks, cancellation, timeout, retry and disk-space preflight.
@@ -3012,9 +3180,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-012 — Verified installation and atomic cache activation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
+- **Consumed by implementation task:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
 - **Objective:** Define the transition from downloaded artifact to available model cache.
 - **In scope:** Bind verification results to cache metadata, activation, version isolation, rollback and concurrent installer behavior.
@@ -3027,9 +3196,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-013 — Cache quota, cleanup and retention behavior
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
+- **Consumed by implementation task:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
 - **Objective:** Specify cleanup of temporary, obsolete and failed model artifacts.
 - **In scope:** Define reference tracking, safe eviction, user-visible storage use, retry after cleanup and protection of in-use models.
@@ -3042,9 +3212,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-014 — Inference runtime adapter contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
+- **Consumed by implementation task:** WP-AI-LOCAL-005
 - **Source:** §5.3.
 - **Objective:** Define a stable adapter boundary between application services and the selected model runtime.
 - **In scope:** Specify model open/run/stream/stop/close operations, typed inputs/outputs, runtime capabilities and error mapping.
@@ -3057,9 +3228,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-015 — Model load/unload and memory reservation lifecycle
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
+- **Consumed by implementation task:** WP-AI-LOCAL-005
 - **Source:** §5.3.
 - **Objective:** Specify memory reservation and safe lifecycle transitions.
 - **In scope:** Define unloaded/loading/ready/running/unloading/failed states, concurrent access, cleanup and resource release.
@@ -3072,9 +3244,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-016 — Runtime isolation and failure containment
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
+- **Consumed by implementation task:** WP-AI-LOCAL-005
 - **Source:** §5.3.
 - **Objective:** Define process/resource isolation and failure reporting for local inference.
 - **In scope:** Specify permissions, filesystem/network access, resource limits, crash containment and diagnostic redaction.
@@ -3087,9 +3260,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-017 — Session identity, context window and message ordering
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
+- **Consumed by implementation task:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
 - **Objective:** Define local conversation session persistence and context management.
 - **In scope:** Specify session IDs, ordered messages, context truncation/overflow behavior, model binding and concurrent session isolation.
@@ -3102,9 +3276,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-018 — Cancellation, retry and response presentation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
+- **Consumed by implementation task:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
 - **Objective:** Specify user controls and response behavior during inference.
 - **In scope:** Define stop token/cancel acknowledgement, retry semantics, partial outputs, formatting and completion/error notifications.
@@ -3147,9 +3322,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-008 — Parameter field type, bounds and required validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
+- **Consumed by implementation task:** WP-AI-TASK-003
 - **Source:** §6.1.
 - **Objective:** Define validation rules for each supported input parameter type.
 - **In scope:** Cover long-form text, single-choice fields, required/optional flags, maximum 100 fields and invalid/empty input behavior.
@@ -3162,9 +3338,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-009 — Choice options, labels and keyword uniqueness
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
+- **Consumed by implementation task:** WP-AI-TASK-003
 - **Source:** §6.1.
 - **Objective:** Specify the rules for choice options and prompt-reference keywords.
 - **In scope:** Enforce four choices per single-choice field, unique keyword identity and the 32-character keyword limit; define rename/delete validation.
@@ -3177,9 +3354,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-010 — Prompt template grammar and keyword tokenization
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
+- **Consumed by implementation task:** WP-AI-TASK-004
 - **Source:** §6.2.
 - **Objective:** Define the grammar for /keyword references and how templates are parsed.
 - **In scope:** Specify token boundaries, whitespace/escape rules, duplicate use and autocomplete insertion behavior.
@@ -3192,9 +3370,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-011 — Reference integrity and published prompt snapshot
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
+- **Consumed by implementation task:** WP-AI-TASK-004
 - **Source:** §6.2.
 - **Objective:** Ensure all prompt references resolve to exact parameter definitions and versions.
 - **In scope:** Define unknown/deleted/renamed reference handling, publish-time validation and immutable snapshot used by orders.
@@ -3267,9 +3446,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-HISTORY-007 — Ownership-scoped history persistence and indexing
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
+- **Consumed by implementation task:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.
 - **Objective:** Define storage ownership and indexes for execution and order history.
 - **In scope:** Specify transaction boundaries, user/customer/provider scope, order correlation and indexes supporting source-defined filters.
@@ -3282,9 +3462,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-HISTORY-008 — Stable pagination, filters and retention hooks
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
+- **Consumed by implementation task:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.
 - **Objective:** Specify reliable history queries and future retention-policy integration.
 - **In scope:** Define stable sort keys, cursor pagination, status/date filters and configurable retention hooks without choosing a retention period.
@@ -3357,9 +3538,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-008 — Balance projection formulas and consistency snapshots
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
+- **Consumed by implementation task:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
 - **Objective:** Define deterministic formulas for each displayed balance category.
 - **In scope:** Map total, available, locked, pending, approved, withdrawn and unbonding amounts to authoritative ledger events and chain finality.
@@ -3372,9 +3554,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-009 — Balance authorization, freshness and stale-state handling
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
+- **Consumed by implementation task:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
 - **Objective:** Specify balance retrieval for account, provider, owner and member views.
 - **In scope:** Define ownership filtering, snapshot block/sequence, last-updated marker, stale cache behavior and reconciliation on chain reorg.
@@ -3417,9 +3600,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-012 — Withdrawal eligibility and pre-signing confirmation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
+- **Consumed by implementation task:** WP-REWARD-005
 - **Source:** §§8,15,16.
 - **Objective:** Define the checks and information shown before a withdrawal is authorized.
 - **In scope:** Verify available amount, locked/pending exclusion, minimum/fee policy slots, destination, asset/network and transaction preview.
@@ -3432,9 +3616,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-013 — Withdrawal execution, idempotency and chain reconciliation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
+- **Consumed by implementation task:** WP-REWARD-005
 - **Source:** §§8,15,16.
 - **Objective:** Specify durable execution and recovery for withdrawal requests.
 - **In scope:** Define request ID, signing boundary, broadcast state, timeout/unknown outcome, confirmation/finality, replacement and transaction history linkage.
@@ -3537,9 +3722,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-CREATE-013 — Network creation validation and transactional initialization
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
+- **Consumed by implementation task:** WP-NET-CREATE-005
 - **Source:** §9.4.
 - **Objective:** Specify required checks before a new network is persisted and advertised.
 - **In scope:** Validate owner authorization, model licence, model revision, partition manifest, owner capacity, network configuration and unique ID allocation.
@@ -3552,9 +3738,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-CREATE-014 — First-node registration and creation recovery
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
+- **Consumed by implementation task:** WP-NET-CREATE-005
 - **Source:** §9.4.
 - **Objective:** Define registration of the owner computer as the first eligible network member.
 - **In scope:** Bind node identity, stage assignment, health registration and management metadata; handle interruption between network and node persistence.
@@ -3597,9 +3784,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-006 — Invitation issuance, scope and expiry contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
+- **Consumed by implementation task:** WP-NET-JOIN-002
 - **Source:** §10.1.
 - **Objective:** Define an invitation that grants a bounded opportunity to request network admission.
 - **In scope:** Specify token entropy/uniqueness, target network, issuer, scope, expiration, use count, revocation and disclosure-safe response.
@@ -3612,9 +3800,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-007 — Network discovery and invitation redemption
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
+- **Consumed by implementation task:** WP-NET-JOIN-002
 - **Source:** §10.1.
 - **Objective:** Specify the joiner's discovery flow using an invitation or approved discovery mechanism.
 - **In scope:** Define public versus private network metadata, redemption, replay protection and failure handling.
@@ -3627,9 +3816,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-008 — Candidate node identity and runtime preflight
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
+- **Consumed by implementation task:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
 - **Objective:** Define the technical preflight performed before asking an owner to admit a node.
 - **In scope:** Check node identity, supported runtime/model revision, hardware probes, drivers, required artifacts and platform compatibility.
@@ -3642,9 +3832,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-009 — Bandwidth, resource fit and stage suitability report
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
+- **Consumed by implementation task:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
 - **Objective:** Determine whether the candidate can safely perform a requested stage or backup role.
 - **In scope:** Measure network characteristics, memory/compute envelope, availability information and stage-specific requirements.
@@ -3687,9 +3878,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-012 — Admission decision, node registration and activation transitions
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
+- **Consumed by implementation task:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
 - **Objective:** Define the complete pending-to-active member admission state machine.
 - **In scope:** Cover request, owner review, approve/reject, identity binding, stage assignment, registration and activation.
@@ -3702,9 +3894,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-013 — Voluntary exit, pause and outstanding-work handoff
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
+- **Consumed by implementation task:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
 - **Objective:** Specify safe member departure without corrupting distributed inference.
 - **In scope:** Define stop-accepting-work, current task completion/cancel policy, checkpoint transfer, reward reconciliation and credential revocation.
@@ -3717,9 +3910,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-008 — Node heartbeat payload and telemetry provenance
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
+- **Consumed by implementation task:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
 - **Objective:** Define the minimum periodic node-health message and its trust properties.
 - **In scope:** Specify node ID, alias, timestamps/sequence, resources, stages, health, connection metrics, software revision and signature/authentication reference.
@@ -3732,9 +3926,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-009 — Telemetry freshness, aggregation and privacy filters
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
+- **Consumed by implementation task:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
 - **Objective:** Specify how observations become current network status and operator-visible metrics.
 - **In scope:** Define freshness windows as policy parameters, aggregation, missing telemetry, retention hook and exclusion of sensitive host data.
@@ -3747,9 +3942,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-010 — Connection state transition model and evidence rules
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
+- **Consumed by implementation task:** WP-NET-OPS-003
 - **Source:** §11.4.
 - **Objective:** Formalize Active, Inactive, Weak Connection and Unavailable without guessing threshold values.
 - **In scope:** Define required observations, transition guards, debounce/flapping controls and manual intervention evidence.
@@ -3762,9 +3958,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-011 — Assignment safety under degraded connection states
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
+- **Consumed by implementation task:** WP-NET-OPS-003
 - **Source:** §11.4.
 - **Objective:** Specify scheduling behavior when a node becomes weak, inactive or unavailable.
 - **In scope:** Define admission freeze, in-flight task handling, reassignment eligibility, hysteresis and recovery confirmation.
@@ -3807,9 +4004,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-014 — Primary stage coverage calculation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
+- **Consumed by implementation task:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
 - **Objective:** Define the denominator and calculation for primary-stage coverage.
 - **In scope:** Map each required stage in the pinned manifest to its primary assigned node and its verified capability/health.
@@ -3822,9 +4020,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-015 — Backup coverage, redundancy and gap reporting
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
+- **Consumed by implementation task:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
 - **Objective:** Define backup stage coverage separately from primary placement.
 - **In scope:** Map eligible backup candidates, independent failure domains where evidenced and missing backup stages.
@@ -3837,9 +4036,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-016 — Checkpoint identity, integrity and resume eligibility
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
+- **Consumed by implementation task:** WP-NET-OPS-006
 - **Source:** §11.5,29.
 - **Objective:** Define authenticated checkpoint records for in-flight pipeline work.
 - **In scope:** Specify job/stage/model version, sequence, input/output hashes, node identity, state version and resume eligibility.
@@ -3852,9 +4052,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-017 — Failover orchestration, replay and partial-output consistency
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
+- **Consumed by implementation task:** WP-NET-OPS-006
 - **Source:** §11.5,29.
 - **Objective:** Specify reassignment after node loss and safe continuation of work.
 - **In scope:** Define retry boundaries, duplicate suppression, stale output rejection, cleanup/compensation and safe full restart fallback.
@@ -3927,9 +4128,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-009 — Search normalization, categories and filter semantics
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
+- **Consumed by implementation task:** WP-MARKET-003
 - **Source:** §12.1.
 - **Objective:** Specify deterministic matching and filtering over approved listing fields.
 - **In scope:** Define searchable text, category/specialty facets, exact/partial matching, invalid query behavior and sort keys.
@@ -3942,9 +4144,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-010 — Stable pagination, limits and index freshness behavior
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
+- **Consumed by implementation task:** WP-MARKET-003
 - **Source:** §12.1.
 - **Objective:** Define bounded pagination and search under concurrent listing changes.
 - **In scope:** Specify cursor keys, stable ordering, maximum page/query bounds as configurable policy, index update and stale-index indicator.
@@ -3987,9 +4190,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-013 — Availability source, freshness and stale state contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
+- **Consumed by implementation task:** WP-MARKET-005
 - **Source:** §12.
 - **Objective:** Define the source and freshness semantics of provider availability.
 - **In scope:** Specify heartbeat/owner status/listing schedule as evidence sources, cache TTL policy slot, refresh and stale/unavailable outcomes.
@@ -4002,9 +4206,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-014 — Ranking fields, ordering and non-guarantee disclosure
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
+- **Consumed by implementation task:** WP-MARKET-005
 - **Source:** §12.
 - **Objective:** Separate popularity, reputation, availability and ranking presentation.
 - **In scope:** Define fields, version, sorting input references and user-visible caveat; do not approve ranking formula absent owner choice.
@@ -4107,9 +4312,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-014 — Payment request construction and order binding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-004
+- **Consumed by implementation task:** WP-ORDER-004
 - **Source:** §12.2,§15,§16.
 - **Objective:** Create a payment request bound to one accepted order and exact asset/network.
 - **In scope:** Specify destination, amount, order ID, expiry/policy slot, memo/reference, confirmation display and wallet signing handoff.
@@ -4122,9 +4328,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-015 — Transaction observation, finality and reorganization handling
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-004
+- **Consumed by implementation task:** WP-ORDER-004
 - **Source:** §12.2,§15,§16.
 - **Objective:** Define how blockchain payment is confirmed before dispatch.
 - **In scope:** Track submitted, observed, included, finalized, failed and reorged states; link chain transaction, block and configured finality evidence to the order.
@@ -4137,9 +4344,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-016 — External payment evidence submission and validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-005
+- **Consumed by implementation task:** WP-ORDER-005
 - **Source:** §12.3.
 - **Objective:** Define what evidence a customer may submit for an off-platform payment.
 - **In scope:** Capture payment reference, amount/currency, payer/payee evidence, timestamp and securely uploaded proof; constrain file/metadata validation.
@@ -4152,9 +4360,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-017 — Authorized review, reconciliation and decision audit
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-005
+- **Consumed by implementation task:** WP-ORDER-005
 - **Source:** §12.3.
 - **Objective:** Specify reviewer authority and evidence-based approval or rejection.
 - **In scope:** Define role permission, amount/currency match, duplicate evidence, review outcome, reason, escalation and pending state.
@@ -4167,9 +4376,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-018 — Order lifecycle states and guarded transition table
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
+- **Consumed by implementation task:** WP-ORDER-006
 - **Source:** §12.4,§13.
 - **Objective:** Define a canonical order state model aligned with source-defined statuses.
 - **In scope:** Specify Draft, Waiting for Payment, Pending Verification, Queued, In Progress, Completed and Cancelled plus failure/refund extensions only when supported.
@@ -4182,9 +4392,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-019 — Payment gate and exactly-once execution dispatch
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
+- **Consumed by implementation task:** WP-ORDER-006
 - **Source:** §12.4,§13.
 - **Objective:** Define the condition under which an order is eligible for the compute queue.
 - **In scope:** Require in-app finality/escrow or authorized external-payment review; design outbox/idempotent dispatch and recovery for uncertain publication.
@@ -4197,9 +4408,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-020 — Execution progress, timeout and terminal outcome handling
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
+- **Consumed by implementation task:** WP-ORDER-006
 - **Source:** §12.4,§13.
 - **Objective:** Define how execution updates the order and reaches completed/failed/cancelled outcomes.
 - **In scope:** Map queue acceptance, start, progress, node loss, retry, customer-visible status and handoff to delivery; keep timeout thresholds open.
@@ -4212,9 +4424,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-021 — Cancellation eligibility by order and payment phase
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-007
+- **Consumed by implementation task:** WP-ORDER-007
 - **Source:** §12.4,§31.2.
 - **Objective:** Define when cancellation may be requested and which authority decides it.
 - **In scope:** Separate draft, unpaid, paid-not-started, in-progress, delivered and settled phases; map nonrefundable/partial cases to approval-controlled policy.
@@ -4227,9 +4440,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-022 — Refund/reversal calculation, execution and chain limitation handling
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-007
+- **Consumed by implementation task:** WP-ORDER-007
 - **Source:** §12.4,§31.2.
 - **Objective:** Define auditable refund outcomes for supported scenarios.
 - **In scope:** Represent full/partial refunds, payment source, fees, escrow, external payment and on-chain irreversible transfer constraints; specify compensation versus reversal.
@@ -4302,9 +4516,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-008 — Upload session and authorization binding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-002
+- **Consumed by implementation task:** WP-DELIVERY-002
 - **Source:** §21.1.
 - **Objective:** Define creation of a secure upload session tied to provider, order and delivery.
 - **In scope:** Validate actor, order state, file count/policy slot, destination context and unique upload session ID.
@@ -4317,9 +4532,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-009 — Multipart resume, file manifest and delivery finalization
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-002
+- **Consumed by implementation task:** WP-DELIVERY-002
 - **Source:** §21.1.
 - **Objective:** Specify multi-file and resumable upload completion.
 - **In scope:** Define chunk identity, checksum, retry, version, filename, MIME claim, size, upload timestamp and atomic manifest finalization.
@@ -4362,9 +4578,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-012 — SHA-256 digest and immutable file manifest
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-004
+- **Consumed by implementation task:** WP-DELIVERY-004
 - **Source:** §21.1–21.2.
 - **Objective:** Define the digest record for each uploaded file and final delivery package.
 - **In scope:** Bind file ID/version, byte length, content type, SHA-256, upload session, order and canonical manifest.
@@ -4377,9 +4594,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-013 — Malware scanning state and release gate
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-004
+- **Consumed by implementation task:** WP-DELIVERY-004
 - **Source:** §21.1–21.2.
 - **Objective:** Specify scanning evidence and how scan outcome affects access.
 - **In scope:** Record scanner identity/version, signatures update, scan time, result, quarantine, rescan and unavailable-scanner state.
@@ -4392,9 +4610,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-014 — Private object-store boundary and encryption/key ownership
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-005
+- **Consumed by implementation task:** WP-DELIVERY-005
 - **Source:** §21.2,§28.4.
 - **Objective:** Define private storage requirements without selecting unapproved provider technology.
 - **In scope:** Specify no-public-read/list, encryption at rest, key access boundaries, object naming, metadata minimization and replication.
@@ -4407,9 +4626,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-015 — Retention, deletion, backup and lifecycle policy
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-005
+- **Consumed by implementation task:** WP-DELIVERY-005
 - **Source:** §21.2,§28.4.
 - **Objective:** Specify lifecycle handling for deliverables, temporary chunks and derived copies.
 - **In scope:** Map retention trigger, legal hold/dispute, backup expiry, deletion verification, restore and user-facing status; do not invent periods.
@@ -4482,9 +4702,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-FEEDBACK-005 — Feedback authorization, one-response and signature contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-FEEDBACK-002
+- **Consumed by implementation task:** WP-FEEDBACK-002
 - **Source:** §§13,22,23.6.
 - **Objective:** Define exactly who may make a feedback selection and bind it to one order.
 - **In scope:** Specify customer identity, order/delivery version, three source choices, timestamp, signature/evidence and duplicate/revision policy.
@@ -4497,9 +4718,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-FEEDBACK-006 — Feedback capture, persistence and audit integration
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-FEEDBACK-002
+- **Consumed by implementation task:** WP-FEEDBACK-002
 - **Source:** §§13,22,23.6.
 - **Objective:** Specify durable recording and linkage to history and settlement.
 - **In scope:** Define validation, persisted event, history visibility, settlement record reference and safe retry handling.
@@ -4632,9 +4854,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-011 — Role/resource/action authorization matrix
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-004
+- **Consumed by implementation task:** WP-IDENTITY-004
 - **Source:** §§9,10,15–19,21,28.
 - **Objective:** Define permissions for each principal against network, order, wallet, validator, verifier and file resources.
 - **In scope:** Specify allow/deny conditions, resource ownership, tenant boundaries, delegation and privileged actions.
@@ -4647,9 +4870,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-012 — Server-side enforcement, step-up and denial audit
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-004
+- **Consumed by implementation task:** WP-IDENTITY-004
 - **Source:** §§9,10,15–19,21,28.
 - **Objective:** Specify how permission rules are applied consistently across APIs and client surfaces.
 - **In scope:** Define authorization middleware/service, step-up confirmation for sensitive actions, denial codes and audit event handling.
@@ -4662,9 +4886,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-013 — Enrollment, credential rotation and suspension state model
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-005
+- **Consumed by implementation task:** WP-IDENTITY-005
 - **Source:** §§10,18,19,28.
 - **Objective:** Define lifecycle states and guards for identities and credentials.
 - **In scope:** Map pending, active, rotating, suspended, revoked and recovered states; preserve role-specific approvals.
@@ -4677,9 +4902,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-014 — Revocation propagation and historical signature verification
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-005
+- **Consumed by implementation task:** WP-IDENTITY-005
 - **Source:** §§10,18,19,28.
 - **Objective:** Specify how revoked identities affect future actions and prior evidence.
 - **In scope:** Define propagation to nodes/services/committees, cache invalidation, audit retention and validation of signatures made before revocation.
@@ -4752,9 +4978,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-009 — Popularity eligibility, range and validation gate
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-003
+- **Consumed by implementation task:** WP-REPUTATION-003
 - **Source:** §§20.1–20.5,23.
 - **Objective:** Define when provider Popularity Percentage is valid for a new order.
 - **In scope:** Validate P in 10–70 inclusive, provider status, source version, timestamp and update authority.
@@ -4767,9 +4994,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-010 — Order-time snapshot, concurrency and historical immutability
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-003
+- **Consumed by implementation task:** WP-REPUTATION-003
 - **Source:** §§20.1–20.5,23.
 - **Objective:** Freeze the value used by a particular accepted order.
 - **In scope:** Specify version, read consistency, race handling, snapshot timestamp and reference from settlement.
@@ -4782,9 +5010,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-011 — Reputation allocation ledger entry schema
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-004
+- **Consumed by implementation task:** WP-REPUTATION-004
 - **Source:** §§20.3–20.6,23.
 - **Objective:** Define independent Good and Bad records linked to their originating order.
 - **In scope:** Specify event type, asset amount, source contract, P snapshot, feedback, order, settlement version and reversal reference.
@@ -4797,9 +5026,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-012 — Allocation posting, remainder and reconciliation workflow
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-004
+- **Consumed by implementation task:** WP-REPUTATION-004
 - **Source:** §§20.3–20.6,23.
 - **Objective:** Define when calculations are posted and how discrepancies are handled.
 - **In scope:** Bind to eligibility and feedback states, approved formulas, lock rules, reversal/appeal and ledger reconciliation.
@@ -4902,9 +5132,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-009 — Canonical serialization and deterministic encoding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-003
+- **Consumed by implementation task:** WP-SETTLEMENT-RECORD-003
 - **Source:** §§21,23,24.
 - **Objective:** Define byte-level canonical representation before hashing or signing.
 - **In scope:** Specify field ordering, encoding, numeric representation, Unicode normalization, null/default treatment and excluded transient metadata.
@@ -4917,9 +5148,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-010 — Record versioning, SHA-256 and mutation invalidation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-003
+- **Consumed by implementation task:** WP-SETTLEMENT-RECORD-003
 - **Source:** §§21,23,24.
 - **Objective:** Specify how each record version receives an integrity identifier.
 - **In scope:** Bind version, previous version reference, canonical byte hash, evidence manifest and signature invalidation rules.
@@ -4962,9 +5194,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-013 — Signature envelope, signer role and signed-object binding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-005
+- **Consumed by implementation task:** WP-SETTLEMENT-RECORD-005
 - **Source:** §§23.7–23.10,24.
 - **Objective:** Define exactly what a verifier/validator signs.
 - **In scope:** Specify signer identity, key reference, role, committee, record version/hash, evidence digest, decision and protocol context.
@@ -4977,9 +5210,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-014 — Signature verification, key history and algorithm decision gate
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-005
+- **Consumed by implementation task:** WP-SETTLEMENT-RECORD-005
 - **Source:** §§23.7–23.10,24.
 - **Objective:** Specify verification against historical key validity and approved cryptographic policy.
 - **In scope:** Define algorithm policy slot, public-key version, revocation timing, evidence canonicalization and verification outcomes.
@@ -5082,9 +5316,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE1-010 — Vote envelope and signer eligibility validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE1-004
+- **Consumed by implementation task:** WP-VERIFY-STAGE1-004
 - **Source:** §24.2.
 - **Objective:** Define the exact signed object submitted by each first-stage reviewer.
 - **In scope:** Bind committee ID, order, record hash/version, vote, evidence reference, signing time and reviewer key.
@@ -5097,9 +5332,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE1-011 — One-vote invariant, duplicates and revocation edge cases
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE1-004
+- **Consumed by implementation task:** WP-VERIFY-STAGE1-004
 - **Source:** §24.2.
 - **Objective:** Define uniqueness and timing rules for votes.
 - **In scope:** Specify one valid vote per member/committee/record version, replacement policy if any, revoked key timing and network retries.
@@ -5232,9 +5468,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE2-012 — Frozen settlement guard and authorized transition conditions
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE2-005
+- **Consumed by implementation task:** WP-VERIFY-STAGE2-005
 - **Source:** §25.2,§31.3,31.6.
 - **Objective:** Define what actions are blocked while settlement is Frozen.
 - **In scope:** Specify release/payout/withdrawal restrictions, preserving evidence, allowed administrative actions and resolution ownership.
@@ -5247,9 +5484,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE2-013 — Re-review creation and new-committee handoff decision
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE2-005
+- **Consumed by implementation task:** WP-VERIFY-STAGE2-005
 - **Source:** §25.2,§31.3,31.6.
 - **Objective:** Specify how failed/contested audit is escalated to fresh review.
 - **In scope:** Record appeal eligibility, new case identity, evidence delta, committee replacement, disjointness and source decision owners.
@@ -5262,9 +5500,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-007 — Final eligibility predicate and required evidence
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-002
+- **Consumed by implementation task:** WP-SETTLEMENT-FINAL-002
 - **Source:** §26.
 - **Objective:** Define a single explicit predicate for settlement readiness.
 - **In scope:** Require correct record version, final payment/escrow state, accepted stage-one and stage-two outcomes, no active Frozen/dispute/refund and all required evidence.
@@ -5277,9 +5516,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-008 — Authoritative guard enforcement and race-condition prevention
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-002
+- **Consumed by implementation task:** WP-SETTLEMENT-FINAL-002
 - **Source:** §26.
 - **Objective:** Specify where and when eligibility is checked immediately before transfer.
 - **In scope:** Define transactional compare-and-set/version binding, concurrent dispute/freeze arrival and finality re-check.
@@ -5322,9 +5562,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-011 — Payout command identity, journal and exactly-once semantics
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-004
+- **Consumed by implementation task:** WP-SETTLEMENT-FINAL-004
 - **Source:** §26.
 - **Objective:** Define durable identity for every payout instruction.
 - **In scope:** Specify settlement ID/version, recipient, asset, amount, idempotency key, transaction reference, journal sequence and status.
@@ -5337,9 +5578,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-012 — Partial failure, unknown result and reconciliation recovery
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-004
+- **Consumed by implementation task:** WP-SETTLEMENT-FINAL-004
 - **Source:** §26.
 - **Objective:** Specify recovery when some recipients pay and others fail or confirmation is unknown.
 - **In scope:** Define outbox/inbox, retry, confirmation query, compensation limits and human intervention case.
@@ -5352,9 +5594,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-013 — Escrow state and release-order specification
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-005
+- **Consumed by implementation task:** WP-SETTLEMENT-FINAL-005
 - **Source:** §§12,13,25,26.
 - **Objective:** Define how funds remain locked until all authorized conditions are met.
 - **In scope:** Model escrow creation, lock, partial release, refund reservation, release authorization and terminal state.
@@ -5367,9 +5610,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-014 — Partial payout recovery and asset-conservation validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-005
+- **Consumed by implementation task:** WP-SETTLEMENT-FINAL-005
 - **Source:** §§12,13,25,26.
 - **Objective:** Specify recovery of interrupted distribution while preserving correct totals.
 - **In scope:** Model recipient-level outcomes, retryable/nonretryable failure, refund interaction, ledger reconciliation and irreversible transfer handling.
@@ -5442,9 +5686,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-010 — Peer identity handshake, protocol version and admission
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
+- **Consumed by implementation task:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
 - **Objective:** Define authenticated connection establishment between blockchain peers.
 - **In scope:** Specify peer identity proof, protocol/version negotiation, capability exchange, authorization, connection refusal and key rollover.
@@ -5457,9 +5702,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-011 — Gossip, synchronization, rate limits and partition recovery
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
+- **Consumed by implementation task:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
 - **Objective:** Specify message propagation and synchronization under normal and degraded network conditions.
 - **In scope:** Define message envelope, duplicate suppression, sync checkpoints, resource caps, partition detection and reconnect behavior.
@@ -5472,9 +5718,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-012 — Transaction canonical format, signature and nonce validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
+- **Consumed by implementation task:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
 - **Objective:** Define deterministic validation of transaction bytes and signer authority.
 - **In scope:** Specify canonical fields, signature verification, nonce/sequence, account/network binding, amount precision and malformed transaction outcomes.
@@ -5487,9 +5734,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-013 — Mempool policy, replay/double-spend and resource bounds
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
+- **Consumed by implementation task:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
 - **Objective:** Define pending transaction admission and conflict management.
 - **In scope:** Specify duplicate/replay keys, conflicting spends, fee policy slots, expiry, eviction, capacity and reorg reinsertion.
@@ -5532,9 +5780,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-016 — Versioned RPC command/query contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
+- **Consumed by implementation task:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
 - **Objective:** Define public and authenticated RPC operations used by app, wallet and protocol services.
 - **In scope:** Specify endpoints/commands, request identity, schema version, pagination, error semantics, rate limits and authorization boundary.
@@ -5547,9 +5796,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-017 — Block/transaction explorer data dictionary and privacy filtering
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
+- **Consumed by implementation task:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
 - **Objective:** Define the public data fields available for blockchain inspection.
 - **In scope:** Map block height, transaction ID, sender/recipient representation, fee, status, confirmation/finality, validator and public event data; exclude private order fields/files/prompts.
@@ -5622,9 +5872,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-010 — Wallet creation/import and address-network binding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
+- **Consumed by implementation task:** WP-WALLET-003
 - **Source:** §16.2.
 - **Objective:** Specify key/address creation and import within the approved custody model.
 - **In scope:** Define key generation/import, seed/private-key handling, derivation path, network selection, duplicate import and address validation.
@@ -5637,9 +5888,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-011 — Backup verification and restore activation workflow
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
+- **Consumed by implementation task:** WP-WALLET-003
 - **Source:** §16.2.
 - **Objective:** Define the point at which a wallet is considered safely backed up and usable.
 - **In scope:** Specify backup confirmation, restore test, incorrect recovery material, interrupted restore and account activation.
@@ -5682,9 +5934,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-014 — Transaction payload construction and field validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
+- **Consumed by implementation task:** WP-WALLET-005
 - **Source:** §16.3.
 - **Objective:** Define canonical unsigned transactions from user-entered send details.
 - **In scope:** Validate recipient, amount, asset/network, memo, precision, balance, fee and destination format.
@@ -5697,9 +5950,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-015 — Signing boundary, user confirmation and anti-substitution checks
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
+- **Consumed by implementation task:** WP-WALLET-005
 - **Source:** §16.3.
 - **Objective:** Specify the handoff from transaction preview to secure signing.
 - **In scope:** Bind signing request to canonical transaction hash, user confirmation, signer identity, expiry and broadcast result.
@@ -5712,9 +5966,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-016 — Send/receive lifecycle and confirmation semantics
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
+- **Consumed by implementation task:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
 - **Objective:** Define the states shown for outgoing and incoming transfers.
 - **In scope:** Map signed, broadcast, pending, included, confirmed, finalized, failed and reorged evidence with source-defined distinction.
@@ -5727,9 +5982,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-017 — Transaction history categories, details and reconciliation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
+- **Consumed by implementation task:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
 - **Objective:** Specify searchable history and its relation to rewards, fees, stakes and settlements.
 - **In scope:** Define category, transaction ID, amount/asset, timestamp/block, fee, status, recipient/sender display and duplicate ingestion controls.
@@ -5802,9 +6058,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-008 — Eight-stage validator registration workflow
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
+- **Consumed by implementation task:** WP-VALIDATOR-003
 - **Source:** §18.2.
 - **Objective:** Specify the full source-described progression from application to active validator.
 - **In scope:** Map application, validation, approval, stake lock, key registration, on-chain submission, activation queue and active status.
@@ -5817,9 +6074,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-009 — Consensus-key binding, activation queue and retry safety
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
+- **Consumed by implementation task:** WP-VALIDATOR-003
 - **Source:** §18.2.
 - **Objective:** Define binding of consensus signing identity and stake to one validator registration.
 - **In scope:** Specify key proof, chain transaction, pending activation, duplicate registration, failed submission and status reconciliation.
@@ -5832,9 +6090,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-010 — Stake lock, unbonding and withdrawal eligibility
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
+- **Consumed by implementation task:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
 - **Objective:** Specify the lifecycle of validator stake and conditions for release.
 - **In scope:** Model stake deposit, locked balance, exit request, duty completion, unbonding period, release and chain reconciliation.
@@ -5847,9 +6106,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-011 — Slashing/penalty authority, evidence and appeal boundary
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
+- **Consumed by implementation task:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
 - **Objective:** Define how penalties can be proposed, applied and contested.
 - **In scope:** Map duty evidence, violation categories, severity parameters, decision authority, appeal, accounting and irreversible consequences.
@@ -5892,9 +6152,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-008 — Verifier enrollment identity and role separation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
+- **Consumed by implementation task:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
 - **Objective:** Define verifier registration distinct from normal compute and blockchain-validation identities.
 - **In scope:** Capture principal/node identity, role credential, software, availability, stake reference, conflict declaration and audit events.
@@ -5907,9 +6168,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-009 — Verifier eligibility, stake and activation policy gate
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
+- **Consumed by implementation task:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
 - **Objective:** Define the review needed before a verifier can receive assignments.
 - **In scope:** Map eligibility evidence, approved stake threshold, availability, software state and approval/revocation conditions.
@@ -5982,9 +6244,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-014 — Committee eligibility snapshot and 100-member set selection
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
+- **Consumed by implementation task:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
 - **Objective:** Define the membership snapshot and selection for stage one and stage two.
 - **In scope:** Validate stake/role/availability/conflict evidence; capture 100-member sets and first-stage membership snapshot.
@@ -5997,9 +6260,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-015 — Disjoint second committee, assignment record and evidence persistence
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
+- **Consumed by implementation task:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
 - **Objective:** Ensure the second 100-member committee is independent from the first.
 - **In scope:** Apply approved ownership/conflict exclusions, preserve random selection proof and persist both sets against same order/version.
@@ -6012,9 +6276,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-016 — Capacity shortage and Pending Verification state
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
+- **Consumed by implementation task:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
 - **Objective:** Define the safe order state when 200 eligible independent members are unavailable.
 - **In scope:** Track available candidates, missing slots, reason, queue/retry policy and operator visibility without manufacturing a committee.
@@ -6027,9 +6292,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-017 — Absence, replacement and committee continuity rules
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
+- **Consumed by implementation task:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
 - **Objective:** Specify how selected but absent/unavailable members are handled.
 - **In scope:** Record timeout evidence, replacement candidate source, disjointness recheck, selection proof update and effect on already submitted votes.
@@ -6072,9 +6338,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-007 — Genesis/protocol start and block-height time anchor
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
 - **Objective:** Define the authoritative start point for the twenty-year protocol reward schedule.
 - **In scope:** Specify genesis/start block reference, canonical height source, network upgrade/reorg consideration and protocol-year numbering.
@@ -6087,9 +6354,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-008 — Completed protocol-year boundary calculation and reorg behavior
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
 - **Objective:** Define the exact point when a completed protocol year changes the emission multiplier.
 - **In scope:** Specify block-height intervals, exact boundary semantics, chain reorganization handling and deterministic recomputation.
@@ -6162,9 +6430,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-013 — Reward accrual identity and chain event binding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.
 - **Objective:** Define canonical records for protocol reward accrual.
 - **In scope:** Bind protocol year/block, source emission, role identity, eligible duty, amount, asset, transaction/event and claim state.
@@ -6177,9 +6446,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-014 — Claim, replay prevention and cross-ledger reconciliation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.
 - **Objective:** Specify the claim lifecycle and reconciliation with reward balances.
 - **In scope:** Define pending/accrued/claimable/claimed/reversed states, idempotency, chain receipt and source-stream separation.
@@ -6619,7 +6889,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 - Role reviews are sequential same-assistant passes; independent autonomous agents or independent QA sign-off are not claimed.
 
 ## Additional decomposition and roll-up rules
-- The task catalog contains all 447 IDs. Full leaf definitions live in the four execution-level work-breakdown files; the catalog index carries each task's owner, source, objective, scope, exclusions, output, acceptance, evidence and prerequisites.
+- The active task catalog and dependency graph contain 459 task IDs. The 280 detailed execution leaves remain in the four domain work-breakdown files; the cross-cutting Windows application and product-delivery tasks are defined in this section and product-delivery-contract.json. Full leaf definitions live in the four execution-level work-breakdown files; the catalog index carries each task's owner, source, objective, scope, exclusions, output, acceptance, evidence and prerequisites.
 - An intermediate parent is a roll-up: it may be marked done only after all of its mapped execution-level children are done and its own acceptance checks pass.
 - A new leaf does not depend on its intermediate parent; it depends on the real domain baseline and WP-INIT-003. This prevents circular dependencies while retaining auditable parent/child grouping.
 - WP-INIT-003 completion permits scheduling the defined children once their other direct prerequisites are done. It does not authorize code or policy decisions.
