@@ -102,6 +102,71 @@ def valid_task_parameter_id(prefix:str,pid:Any)->bool:
  digits=pid[len(prefix+"-T"):]
  return len(digits) in {2,3} and digits.isascii() and digits.isdigit()
 
+
+
+def normal_role_is_active(record:dict[str,Any],role_id:str)->bool:
+ if role_id not in ROLE_IDS or role_id=="senior-engineer": return False
+ reviews=record.get("agent_reviews",[])
+ if not isinstance(reviews,list): return False
+ agent=next((x for x in reviews if isinstance(x,dict) and x.get("role_id")==role_id),None)
+ return bool(isinstance(agent,dict) and agent.get("state")=="active"
+  and agent.get("normal_activation_count")==1
+  and agent.get("execution_mode") in {"same_assistant_sequential_role_scoped_pass","independent_agent"})
+
+def validate_candidate_role_activation(record:dict[str,Any],role_id:str)->list[Finding]:
+ if role_id not in ROLE_IDS or role_id=="senior-engineer":
+  return [Finding("ERROR","INVALID_CANDIDATE_ROLE",f"{role_id!r} is not a normal specialist role.")]
+ if not normal_role_is_active(record,role_id):
+  return [Finding("ERROR","ROLE_NOT_ACTIVATED",f"{role_id} must be formally active with normal_activation_count=1 and a real execution_mode before creating a new Candidate.")]
+ return []
+
+def candidate_role_can_be_replayed(record:dict[str,Any],role_id:str)->bool:
+ plan=record.get("execution_plan")
+ te=plan.get("team_execution",{}) if isinstance(plan,dict) else {}
+ if not isinstance(te,dict) or te.get("candidate_role_id")!=role_id: return False
+ if not isinstance(te.get("patch_commit_sha"),str) or not re.fullmatch(r"[0-9a-f]{40}",te["patch_commit_sha"]): return False
+ if te.get("integration_status") not in {"not_ready","validation_pending","validation_failed","ready_for_integration"}: return False
+ reviews=record.get("agent_reviews",[])
+ agent=next((x for x in reviews if isinstance(x,dict) and x.get("role_id")==role_id),None) if isinstance(reviews,list) else None
+ return bool(isinstance(agent,dict) and agent.get("state") in {"active","completed"}
+  and agent.get("normal_activation_count")==1
+  and agent.get("execution_mode") in {"same_assistant_sequential_role_scoped_pass","independent_agent"})
+
+PARALLELISM_REASON_REF_RE=re.compile(r"(?P<task_id>WP-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d{3}) \(Team (?P<team>\d{2}), order (?P<order>\d+), Batch (?P<batch>BATCH-\d{8}-\d{3}), immutable Base (?P<base>[0-9a-f]{40})\)")
+
+def validate_parallelism_reason_references(tasks,active_records,team_for_task)->list[Finding]:
+ findings=[]
+ if not active_records: return findings
+ try: plan_by_id,_=derive_execution_waves({"tasks":tasks})
+ except (ValueError,TypeError): return [Finding("ERROR","PARALLELISM_REASON_GRAPH_INVALID","Cannot derive Task order for parallelism evidence.")]
+ active_by_id={tid:(node,record) for tid,node,record in active_records}
+ for tid,node,record in active_records:
+  plan=record.get("execution_plan")
+  if not isinstance(plan,dict) or plan.get("parallelism_authorized") is not True or plan.get("scheduling_mode")!="controlled_parallel": continue
+  reason=plan.get("parallelism_reason","")
+  refs=[m.groupdict() for m in PARALLELISM_REASON_REF_RE.finditer(reason if isinstance(reason,str) else "")]
+  ids=[x["task_id"] for x in refs]
+  if not refs:
+   findings.append(Finding("ERROR","PARALLELISM_REASON_REFERENCES_MISSING",f"{tid}: controlled-parallel rationale must enumerate Task/Team/order/Batch/Base tuples.")); continue
+  if len(ids)!=len(set(ids)): findings.append(Finding("ERROR","PARALLELISM_REASON_DUPLICATE_TASK",f"{tid}: rationale repeats a Task reference."))
+  if set(ids)!=set(active_by_id):
+   findings.append(Finding("ERROR","PARALLELISM_REASON_ACTIVE_SET_MISMATCH",f"{tid}: rationale Task IDs {sorted(set(ids))} must exactly equal active Task IDs {sorted(active_by_id)}."))
+  for ref in refs:
+   other=active_by_id.get(ref["task_id"])
+   if other is None:
+    findings.append(Finding("ERROR","PARALLELISM_REASON_UNKNOWN_TASK",f"{tid}: rationale references non-active or unknown Task {ref['task_id']}.")); continue
+   _,other_record=other
+   te=other_record.get("execution_plan",{}).get("team_execution",{})
+   team_id=te.get("team_id") if isinstance(te,dict) else None
+   match=re.fullmatch(r"team-(\d{2})-.+",team_id or "")
+   expected_team=match.group(1) if match else None
+   expected_order=(plan_by_id.get(ref["task_id"]) or {}).get("topological_order")
+   if ref["team"]!=expected_team: findings.append(Finding("ERROR","PARALLELISM_REASON_TEAM_MISMATCH",f"{tid}: {ref['task_id']} is owned by {team_id}, not Team {ref['team']}."))
+   if int(ref["order"])!=expected_order: findings.append(Finding("ERROR","PARALLELISM_REASON_ORDER_MISMATCH",f"{tid}: {ref['task_id']} order is {expected_order}, not {ref['order']}."))
+   if ref["batch"]!=te.get("execution_batch_id"): findings.append(Finding("ERROR","PARALLELISM_REASON_BATCH_MISMATCH",f"{tid}: {ref['task_id']} Batch reference is incorrect."))
+   if ref["base"]!=te.get("base_main_sha"): findings.append(Finding("ERROR","PARALLELISM_REASON_BASE_MISMATCH",f"{tid}: {ref['task_id']} immutable Base reference is incorrect."))
+ return findings
+
 def fixed_parameter_definitions_from_prompt(root:Path,role:str)->list[tuple[str,str]]:
  """Read one role's canonical fixed checks from the Senior Engineer master prompt."""
  p=root/"Production"/"Development"/"agents"/"senior-engineer.md"
@@ -1361,12 +1426,23 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
     out.append(Finding("ERROR","TEAM_CANDIDATE_PARENT_BASE_MISMATCH",f"{ctx}: Candidate Commit parent must equal base_main_sha."))
    if not isinstance(candidate_tree,str) or re.fullmatch(r"[0-9a-f]{40}",candidate_tree) is None:
     out.append(Finding("ERROR","TEAM_CANDIDATE_TREE_SHA_INVALID",f"{ctx}: candidate_tree_sha must be a full Git SHA."))
+  candidate_role_id=te.get("candidate_role_id")
+  if patch is None and candidate_role_id is not None:
+   out.append(Finding("ERROR","TEAM_CANDIDATE_ROLE_WITHOUT_PATCH",f"{ctx}: candidate_role_id must be null until a Candidate Commit exists."))
+  if patch is not None:
+   if candidate_role_id not in ROLE_IDS or candidate_role_id=="senior-engineer":
+    out.append(Finding("ERROR","TEAM_CANDIDATE_ROLE_MISSING",f"{ctx}: an existing Candidate must record its exact candidate_role_id."))
+   else:
+    reviews=record.get("agent_reviews",[])
+    origin=next((x for x in reviews if isinstance(x,dict) and x.get("role_id")==candidate_role_id),None) if isinstance(reviews,list) else None
+    if not isinstance(origin,dict) or origin.get("normal_activation_count")!=1 or origin.get("state") not in {"active","completed"} or origin.get("execution_mode") not in {"same_assistant_sequential_role_scoped_pass","independent_agent"}:
+     out.append(Finding("ERROR","TEAM_CANDIDATE_ROLE_PROVENANCE_INVALID",f"{ctx}: candidate_role_id must identify one formally activated role."))
   if integrated is not None and (not isinstance(integrated,str) or not re.fullmatch(r"[0-9a-f]{40}",integrated)): out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_INVALID",f"{ctx}: invalid main integration SHA."))
   if status in {"validation_pending","validation_failed","ready_for_integration"} and patch is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: validation/integration readiness needs patch_commit_sha."))
   if status=="integrated" and integrated is None: out.append(Finding("ERROR","TEAM_INTEGRATION_SHA_MISSING",f"{ctx}: integrated requires main_integration_commit_sha."))
   if node.get("status")=="done" and (status!="integrated" or integrated is None): out.append(Finding("ERROR","TEAM_DONE_BEFORE_MAIN_INTEGRATION",f"{tid}: done requires an integrated main commit."))
   paths=te.get("claimed_paths")
-  if not isinstance(paths,list) or not paths: out.append(Finding("ERROR","INVALID_TEAM_CLAIMED_PATHS",f"{ctx}: claimed_paths must be a non-empty array.")); paths=[]
+  if not isinstance(paths,list): out.append(Finding("ERROR","INVALID_TEAM_CLAIMED_PATHS",f"{ctx}: claimed_paths must be an array (empty only when no specialist path is currently authorized).")); paths=[]
   if len(paths)!=len(set(x for x in paths if isinstance(x,str))): out.append(Finding("ERROR","DUPLICATE_TEAM_CLAIM_PATH",f"{ctx}: duplicate claimed path."))
   for raw in paths:
    if not isinstance(raw,str) or not raw.strip() or "\\" in raw: out.append(Finding("ERROR","INVALID_TEAM_CLAIM_PATH",f"{ctx}: invalid path {raw!r}.")); continue
@@ -1377,11 +1453,13 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
     out.append(Finding("ERROR","INVALID_TEAM_CLAIM_PATH",f"{ctx}: claimed paths must be specific paths inside Production/Development/.")); continue
    if raw.startswith("Production/Development/Tasks/"):
     log_match=re.fullmatch(rf"Production/Development/Tasks/{re.escape(tid)}/([a-z-]+)/work-log\.md",raw)
-    reviews=record.get("agent_reviews",[])
-    selected_roles={item.get("role_id") for item in reviews if isinstance(item,dict) and item.get("state") in {"queued","active","completed"}} if isinstance(reviews,list) else set()
     role_id=log_match.group(1) if log_match else None
-    if role_id not in ROLE_IDS or role_id=="senior-engineer" or role_id not in selected_roles:
-     out.append(Finding("ERROR","PROTECTED_TEAM_TASK_PATH",f"{ctx}: only the selected non-coordinator specialist work-log for this exact Task may be claimed.")); continue
+    reviews=record.get("agent_reviews",[])
+    active_roles={agent.get("role_id") for agent in reviews if isinstance(agent,dict) and normal_role_is_active(record,agent.get("role_id"))} if isinstance(reviews,list) else set()
+    replay_role=te.get("candidate_role_id")
+    replay_roles={replay_role} if isinstance(replay_role,str) and candidate_role_can_be_replayed(record,replay_role) else set()
+    if role_id not in ROLE_IDS or role_id=="senior-engineer" or (role_id not in active_roles and role_id not in replay_roles):
+     out.append(Finding("ERROR","PROTECTED_TEAM_TASK_PATH",f"{ctx}: new Work Log claims require an active specialist; a completed role is allowed only for replay of its exact recorded, not-yet-integrated Candidate.")); continue
    protected=[x for x in reserved if _team_paths_overlap(raw,x)]
    if protected: out.append(Finding("ERROR","PROTECTED_TEAM_PATH",f"{ctx}: {raw!r} overlaps serialized paths {protected}."))
    claims.append((tid,raw))
@@ -1437,6 +1515,7 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
    review=next((x for x in reviews if isinstance(x,dict) and x.get("task_id")==provider),None) if isinstance(reviews,list) else None
    if not isinstance(review,dict) or review.get("classification")!="contract_or_interface_dependency" or review.get("validation_status")!="validated":
     out.append(Finding("ERROR","CONTRACT_PROVIDER_EDGE_NOT_VALIDATED",f"{tid}: provider {provider} must have a validated contract_or_interface_dependency review."))
+ out.extend(validate_parallelism_reason_references(tasks,active,team_for_task))
  return out
 
 def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:

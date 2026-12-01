@@ -500,7 +500,7 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
     "wave_index": 3,
     "scheduling_mode": "controlled_parallel",
     "parallelism_authorized": true,
-    "parallelism_reason": "Owner-authorized controlled parallel execution under live Team Registry Schema 1.4. WP-IDENTITY-001 (Team 03, order 5, Batch BATCH-20261201-001, immutable Base bc872004d93049c00417e5c26b9de74b3b84a25a), WP-SECURITY-001 (Team 02, order 4, Batch BATCH-20261201-002, immutable Base ce661d5f3a89cb40870348d7f009624994b311e3) and WP-SECURITY-001 (Team 04, order 6, Batch BATCH-20261201-003, immutable Base 671be1b2722c991858196abf54eece0905b1f121) all derive WAVE-003; exactly three Tasks are active (within global cap four). Each Task retains its own Batch/Base/Snapshot/Workspace. Six claimed role Work Logs per Task are disjoint by Task directory; Workspaces are unique; no active Task claims owned/consumed Contract IDs or exclusive resources. Coordinator integration remains globally serialized to one open PR.",
+    "parallelism_reason": "Owner-authorized controlled parallel execution under live Team Registry Schema 1.4. WP-IDENTITY-001 (Team 03, order 5, Batch BATCH-20261201-001, immutable Base bc872004d93049c00417e5c26b9de74b3b84a25a), WP-MODEL-001 (Team 02, order 4, Batch BATCH-20261201-002, immutable Base ce661d5f3a89cb40870348d7f009624994b311e3) and WP-SECURITY-001 (Team 04, order 6, Batch BATCH-20261201-003, immutable Base 671be1b2722c991858196abf54eece0905b1f121) all derive WAVE-003; exactly three Tasks are active (within global cap four). Each Task retains its own Batch/Base/Snapshot/Workspace. Six claimed role Work Logs per Task are disjoint by Task directory; Workspaces are unique; no active Task claims owned/consumed Contract IDs or exclusive resources. Coordinator integration remains globally serialized to one open PR.",
     "parallelism_evidence": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
@@ -525,12 +525,7 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
       "branch_created": false,
       "branch_name": null,
       "claimed_paths": [
-        "Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md",
-        "Production/Development/Tasks/WP-SECURITY-001/idea-alignment-engineer/work-log.md",
-        "Production/Development/Tasks/WP-SECURITY-001/feasibility-engineer/work-log.md",
-        "Production/Development/Tasks/WP-SECURITY-001/safety-engineer/work-log.md",
-        "Production/Development/Tasks/WP-SECURITY-001/qa-testing-engineer/work-log.md",
-        "Production/Development/Tasks/WP-SECURITY-001/project-mapping-engineer/work-log.md"
+        "Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md"
       ],
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
@@ -554,7 +549,8 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
         "ci_url": null,
         "merge_commit_sha": null,
         "merged_at": null
-      }
+      },
+      "candidate_role_id": "project-structure-engineer"
     }
   },
   "prerequisite_reviews": [

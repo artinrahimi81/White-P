@@ -530,12 +530,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "branch_created": false,
       "branch_name": null,
       "claimed_paths": [
-        "Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md",
-        "Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md",
-        "Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md",
-        "Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md",
-        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
-        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md"
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md"
       ],
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
@@ -559,7 +554,8 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46751273858",
         "merge_commit_sha": "d61c892b4b566ebe298b06c9c9b235b72fd9efe7",
         "merged_at": "2026-12-01T22:19:41Z"
-      }
+      },
+      "candidate_role_id": "safety-engineer"
     }
   },
   "prerequisite_reviews": [
