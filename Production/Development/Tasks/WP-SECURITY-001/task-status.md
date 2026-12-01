@@ -9,10 +9,10 @@
 - Objective: Produce the approved security, privacy, trust-boundary and acceptance baseline required before downstream implementation.
 - Graph status: in_progress
 - Selected by: senior-engineer
-- Selection reason: Registry assigns WP-SECURITY-001 to team-04-blockchain-financial. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives topological order 6 / WAVE-003. WP-IDENTITY-001 (order 5) and WP-SECURITY-001 (order 4) are already active in the same WAVE-003 with explicit controlled_parallel authorization; this Task joins them in a separate immutable Batch under the global maximum of four.
+- Selection reason: Registry assigns WP-SECURITY-001 to team-04-blockchain-financial. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives topological order 6 / WAVE-003. WP-MODEL-001 (order 4), WP-IDENTITY-001 (order 5) and WP-SECURITY-001 (order 6) are active in the same WAVE-003 with explicit controlled_parallel authorization; each retains a separate immutable Batch, Base and Snapshot under the global maximum of four.
 - Created at: 2026-12-01T18:17:35.508Z
-- Last updated at: 2026-12-01T18:17:35.508Z
-- Current normal specialist turn: none; project-structure-engineer is queued and cannot activate before Bootstrap merge and exact-SHA Post-merge CI.
+- Last updated at: 2026-12-01T18:32:21.671Z
+- Current normal specialist turn: project-structure-engineer (active; normal activation 1).
 - Orchestration state: active
 - Team: team-04-blockchain-financial
 - Execution Batch: BATCH-20261201-003
@@ -88,12 +88,12 @@ These are existing Coordinator-owned Safety/Project Mapping report paths. Team s
 
 ## 5. Agent execution order
 
-No specialist activates until Bootstrap merges and exact-SHA Post-merge CI passes. Project Structure is first. Roles then run sequentially after accepted hand-offs; Project Mapping is last and mandatory.
+Bootstrap PR #42 was Squash-merged at `b0cb114ad493716f9d6f177631ff5f8a64598f34`; exact-SHA Post-merge CI Run `46714899486` succeeded. Project Structure Engineer is now the sole active normal specialist. Roles then run sequentially after accepted hand-offs; Project Mapping is last and mandatory.
 
 | Order | Fixed role ID | Assigned scope | Deliverable | Prompt path | Work-log path | Base-document destination | Initial state |
 |---:|---|---|---|---|---|---|---|
 | 0 | senior-engineer | Coordinator only: preflight, Batch/Manifest, parallelism, integration and independent acceptance. | No normal specialist activation. | Production/Development/agents/senior-engineer.md | Production/Development/Tasks/WP-SECURITY-001/senior-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | not_scheduled |
-| 1 | project-structure-engineer | First normal specialist. Validate exact existing Safety/Project Mapping report paths, folder/index ownership, link integrity and serialized shared-document boundary; no substantive content before this gate. | Role-scoped review and append-only Work Log hand-off. | Production/Development/agents/project-structure-engineer.md | Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | queued |
+| 1 | project-structure-engineer | First normal specialist. Validate exact existing Safety/Project Mapping report paths, folder/index ownership, link integrity and serialized shared-document boundary; no substantive content before this gate. | Role-scoped review and append-only Work Log hand-off. | Production/Development/agents/project-structure-engineer.md | Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | active |
 | 2 | idea-alignment-engineer | Preserve source intent, distinct trust domains, exclusions and open decisions; identify unsupported assumptions without approving controls or technology. | Role-scoped review and append-only Work Log hand-off. | Production/Development/agents/idea-alignment-engineer.md | Production/Development/Tasks/WP-SECURITY-001/idea-alignment-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | queued |
 | 3 | feasibility-engineer | Assess technical/operational feasibility, resource/provider/owner dependencies and evidence gaps without choosing an unapproved protocol, crypto, custody or infrastructure. | Role-scoped review and append-only Work Log hand-off. | Production/Development/agents/feasibility-engineer.md | Production/Development/Tasks/WP-SECURITY-001/feasibility-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | queued |
 | 4 | safety-engineer | Primary owner. Produce the threat/asset/data-flow, trust-boundary, control-status, privacy, incident/recovery and residual-risk baseline; do not implement controls or claim effectiveness. | Role-scoped review and append-only Work Log hand-off. | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-SECURITY-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | queued |
@@ -104,7 +104,7 @@ Not applicable: execution-engineer (Catalog excludes implementation); design-eng
 
 ## 6. Agent lifecycle and parameter registers
 
-The live Senior Engineer fixed register contains 81 checks across ten canonical roles. This Task adds 18 uniquely identified task-specific checks. Selected normal specialists begin queued with count 0; Project Structure is first. Only one normal specialist may be active at a time. Execution, Design and UX are not_applicable because the Catalog scope excludes implementation and UI deliverables; all corresponding Group 1 checks remain visible as not_applicable with role-specific rationale.
+The live Senior Engineer fixed register contains 81 checks across ten canonical roles. This Task adds 18 uniquely identified task-specific checks. Project Structure Engineer is the sole active normal specialist with count 1; all later selected specialists remain queued. Only one normal specialist may be active at a time. Execution, Design and UX are not_applicable because the Catalog scope excludes implementation and UI deliverables; all corresponding Group 1 checks remain visible as not_applicable with role-specific rationale.
 
 ### Agent state and execution discipline
 
@@ -250,9 +250,10 @@ The live Senior Engineer fixed register contains 81 checks across ten canonical 
 ### project-structure-engineer
 
 - Role: Project Structure Engineer
-- State: queued
-- Normal activation_count: 0
-- Execution mode: not_run
+- State: active
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
+- Start / end: 2026-12-01T18:32:21.671Z / pending; result pending.
 - Assigned scope and deliverables: First normal specialist. Validate exact existing Safety/Project Mapping report paths, folder/index ownership, link integrity and serialized shared-document boundary; no substantive content before this gate.
 - Work log: Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/project-structure-engineer
@@ -449,6 +450,7 @@ Before completion, all required outputs must exist in the Coordinator-owned exis
 | Date/time | Author | Section | Change | Reason/evidence |
 |---|---|---|---|---|
 | 2026-12-01T18:17:35.508Z | senior-engineer | Task selection / Schema 1.4 / WAVE-003 Bootstrap | Selected WP-SECURITY-001 for Team 04; initialized immutable API Snapshot, NEW_BATCH manifest and ten initialization-only Work Logs; set only the Security Graph node in_progress and registered controlled parallel with active Identity and Model Tasks. No product content or security control is claimed. | Live main 671be1b2722c991858196abf54eece0905b1f121; Graph/Catalog/Registry/Template/Guard at same SHA; WP-INIT-002 done; WAVE-003 order6; three active Tasks within global max4; separate Batches/Base/Snapshots; disjoint path/workspace/contract/resource checks. |
+| 2026-12-01T18:32:21.671Z | senior-engineer | Role activation / Sections 1, 5, 6 | Activated the first normal specialist, project-structure-engineer, as a same-assistant sequential role-scoped pass; Count=1. PS-01..PS-07 and PS-T01 remain pending until the role completes its structural review. | Bootstrap PR #42 merged at b0cb114ad493716f9d6f177631ff5f8a64598f34; Post-merge CI Run 46714899486 succeeded; current main was re-read; no open PR; Task Base/Snapshot 671be1b2722c991858196abf54eece0905b1f121 remains immutable. |
 
 ## 11. Dependency-edge review register
 
@@ -794,9 +796,9 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
       "fixed_parameter_ids": [
@@ -2325,7 +2327,7 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T18:17:35.508Z"
+  "last_updated_at": "2026-12-01T18:32:21.671Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
