@@ -1199,22 +1199,22 @@ def validate_active_batch_manifests(root:Path,active_records:list[tuple[str,dict
  except (OSError,UnicodeError) as exc:
   out.append(Finding("ERROR","BATCH_MANIFEST_HISTORY_READ",f"Cannot read team-readiness-history.md: {exc}."))
   return
- header_pattern=re.compile(r"(?m)^##\\s+.*?—\\s+(BATCH-[0-9]{8}-[0-9]{3})\\s+—\\s+NEW_BATCH(?:\\s+—.*)?\\s*$")
+ header_pattern=re.compile(r"(?m)^##\s+.*?—\s+(BATCH-[0-9]{8}-[0-9]{3})\s+—\s+NEW_BATCH(?:\s+—.*)?\s*$")
  matches=list(header_pattern.finditer(history))
  manifests=defaultdict(list)
  for match in matches:
-  next_heading=re.search(r"(?m)^##\\s+",history[match.end():])
+  next_heading=re.search(r"(?m)^##\s+",history[match.end():])
   end=match.end()+next_heading.start() if next_heading else len(history)
   block=history[match.end():end]
-  base_matches=re.findall(r"(?m)^- Base SHA:\\s*`?([0-9a-f]{40})`?",block)
+  base_matches=re.findall(r"(?m)^- Base SHA:\s*`?([0-9a-f]{40})`?",block)
   if not base_matches:
-   base_matches=re.findall(r'"base_main_sha"\\s*:\\s*"([0-9a-f]{40})"',block)
+   base_matches=re.findall(r'"base_main_sha"\s*:\s*"([0-9a-f]{40})"',block)
   if not base_matches:
-   base_matches=re.findall(r'"snapshot_commit_sha"\\s*:\\s*"([0-9a-f]{40})"',block)
+   base_matches=re.findall(r'"snapshot_commit_sha"\s*:\s*"([0-9a-f]{40})"',block)
   base_values=set(base_matches)
   base_sha=next(iter(base_values)) if len(base_values)==1 else None
   selected={(task_id,team_id) for task_id,team_id in re.findall(
-   r"(?m)^- Selected Task:\\s*`([^`]+)`\\s*,\\s*Team\\s*`([^`]+)`",block)}
+   r"(?m)^- Selected Task:\s*`([^`]+)`\s*,\s*Team\s*`([^`]+)`",block)}
   manifests[match.group(1)].append({"base_sha":base_sha,"selected":selected})
  for task_id,node,record in active_records:
   plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None

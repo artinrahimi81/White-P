@@ -209,7 +209,7 @@ class TeamExecutionTests(unittest.TestCase):
     "parallelism_evidence":["Production/Development/main-only-integration-protocol.md"],"team_execution":te},
    "prerequisite_reviews":[]}
   return task,record
- def validate_entries(self,entries,write_manifest=True):
+ def validate_entries(self,entries,write_manifest=True,legacy_snapshot_manifest=False):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); p=root/"Production"/"Development"/"team-registry.json"
    p.parent.mkdir(parents=True);p.write_text(json.dumps(self.registry()),encoding="utf-8")
@@ -223,7 +223,11 @@ class TeamExecutionTests(unittest.TestCase):
      groups.setdefault(te["execution_batch_id"],[]).append((task["id"],te["team_id"],te["base_main_sha"]))
     history=[]
     for batch_id,items in groups.items():
-     history.extend([f"## 2026-12-01T00:00:00Z — {batch_id} — NEW_BATCH","",f"- Base SHA: `{items[0][2]}`"])
+     history.extend([f"## 2026-12-01T00:00:00Z — {batch_id} — NEW_BATCH",""])
+     if legacy_snapshot_manifest:
+      history.extend(["### Immutable GitHub API Snapshot","JSON:",json.dumps({"snapshot_commit_sha":items[0][2],"base_main_sha":items[0][2]}),"END-JSON"])
+     else:
+      history.append(f"- Base SHA: `{items[0][2]}`")
      history.extend(f"- Selected Task: `{task_id}`, Team `{team_id}`, topological order 1, Wave WAVE-001." for task_id,team_id,_ in items)
      history.append("")
     history_path.write_text("\n".join(history),encoding="utf-8")
@@ -357,6 +361,9 @@ class TeamExecutionTests(unittest.TestCase):
   es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",batch="BATCH-20261201-001"),
    self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",batch="BATCH-20261201-002")]
   self.assertEqual(set(),self.validate_entries(es))
+ def test_legacy_batch_manifest_uses_pinned_snapshot_json_base(self):
+  e=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/model.py")
+  self.assertEqual(set(),self.validate_entries([e],legacy_snapshot_manifest=True))
  def test_active_tasks_require_a_batch_manifest(self):
   e=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/model.py")
   self.assertIn("MISSING_BATCH_MANIFEST",self.validate_entries([e],write_manifest=False))
