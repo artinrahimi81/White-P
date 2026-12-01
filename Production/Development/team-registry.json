@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "authorization": {
     "approved": true,
     "approved_by": "project-owner",
     "approved_on": "2026-12-01",
-    "scope": "Owner-authorized controlled execution of up to four independent Task Batches from one canonical dependency graph, with one active Task per registered Team and serialized Coordinator integration.",
+    "scope": "Owner-authorized controlled execution of up to four active Tasks globally, including multiple Tasks owned by the same registered Team, subject to one shared graph-derived Wave, per-Task conflict controls and serialized Coordinator integration.",
     "branch_policy": "Teams use immutable GitHub API snapshots and unreferenced Git Database Candidate commits; only the Senior Engineer creates bootstrap and task-validation branches/PRs targeting main."
   },
   "teams": [
@@ -67,7 +67,7 @@
   ],
   "execution_policy": {
     "max_concurrent_tasks": 4,
-    "max_active_tasks_per_team": 1,
+    "max_active_tasks_per_team": null,
     "default_scheduling_mode": "sequential_default",
     "parallel_scheduling_mode": "controlled_parallel",
     "require_same_execution_wave": true,
