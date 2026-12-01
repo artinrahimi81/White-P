@@ -12,7 +12,7 @@
 - Selected by: senior-engineer
 - Selection reason: Owner-authorized controlled parallel execution. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives WP-MODEL-001 at topological order 4 and WP-IDENTITY-001 at order 5, both in WAVE-003. Exactly two Tasks are active (within the global limit of four); their immutable Batches, Base SHAs, Snapshots and Workspaces remain separate, their claimed Work Log paths do not overlap, and neither has Contract ownership/consumption or exclusive resource claims. Coordinator integration remains serialized.
 - Created at: 2026-12-01T14:30:31.840Z
-- Last updated at: 2026-12-01T17:52:24.680Z
+- Last updated at: 2026-12-01T18:05:32.773Z
 - Current normal specialist turn: feasibility-engineer (active; normal_activation_count=1; substantive review starts only after this Coordinator activation PR's exact-head CI and exact-SHA Post-merge CI pass)
 - Orchestration state: active
 - Team: team-03-platform
@@ -421,7 +421,6 @@ Project Structure Engineer and Idea Alignment Engineer completed their single no
 - Graph update evidence: WP-IDENTITY-001 remains in_progress; no Graph change is made. Structure and Idea Alignment Candidate integrations are recorded with exact PR/merge/CI evidence in the Task Status and append-only readiness history; no Task completion or product merge claim.
 
 ## 10. Append-only change record
-| 2026-12-01T17:52:24.680Z | senior-engineer | Scheduling / Wave execution | Authorized controlled parallel execution with WP-MODEL-001 (Team 02) in WAVE-003; preserved existing Identity Batch, Base, Snapshot, Workspace, claimed paths, active Feasibility role and Candidate/PR history. | Live Registry owner authorization; same graph-derived Wave (Model order 4 / Identity order 5); two active Tasks of four maximum; disjoint Task-specific Work Log paths; unique Workspaces; no Contract/resource claims; pinned main ce661d5f3a89cb40870348d7f009624994b311e3. |
 
 | Date/time | Author role | Section changed | Change | Reason/evidence |
 |---|---|---|---|---|
@@ -430,6 +429,7 @@ Project Structure Engineer and Idea Alignment Engineer completed their single no
 | 2026-12-01T16:45:27.816Z | senior-engineer | Structure integration reconciliation / Idea Alignment activation | Reconciled the accepted Project Structure Candidate/Coordinator merge and activated Idea Alignment as the sole next normal specialist; no identity-domain content was created. | PR #33 Head `e4ae741f7b2bd08c85ab0d140a99f02ecf452e0f`, tested merge-ref `32a305c074bc7718bd5cb62365f0c901719523b4`, Squash Merge `82eb24a81566e20b2fdcd83871c4a90979a028b0`; PR CI `46674198348` and Post-merge CI `46674322948` passed. |
 | 2026-12-01T14:30:31.840Z | senior-engineer | Task selection / Schema 1.4 baseline | Created the selected Team 03 Task control record; no product content. | Live main bc872004d93049c00417e5c26b9de74b3b84a25a; Graph/Catalog/Registry/Template/Guard at same SHA; WP-INIT-002 done. |
 | 2026-12-01T14:39:07.342Z | senior-engineer | Project Structure Engineer activation | Activated the first normal specialist with count 1 and same_assistant_sequential_role_scoped_pass; no downstream role activated. | Bootstrap PR #30 merged at `941d3934615b86195bf7af24dc9b90d4121ac5fb`; PR CI Run `46668926930` success; Post-merge Push CI Run `46669142810` success on exact merge SHA. |
+| 2026-12-01T18:05:32.773Z | senior-engineer | Scheduling / Wave execution | Authorized controlled parallel execution with WP-MODEL-001 (Team 02) in WAVE-003; preserved existing Identity Batch, Base, Snapshot, Workspace, claimed paths, active Feasibility role and Candidate/PR history. | Live Registry owner authorization; same graph-derived Wave (Model order 4 / Identity order 5); two active Tasks within global maximum four; disjoint Task-specific Work Log paths; unique Workspaces; no Contract/resource claims; pinned main ce661d5f3a89cb40870348d7f009624994b311e3. |
 
 ## 11. Dependency-edge review register
 
@@ -460,7 +460,17 @@ Execution summary: two successful role-scoped review attempts; zero failed attem
 **Blocked status**
 - Concrete blocker: none for the Idea Alignment intent-preservation review. Unresolved identity, ownership, authentication, authorization, Contract and runtime mechanisms remain explicit open decisions for the appropriate later roles.
 - Missing prerequisite/input: none on the direct Graph edge.
-- Owner/next action: Feasibility Engineer is next in the sequential role order; Coordinator will activate it only after this Ta
+- Owner/next action: Feasibility Engineer is next in the sequential role order; Coordinator will activate it only after this Task Status reconciliation PR and exact-SHA Post-merge CI succeed.
+- Bootstrap exact-SHA Post-merge CI and Project Structure integration PR #33 Post-merge CI have passed. Idea Alignment activation is recorded by this Coordinator PR and becomes active in canonical main only after exact-head PR CI, Squash merge and exact-SHA Post-merge CI for PR #36 succeed. No second specialist may activate before Idea Alignment hand-off acceptance.
+
+**Final-stage deferral**
+- Not applicable; graph remains in_progress, not deferred_final.
+
+## 14. Canonical machine-readable task-status record
+
+Keep exactly one JSON block between the markers. This record is synchronized with the Markdown sections. Expected paths are not actual outputs; shared Base Document writes remain Coordinator-owned.
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
   "schema_version": "1.4",
@@ -481,7 +491,7 @@ Execution summary: two successful role-scoped review attempts; zero failed attem
     "wave_index": 3,
     "scheduling_mode": "controlled_parallel",
     "parallelism_authorized": true,
-    "parallelism_reason": "Owner-authorized controlled parallel execution under the live Schema 1.4 Team Registry. WP-IDENTITY-001 (Team 03, topological order 5) and WP-MODEL-001 (Team 02, topological order 4) are both in WAVE-003; only two Tasks are active (within the global limit of four). Both retain their existing, separate immutable Batch/Base/Snapshot/Workspace values. Their six Task-specific claimed Work Logs are disjoint by Task directory; both declare no owned or consumed Contract IDs and no exclusive resource claims. Workspaces are unique. Coordinator integration remains serialized under the one-open-PR rule.",
+    "parallelism_reason": "Owner-authorized controlled parallel execution under the live Schema 1.4 Team Registry. WP-IDENTITY-001 (Team 03, topological order 5) and WP-MODEL-001 (Team 02, topological order 4) are both in WAVE-003; exactly two Tasks are active (within the global limit of four). Both retain separate immutable Batch/Base/Snapshot/Workspace values. Their six claimed Work Logs per Task are disjoint by Task directory; both declare no owned or consumed Contract IDs and no exclusive resource claims. Workspaces are unique. Coordinator integration remains serialized under the one-open-PR rule.",
     "parallelism_evidence": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
@@ -2692,7 +2702,7 @@ Execution summary: two successful role-scoped review attempts; zero failed attem
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T17:52:24.680Z"
+  "last_updated_at": "2026-12-01T18:05:32.773Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->

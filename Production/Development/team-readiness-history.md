@@ -748,3 +748,6 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Coordinator may create `senior-validation/bootstrap/BATCH-20261201-002/attempt-001` only after Candidate verification, exact Base, no conflicting Branch/PR and one-open-PR lock.
 - Bootstrap PR targets `main`; Squash only. PR CI and Post-merge Push CI must be separately verified on exact PR Head/Base/tested merge-ref and exact returned Merge SHA. No specialist may activate until Bootstrap PR merge and exact-SHA Post-merge CI succeed.
 - Graph Task is in_progress only as a control-plane selection. No Acceptance criterion is passed, no actual product output is claimed, integration_status=not_ready and main_integration_commit_sha=null. No model product implementation, Candidate team output, Task completion or merge is claimed by this Manifest.
+
+### Append-only manifest parser compatibility correction
+- Base SHA: `ce661d5f3a89cb40870348d7f009624994b311e3`
