@@ -684,7 +684,9 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
           "result": "not_run",
           "run_id": null,
           "url": null,
-          "note": "The role's PS-01..PS-07 and PS-T01 checks are recorded as passed by static source/tree review in parameter_reviews and this Work Log. No local test command or product/runtime behavior was executed."
+          "note": "The role's PS-01..PS-07 and PS-T01 checks are recorded as passed by static source/tree review in parameter_reviews and this Work Log. No local test command or product/runtime behavior was executed.",
+          "gate_id": "GATE-001",
+          "kind": "documentation"
         }
       ],
       "failure_details": null,
@@ -694,7 +696,9 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "device_and_host_details_redacted": "Not applicable; no device/host or runtime interaction was performed.",
       "model_revision_and_sha256": "Not applicable; no model/device execution or software measurement was performed.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable; no upgrade operation was performed. The immutable GitHub API snapshot and exact Commit/Tree SHAs are documented in the Work Log.",
-      "follow_up": "Coordinator accepted the Structure hand-off and appended the two proposed Task-labelled notes to the assigned shared Base Documents. Idea Alignment Engineer remains queued and requires a separate Coordinator activation transition."
+      "follow_up": "Coordinator accepted the Structure hand-off and appended the two proposed Task-labelled notes to the assigned shared Base Documents. Idea Alignment Engineer remains queued and requires a separate Coordinator activation transition.",
+      "previous_attempt_hash": null,
+      "attempt_hash": "87e7243c9c30011993ffb1789c49499580c78fa6e007cf6ac6b8a6786c3458cb"
     }
   ],
   "execution_summary": {
@@ -2557,7 +2561,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T14:54:15.509Z"
+  "last_updated_at": "2026-12-01T15:15:00.000Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
