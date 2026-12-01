@@ -12,6 +12,10 @@ def fixture():
 class CoordinatorGuardTests(unittest.TestCase):
  def setUp(self): self.now=datetime(2026,12,1,23,5,tzinfo=timezone.utc)
  def test_valid_single_writer_lease_passes(self): self.assertEqual([],validate_lock(fixture(),"artinrahimi81/White-P",self.now))
+ def test_heartbeat_renews_relative_to_last_heartbeat_not_original_acquire(self):
+  d=fixture(); d["active_lease"]["last_heartbeat_at"]="2026-12-01T23:05:00Z"; d["active_lease"]["expires_at"]="2026-12-01T23:35:00Z"
+  now=datetime(2026,12,1,23,10,tzinfo=timezone.utc)
+  self.assertEqual([],validate_lock(d,now=now))
  def test_rejects_duplicate_reserved_versions(self):
   d=fixture(); d["reservation_ledger"].append(copy.deepcopy(d["reservation_ledger"][0])); self.assertIn("DUPLICATE_RESERVED_VERSION",validate_lock(d,now=self.now))
  def test_rejects_wrong_operation_reservation(self):

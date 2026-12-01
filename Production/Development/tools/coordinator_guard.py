@@ -85,7 +85,7 @@ def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=No
    if lease.get("lease_duration_seconds")!=policy.get("lease_duration_seconds") or lease.get("heartbeat_interval_seconds")!=policy.get("heartbeat_interval_seconds"): errors.append("LEASE_DURATION_POLICY_MISMATCH")
    acquired,heartbeat,expires=(parse_time(lease.get(k)) for k in ("acquired_at","last_heartbeat_at","expires_at"))
    if not acquired or not heartbeat or not expires or not acquired<=heartbeat<=expires: errors.append("LEASE_TIMESTAMP_ORDER_INVALID")
-   elif int((expires-acquired).total_seconds())!=lease.get("lease_duration_seconds"): errors.append("LEASE_EXPIRY_DURATION_MISMATCH")
+   elif int((expires-heartbeat).total_seconds())!=lease.get("lease_duration_seconds"): errors.append("LEASE_EXPIRY_DURATION_MISMATCH")
    elif state=="held" and (now or datetime.now(timezone.utc))>=expires: errors.append("EXPIRED_LEASE_REQUIRES_RECOVERY")
    if lease.get("pr_state") not in {"not_open","open","merged"}: errors.append("LEASE_PR_STATE_INVALID")
    pr_state=lease.get("pr_state")
