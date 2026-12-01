@@ -80,7 +80,7 @@ def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=No
    for key in ("lease_id","owner_role","owner_account","operation_id","attempt_id","base_main_sha","reserved_version","coordinator_branch","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds","pr_state","recovery_state"):
     if key not in lease: errors.append(f"LEASE_FIELD_MISSING: {key}")
    if not isinstance(lease.get("lease_id"),str) or not lease["lease_id"].startswith("COORD-") or str(lease.get("attempt_id","")).upper() not in lease.get("lease_id",""): errors.append("LEASE_IDENTITY_MISMATCH")
-   if not SHA_RE.fullmatch(lease.get("base_main_sha","")): errors.append("LEASE_BASE_SHA_INVALID")
+   if not SHA_RE.fullmatch(lease.get("base_main_sha") if isinstance(lease.get("base_main_sha"),str) else ""): errors.append("LEASE_BASE_SHA_INVALID")
    if lease.get("owner_role")!="senior-engineer" or not lease.get("owner_account") or not lease.get("operation_id"): errors.append("LEASE_OWNER_OR_OPERATION_INVALID")
    if lease.get("lease_duration_seconds")!=policy.get("lease_duration_seconds") or lease.get("heartbeat_interval_seconds")!=policy.get("heartbeat_interval_seconds"): errors.append("LEASE_DURATION_POLICY_MISMATCH")
    acquired,heartbeat,expires=(parse_time(lease.get(k)) for k in ("acquired_at","last_heartbeat_at","expires_at"))
@@ -94,10 +94,10 @@ def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=No
    elif pr_state in {"open","merged"}:
     if not isinstance(lease.get("pr_number"),int) or lease["pr_number"]<1: errors.append("LEASE_PR_METADATA_MISSING")
     expected_url=f"https://github.com/{doc['repository']}/pull/{lease.get('pr_number')}"
-    if lease.get("pr_url")!=expected_url or not SHA_RE.fullmatch(lease.get("pr_head_sha","")) or not SHA_RE.fullmatch(lease.get("pr_base_sha","")): errors.append("LEASE_PR_IDENTITY_INVALID")
+    if lease.get("pr_url")!=expected_url or not SHA_RE.fullmatch(lease.get("pr_head_sha") if isinstance(lease.get("pr_head_sha"),str) else "") or not SHA_RE.fullmatch(lease.get("pr_base_sha") if isinstance(lease.get("pr_base_sha"),str) else ""): errors.append("LEASE_PR_IDENTITY_INVALID")
     if lease.get("pr_base_sha")!=lease.get("base_main_sha"): errors.append("LEASE_PR_BASE_MISMATCH")
     if pr_state=="merged":
-     if not SHA_RE.fullmatch(lease.get("merge_commit_sha","")) or not parse_time(lease.get("merged_at")): errors.append("LEASE_PR_MERGE_EVIDENCE_MISSING")
+     if not SHA_RE.fullmatch(lease.get("merge_commit_sha") if isinstance(lease.get("merge_commit_sha"),str) else "") or not parse_time(lease.get("merged_at")): errors.append("LEASE_PR_MERGE_EVIDENCE_MISSING")
    matching=[x for x in reserved if x.get("operation_id")==lease.get("operation_id") and x.get("version")==lease.get("reserved_version")]
    if len(matching)!=1: errors.append("ACTIVE_LEASE_RESERVATION_MISMATCH")
    else:

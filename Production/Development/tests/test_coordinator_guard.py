@@ -37,7 +37,7 @@ class CoordinatorGuardTests(unittest.TestCase):
   entry.update({"pr_number":50,"pr_url":lease["pr_url"],"pr_head_sha":"b"*40,"pr_base_sha":"a"*40,"pr_ci_run_id":12345,"pr_ci_conclusion":"success"})
   self.assertEqual([],validate_lock(d,"artinrahimi81/White-P",self.now))
 
- def test_open_lease_rejects_missing_head_sha(self):
+ def test_open_lease_rejects_null_head_sha_without_crashing(self):
   d=fixture(); lease=d["active_lease"]
   lease.update({"pr_state":"open","pr_number":50,"pr_url":"https://github.com/artinrahimi81/White-P/pull/50","pr_head_sha":None,"pr_base_sha":"a"*40})
   d["reservation_ledger"][0].update({"pr_number":50,"pr_url":lease["pr_url"],"pr_head_sha":None,"pr_base_sha":"a"*40,"pr_ci_run_id":12345,"pr_ci_conclusion":"success"})
