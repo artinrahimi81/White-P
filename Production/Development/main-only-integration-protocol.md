@@ -13,11 +13,24 @@ The current project-level architecture authority is the Project Mapping root ind
 3. **Platform & Marketplace:** `WP-MARKET-`, `WP-ORDER-`, `WP-DELIVERY-`, `WP-FEEDBACK-`, `WP-IDENTITY-`, `WP-REPUTATION-`.
 4. **Blockchain & Financial Infrastructure:** `WP-REWARD-`, `WP-CHAIN-`, `WP-WALLET-`, `WP-VALIDATOR-`, `WP-VERIFY-NODES-`, `WP-SETTLEMENT-RECORD-`, `WP-VERIFY-STAGE1-`, `WP-VERIFY-STAGE2-`, `WP-SETTLEMENT-FINAL-`, `WP-PROTOCOL-REWARDS-`, `WP-SECURITY-`, `WP-MAINNET-READINESS-`.
 
-## Concurrency gates
+## Concurrency and independent Batch gates
 
-Sequential execution remains the default. An owner-authorized batch may have at most four active Tasks globally and one active Task per team. Every active Task must be in the same graph-derived wave and have the same `execution_batch_id` and exact `base_main_sha`. Each Task must have a complete `execution_plan.team_execution` record and match its registry owner. Direct prerequisites must be reviewed; hard and contract/interface prerequisites must be done. Active Tasks must claim disjoint product paths, avoid all serialized shared paths, have unique contract owners and non-overlapping exclusive resources. Each must explicitly use `controlled_parallel`, set `parallelism_authorized=true` and provide collision/resource evidence. A shared wave alone never authorizes concurrency.
+Sequential execution remains the default. A Task is selected sequentially when no other Team's active work needs to overlap. Controlled parallelism is a separate, owner-authorized scheduling decision; a common graph Wave establishes prerequisite readiness only and never grants concurrency by itself.
 
-If any gate fails, do not start the conflicting Task. Keep it not_started or record the real blocker. Never invent an edge or weaken dependency rules just to occupy all four teams.
+The project may have up to four active Tasks globally and no more than one active Task per registered Team. In controlled-parallel mode, active Tasks may belong to different independent execution_batch_id values. Every Batch ID is unique and must have exactly one append-only NEW_BATCH Manifest in team-readiness-history.md. The Manifest identifies the selected Task/Team pair(s) and the immutable Base SHA for that Batch. Graph Guard verifies that each active Task is named in exactly one matching Manifest and that the Manifest Base equals the Task's recorded base_main_sha.
+
+The following constraints remain mandatory:
+
+- All concurrently active Tasks, even across independent Batches, must be in the same graph-derived Wave. Each Task's hard and contract/interface prerequisites must be done; every direct prerequisite review must be present and valid.
+- Tasks that share one execution_batch_id must share the same exact base_main_sha. Different Batch IDs may have different Base SHAs. Each Task's snapshot_commit_sha, base_main_sha and source_baseline.main_commit_sha remain identical within that Task's immutable snapshot. Never rebase or rewrite an active Task's snapshot because another Batch or PR advanced main.
+- Every active Task must explicitly use controlled_parallel, set parallelism_authorized=true and provide non-empty collision/resource evidence. When the first independent Batch is opened alongside a sequentially active Task, the Coordinator must update the scheduling decision of every active Task in one Coordinator control-plane PR, preserving each existing Batch ID, Base SHA, snapshot, workspace, task scope, dependency and historical selection reason. Append the authorization event to readiness history; do not rewrite old history.
+- Resolve Team ownership only through this Registry; at most one active Task per Team; every active Task needs a unique workspace_id.
+- Active Tasks must claim disjoint normalized product paths, avoid all serialized/shared paths, have globally unique contract owners and non-overlapping exclusive resources. A shared contract consumer requires its provider as a direct, validated contract_or_interface_dependency prerequisite. An independent Batch does not bypass a dependency.
+- Keep the existing global Coordinator integration lock: at most one open Coordinator PR at a time. Only the Senior Engineer creates Bootstrap, Task-validation and governance branches/PRs targeting main. Team Candidate commits remain unreferenced and have their own Batch Task Base as their sole parent. If main has advanced, replay only the exact verified Candidate delta onto current main, then repeat changed-path, contract, ownership, prerequisite and CI checks before one serialized Squash merge.
+
+A Batch may not accept new Tasks after one of its members has been integrated; any later work uses a new Batch ID and a new immutable snapshot. A failed or blocked Task blocks only its genuine dependants. Independent Batches continue only while every global concurrency and conflict-control gate remains valid.
+
+If any gate fails, do not start the conflicting Task. Keep it not_started or record the real blocker. Never invent an edge, weaken a dependency or alter an existing active Task's snapshot to increase concurrency.
 
 ## GitHub API snapshot team workspaces; coordinator-only validation branches and PRs
 

@@ -1188,6 +1188,52 @@ def validate_coordinator_validation(task:dict[str,Any],te:dict[str,Any],out:list
   out.append(Finding("ERROR","COORDINATOR_READY_PR_NOT_OPEN",f"{ctx}: ready_for_integration requires an open PR."))
 
 
+def validate_active_batch_manifests(root:Path,active_records:list[tuple[str,dict[str,Any],dict[str,Any]]],out:list[Finding])->None:
+ """Require every active Task to match exactly one append-only NEW_BATCH manifest."""
+ if not active_records: return
+ history_path=root/"Production"/"Development"/"team-readiness-history.md"
+ if not history_path.is_file():
+  out.append(Finding("ERROR","MISSING_BATCH_MANIFEST_HISTORY","Active Tasks require team-readiness-history.md Batch Manifests."))
+  return
+ try: history=history_path.read_text(encoding="utf-8")
+ except (OSError,UnicodeError) as exc:
+  out.append(Finding("ERROR","BATCH_MANIFEST_HISTORY_READ",f"Cannot read team-readiness-history.md: {exc}."))
+  return
+ header_pattern=re.compile(r"(?m)^##\\s+.*?—\\s+(BATCH-[0-9]{8}-[0-9]{3})\\s+—\\s+NEW_BATCH(?:\\s+—.*)?\\s*$")
+ matches=list(header_pattern.finditer(history))
+ manifests=defaultdict(list)
+ for match in matches:
+  next_heading=re.search(r"(?m)^##\\s+",history[match.end():])
+  end=match.end()+next_heading.start() if next_heading else len(history)
+  block=history[match.end():end]
+  base_matches=re.findall(r"(?m)^- Base SHA:\\s*`?([0-9a-f]{40})`?",block)
+  if not base_matches:
+   base_matches=re.findall(r'"base_main_sha"\\s*:\\s*"([0-9a-f]{40})"',block)
+  if not base_matches:
+   base_matches=re.findall(r'"snapshot_commit_sha"\\s*:\\s*"([0-9a-f]{40})"',block)
+  base_values=set(base_matches)
+  base_sha=next(iter(base_values)) if len(base_values)==1 else None
+  selected={(task_id,team_id) for task_id,team_id in re.findall(
+   r"(?m)^- Selected Task:\\s*`([^`]+)`\\s*,\\s*Team\\s*`([^`]+)`",block)}
+  manifests[match.group(1)].append({"base_sha":base_sha,"selected":selected})
+ for task_id,node,record in active_records:
+  plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
+  if not isinstance(te,dict): continue
+  batch_id=te.get("execution_batch_id"); team_id=te.get("team_id"); base=te.get("base_main_sha")
+  entries=manifests.get(batch_id,[]) if isinstance(batch_id,str) else []
+  if not entries:
+   out.append(Finding("ERROR","MISSING_BATCH_MANIFEST",f"{task_id}: active execution Batch {batch_id!r} has no NEW_BATCH manifest."))
+   continue
+  if len(entries)!=1:
+   out.append(Finding("ERROR","DUPLICATE_BATCH_MANIFEST",f"{task_id}: Batch {batch_id!r} must have exactly one NEW_BATCH manifest."))
+   continue
+  manifest=entries[0]
+  if manifest.get("base_sha")!=base:
+   out.append(Finding("ERROR","BATCH_MANIFEST_BASE_MISMATCH",f"{task_id}: Batch manifest Base SHA does not match the immutable Task snapshot."))
+  if (task_id,team_id) not in manifest.get("selected",set()):
+   out.append(Finding("ERROR","BATCH_MANIFEST_TASK_MISMATCH",f"{task_id}: Batch manifest does not authorize this Task/team assignment."))
+
+
 def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:list[tuple[str,dict[str,Any],dict[str,Any]]],tracked_records:list[tuple[str,dict[str,Any],dict[str,Any]]]|None=None)->list[Finding]:
  """Validate four-team ownership, immutable API snapshots and controlled parallel batches."""
  out=[]; tracked_records=tracked_records or []
@@ -1198,8 +1244,8 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  try: registry=json.loads(registry_path.read_text(encoding="utf-8"))
  except (OSError,UnicodeError,json.JSONDecodeError) as exc:
   return [Finding("ERROR","TEAM_REGISTRY_READ",f"Cannot read team-registry.json: {exc}.")]
- if not isinstance(registry,dict) or registry.get("schema_version")!="1.2":
-  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.2.")]
+ if not isinstance(registry,dict) or registry.get("schema_version")!="1.3":
+  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.3.")]
  authorization=registry.get("authorization")
  if not isinstance(authorization,dict) or authorization.get("approved") is not True or not isinstance(authorization.get("approved_by"),str) or not authorization.get("approved_by").strip():
   out.append(Finding("ERROR","TEAM_PARALLEL_AUTHORIZATION_MISSING","Controlled four-team execution requires explicit owner authorization."))
@@ -1221,8 +1267,8 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  policy=registry.get("execution_policy")
  if not isinstance(policy,dict): out.append(Finding("ERROR","TEAM_REGISTRY_POLICY","execution_policy must be an object.")); policy={}
  expected={"max_concurrent_tasks":4,"max_active_tasks_per_team":1,"default_scheduling_mode":"sequential_default",
-  "parallel_scheduling_mode":"controlled_parallel","require_same_execution_wave":True,
-  "require_same_execution_batch_id":True,"require_same_base_main_sha":True,"workspace_mode":"github_api_snapshot",
+  "parallel_scheduling_mode":"controlled_parallel","allow_multiple_active_batches":True,
+  "require_same_execution_wave":True,"require_same_base_main_sha_per_batch":True,"workspace_mode":"github_api_snapshot",
   "workspace_provider":"github_connector","candidate_transport":"github_git_database_api",
   "require_pinned_commit_reads":True,"require_candidate_parent_equals_base":True,"local_worktree_required":False,
   "main_target_branch":"main","team_branch_creation_allowed":False,"team_pull_requests_allowed":False,
@@ -1256,7 +1302,7 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  limit=policy.get("max_concurrent_tasks",MAX_ACTIVE_TEAM_TASKS)
  if not isinstance(limit,int) or isinstance(limit,bool) or limit<1: limit=MAX_ACTIVE_TEAM_TASKS
  if len(active)>limit: out.append(Finding("ERROR","TEAM_ACTIVE_TASK_LIMIT",f"At most {limit} Tasks may be active; found {[x[0] for x in active]}."))
- team_active={}; batches=set(); waves=set(); bases=set(); workspaces=set()
+ team_active={}; waves=set(); batch_waves=defaultdict(set); batch_bases=defaultdict(set); workspaces=set()
  claims=[]; contract_owners={}; resource_owners={}; records=[]
  for tid,node,record in tracked_records:
   plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
@@ -1282,6 +1328,9 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
    out.append(Finding("ERROR","TEAM_BRANCH_POLICY_VIOLATION",f"{ctx}: GitHub API snapshot mode on main with no team branch is required."))
   for field in ("execution_batch_id","workspace_id"):
    if not isinstance(te.get(field),str) or not te[field].strip(): out.append(Finding("ERROR","INVALID_TEAM_FIELD",f"{ctx}: {field} must be non-empty text."))
+  batch_id=te.get("execution_batch_id")
+  if not isinstance(batch_id,str) or re.fullmatch(r"BATCH-[0-9]{8}-[0-9]{3}",batch_id) is None:
+   out.append(Finding("ERROR","INVALID_BATCH_ID",f"{ctx}: execution_batch_id must use BATCH-YYYYMMDD-NNN."))
   base=te.get("base_main_sha")
   if not isinstance(base,str) or not re.fullmatch(r"[0-9a-f]{40}",base): out.append(Finding("ERROR","INVALID_TEAM_SHA",f"{ctx}: base_main_sha must be a full Git SHA."))
   if isinstance(record.get("source_baseline"),dict) and record["source_baseline"].get("main_commit_sha")!=base:
@@ -1355,11 +1404,14 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
     if len(active)>1 and (plan.get("scheduling_mode")!="controlled_parallel" or plan.get("parallelism_authorized") is not True or not plan.get("parallelism_evidence")):
      out.append(Finding("ERROR","TEAM_PARALLELISM_NOT_AUTHORIZED",f"{tid}: concurrent execution requires controlled_parallel authorization and evidence."))
     wave=plan.get("wave_id")
-    if isinstance(wave,str) and wave: waves.add(wave)
+    if isinstance(wave,str) and wave:
+     waves.add(wave)
+     if isinstance(batch_id,str) and re.fullmatch(r"BATCH-[0-9]{8}-[0-9]{3}",batch_id):
+      batch_waves[batch_id].add(wave)
     else: out.append(Finding("ERROR","TEAM_WAVE_MISSING",f"{tid}: active Task requires a derived wave ID."))
-   batch=te.get("execution_batch_id"); workspace=te.get("workspace_id")
-   if isinstance(batch,str) and batch: batches.add(batch)
-   if isinstance(base,str) and re.fullmatch(r"[0-9a-f]{40}",base): bases.add(base)
+   workspace=te.get("workspace_id")
+   if isinstance(batch_id,str) and re.fullmatch(r"BATCH-[0-9]{8}-[0-9]{3}",batch_id) and isinstance(base,str) and re.fullmatch(r"[0-9a-f]{40}",base):
+    batch_bases[batch_id].add(base)
    if isinstance(workspace,str) and workspace: workspaces.add(workspace)
  for i,(task_a,path_a) in enumerate(claims):
   if not any(x[0]==task_a for x in active): continue
@@ -1368,10 +1420,13 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
     out.append(Finding("ERROR","TEAM_PATH_COLLISION",f"{task_a} and {task_b} claim overlapping paths."))
  if len(active)>1:
   if len(team_active)!=len(active): out.append(Finding("ERROR","DUPLICATE_ACTIVE_TEAM","Concurrent Tasks must belong to distinct teams."))
-  if len(batches)!=1: out.append(Finding("ERROR","TEAM_BATCH_MISMATCH","All active Tasks must share one execution_batch_id."))
-  if len(waves)!=1: out.append(Finding("ERROR","TEAM_WAVE_MISMATCH","All active Tasks must share one graph-derived wave."))
-  if len(bases)!=1: out.append(Finding("ERROR","TEAM_BASELINE_MISMATCH","All active Tasks must share one main baseline SHA."))
+  if len(waves)!=1: out.append(Finding("ERROR","TEAM_WAVE_MISMATCH","All active Tasks across concurrent Batches must share one graph-derived wave."))
+ for batch_id, values in batch_waves.items():
+  if len(values)!=1: out.append(Finding("ERROR","TEAM_BATCH_WAVE_MISMATCH",f"Batch {batch_id} contains Tasks from different graph-derived waves."))
+ for batch_id, values in batch_bases.items():
+  if len(values)!=1: out.append(Finding("ERROR","TEAM_BATCH_BASELINE_MISMATCH",f"Batch {batch_id} contains Tasks with different immutable base_main_sha values."))
  if len(workspaces)!=len(active): out.append(Finding("ERROR","TEAM_WORKSPACE_COLLISION","Every active Task must have a unique workspace_id."))
+ validate_active_batch_manifests(root,active,out)
  max_open_prs=coordinator.get("max_open_pull_requests",1) if isinstance(coordinator,dict) else 1
  if len(open_validation_prs)>max_open_prs: out.append(Finding("ERROR","COORDINATOR_OPEN_PR_LIMIT",f"At most {max_open_prs} coordinator validation PR may be open; found {open_validation_prs}."))
  for tid,node,record,te in records:

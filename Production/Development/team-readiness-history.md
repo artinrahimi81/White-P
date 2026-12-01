@@ -533,3 +533,30 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Coordinator Task Status update Blob: `31d2d31885b91c1becd68649bd394e2a18932f66`; Project Structure agent state `completed`, count 1, Group 1 `PS-01..PS-07` and Group 2 `PS-T01` passed. One role-scoped execution-history entry is appended; attempt_count=1, zero failures, no tests passed/failed, structural check not_run.
 - Task Graph remains `in_progress`; all 12 ACC criteria remain `pending`; `actual_output_paths=[]`; `integration_status=not_ready`; `main_integration_commit_sha=null`. No identity-domain deliverable, API Contract, schema or runtime feature is claimed.
 - Coordinator replay Task Validation PR is reserved as `senior-validation/WP-IDENTITY-001/attempt-003` with `v 0.1.42`. The current control-plane replay is pending Candidate/PR/CI validation. The exact Coordinator replay Commit/PR/Post-merge CI will be recorded in a subsequent append-only checkpoint after its verified merge.
+
+
+## 2026-12-01 — CHG-20261201-004 — Enable independent concurrent execution Batches — v 0.1.43
+
+### Baseline and authorization
+- Repository: artinrahimi81/White-P; target branch: main.
+- Governance change source baseline: 82eb24a81566e20b2fdcd83871c4a90979a028b0 (current main at preflight); no open Pull Requests were present at preflight.
+- Change ID CHG-20261201-004 is unique in the current append-only history. Version v 0.1.43 is reserved for this Coordinator-owned governance PR; v 0.1.41 and v 0.1.42 are already used by the distinct WP-IDENTITY-001 hand-off and integration attempts recorded above.
+- Owner instruction authorizes this governance correction. It does not authorize changing an active Task's dependency, role lifecycle, outputs, source baseline or immutable Snapshot.
+
+### Exact behavior corrected
+- Before: Graph Guard required every concurrent active Task to share one global execution_batch_id and one global base_main_sha. Senior Engineer selection also refused to create a new Batch while any prior Batch remained active.
+- After: up to four active Tasks may occupy independent Batch IDs, with one active Task per Team. All concurrent Tasks still share one graph-derived Wave. Within each Batch, all active members must share one immutable Base SHA; different Batches may use different Base SHAs. Every active Batch must have exactly one matching NEW_BATCH Manifest authorizing its Task/Team membership and Base.
+- The Registry schema is updated to 1.3. Task Status schema remains 1.4; dependency-graph node shape and graph edges remain unchanged.
+- Sequential_default remains the default. Controlled parallelism still requires explicit owner authorization, controlled_parallel, parallelism_authorized=true and evidence on every active Task.
+- Path collision, protected shared paths, unique contract ownership, direct validated contract-provider dependencies, exclusive-resource collision, unique workspaces, one active Task per Team, four active Tasks globally, and one open Coordinator PR globally remain mandatory.
+- Coordinator-only Bootstrap/Validation/governance PRs, pinned Candidate parent checks, replay of stale Candidate deltas onto current main, exact PR Head/Base/merge-ref CI, Squash merge and exact-SHA post-merge CI remain mandatory.
+
+### Existing active Task preservation
+- At preflight, WP-IDENTITY-001 remains an active Team 03 Task in BATCH-20261201-001, with immutable base/snapshot bc872004d93049c00417e5c26b9de74b3b84a25a and workspace WP-IDENTITY-001-bc872004-API-SNAPSHOT-001. Its Project Structure Candidate is recorded in readiness history, but the Task remains in_progress until Coordinator integration and remaining acceptance gates complete.
+- This governance PR does not change WP-IDENTITY-001 Task Status, current specialist activation, dependencies, scope, acceptance criteria, Candidate or integration state. Its historical reason for not selecting other teams under the former sequential_default remains true as a historical statement.
+- WP-MODEL-001 remains not_started in this governance PR. A separate controlled-parallel NEW_BATCH bootstrap is required to activate it; that bootstrap must preserve the active Team 03 Task's immutable Snapshot and record the all-active-Task controlled-parallel authorization and new manifest.
+- No product source, architecture partition, product output, dependency graph edge or product behavior is changed by this governance correction.
+
+### Verification boundary
+- This governance PR must pass the repository's exact-head GitHub Actions quality workflow. The CI run must verify Graph Guard tests, compilation, graph/Task record validation and Product Delivery Guard on the exact PR Head/Base/tested merge-ref.
+- After Squash merge, Post-merge Push CI must be checked on the exact returned merge SHA. If either check is missing, pending or failed, this governance change is not reported as integrated/accepted.
