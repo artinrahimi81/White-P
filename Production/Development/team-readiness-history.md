@@ -511,3 +511,12 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Other selected specialists remain queued; Execution, Design and UX Interaction remain not_applicable; Senior remains Coordinator-only. No second role is activated.
 - The Task remains `in_progress`, all 12 acceptance criteria remain pending, no actual product output is claimed, and `integration_status=not_ready` / `main_integration_commit_sha=null`.
 - Updated Task Status Blob: `b5381d4a2b7a24ce32c914478920511ef8cc57bd`. Project Structure Work Log remains initialization-only pending the role-scoped pass; no content has yet been appended to it.
+
+## 2026-12-01T14:45:29.576Z — WP-IDENTITY-001 — Version reservations for Project Structure hand-off
+
+- Main at reservation time: `91d0f09a6f83cb85de687951c646fa476c730d73`; latest committed version: `v 0.1.39`.
+- Reserve `v 0.1.40` uniquely for Coordinator validation PR `senior-validation/WP-IDENTITY-001/attempt-002` (this reservation-record commit only).
+- Reserve `v 0.1.41` uniquely for the Team 03 Project Structure Engineer role-scoped Candidate Commit. Its only claimed path is `Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md`; Candidate parent remains pinned `base_main_sha=bc872004d93049c00417e5c26b9de74b3b84a25a`, regardless of intervening Coordinator commits.
+- Reserve `v 0.1.42` uniquely for Coordinator replay/integration PR `senior-validation/WP-IDENTITY-001/attempt-003`, which will append the accepted role Work Log delta to the current main version and record the role hand-off / Group 1 and Group 2 results.
+- These reservations are exclusive to the named attempt and must be reused on retries; do not allocate another PATCH for the same attempt. They do not change Task Status, Graph, Batch, Wave, snapshot, role Activation Count, or acceptance status.
+- No role output, Task completion, Candidate Commit or integration is claimed by this reservation entry.
