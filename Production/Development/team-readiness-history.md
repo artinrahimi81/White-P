@@ -751,3 +751,69 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 
 ### Append-only manifest parser compatibility correction
 - Base SHA: `ce661d5f3a89cb40870348d7f009624994b311e3`
+
+## 2026-12-01T18:20:24.832Z — BATCH-20261201-003 — NEW_BATCH — WP-SECURITY-001
+
+### Preflight and immutable baseline
+- Repository/account: `artinrahimi81/White-P`; connected GitHub login verified as `artinrahimi81`; repository owner/name, default branch `main` and Admin/push permission verified.
+- Current `refs/heads/main`: `671be1b2722c991858196abf54eece0905b1f121`; exact Commit Tree: `1eed1b28f075f89d1edd264394d097dea3746b93`. Main was re-read immediately before Bootstrap writes; no open PR and no same-attempt Bootstrap branch existed.
+- Source: `Production/task-decomposition/main-document.md`, Version `1.0`, Blob `5253d29bd2f70043719777e536542f8fa0451431`.
+- Canonical Graph Blob: `1dea9a46d0c1f14ed295f51bd3d51da25b5a734c`; Catalog Blob: `1674819ac024f152cf9a538db989b859501de550`; Registry Blob: `5688e35a5e81b4933948048020eb9602f68ac4b1`; Template Blob: `2fdc0d468be31044739e1a18e0269a264f19f651`; Protocol Blob: `743a8ade2a93ddfd5251638bb9cd4d5b701ac06c`; Graph Guard Blob: `632f0f447e4f21f456623732f03e2771f570ffcb`; Graph Guard Tests Blob: `7d5c6d2df2a8abd7b8f68ffe47e470324bd571c6`; Senior Engineer prompt Blob: `51fada0dae63e0bc2d534405307744df574fc78c`.
+- Existing active Batch `BATCH-20261201-001` / `WP-IDENTITY-001` (Team 03) is preserved at immutable Base `bc872004d93049c00417e5c26b9de74b3b84a25a`, Snapshot Tree `4ad9d4df3d83334ed2c5d38d5eb3d7a12827e3ef`, Workspace `WP-IDENTITY-001-bc872004-API-SNAPSHOT-001`.
+- Existing active Batch `BATCH-20261201-002` / `WP-MODEL-001` (Team 02) is preserved at immutable Base `ce661d5f3a89cb40870348d7f009624994b311e3`, Snapshot Tree `09989762a18a4603e664514367e92977abb24a0b`, Workspace `WP-MODEL-001-ce661d5f-API-SNAPSHOT-001`. Its Bootstrap PR #41 is merged at `671be1b2722c991858196abf54eece0905b1f121`; PR CI Run `46710868557` and exact-SHA Post-merge Push CI Run `46711107768` succeeded.
+- Deferred-final queue is empty. At this preflight there were no open PRs and no Branch/PR for Batch 003.
+- Graph at the immutable Base: 459 nodes, 1,187 edges, 23 graph-derived waves; 3 done, 2 in_progress, 454 not_started, zero blocked and zero deferred_final. Active Task positions are WP-MODEL-001 order 4, WP-IDENTITY-001 order 5 and WP-SECURITY-001 order 6; all are WAVE-003. The only direct prerequisite for WP-SECURITY-001 is WP-INIT-002, observed done and edge-validated. Graph completion remains 3 / 459 = 0.7%.
+- Latest main message is `v 0.1.53`. Existing reservations `v 0.1.54` and `v 0.1.55` belong to WP-MODEL-001 Team Candidate and Coordinator validation respectively; `v 0.1.52` remains reserved for WP-IDENTITY-001 lifecycle acceptance. Reserve `v 0.1.56` for this Batch 003 Bootstrap attempt-001 only and `v 0.1.57` for a later WP-SECURITY-001 activation/Task Status Coordinator PR attempt-001. Retries reuse their reservation; no duplicate PATCH allocation.
+
+### Four-team readiness and controlled-parallel selection
+| Team | Owned Task | Graph position / Wave | Decision |
+|---|---|---|---|
+| team-01-app-ux | WP-APP-001 | order 3 / WAVE-003 | Not selected; no Task Status or Batch created. |
+| team-02-ai-compute | WP-MODEL-001 | order 4 / WAVE-003 | Existing active Task preserved in BATCH-20261201-002. |
+| team-03-platform | WP-IDENTITY-001 | order 5 / WAVE-003 | Existing active Task preserved in BATCH-20261201-001. |
+| team-04-blockchain-financial | WP-SECURITY-001 | order 6 / WAVE-003 | Selected for NEW_BATCH BATCH-20261201-003. |
+- Owner authorization: live Team Registry Schema 1.4 explicitly authorizes controlled parallel execution of up to four active Tasks globally, with no per-Team cap, subject to one shared graph-derived Wave, per-Task conflict controls and serialized Coordinator integration. The project owner's explicit instruction to operate in parallel is also present in this conversation.
+- Parallel set: WP-MODEL-001 / Team 02 / BATCH-20261201-002 / Base `ce661d5f3a89cb40870348d7f009624994b311e3`; WP-IDENTITY-001 / Team 03 / BATCH-20261201-001 / Base `bc872004d93049c00417e5c26b9de74b3b84a25a`; WP-SECURITY-001 / Team 04 / BATCH-20261201-003 / Base `671be1b2722c991858196abf54eece0905b1f121`. All are WAVE-003 and total active Tasks are 3 / global maximum 4. Each Batch maintains a separate immutable Base/Snapshot.
+- Collision assessment: each Task claims six exact selected specialist Work Logs only beneath its own Task directory. Paths are disjoint by Task ID; Task Workspaces are unique. All three Task records declare empty owned/consumed Contract ID arrays and empty exclusive resource claims. Shared/serialized Graph, Catalog, Registry, Template, Protocol, Guard, Tests, Work Breakdown, Readiness History, Vision and Base Documents are not Team-claimed.
+- Existing Identity and Model Task Status scheduling metadata and Section 17 tables are updated by this Bootstrap Candidate so their controlled_parallel evidence accurately names all three active Tasks. Their graph status, role states, immutable Batch/Base/Snapshot/Workspace, dependencies, claimed paths and history are otherwise preserved.
+- Coordinator integration is serialized globally under the one-open-PR rule; no concurrent Coordinator PRs are created.
+
+### Immutable GitHub API Snapshot
+- Team: `team-04-blockchain-financial`
+- Workspace ID: `WP-SECURITY-001-671be1b2-API-SNAPSHOT-001`
+- workspace_mode: `github_api_snapshot`; workspace_provider: `github_connector`
+- snapshot_commit_sha and base_main_sha: `671be1b2722c991858196abf54eece0905b1f121`
+- snapshot_tree_sha: `1eed1b28f075f89d1edd264394d097dea3746b93`
+- snapshot_captured_at: `2026-12-01T18:20:24.832Z`
+- candidate_transport: `github_git_database_api`; main_target_branch: `main`; branch_created: `false`; branch_name: `null`.
+- This Workspace ID is a logical identifier, not a local clone, Worktree or writable filesystem. All Task inputs are pinned to this Base.
+
+### Scope, outputs and path ownership
+- Catalog classification: Domain baseline / specification gate; Primary owner `safety-engineer`. Product feature implementation, code/services/databases/runtime, and duplicate child implementation ownership are excluded.
+- Existing children `WP-SECURITY-002` through `WP-SECURITY-008` are preserved exactly. No Task, dependency or Contract is created or reassigned.
+- Eleven expected outputs reuse existing Coordinator-owned Safety/Project Mapping report paths. Team specialists do not edit shared Base Documents; proposals are handed off in their own Work Logs for Coordinator review.
+- Team claimed_paths are exactly six selected non-Coordinator Work Logs: Project Structure, Idea Alignment, Feasibility, Safety, QA and final Project Mapping. No Task Status, Senior Work Log, Graph, Catalog, Registry, Protocol, Template, Guard, Tests, Work Breakdown, Vision or shared Mapping file is Team-claimed.
+- New Schema 1.4 Task Status Blob: `d06e3d54b2732f72ca896fda3b6491099ad78131`. It includes 10 canonical role records, all 81 fixed parameter checks, 18 Task-specific checks, 12 acceptance criteria (all pending), 11 expected outputs (all pending), empty actual_output_paths, four required verification gates and no Task execution attempt. Selected normal roles are queued; Execution, Design and UX are not_applicable with reasons. No specialist has been activated.
+- Updated WP-IDENTITY-001 Task Status Blob (three-Task controlled-parallel metadata): `5eea61e8c1cc2719230f7082887ba9193ab74359`.
+- Updated WP-MODEL-001 Task Status Blob (three-Task controlled-parallel metadata): `076635bf686786580db09c94fe24daab379cd52f`.
+- Updated Graph Blob (only WP-SECURITY-001 changes from not_started to in_progress; each node retains exactly id, depends_on and status): `9e1884c3055cff5b7015d29ea65f10c5a79bfe77`.
+- Ten initialization-only Work Log Blobs (four lines each; no role execution evidence):
+  - senior-engineer: `4b2433a10051228d445de0df83b77d8eb8aba70d`
+  - execution-engineer: `8d90f6855aab29297531de373e52abcdf043e627`
+  - qa-testing-engineer: `de611fbbd09e566094e1fbb9f46b4699980c32b8`
+  - safety-engineer: `84074ac4da40afa0c1b5dcd82fe53eb05586d800`
+  - project-structure-engineer: `40a8fb57ac60f3ffe1095f8265c6f1d2ea3b9a84`
+  - design-engineer: `787906bc7586a89e4fd75a06c6e3462ca24dcfe1`
+  - ux-interaction-engineer: `92c97d6691c50ac8772bb3a26ea26d29add23e30`
+  - feasibility-engineer: `ad81c444baf6b200aa7d93d3979cd7621d45b034`
+  - idea-alignment-engineer: `a25021bd5a0aa1c04fb58f0ea9b6ae2008f27eb7`
+  - project-mapping-engineer: `800d3dc8459c242c981e14da8210b48bb6eeef08`
+- No Security product output, runtime, security control or effectiveness result is claimed. No credential, key, wallet, ledger, chain, network, validator or external service is created.
+- Required quality workflow is `.github/workflows/quality.yml`; expected CI gates include Graph Guard tests, compilation, graph/decomposition integrity and Product Delivery Guard. No PR CI/Post-merge CI for this Bootstrap has run yet.
+
+### Bootstrap Candidate and Coordinator lifecycle
+- Bootstrap attempt: `attempt-001`; reserved message version `v 0.1.56`.
+- Candidate must be a Git Database Commit with sole Parent exactly `671be1b2722c991858196abf54eece0905b1f121`; it remains unreferenced and has no Branch/PR until Coordinator verifies it.
+- Coordinator may create `senior-validation/bootstrap/BATCH-20261201-003/attempt-001` only after verifying Candidate Parent/Tree/Diff, current main, no conflicting PR/Branch and one-open-PR lock.
+- PR target is `main`; Squash only. PR CI and Post-merge Push CI must be separately verified on exact PR Head/Base/tested merge-ref and exact returned Merge SHA. No specialist may activate until Bootstrap PR merge and exact-SHA Post-merge CI succeed.
+- Graph Task is in_progress only as a control-plane selection. All acceptance criteria remain pending; expected outputs are not actual outputs; integration_status is `not_ready`; main_integration_commit_sha is `null`. No product Security implementation, Candidate Team output, Task completion, control effectiveness, security certification or Mainnet readiness is claimed by this manifest.
