@@ -88,11 +88,28 @@ def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=No
    elif int((expires-acquired).total_seconds())!=lease.get("lease_duration_seconds"): errors.append("LEASE_EXPIRY_DURATION_MISMATCH")
    elif state=="held" and (now or datetime.now(timezone.utc))>=expires: errors.append("EXPIRED_LEASE_REQUIRES_RECOVERY")
    if lease.get("pr_state") not in {"not_open","open","merged"}: errors.append("LEASE_PR_STATE_INVALID")
-   if lease.get("pr_state")=="not_open" and lease.get("pr_number") is not None: errors.append("LEASE_PR_METADATA_INCONSISTENT")
-   if lease.get("pr_state") in {"open","merged"} and (not isinstance(lease.get("pr_number"),int) or lease["pr_number"]<1): errors.append("LEASE_PR_METADATA_MISSING")
+   pr_state=lease.get("pr_state")
+   if pr_state=="not_open":
+    if lease.get("pr_number") is not None or any(lease.get(k) is not None for k in ("pr_url","pr_head_sha","pr_base_sha")): errors.append("LEASE_PR_METADATA_INCONSISTENT")
+   elif pr_state in {"open","merged"}:
+    if not isinstance(lease.get("pr_number"),int) or lease["pr_number"]<1: errors.append("LEASE_PR_METADATA_MISSING")
+    expected_url=f"https://github.com/{doc['repository']}/pull/{lease.get('pr_number')}"
+    if lease.get("pr_url")!=expected_url or not SHA_RE.fullmatch(lease.get("pr_head_sha","")) or not SHA_RE.fullmatch(lease.get("pr_base_sha","")): errors.append("LEASE_PR_IDENTITY_INVALID")
+    if lease.get("pr_base_sha")!=lease.get("base_main_sha"): errors.append("LEASE_PR_BASE_MISMATCH")
+    if pr_state=="merged":
+     if not SHA_RE.fullmatch(lease.get("merge_commit_sha","")) or not parse_time(lease.get("merged_at")): errors.append("LEASE_PR_MERGE_EVIDENCE_MISSING")
    matching=[x for x in reserved if x.get("operation_id")==lease.get("operation_id") and x.get("version")==lease.get("reserved_version")]
    if len(matching)!=1: errors.append("ACTIVE_LEASE_RESERVATION_MISMATCH")
-   elif matching[0].get("branch")!=lease.get("coordinator_branch"): errors.append("ACTIVE_LEASE_BRANCH_MISMATCH")
+   else:
+    reservation=matching[0]
+    if reservation.get("branch")!=lease.get("coordinator_branch"): errors.append("ACTIVE_LEASE_BRANCH_MISMATCH")
+    if pr_state in {"open","merged"}:
+     for field in ("pr_number","pr_url"):
+      if reservation.get(field)!=lease.get(field): errors.append("LEASE_RESERVATION_PR_IDENTITY_MISMATCH")
+     for lease_field,reservation_field in (("pr_head_sha","pr_head_sha"),("pr_base_sha","pr_base_sha")):
+      if reservation.get(reservation_field)!=lease.get(lease_field): errors.append("LEASE_RESERVATION_PR_SHA_MISMATCH")
+     if not isinstance(reservation.get("pr_ci_run_id"),int) or reservation.get("pr_ci_conclusion")!="success": errors.append("LEASE_PR_CI_EVIDENCE_MISSING")
+     if reservation.get("pr_head_sha")!=lease.get("pr_head_sha") or reservation.get("pr_base_sha")!=lease.get("pr_base_sha"): errors.append("LEASE_PR_CI_SHA_MISMATCH")
    if lease.get("recovery_state") not in {"not_required","recovery_required","recovered"}: errors.append("LEASE_RECOVERY_STATE_INVALID")
   if len(reserved)!=1: errors.append("SINGLE_ACTIVE_LEASE_MUST_HAVE_ONE_RESERVED_VERSION")
  elif state=="released":
