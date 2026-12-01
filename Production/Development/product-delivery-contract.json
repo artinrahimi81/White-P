@@ -1196,7 +1196,7 @@
     {
       "task_id": "WP-APP-020",
       "implementation_kind": "windows_desktop_application",
-      "source_root": "Production/Development/product/app/shell/",
+      "source_root": "Production/Development/product/src/app/shell/",
       "test_root": "Production/Development/product/tests/app/shell/",
       "contract_task_ids": [],
       "required_output_types": [
@@ -1216,7 +1216,7 @@
     {
       "task_id": "WP-APP-021",
       "implementation_kind": "windows_desktop_application",
-      "source_root": "Production/Development/product/app/navigation/",
+      "source_root": "Production/Development/product/src/app/navigation/",
       "test_root": "Production/Development/product/tests/app/navigation/",
       "contract_task_ids": [],
       "required_output_types": [
@@ -1236,7 +1236,7 @@
     {
       "task_id": "WP-APP-022",
       "implementation_kind": "windows_desktop_application",
-      "source_root": "Production/Development/product/app/components/",
+      "source_root": "Production/Development/product/src/app/components/",
       "test_root": "Production/Development/product/tests/app/components/",
       "contract_task_ids": [],
       "required_output_types": [
@@ -1256,7 +1256,7 @@
     {
       "task_id": "WP-APP-023",
       "implementation_kind": "windows_desktop_application",
-      "source_root": "Production/Development/product/app/pages/",
+      "source_root": "Production/Development/product/src/app/pages/",
       "test_root": "Production/Development/product/tests/app/pages/",
       "contract_task_ids": [],
       "required_output_types": [
@@ -1276,7 +1276,7 @@
     {
       "task_id": "WP-APP-024",
       "implementation_kind": "windows_desktop_application",
-      "source_root": "Production/Development/product/app/dashboard-settings/",
+      "source_root": "Production/Development/product/src/app/dashboard-settings/",
       "test_root": "Production/Development/product/tests/app/dashboard-settings/",
       "contract_task_ids": [],
       "required_output_types": [
@@ -1296,7 +1296,7 @@
     {
       "task_id": "WP-APP-025",
       "implementation_kind": "windows_desktop_application",
-      "source_root": "Production/Development/product/app/service-integration/",
+      "source_root": "Production/Development/product/src/app/service-integration/",
       "test_root": "Production/Development/product/tests/app/service-integration/",
       "contract_task_ids": [],
       "required_output_types": [
