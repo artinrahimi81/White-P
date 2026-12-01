@@ -492,3 +492,22 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Coordinator may create `senior-validation/bootstrap/BATCH-20261201-001/attempt-001` only after verifying the Candidate, exact Base, no conflicting Branch/PR and one-open-PR limit. PR target is `main`, merge method Squash only.
 - PR CI and Post-merge Push CI must be separately verified on exact PR Head/Base/tested merge-ref and exact returned Merge SHA. No specialist may activate until Bootstrap PR merge and exact-SHA Post-merge CI succeed.
 - Graph Task remains `in_progress`; no acceptance criterion is passed, no actual product output is claimed, `integration_status=not_ready`, `main_integration_commit_sha=null`, and no merge/done claim is made by this entry.
+
+## 2026-12-01T14:39:07.342Z — Bootstrap PR #30 — MERGED / POST-MERGE CI VERIFIED
+
+- PR: `https://github.com/artinrahimi81/White-P/pull/30`; branch `senior-validation/bootstrap/BATCH-20261201-001/attempt-001`; state closed/merged.
+- PR Head SHA: `79a49facd000e56df9671f82b5ee0bc2f2472229`; PR Base SHA: `bc872004d93049c00417e5c26b9de74b3b84a25a`; tested merge-ref SHA: `0ec804c81eebee883ffc744cfaddd40c71fa11a9`. Workflow Run `46668926930` completed with conclusion `success`; all nine main steps succeeded, including 85 Graph Guard unit tests, Python compile, two graph validations and Product Delivery Guard. The validation log recorded those exact Head/Base/merge-ref SHAs.
+- Squash Merge SHA: `941d3934615b86195bf7af24dc9b90d4121ac5fb`; actual `refs/heads/main` re-read as the same SHA. Squash commit parent is exactly `bc872004d93049c00417e5c26b9de74b3b84a25a`.
+- Post-merge Push Workflow Run `46669142810` on exact merge SHA `941d3934615b86195bf7af24dc9b90d4121ac5fb` completed with conclusion `success`. It re-ran 85 Graph Guard unit tests, compile checks, Graph Guard (`459 tasks / 1187 edges; 0 errors, 0 warnings`) and Product Delivery Guard (`0 product-delivery contract errors`).
+- Bootstrap is complete and verified. It changed only Task control-plane records/Graph and ten initialization-only Work Logs; it is not product feature implementation, Task acceptance or a Team Candidate integration. `integration_status=not_ready`; `main_integration_commit_sha=null` remain unchanged.
+- Existing PR branch cleanup remains pending because no GitHub Ref deletion action is exposed in the connected tool set; branch `senior-validation/bootstrap/BATCH-20261201-001/attempt-001` is not claimed deleted.
+
+## 2026-12-01T14:39:07.342Z — WP-IDENTITY-001 — RESUME EXISTING_BATCH — PROJECT STRUCTURE ACTIVATION
+
+- Existing Batch resumed without changing `BATCH-20261201-001`, `base_main_sha=bc872004d93049c00417e5c26b9de74b3b84a25a`, WAVE-003, topological order 5 or workspace ID.
+- Current `main` baseline for this Coordinator control update: `941d3934615b86195bf7af24dc9b90d4121ac5fb`, commit version `v 0.1.38`.
+- Reserve `v 0.1.39` for `senior-validation/WP-IDENTITY-001/attempt-001` Task Validation PR to activate the first normal specialist. Reuse this reservation on retry.
+- Project Structure Engineer is the first normal specialist; state changes `queued -> active`, `normal_activation_count=0 -> 1`, mode `same_assistant_sequential_role_scoped_pass`, and fixed control IDs `PS-01..PS-07`. Group 1 and `PS-T01` remain pending until the role completes its structural review.
+- Other selected specialists remain queued; Execution, Design and UX Interaction remain not_applicable; Senior remains Coordinator-only. No second role is activated.
+- The Task remains `in_progress`, all 12 acceptance criteria remain pending, no actual product output is claimed, and `integration_status=not_ready` / `main_integration_commit_sha=null`.
+- Updated Task Status Blob: `b5381d4a2b7a24ce32c914478920511ef8cc57bd`. Project Structure Work Log remains initialization-only pending the role-scoped pass; no content has yet been appended to it.
