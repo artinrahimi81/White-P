@@ -15,7 +15,7 @@ The current project-level architecture authority is the Project Mapping root ind
 
 ## Concurrency and independent Batch gates
 
-Sequential execution remains the default. A Task is selected sequentially when no other Team's active work needs to overlap. Controlled parallelism is a separate, owner-authorized scheduling decision; a common graph Wave establishes prerequisite readiness only and never grants concurrency by itself.
+Sequential execution remains the default. A Task is selected sequentially when no other active Task needs to overlap. Controlled parallelism is a separate, owner-authorized scheduling decision that may include multiple Tasks from the same Team; a common graph Wave establishes prerequisite readiness only and never grants concurrency by itself.
 
 The project may have up to four active Tasks globally. There is no per-Team active-Task cap: multiple concurrently active Tasks may belong to the same registered Team or to different Teams. This is permitted only in owner-authorized controlled_parallel mode and only while every active Task remains in one shared graph-derived Wave and passes every prerequisite, path, contract, resource and workspace gate. Active Tasks may belong to one or more independent execution_batch_id values. Every Batch ID is unique and must have exactly one append-only NEW_BATCH Manifest in team-readiness-history.md. The Manifest identifies each selected Task/Team pair and the immutable Base SHA for that Batch. Graph Guard verifies that every active Task is named in exactly one matching Manifest and that the Manifest Base equals the Task's recorded base_main_sha.
 
