@@ -45,3 +45,5 @@ jobs:
         run: python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves
       - name: Validate graph, decomposition, deferred queue and task execution integrity
         run: python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves
+      - name: Validate implementation-to-code traceability and Windows product delivery gates
+        run: python Production/Development/tools/product_delivery_guard.py --repo-root .

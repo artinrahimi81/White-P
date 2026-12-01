@@ -36,9 +36,10 @@
 
 ### WP-REWARD-008 — Balance projection formulas and consistency snapshots
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
+- **Consumed by implementation task:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
 - **Objective:** Define deterministic formulas for each displayed balance category.
 - **In scope:** Map total, available, locked, pending, approved, withdrawn and unbonding amounts to authoritative ledger events and chain finality.
@@ -50,9 +51,10 @@
 
 ### WP-REWARD-009 — Balance authorization, freshness and stale-state handling
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
+- **Consumed by implementation task:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
 - **Objective:** Specify balance retrieval for account, provider, owner and member views.
 - **In scope:** Define ownership filtering, snapshot block/sequence, last-updated marker, stale cache behavior and reconciliation on chain reorg.
@@ -96,9 +98,10 @@
 
 ### WP-REWARD-012 — Withdrawal eligibility and pre-signing confirmation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
+- **Consumed by implementation task:** WP-REWARD-005
 - **Source:** §§8,15,16.
 - **Objective:** Define the checks and information shown before a withdrawal is authorized.
 - **In scope:** Verify available amount, locked/pending exclusion, minimum/fee policy slots, destination, asset/network and transaction preview.
@@ -110,9 +113,10 @@
 
 ### WP-REWARD-013 — Withdrawal execution, idempotency and chain reconciliation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
+- **Consumed by implementation task:** WP-REWARD-005
 - **Source:** §§8,15,16.
 - **Objective:** Specify durable execution and recovery for withdrawal requests.
 - **In scope:** Define request ID, signing boundary, broadcast state, timeout/unknown outcome, confirmation/finality, replacement and transaction history linkage.
@@ -216,9 +220,10 @@
 
 ### WP-NET-CREATE-013 — Network creation validation and transactional initialization
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
+- **Consumed by implementation task:** WP-NET-CREATE-005
 - **Source:** §9.4.
 - **Objective:** Specify required checks before a new network is persisted and advertised.
 - **In scope:** Validate owner authorization, model licence, model revision, partition manifest, owner capacity, network configuration and unique ID allocation.
@@ -230,9 +235,10 @@
 
 ### WP-NET-CREATE-014 — First-node registration and creation recovery
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
+- **Consumed by implementation task:** WP-NET-CREATE-005
 - **Source:** §9.4.
 - **Objective:** Define registration of the owner computer as the first eligible network member.
 - **In scope:** Bind node identity, stage assignment, health registration and management metadata; handle interruption between network and node persistence.
@@ -276,9 +282,10 @@
 
 ### WP-NET-JOIN-006 — Invitation issuance, scope and expiry contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
+- **Consumed by implementation task:** WP-NET-JOIN-002
 - **Source:** §10.1.
 - **Objective:** Define an invitation that grants a bounded opportunity to request network admission.
 - **In scope:** Specify token entropy/uniqueness, target network, issuer, scope, expiration, use count, revocation and disclosure-safe response.
@@ -290,9 +297,10 @@
 
 ### WP-NET-JOIN-007 — Network discovery and invitation redemption
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
+- **Consumed by implementation task:** WP-NET-JOIN-002
 - **Source:** §10.1.
 - **Objective:** Specify the joiner's discovery flow using an invitation or approved discovery mechanism.
 - **In scope:** Define public versus private network metadata, redemption, replay protection and failure handling.
@@ -306,9 +314,10 @@
 
 ### WP-NET-JOIN-008 — Candidate node identity and runtime preflight
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
+- **Consumed by implementation task:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
 - **Objective:** Define the technical preflight performed before asking an owner to admit a node.
 - **In scope:** Check node identity, supported runtime/model revision, hardware probes, drivers, required artifacts and platform compatibility.
@@ -320,9 +329,10 @@
 
 ### WP-NET-JOIN-009 — Bandwidth, resource fit and stage suitability report
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
+- **Consumed by implementation task:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
 - **Objective:** Determine whether the candidate can safely perform a requested stage or backup role.
 - **In scope:** Measure network characteristics, memory/compute envelope, availability information and stage-specific requirements.
@@ -366,9 +376,10 @@
 
 ### WP-NET-JOIN-012 — Admission decision, node registration and activation transitions
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
+- **Consumed by implementation task:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
 - **Objective:** Define the complete pending-to-active member admission state machine.
 - **In scope:** Cover request, owner review, approve/reject, identity binding, stage assignment, registration and activation.
@@ -380,9 +391,10 @@
 
 ### WP-NET-JOIN-013 — Voluntary exit, pause and outstanding-work handoff
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
+- **Consumed by implementation task:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
 - **Objective:** Specify safe member departure without corrupting distributed inference.
 - **In scope:** Define stop-accepting-work, current task completion/cancel policy, checkpoint transfer, reward reconciliation and credential revocation.
@@ -396,9 +408,10 @@
 
 ### WP-NET-OPS-008 — Node heartbeat payload and telemetry provenance
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
+- **Consumed by implementation task:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
 - **Objective:** Define the minimum periodic node-health message and its trust properties.
 - **In scope:** Specify node ID, alias, timestamps/sequence, resources, stages, health, connection metrics, software revision and signature/authentication reference.
@@ -410,9 +423,10 @@
 
 ### WP-NET-OPS-009 — Telemetry freshness, aggregation and privacy filters
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
+- **Consumed by implementation task:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
 - **Objective:** Specify how observations become current network status and operator-visible metrics.
 - **In scope:** Define freshness windows as policy parameters, aggregation, missing telemetry, retention hook and exclusion of sensitive host data.
@@ -426,9 +440,10 @@
 
 ### WP-NET-OPS-010 — Connection state transition model and evidence rules
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
+- **Consumed by implementation task:** WP-NET-OPS-003
 - **Source:** §11.4.
 - **Objective:** Formalize Active, Inactive, Weak Connection and Unavailable without guessing threshold values.
 - **In scope:** Define required observations, transition guards, debounce/flapping controls and manual intervention evidence.
@@ -440,9 +455,10 @@
 
 ### WP-NET-OPS-011 — Assignment safety under degraded connection states
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
+- **Consumed by implementation task:** WP-NET-OPS-003
 - **Source:** §11.4.
 - **Objective:** Specify scheduling behavior when a node becomes weak, inactive or unavailable.
 - **In scope:** Define admission freeze, in-flight task handling, reassignment eligibility, hysteresis and recovery confirmation.
@@ -486,9 +502,10 @@
 
 ### WP-NET-OPS-014 — Primary stage coverage calculation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
+- **Consumed by implementation task:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
 - **Objective:** Define the denominator and calculation for primary-stage coverage.
 - **In scope:** Map each required stage in the pinned manifest to its primary assigned node and its verified capability/health.
@@ -500,9 +517,10 @@
 
 ### WP-NET-OPS-015 — Backup coverage, redundancy and gap reporting
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
+- **Consumed by implementation task:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
 - **Objective:** Define backup stage coverage separately from primary placement.
 - **In scope:** Map eligible backup candidates, independent failure domains where evidenced and missing backup stages.
@@ -516,9 +534,10 @@
 
 ### WP-NET-OPS-016 — Checkpoint identity, integrity and resume eligibility
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
+- **Consumed by implementation task:** WP-NET-OPS-006
 - **Source:** §11.5,29.
 - **Objective:** Define authenticated checkpoint records for in-flight pipeline work.
 - **In scope:** Specify job/stage/model version, sequence, input/output hashes, node identity, state version and resume eligibility.
@@ -530,9 +549,10 @@
 
 ### WP-NET-OPS-017 — Failover orchestration, replay and partial-output consistency
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
+- **Consumed by implementation task:** WP-NET-OPS-006
 - **Source:** §11.5,29.
 - **Objective:** Specify reassignment after node loss and safe continuation of work.
 - **In scope:** Define retry boundaries, duplicate suppression, stale output rejection, cleanup/compensation and safe full restart fallback.
@@ -606,9 +626,10 @@
 
 ### WP-MARKET-009 — Search normalization, categories and filter semantics
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
+- **Consumed by implementation task:** WP-MARKET-003
 - **Source:** §12.1.
 - **Objective:** Specify deterministic matching and filtering over approved listing fields.
 - **In scope:** Define searchable text, category/specialty facets, exact/partial matching, invalid query behavior and sort keys.
@@ -620,9 +641,10 @@
 
 ### WP-MARKET-010 — Stable pagination, limits and index freshness behavior
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
+- **Consumed by implementation task:** WP-MARKET-003
 - **Source:** §12.1.
 - **Objective:** Define bounded pagination and search under concurrent listing changes.
 - **In scope:** Specify cursor keys, stable ordering, maximum page/query bounds as configurable policy, index update and stale-index indicator.
@@ -666,9 +688,10 @@
 
 ### WP-MARKET-013 — Availability source, freshness and stale state contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
+- **Consumed by implementation task:** WP-MARKET-005
 - **Source:** §12.
 - **Objective:** Define the source and freshness semantics of provider availability.
 - **In scope:** Specify heartbeat/owner status/listing schedule as evidence sources, cache TTL policy slot, refresh and stale/unavailable outcomes.
@@ -680,9 +703,10 @@
 
 ### WP-MARKET-014 — Ranking fields, ordering and non-guarantee disclosure
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
+- **Consumed by implementation task:** WP-MARKET-005
 - **Source:** §12.
 - **Objective:** Separate popularity, reputation, availability and ranking presentation.
 - **In scope:** Define fields, version, sorting input references and user-visible caveat; do not approve ranking formula absent owner choice.

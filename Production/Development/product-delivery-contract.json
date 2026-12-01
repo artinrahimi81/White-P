@@ -1,0 +1,2264 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Make documentation-to-code traceability, executable implementation evidence and Windows product delivery machine-checkable.",
+  "policy": {
+    "implementation_task_definition": "A catalog task of Type implementation must create or change real product source/configuration code plus executable automated tests. A design, contract, schema, state machine, policy, manifest, matrix, report, screenshot or test plan alone is not implementation.",
+    "implementation_input_definition": "implementation-input produces a reviewable contract/specification/test-design deliverable consumed by exactly one implementation parent. It is not counted as code implementation.",
+    "code_and_test_roots": {
+      "source_root": "Production/Development/product/src/",
+      "test_root": "Production/Development/product/tests/"
+    },
+    "exact_path_rule": "At task preflight, resolve exact file-level expected paths from approved language/toolchain decisions. Record code and test outputs separately in task_definition.outputs[]. Directory-only paths, globs, placeholder paths and docs-only outputs cannot satisfy implementation.",
+    "mandatory_implementation_outputs": [
+      "code",
+      "test"
+    ],
+    "mandatory_verification_gates": [
+      "static_analysis",
+      "unit",
+      "integration"
+    ],
+    "completion_rule": "Implementation may be marked done only when real source files and executable automated tests exist at actual_output_paths, placeholders/mocks are not used as production implementation, every required gate passes, and CI-required gates identify the exact successful run.",
+    "technology_decision_task_id": "WP-ARCH-020",
+    "no_silent_technology_choice": true,
+    "task_status_schema": "Use existing Schema 1.4 task-status format. No new fields are added to dependency-graph.json; each graph node remains exactly id, depends_on and status."
+  },
+  "implementation_tasks": [
+    {
+      "task_id": "WP-MODEL-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/model/wp-model-003/",
+      "test_root": "Production/Development/product/tests/model/wp-model-003/",
+      "contract_task_ids": [
+        "WP-MODEL-009",
+        "WP-MODEL-010"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-MODEL-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/model/wp-model-004/",
+      "test_root": "Production/Development/product/tests/model/wp-model-004/",
+      "contract_task_ids": [
+        "WP-MODEL-011",
+        "WP-MODEL-012"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/ai-local/wp-ai-local-002/",
+      "test_root": "Production/Development/product/tests/ai-local/wp-ai-local-002/",
+      "contract_task_ids": [
+        "WP-AI-LOCAL-007",
+        "WP-AI-LOCAL-008"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/ai-local/wp-ai-local-004/",
+      "test_root": "Production/Development/product/tests/ai-local/wp-ai-local-004/",
+      "contract_task_ids": [
+        "WP-AI-LOCAL-011",
+        "WP-AI-LOCAL-012",
+        "WP-AI-LOCAL-013"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/ai-local/wp-ai-local-005/",
+      "test_root": "Production/Development/product/tests/ai-local/wp-ai-local-005/",
+      "contract_task_ids": [
+        "WP-AI-LOCAL-014",
+        "WP-AI-LOCAL-015",
+        "WP-AI-LOCAL-016"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-006",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/ai-local/wp-ai-local-006/",
+      "test_root": "Production/Development/product/tests/ai-local/wp-ai-local-006/",
+      "contract_task_ids": [
+        "WP-AI-LOCAL-017",
+        "WP-AI-LOCAL-018"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-AI-TASK-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/ai-task/wp-ai-task-003/",
+      "test_root": "Production/Development/product/tests/ai-task/wp-ai-task-003/",
+      "contract_task_ids": [
+        "WP-AI-TASK-008",
+        "WP-AI-TASK-009"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-AI-TASK-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/ai-task/wp-ai-task-004/",
+      "test_root": "Production/Development/product/tests/ai-task/wp-ai-task-004/",
+      "contract_task_ids": [
+        "WP-AI-TASK-010",
+        "WP-AI-TASK-011"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-AI-HISTORY-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/ai-history/wp-ai-history-003/",
+      "test_root": "Production/Development/product/tests/ai-history/wp-ai-history-003/",
+      "contract_task_ids": [
+        "WP-AI-HISTORY-007",
+        "WP-AI-HISTORY-008"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-REWARD-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/reward/wp-reward-003/",
+      "test_root": "Production/Development/product/tests/reward/wp-reward-003/",
+      "contract_task_ids": [
+        "WP-REWARD-008",
+        "WP-REWARD-009"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-REWARD-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/reward/wp-reward-005/",
+      "test_root": "Production/Development/product/tests/reward/wp-reward-005/",
+      "contract_task_ids": [
+        "WP-REWARD-012",
+        "WP-REWARD-013"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-CREATE-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-create/wp-net-create-005/",
+      "test_root": "Production/Development/product/tests/net-create/wp-net-create-005/",
+      "contract_task_ids": [
+        "WP-NET-CREATE-013",
+        "WP-NET-CREATE-014"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-JOIN-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-join/wp-net-join-002/",
+      "test_root": "Production/Development/product/tests/net-join/wp-net-join-002/",
+      "contract_task_ids": [
+        "WP-NET-JOIN-006",
+        "WP-NET-JOIN-007"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-JOIN-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-join/wp-net-join-003/",
+      "test_root": "Production/Development/product/tests/net-join/wp-net-join-003/",
+      "contract_task_ids": [
+        "WP-NET-JOIN-008",
+        "WP-NET-JOIN-009"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-JOIN-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-join/wp-net-join-005/",
+      "test_root": "Production/Development/product/tests/net-join/wp-net-join-005/",
+      "contract_task_ids": [
+        "WP-NET-JOIN-012",
+        "WP-NET-JOIN-013"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-OPS-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-ops/wp-net-ops-002/",
+      "test_root": "Production/Development/product/tests/net-ops/wp-net-ops-002/",
+      "contract_task_ids": [
+        "WP-NET-OPS-008",
+        "WP-NET-OPS-009"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-OPS-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-ops/wp-net-ops-003/",
+      "test_root": "Production/Development/product/tests/net-ops/wp-net-ops-003/",
+      "contract_task_ids": [
+        "WP-NET-OPS-010",
+        "WP-NET-OPS-011"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-OPS-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-ops/wp-net-ops-005/",
+      "test_root": "Production/Development/product/tests/net-ops/wp-net-ops-005/",
+      "contract_task_ids": [
+        "WP-NET-OPS-014",
+        "WP-NET-OPS-015"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-NET-OPS-006",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/net-ops/wp-net-ops-006/",
+      "test_root": "Production/Development/product/tests/net-ops/wp-net-ops-006/",
+      "contract_task_ids": [
+        "WP-NET-OPS-016",
+        "WP-NET-OPS-017"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-MARKET-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/market/wp-market-003/",
+      "test_root": "Production/Development/product/tests/market/wp-market-003/",
+      "contract_task_ids": [
+        "WP-MARKET-009",
+        "WP-MARKET-010"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-MARKET-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/market/wp-market-005/",
+      "test_root": "Production/Development/product/tests/market/wp-market-005/",
+      "contract_task_ids": [
+        "WP-MARKET-013",
+        "WP-MARKET-014"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-ORDER-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/order/wp-order-004/",
+      "test_root": "Production/Development/product/tests/order/wp-order-004/",
+      "contract_task_ids": [
+        "WP-ORDER-014",
+        "WP-ORDER-015"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-ORDER-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/order/wp-order-005/",
+      "test_root": "Production/Development/product/tests/order/wp-order-005/",
+      "contract_task_ids": [
+        "WP-ORDER-016",
+        "WP-ORDER-017"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-ORDER-006",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/order/wp-order-006/",
+      "test_root": "Production/Development/product/tests/order/wp-order-006/",
+      "contract_task_ids": [
+        "WP-ORDER-018",
+        "WP-ORDER-019",
+        "WP-ORDER-020"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-ORDER-007",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/order/wp-order-007/",
+      "test_root": "Production/Development/product/tests/order/wp-order-007/",
+      "contract_task_ids": [
+        "WP-ORDER-021",
+        "WP-ORDER-022"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-DELIVERY-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/delivery/wp-delivery-002/",
+      "test_root": "Production/Development/product/tests/delivery/wp-delivery-002/",
+      "contract_task_ids": [
+        "WP-DELIVERY-008",
+        "WP-DELIVERY-009"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-DELIVERY-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/delivery/wp-delivery-004/",
+      "test_root": "Production/Development/product/tests/delivery/wp-delivery-004/",
+      "contract_task_ids": [
+        "WP-DELIVERY-012",
+        "WP-DELIVERY-013"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-DELIVERY-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/delivery/wp-delivery-005/",
+      "test_root": "Production/Development/product/tests/delivery/wp-delivery-005/",
+      "contract_task_ids": [
+        "WP-DELIVERY-014",
+        "WP-DELIVERY-015"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-FEEDBACK-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/feedback/wp-feedback-002/",
+      "test_root": "Production/Development/product/tests/feedback/wp-feedback-002/",
+      "contract_task_ids": [
+        "WP-FEEDBACK-005",
+        "WP-FEEDBACK-006"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-IDENTITY-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/identity/wp-identity-004/",
+      "test_root": "Production/Development/product/tests/identity/wp-identity-004/",
+      "contract_task_ids": [
+        "WP-IDENTITY-011",
+        "WP-IDENTITY-012"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-IDENTITY-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/identity/wp-identity-005/",
+      "test_root": "Production/Development/product/tests/identity/wp-identity-005/",
+      "contract_task_ids": [
+        "WP-IDENTITY-013",
+        "WP-IDENTITY-014"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-REPUTATION-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/reputation/wp-reputation-003/",
+      "test_root": "Production/Development/product/tests/reputation/wp-reputation-003/",
+      "contract_task_ids": [
+        "WP-REPUTATION-009",
+        "WP-REPUTATION-010"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-REPUTATION-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/reputation/wp-reputation-004/",
+      "test_root": "Production/Development/product/tests/reputation/wp-reputation-004/",
+      "contract_task_ids": [
+        "WP-REPUTATION-011",
+        "WP-REPUTATION-012"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-RECORD-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/settlement-record/wp-settlement-record-003/",
+      "test_root": "Production/Development/product/tests/settlement-record/wp-settlement-record-003/",
+      "contract_task_ids": [
+        "WP-SETTLEMENT-RECORD-009",
+        "WP-SETTLEMENT-RECORD-010"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-RECORD-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/settlement-record/wp-settlement-record-005/",
+      "test_root": "Production/Development/product/tests/settlement-record/wp-settlement-record-005/",
+      "contract_task_ids": [
+        "WP-SETTLEMENT-RECORD-013",
+        "WP-SETTLEMENT-RECORD-014"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-VERIFY-STAGE1-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/verify-stage1/wp-verify-stage1-004/",
+      "test_root": "Production/Development/product/tests/verify-stage1/wp-verify-stage1-004/",
+      "contract_task_ids": [
+        "WP-VERIFY-STAGE1-010",
+        "WP-VERIFY-STAGE1-011"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-VERIFY-STAGE2-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/verify-stage2/wp-verify-stage2-005/",
+      "test_root": "Production/Development/product/tests/verify-stage2/wp-verify-stage2-005/",
+      "contract_task_ids": [
+        "WP-VERIFY-STAGE2-012",
+        "WP-VERIFY-STAGE2-013"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/settlement-final/wp-settlement-final-002/",
+      "test_root": "Production/Development/product/tests/settlement-final/wp-settlement-final-002/",
+      "contract_task_ids": [
+        "WP-SETTLEMENT-FINAL-007",
+        "WP-SETTLEMENT-FINAL-008"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/settlement-final/wp-settlement-final-004/",
+      "test_root": "Production/Development/product/tests/settlement-final/wp-settlement-final-004/",
+      "contract_task_ids": [
+        "WP-SETTLEMENT-FINAL-011",
+        "WP-SETTLEMENT-FINAL-012"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/settlement-final/wp-settlement-final-005/",
+      "test_root": "Production/Development/product/tests/settlement-final/wp-settlement-final-005/",
+      "contract_task_ids": [
+        "WP-SETTLEMENT-FINAL-013",
+        "WP-SETTLEMENT-FINAL-014"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-CHAIN-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/chain/wp-chain-003/",
+      "test_root": "Production/Development/product/tests/chain/wp-chain-003/",
+      "contract_task_ids": [
+        "WP-CHAIN-010",
+        "WP-CHAIN-011"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-CHAIN-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/chain/wp-chain-004/",
+      "test_root": "Production/Development/product/tests/chain/wp-chain-004/",
+      "contract_task_ids": [
+        "WP-CHAIN-012",
+        "WP-CHAIN-013"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-CHAIN-006",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/chain/wp-chain-006/",
+      "test_root": "Production/Development/product/tests/chain/wp-chain-006/",
+      "contract_task_ids": [
+        "WP-CHAIN-016",
+        "WP-CHAIN-017"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-WALLET-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/wallet/wp-wallet-003/",
+      "test_root": "Production/Development/product/tests/wallet/wp-wallet-003/",
+      "contract_task_ids": [
+        "WP-WALLET-010",
+        "WP-WALLET-011"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-WALLET-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/wallet/wp-wallet-005/",
+      "test_root": "Production/Development/product/tests/wallet/wp-wallet-005/",
+      "contract_task_ids": [
+        "WP-WALLET-014",
+        "WP-WALLET-015"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-WALLET-006",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/wallet/wp-wallet-006/",
+      "test_root": "Production/Development/product/tests/wallet/wp-wallet-006/",
+      "contract_task_ids": [
+        "WP-WALLET-016",
+        "WP-WALLET-017"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-VALIDATOR-003",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/validator/wp-validator-003/",
+      "test_root": "Production/Development/product/tests/validator/wp-validator-003/",
+      "contract_task_ids": [
+        "WP-VALIDATOR-008",
+        "WP-VALIDATOR-009"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-VALIDATOR-004",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/validator/wp-validator-004/",
+      "test_root": "Production/Development/product/tests/validator/wp-validator-004/",
+      "contract_task_ids": [
+        "WP-VALIDATOR-010",
+        "WP-VALIDATOR-011"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/verify-nodes/wp-verify-nodes-002/",
+      "test_root": "Production/Development/product/tests/verify-nodes/wp-verify-nodes-002/",
+      "contract_task_ids": [
+        "WP-VERIFY-NODES-008",
+        "WP-VERIFY-NODES-009"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/verify-nodes/wp-verify-nodes-005/",
+      "test_root": "Production/Development/product/tests/verify-nodes/wp-verify-nodes-005/",
+      "contract_task_ids": [
+        "WP-VERIFY-NODES-014",
+        "WP-VERIFY-NODES-015"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-006",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/verify-nodes/wp-verify-nodes-006/",
+      "test_root": "Production/Development/product/tests/verify-nodes/wp-verify-nodes-006/",
+      "contract_task_ids": [
+        "WP-VERIFY-NODES-016",
+        "WP-VERIFY-NODES-017"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-PROTOCOL-REWARDS-002",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/protocol-rewards/wp-protocol-rewards-002/",
+      "test_root": "Production/Development/product/tests/protocol-rewards/wp-protocol-rewards-002/",
+      "contract_task_ids": [
+        "WP-PROTOCOL-REWARDS-007",
+        "WP-PROTOCOL-REWARDS-008"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-PROTOCOL-REWARDS-005",
+      "implementation_kind": "domain_service_or_module",
+      "source_root": "Production/Development/product/src/protocol-rewards/wp-protocol-rewards-005/",
+      "test_root": "Production/Development/product/tests/protocol-rewards/wp-protocol-rewards-005/",
+      "contract_task_ids": [
+        "WP-PROTOCOL-REWARDS-013",
+        "WP-PROTOCOL-REWARDS-014"
+      ],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "path_resolution": "Before activation, the Senior Engineer must define exact, file-level repository-relative expected_path values under these roots using the approved language/toolchain decision. Globs, directory-only paths and unresolved placeholders are forbidden in task-status outputs.",
+      "completion_rule": "Cannot be marked done with documents alone. At least one real source-code file and one executable automated test file must exist at the recorded actual paths and pass the required gates."
+    },
+    {
+      "task_id": "WP-APP-020",
+      "implementation_kind": "windows_desktop_application",
+      "source_root": "Production/Development/product/src/app/shell/",
+      "test_root": "Production/Development/product/tests/app/shell/",
+      "contract_task_ids": [],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "required_auxiliary_paths": [],
+      "path_resolution": "Resolve exact file-level paths only after WP-ARCH-020 is approved; the task-status record must list actual source and test files, not folders or globs.",
+      "completion_rule": "A real Windows UI/application implementation and executable tests are required; documentation, screenshots, mock screens or placeholder event handlers are insufficient."
+    },
+    {
+      "task_id": "WP-APP-021",
+      "implementation_kind": "windows_desktop_application",
+      "source_root": "Production/Development/product/src/app/navigation/",
+      "test_root": "Production/Development/product/tests/app/navigation/",
+      "contract_task_ids": [],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "required_auxiliary_paths": [],
+      "path_resolution": "Resolve exact file-level paths only after WP-ARCH-020 is approved; the task-status record must list actual source and test files, not folders or globs.",
+      "completion_rule": "A real Windows UI/application implementation and executable tests are required; documentation, screenshots, mock screens or placeholder event handlers are insufficient."
+    },
+    {
+      "task_id": "WP-APP-022",
+      "implementation_kind": "windows_desktop_application",
+      "source_root": "Production/Development/product/src/app/components/",
+      "test_root": "Production/Development/product/tests/app/components/",
+      "contract_task_ids": [],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "required_auxiliary_paths": [],
+      "path_resolution": "Resolve exact file-level paths only after WP-ARCH-020 is approved; the task-status record must list actual source and test files, not folders or globs.",
+      "completion_rule": "A real Windows UI/application implementation and executable tests are required; documentation, screenshots, mock screens or placeholder event handlers are insufficient."
+    },
+    {
+      "task_id": "WP-APP-023",
+      "implementation_kind": "windows_desktop_application",
+      "source_root": "Production/Development/product/src/app/pages/",
+      "test_root": "Production/Development/product/tests/app/pages/",
+      "contract_task_ids": [],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "required_auxiliary_paths": [],
+      "path_resolution": "Resolve exact file-level paths only after WP-ARCH-020 is approved; the task-status record must list actual source and test files, not folders or globs.",
+      "completion_rule": "A real Windows UI/application implementation and executable tests are required; documentation, screenshots, mock screens or placeholder event handlers are insufficient."
+    },
+    {
+      "task_id": "WP-APP-024",
+      "implementation_kind": "windows_desktop_application",
+      "source_root": "Production/Development/product/src/app/dashboard-settings/",
+      "test_root": "Production/Development/product/tests/app/dashboard-settings/",
+      "contract_task_ids": [],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "required_auxiliary_paths": [],
+      "path_resolution": "Resolve exact file-level paths only after WP-ARCH-020 is approved; the task-status record must list actual source and test files, not folders or globs.",
+      "completion_rule": "A real Windows UI/application implementation and executable tests are required; documentation, screenshots, mock screens or placeholder event handlers are insufficient."
+    },
+    {
+      "task_id": "WP-APP-025",
+      "implementation_kind": "windows_desktop_application",
+      "source_root": "Production/Development/product/src/app/service-integration/",
+      "test_root": "Production/Development/product/tests/app/service-integration/",
+      "contract_task_ids": [],
+      "required_output_types": [
+        "code",
+        "test"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "runtime"
+      ],
+      "required_auxiliary_paths": [],
+      "path_resolution": "Resolve exact file-level paths only after WP-ARCH-020 is approved; the task-status record must list actual source and test files, not folders or globs.",
+      "completion_rule": "A real Windows UI/application implementation and executable tests are required; documentation, screenshots, mock screens or placeholder event handlers are insufficient."
+    },
+    {
+      "task_id": "WP-APP-027",
+      "implementation_kind": "windows_build_pipeline",
+      "source_root": "Production/Development/product/build/windows/",
+      "test_root": "Production/Development/product/tests/build/windows/",
+      "contract_task_ids": [],
+      "required_output_types": [
+        "code",
+        "test",
+        "configuration"
+      ],
+      "required_verification_gates": [
+        "static_analysis",
+        "unit",
+        "integration",
+        "product_build"
+      ],
+      "required_auxiliary_paths": [
+        ".github/workflows/windows-product.yml"
+      ],
+      "path_resolution": "Resolve exact file-level paths only after WP-ARCH-020 is approved; the task-status record must list actual source and test files, not folders or globs.",
+      "completion_rule": "A Windows workflow, build script, executable tests and a package artifact from the exact source commit are required; CI must fail on build/test failure."
+    }
+  ],
+  "implementation_inputs": [
+    {
+      "task_id": "WP-MODEL-009",
+      "consumed_by_task_id": "WP-MODEL-003",
+      "artifact_kind": "policy_or_decision_artifact",
+      "required_output": "Approved source registry and revision policy."
+    },
+    {
+      "task_id": "WP-MODEL-010",
+      "consumed_by_task_id": "WP-MODEL-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Acquisition adapter contract and failure matrix."
+    },
+    {
+      "task_id": "WP-MODEL-011",
+      "consumed_by_task_id": "WP-MODEL-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Artifact verification contract and digest procedure."
+    },
+    {
+      "task_id": "WP-MODEL-012",
+      "consumed_by_task_id": "WP-MODEL-004",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Model artifact manifest validation and recovery rules."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-007",
+      "consumed_by_task_id": "WP-AI-LOCAL-002",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Hardware inventory service contract."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-008",
+      "consumed_by_task_id": "WP-AI-LOCAL-002",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Normalized hardware capability snapshot schema."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-011",
+      "consumed_by_task_id": "WP-AI-LOCAL-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Download transfer state machine and UI/API contract."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-012",
+      "consumed_by_task_id": "WP-AI-LOCAL-004",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Install/activation transaction and cache manifest."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-013",
+      "consumed_by_task_id": "WP-AI-LOCAL-004",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Cache cleanup/retention policy and tests."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-014",
+      "consumed_by_task_id": "WP-AI-LOCAL-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Runtime adapter interface contract."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-015",
+      "consumed_by_task_id": "WP-AI-LOCAL-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Runtime lifecycle state machine."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-016",
+      "consumed_by_task_id": "WP-AI-LOCAL-005",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Runtime isolation and error-handling specification."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-017",
+      "consumed_by_task_id": "WP-AI-LOCAL-006",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Conversation/session data contract."
+    },
+    {
+      "task_id": "WP-AI-LOCAL-018",
+      "consumed_by_task_id": "WP-AI-LOCAL-006",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Inference interaction contract and scenario tests."
+    },
+    {
+      "task_id": "WP-AI-TASK-008",
+      "consumed_by_task_id": "WP-AI-TASK-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Parameter validation contract and boundary test cases."
+    },
+    {
+      "task_id": "WP-AI-TASK-009",
+      "consumed_by_task_id": "WP-AI-TASK-003",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Choice/keyword validation rules and editor acceptance."
+    },
+    {
+      "task_id": "WP-AI-TASK-010",
+      "consumed_by_task_id": "WP-AI-TASK-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Prompt-template grammar and parser contract."
+    },
+    {
+      "task_id": "WP-AI-TASK-011",
+      "consumed_by_task_id": "WP-AI-TASK-004",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Prompt reference validator and immutable prompt snapshot format."
+    },
+    {
+      "task_id": "WP-AI-HISTORY-007",
+      "consumed_by_task_id": "WP-AI-HISTORY-003",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "History persistence schema and index plan."
+    },
+    {
+      "task_id": "WP-AI-HISTORY-008",
+      "consumed_by_task_id": "WP-AI-HISTORY-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "History query API and retention integration contract."
+    },
+    {
+      "task_id": "WP-REWARD-008",
+      "consumed_by_task_id": "WP-REWARD-003",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Balance projection specification and sample vectors."
+    },
+    {
+      "task_id": "WP-REWARD-009",
+      "consumed_by_task_id": "WP-REWARD-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Balance query/API contract and role-view matrix."
+    },
+    {
+      "task_id": "WP-REWARD-012",
+      "consumed_by_task_id": "WP-REWARD-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Withdrawal eligibility contract and confirmation flow."
+    },
+    {
+      "task_id": "WP-REWARD-013",
+      "consumed_by_task_id": "WP-REWARD-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Withdrawal state machine, journal and recovery tests."
+    },
+    {
+      "task_id": "WP-NET-CREATE-013",
+      "consumed_by_task_id": "WP-NET-CREATE-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Network initialization contract and state machine."
+    },
+    {
+      "task_id": "WP-NET-CREATE-014",
+      "consumed_by_task_id": "WP-NET-CREATE-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "First-node registration workflow and recovery tests."
+    },
+    {
+      "task_id": "WP-NET-JOIN-006",
+      "consumed_by_task_id": "WP-NET-JOIN-002",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Invitation token contract and lifecycle."
+    },
+    {
+      "task_id": "WP-NET-JOIN-007",
+      "consumed_by_task_id": "WP-NET-JOIN-002",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Network discovery/redemption API and UX flow."
+    },
+    {
+      "task_id": "WP-NET-JOIN-008",
+      "consumed_by_task_id": "WP-NET-JOIN-003",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Join compatibility report."
+    },
+    {
+      "task_id": "WP-NET-JOIN-009",
+      "consumed_by_task_id": "WP-NET-JOIN-003",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Stage suitability and resource fit report."
+    },
+    {
+      "task_id": "WP-NET-JOIN-012",
+      "consumed_by_task_id": "WP-NET-JOIN-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Member admission state machine and API."
+    },
+    {
+      "task_id": "WP-NET-JOIN-013",
+      "consumed_by_task_id": "WP-NET-JOIN-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Member exit workflow and acceptance matrix."
+    },
+    {
+      "task_id": "WP-NET-OPS-008",
+      "consumed_by_task_id": "WP-NET-OPS-002",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Heartbeat/telemetry schema."
+    },
+    {
+      "task_id": "WP-NET-OPS-009",
+      "consumed_by_task_id": "WP-NET-OPS-002",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Telemetry ingestion/query contract."
+    },
+    {
+      "task_id": "WP-NET-OPS-010",
+      "consumed_by_task_id": "WP-NET-OPS-003",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Connection health state machine."
+    },
+    {
+      "task_id": "WP-NET-OPS-011",
+      "consumed_by_task_id": "WP-NET-OPS-003",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Degraded-node scheduling policy and tests."
+    },
+    {
+      "task_id": "WP-NET-OPS-014",
+      "consumed_by_task_id": "WP-NET-OPS-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Primary coverage calculator contract."
+    },
+    {
+      "task_id": "WP-NET-OPS-015",
+      "consumed_by_task_id": "WP-NET-OPS-005",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Backup coverage model and gap report."
+    },
+    {
+      "task_id": "WP-NET-OPS-016",
+      "consumed_by_task_id": "WP-NET-OPS-006",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Checkpoint schema and validation contract."
+    },
+    {
+      "task_id": "WP-NET-OPS-017",
+      "consumed_by_task_id": "WP-NET-OPS-006",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Failover controller contract and failure scenarios."
+    },
+    {
+      "task_id": "WP-MARKET-009",
+      "consumed_by_task_id": "WP-MARKET-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Search/filter semantics and query contract."
+    },
+    {
+      "task_id": "WP-MARKET-010",
+      "consumed_by_task_id": "WP-MARKET-003",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Search paging and index consistency specification."
+    },
+    {
+      "task_id": "WP-MARKET-013",
+      "consumed_by_task_id": "WP-MARKET-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Availability freshness contract."
+    },
+    {
+      "task_id": "WP-MARKET-014",
+      "consumed_by_task_id": "WP-MARKET-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Ranking data contract and display rules."
+    },
+    {
+      "task_id": "WP-ORDER-014",
+      "consumed_by_task_id": "WP-ORDER-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Payment request/API contract."
+    },
+    {
+      "task_id": "WP-ORDER-015",
+      "consumed_by_task_id": "WP-ORDER-004",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Payment finality state machine and test vectors."
+    },
+    {
+      "task_id": "WP-ORDER-016",
+      "consumed_by_task_id": "WP-ORDER-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "External payment evidence contract."
+    },
+    {
+      "task_id": "WP-ORDER-017",
+      "consumed_by_task_id": "WP-ORDER-005",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "External-payment review workflow and audit schema."
+    },
+    {
+      "task_id": "WP-ORDER-018",
+      "consumed_by_task_id": "WP-ORDER-006",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Order state model and transition table."
+    },
+    {
+      "task_id": "WP-ORDER-019",
+      "consumed_by_task_id": "WP-ORDER-006",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Execution dispatch contract and outbox model."
+    },
+    {
+      "task_id": "WP-ORDER-020",
+      "consumed_by_task_id": "WP-ORDER-006",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Execution/order status event specification."
+    },
+    {
+      "task_id": "WP-ORDER-021",
+      "consumed_by_task_id": "WP-ORDER-007",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Cancellation eligibility matrix."
+    },
+    {
+      "task_id": "WP-ORDER-022",
+      "consumed_by_task_id": "WP-ORDER-007",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Refund/reversal contract and scenario vectors."
+    },
+    {
+      "task_id": "WP-DELIVERY-008",
+      "consumed_by_task_id": "WP-DELIVERY-002",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Upload-session API and permission contract."
+    },
+    {
+      "task_id": "WP-DELIVERY-009",
+      "consumed_by_task_id": "WP-DELIVERY-002",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Multipart upload state machine and manifest schema."
+    },
+    {
+      "task_id": "WP-DELIVERY-012",
+      "consumed_by_task_id": "WP-DELIVERY-004",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "File integrity manifest schema and digest procedure."
+    },
+    {
+      "task_id": "WP-DELIVERY-013",
+      "consumed_by_task_id": "WP-DELIVERY-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Malware scan contract and release state machine."
+    },
+    {
+      "task_id": "WP-DELIVERY-014",
+      "consumed_by_task_id": "WP-DELIVERY-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Private storage security contract."
+    },
+    {
+      "task_id": "WP-DELIVERY-015",
+      "consumed_by_task_id": "WP-DELIVERY-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Data lifecycle matrix and retention decision record."
+    },
+    {
+      "task_id": "WP-FEEDBACK-005",
+      "consumed_by_task_id": "WP-FEEDBACK-002",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Feedback command/event schema."
+    },
+    {
+      "task_id": "WP-FEEDBACK-006",
+      "consumed_by_task_id": "WP-FEEDBACK-002",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Feedback persistence contract and integration mapping."
+    },
+    {
+      "task_id": "WP-IDENTITY-011",
+      "consumed_by_task_id": "WP-IDENTITY-004",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Authorization matrix and policy test cases."
+    },
+    {
+      "task_id": "WP-IDENTITY-012",
+      "consumed_by_task_id": "WP-IDENTITY-004",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Authorization enforcement design and denial audit schema."
+    },
+    {
+      "task_id": "WP-IDENTITY-013",
+      "consumed_by_task_id": "WP-IDENTITY-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Identity lifecycle state machine."
+    },
+    {
+      "task_id": "WP-IDENTITY-014",
+      "consumed_by_task_id": "WP-IDENTITY-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Revocation propagation contract and test scenarios."
+    },
+    {
+      "task_id": "WP-REPUTATION-009",
+      "consumed_by_task_id": "WP-REPUTATION-003",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Popularity eligibility rule and validation cases."
+    },
+    {
+      "task_id": "WP-REPUTATION-010",
+      "consumed_by_task_id": "WP-REPUTATION-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Order-time Popularity snapshot contract."
+    },
+    {
+      "task_id": "WP-REPUTATION-011",
+      "consumed_by_task_id": "WP-REPUTATION-004",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Reputation allocation event schema."
+    },
+    {
+      "task_id": "WP-REPUTATION-012",
+      "consumed_by_task_id": "WP-REPUTATION-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Allocation processor contract and reconciliation vectors."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-RECORD-009",
+      "consumed_by_task_id": "WP-SETTLEMENT-RECORD-003",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Canonical serialization specification and test vectors."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-RECORD-010",
+      "consumed_by_task_id": "WP-SETTLEMENT-RECORD-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Record version/hash contract."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-RECORD-013",
+      "consumed_by_task_id": "WP-SETTLEMENT-RECORD-005",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Version-bound signature envelope schema."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-RECORD-014",
+      "consumed_by_task_id": "WP-SETTLEMENT-RECORD-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Signature verification contract and test vectors."
+    },
+    {
+      "task_id": "WP-VERIFY-STAGE1-010",
+      "consumed_by_task_id": "WP-VERIFY-STAGE1-004",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Vote envelope schema and validation rules."
+    },
+    {
+      "task_id": "WP-VERIFY-STAGE1-011",
+      "consumed_by_task_id": "WP-VERIFY-STAGE1-004",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Vote uniqueness/integrity tests."
+    },
+    {
+      "task_id": "WP-VERIFY-STAGE2-012",
+      "consumed_by_task_id": "WP-VERIFY-STAGE2-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Frozen state policy and enforcement contract."
+    },
+    {
+      "task_id": "WP-VERIFY-STAGE2-013",
+      "consumed_by_task_id": "WP-VERIFY-STAGE2-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Re-review workflow and unresolved decision register."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-007",
+      "consumed_by_task_id": "WP-SETTLEMENT-FINAL-002",
+      "artifact_kind": "policy_or_decision_artifact",
+      "required_output": "Settlement eligibility predicate specification."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-008",
+      "consumed_by_task_id": "WP-SETTLEMENT-FINAL-002",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Settlement guard enforcement contract and race tests."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-011",
+      "consumed_by_task_id": "WP-SETTLEMENT-FINAL-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Payout journal schema and idempotency contract."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-012",
+      "consumed_by_task_id": "WP-SETTLEMENT-FINAL-004",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Payout recovery state machine and failure tests."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-013",
+      "consumed_by_task_id": "WP-SETTLEMENT-FINAL-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Escrow lifecycle and release ordering contract."
+    },
+    {
+      "task_id": "WP-SETTLEMENT-FINAL-014",
+      "consumed_by_task_id": "WP-SETTLEMENT-FINAL-005",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Partial payout recovery procedure and test matrix."
+    },
+    {
+      "task_id": "WP-CHAIN-010",
+      "consumed_by_task_id": "WP-CHAIN-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "P2P handshake and peer-admission contract."
+    },
+    {
+      "task_id": "WP-CHAIN-011",
+      "consumed_by_task_id": "WP-CHAIN-003",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "P2P propagation/sync protocol and failure matrix."
+    },
+    {
+      "task_id": "WP-CHAIN-012",
+      "consumed_by_task_id": "WP-CHAIN-004",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Transaction format and validation specification."
+    },
+    {
+      "task_id": "WP-CHAIN-013",
+      "consumed_by_task_id": "WP-CHAIN-004",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Mempool lifecycle and adversarial test matrix."
+    },
+    {
+      "task_id": "WP-CHAIN-016",
+      "consumed_by_task_id": "WP-CHAIN-006",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "RPC/API specification."
+    },
+    {
+      "task_id": "WP-CHAIN-017",
+      "consumed_by_task_id": "WP-CHAIN-006",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Explorer field dictionary and redaction policy."
+    },
+    {
+      "task_id": "WP-WALLET-010",
+      "consumed_by_task_id": "WP-WALLET-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Wallet create/import contract and state flow."
+    },
+    {
+      "task_id": "WP-WALLET-011",
+      "consumed_by_task_id": "WP-WALLET-003",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Wallet restore and activation acceptance matrix."
+    },
+    {
+      "task_id": "WP-WALLET-014",
+      "consumed_by_task_id": "WP-WALLET-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Unsigned transaction builder contract."
+    },
+    {
+      "task_id": "WP-WALLET-015",
+      "consumed_by_task_id": "WP-WALLET-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Wallet signing interface and substitution test matrix."
+    },
+    {
+      "task_id": "WP-WALLET-016",
+      "consumed_by_task_id": "WP-WALLET-006",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Wallet transfer lifecycle and status dictionary."
+    },
+    {
+      "task_id": "WP-WALLET-017",
+      "consumed_by_task_id": "WP-WALLET-006",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Wallet history contract and reconciliation cases."
+    },
+    {
+      "task_id": "WP-VALIDATOR-008",
+      "consumed_by_task_id": "WP-VALIDATOR-003",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Validator registration state machine."
+    },
+    {
+      "task_id": "WP-VALIDATOR-009",
+      "consumed_by_task_id": "WP-VALIDATOR-003",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Validator key/activation contract and tests."
+    },
+    {
+      "task_id": "WP-VALIDATOR-010",
+      "consumed_by_task_id": "WP-VALIDATOR-004",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Validator stake lifecycle contract."
+    },
+    {
+      "task_id": "WP-VALIDATOR-011",
+      "consumed_by_task_id": "WP-VALIDATOR-004",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Validator penalty/slashing governance register."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-008",
+      "consumed_by_task_id": "WP-VERIFY-NODES-002",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Verifier enrollment schema and workflow."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-009",
+      "consumed_by_task_id": "WP-VERIFY-NODES-002",
+      "artifact_kind": "policy_or_decision_artifact",
+      "required_output": "Verifier eligibility policy and decision record."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-014",
+      "consumed_by_task_id": "WP-VERIFY-NODES-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Committee membership snapshot and selection contract."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-015",
+      "consumed_by_task_id": "WP-VERIFY-NODES-005",
+      "artifact_kind": "interface_or_api_contract",
+      "required_output": "Two-committee selection service contract."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-016",
+      "consumed_by_task_id": "WP-VERIFY-NODES-006",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Verification capacity state machine."
+    },
+    {
+      "task_id": "WP-VERIFY-NODES-017",
+      "consumed_by_task_id": "WP-VERIFY-NODES-006",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Committee replacement workflow and decision slots."
+    },
+    {
+      "task_id": "WP-PROTOCOL-REWARDS-007",
+      "consumed_by_task_id": "WP-PROTOCOL-REWARDS-002",
+      "artifact_kind": "design_or_implementation_specification",
+      "required_output": "Protocol clock anchor specification."
+    },
+    {
+      "task_id": "WP-PROTOCOL-REWARDS-008",
+      "consumed_by_task_id": "WP-PROTOCOL-REWARDS-002",
+      "artifact_kind": "test_design_or_vectors",
+      "required_output": "Protocol-year calculation rules and boundary vectors."
+    },
+    {
+      "task_id": "WP-PROTOCOL-REWARDS-013",
+      "consumed_by_task_id": "WP-PROTOCOL-REWARDS-005",
+      "artifact_kind": "data_schema_or_manifest",
+      "required_output": "Protocol reward accrual schema."
+    },
+    {
+      "task_id": "WP-PROTOCOL-REWARDS-014",
+      "consumed_by_task_id": "WP-PROTOCOL-REWARDS-005",
+      "artifact_kind": "behavior_or_lifecycle_specification",
+      "required_output": "Reward claim state machine and invariant suite."
+    }
+  ],
+  "product_release_flow": {
+    "technology_decision_task_id": "WP-ARCH-020",
+    "application_implementation_task_ids": [
+      "WP-APP-020",
+      "WP-APP-021",
+      "WP-APP-022",
+      "WP-APP-023",
+      "WP-APP-024",
+      "WP-APP-025"
+    ],
+    "ui_test_task_id": "WP-APP-026",
+    "windows_build_task_id": "WP-APP-027",
+    "install_launch_test_task_id": "WP-APP-028",
+    "two_windows_host_test_task_id": "WP-NET-OPS-020",
+    "end_to_end_acceptance_task_id": "WP-APP-029",
+    "release_gate_task_id": "WP-APP-030",
+    "windows_ci": {
+      "workflow_path": ".github/workflows/windows-product.yml",
+      "runner": "windows-latest",
+      "required_actions": [
+        "restore approved dependencies",
+        "build release configuration",
+        "run unit and integration tests",
+        "package the Windows application",
+        "record artifact checksum and source commit"
+      ],
+      "artifact_rule": "Publish only the exact package produced from the tested commit. Do not publish when build or mandatory tests fail.",
+      "stack_rule": "Create the workflow and commands only after WP-ARCH-020 selects and approves the language, framework and packaging system."
+    },
+    "package_requirements": {
+      "format": "Installer or portable package as selected and justified in WP-ARCH-020; do not assume or impose a format before that decision.",
+      "provenance": [
+        "version",
+        "source commit SHA",
+        "workflow run URL/ID",
+        "package SHA-256",
+        "supported Windows target"
+      ],
+      "no_unapproved_code_signing_policy": true
+    },
+    "mandatory_end_to_end_scenarios": [
+      {
+        "id": "E2E-WIN-UI",
+        "description": "Install or launch the exact Windows package; start the app; navigate through AI Workspace, Explore, Blockchain & Wallet, Dashboard and Settings; verify operational UI states."
+      },
+      {
+        "id": "E2E-LOCAL-AI",
+        "description": "Select an approved local model, verify its artifact, load it in the runtime, run inference, cancel a request and inspect completed history."
+      },
+      {
+        "id": "E2E-DISTRIBUTED-2PC",
+        "description": "Create a compute network on Windows host A, join from an independent Windows host B and execute an inference that demonstrably traverses both hosts.",
+        "distinct_windows_hosts_min": 2
+      },
+      {
+        "id": "E2E-MARKETPLACE",
+        "description": "Discover/search a provider service, open its detail, create an order, verify the approved payment path, dispatch execution and receive the final delivery."
+      },
+      {
+        "id": "E2E-BLOCKCHAIN-WALLET",
+        "description": "Use the approved integration chain to construct/sign/submit a wallet transaction, verify confirmation/finality and display transaction history in the app."
+      }
+    ],
+    "required_dependency_ids": [
+      {
+        "task_id": "WP-ARCH-020",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-ARCH-002",
+          "WP-ARCH-003",
+          "WP-ARCH-004",
+          "WP-ARCH-005",
+          "WP-ARCH-006"
+        ]
+      },
+      {
+        "task_id": "WP-APP-020",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-001",
+          "WP-APP-008",
+          "WP-APP-009",
+          "WP-ARCH-020"
+        ]
+      },
+      {
+        "task_id": "WP-APP-021",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-001",
+          "WP-APP-010",
+          "WP-APP-011",
+          "WP-ARCH-020"
+        ]
+      },
+      {
+        "task_id": "WP-APP-022",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-001",
+          "WP-APP-012",
+          "WP-APP-013",
+          "WP-ARCH-020"
+        ]
+      },
+      {
+        "task_id": "WP-APP-023",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-001",
+          "WP-APP-020",
+          "WP-APP-021",
+          "WP-APP-022"
+        ]
+      },
+      {
+        "task_id": "WP-APP-024",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-001",
+          "WP-APP-005",
+          "WP-APP-014",
+          "WP-APP-015",
+          "WP-APP-006",
+          "WP-APP-016",
+          "WP-APP-017",
+          "WP-APP-018",
+          "WP-APP-019",
+          "WP-APP-020",
+          "WP-APP-021",
+          "WP-APP-022"
+        ]
+      },
+      {
+        "task_id": "WP-APP-025",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-023",
+          "WP-APP-024",
+          "WP-AI-LOCAL-002",
+          "WP-AI-LOCAL-004",
+          "WP-AI-LOCAL-005",
+          "WP-AI-LOCAL-006",
+          "WP-AI-TASK-003",
+          "WP-AI-TASK-004",
+          "WP-AI-HISTORY-003",
+          "WP-NET-CREATE-005",
+          "WP-NET-JOIN-005",
+          "WP-NET-OPS-003",
+          "WP-NET-OPS-005",
+          "WP-NET-OPS-006",
+          "WP-MARKET-003",
+          "WP-MARKET-005",
+          "WP-ORDER-004",
+          "WP-ORDER-005",
+          "WP-ORDER-006",
+          "WP-ORDER-007",
+          "WP-DELIVERY-002",
+          "WP-DELIVERY-004",
+          "WP-DELIVERY-005",
+          "WP-FEEDBACK-002",
+          "WP-IDENTITY-004",
+          "WP-IDENTITY-005",
+          "WP-REPUTATION-003",
+          "WP-REPUTATION-004",
+          "WP-SETTLEMENT-RECORD-003",
+          "WP-SETTLEMENT-RECORD-005",
+          "WP-SETTLEMENT-FINAL-004",
+          "WP-SETTLEMENT-FINAL-005",
+          "WP-CHAIN-003",
+          "WP-CHAIN-004",
+          "WP-CHAIN-006",
+          "WP-WALLET-003",
+          "WP-WALLET-005",
+          "WP-WALLET-006",
+          "WP-VALIDATOR-003",
+          "WP-VERIFY-NODES-005"
+        ]
+      },
+      {
+        "task_id": "WP-APP-026",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-007",
+          "WP-APP-020",
+          "WP-APP-021",
+          "WP-APP-022",
+          "WP-APP-023",
+          "WP-APP-024",
+          "WP-APP-025"
+        ]
+      },
+      {
+        "task_id": "WP-APP-027",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-ARCH-020",
+          "WP-APP-020",
+          "WP-APP-021",
+          "WP-APP-022",
+          "WP-APP-023",
+          "WP-APP-024",
+          "WP-APP-025",
+          "WP-APP-026"
+        ]
+      },
+      {
+        "task_id": "WP-APP-028",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-027"
+        ]
+      },
+      {
+        "task_id": "WP-NET-OPS-020",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-NET-OPS-001",
+          "WP-NET-CREATE-005",
+          "WP-NET-JOIN-005",
+          "WP-NET-OPS-003",
+          "WP-NET-OPS-006",
+          "WP-AI-LOCAL-005",
+          "WP-AI-LOCAL-006",
+          "WP-SECURITY-001",
+          "WP-SECURITY-006"
+        ]
+      },
+      {
+        "task_id": "WP-APP-029",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-025",
+          "WP-APP-026",
+          "WP-APP-028",
+          "WP-NET-OPS-020",
+          "WP-MARKET-003",
+          "WP-MARKET-005",
+          "WP-ORDER-004",
+          "WP-ORDER-006",
+          "WP-ORDER-009",
+          "WP-DELIVERY-002",
+          "WP-DELIVERY-004",
+          "WP-FEEDBACK-002",
+          "WP-IDENTITY-004",
+          "WP-REPUTATION-004",
+          "WP-CHAIN-003",
+          "WP-CHAIN-004",
+          "WP-WALLET-003",
+          "WP-WALLET-005",
+          "WP-WALLET-006",
+          "WP-SETTLEMENT-FINAL-004"
+        ]
+      },
+      {
+        "task_id": "WP-APP-030",
+        "dependencies": [
+          "WP-INIT-003",
+          "WP-APP-027",
+          "WP-APP-028",
+          "WP-APP-029",
+          "WP-SECURITY-001"
+        ]
+      }
+    ],
+    "release_boundary": "Windows desktop product release is independent of permission to launch blockchain mainnet. Mainnet activation, production custody and public economic launch remain governed by their own tasks and owner decisions.",
+    "acceptance_rule": "WP-APP-030 is blocked until build, install/launch and every mandatory end-to-end scenario have passed on the same release candidate and all evidence identifies the exact source/artifact revision."
+  }
+}

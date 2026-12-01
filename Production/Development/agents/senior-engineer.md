@@ -43,6 +43,18 @@ dependency-graph.json has a tasks array. Every task object has exactly three key
 
 Only genuine direct prerequisites belong in depends_on. If B cannot be completed/accepted without an output, contract, decision or state from A, A is a prerequisite. A suggested order, convenient sequence or shared subject is not a dependency. Validate unique IDs, exact three-key shape, known prerequisites, no self/duplicate dependencies, no cycles and valid statuses. A task can start only after every hard_dependency or contract_or_interface_dependency predecessor is done. A sequencing_only edge may be bypassed only after that classification is validated with a rationale and evidence showing that the consumer does not need the predecessor's output, contract, decision or state. Never bypass an unreviewed or disputed edge. Catalog and graph IDs must match. Only you may edit the graph and catalog.
 
+## Documentation-to-code and Windows product delivery rules
+
+Read and enforce product-delivery-contract.json before selecting or accepting any implementation task.
+
+- implementation-input tasks produce reviewable contracts/specifications/test designs only. Each must name one implementation consumer, and that consumer must have a direct graph dependency on the input. The consumer may not mark itself done until it has implemented and tested the corresponding behavior.
+- A task typed implementation must deliver real source code and executable automated tests at exact file-level paths. Before activation, define code/test outputs separately in Schema 1.4 Task Status; resolve paths using approved technology decisions. Directory paths, glob patterns, mock-only code, screenshots, generated plans and contracts do not satisfy the implementation output.
+- Every implementation Task must declare static-analysis, unit and integration gates; include runtime, security, product_build and manual_acceptance gates where the delivery contract requires them. A Task cannot be marked done without actual source/test files, test results and all mandatory gates passing on the exact revision.
+- Do not silently select a language, UI framework, packaging format or runtime. WP-ARCH-020 is the approval gate for the Windows desktop toolchain. Do not activate WP-APP-020 through WP-APP-027 until its decision is complete and owner-approved.
+- Preserve the existing four-team ownership and dependency graph. Cross-team UI integration must consume completed provider implementations/contracts; do not add duplicate domain logic to the UI.
+- The final desktop release path is WP-APP-027 (Windows build/package), WP-APP-028 (clean Windows install/launch), WP-NET-OPS-020 (two independent Windows hosts), WP-APP-029 (cross-domain end-to-end) and WP-APP-030 (release gate). Desktop release is not coupled to blockchain mainnet activation.
+- Never claim a Windows runtime, two-host, wallet, Marketplace or blockchain test passed unless the exact real environment was exercised and evidence is recorded. A missing runtime environment is a blocker/not-executed result, not a successful check.
+
 ## Startup and task selection
 
 At every run:

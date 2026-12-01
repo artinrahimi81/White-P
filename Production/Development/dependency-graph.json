@@ -3726,6 +3726,219 @@
         "WP-INIT-003"
       ],
       "status": "not_started"
+    },
+    {
+      "id": "WP-ARCH-020",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-ARCH-002",
+        "WP-ARCH-003",
+        "WP-ARCH-004",
+        "WP-ARCH-005",
+        "WP-ARCH-006"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-020",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-001",
+        "WP-APP-008",
+        "WP-APP-009",
+        "WP-ARCH-020"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-021",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-001",
+        "WP-APP-010",
+        "WP-APP-011",
+        "WP-ARCH-020"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-022",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-001",
+        "WP-APP-012",
+        "WP-APP-013",
+        "WP-ARCH-020"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-023",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-001",
+        "WP-APP-020",
+        "WP-APP-021",
+        "WP-APP-022"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-024",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-001",
+        "WP-APP-005",
+        "WP-APP-014",
+        "WP-APP-015",
+        "WP-APP-006",
+        "WP-APP-016",
+        "WP-APP-017",
+        "WP-APP-018",
+        "WP-APP-019",
+        "WP-APP-020",
+        "WP-APP-021",
+        "WP-APP-022"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-025",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-023",
+        "WP-APP-024",
+        "WP-AI-LOCAL-002",
+        "WP-AI-LOCAL-004",
+        "WP-AI-LOCAL-005",
+        "WP-AI-LOCAL-006",
+        "WP-AI-TASK-003",
+        "WP-AI-TASK-004",
+        "WP-AI-HISTORY-003",
+        "WP-NET-CREATE-005",
+        "WP-NET-JOIN-005",
+        "WP-NET-OPS-003",
+        "WP-NET-OPS-005",
+        "WP-NET-OPS-006",
+        "WP-MARKET-003",
+        "WP-MARKET-005",
+        "WP-ORDER-004",
+        "WP-ORDER-005",
+        "WP-ORDER-006",
+        "WP-ORDER-007",
+        "WP-DELIVERY-002",
+        "WP-DELIVERY-004",
+        "WP-DELIVERY-005",
+        "WP-FEEDBACK-002",
+        "WP-IDENTITY-004",
+        "WP-IDENTITY-005",
+        "WP-REPUTATION-003",
+        "WP-REPUTATION-004",
+        "WP-SETTLEMENT-RECORD-003",
+        "WP-SETTLEMENT-RECORD-005",
+        "WP-SETTLEMENT-FINAL-004",
+        "WP-SETTLEMENT-FINAL-005",
+        "WP-CHAIN-003",
+        "WP-CHAIN-004",
+        "WP-CHAIN-006",
+        "WP-WALLET-003",
+        "WP-WALLET-005",
+        "WP-WALLET-006",
+        "WP-VALIDATOR-003",
+        "WP-VERIFY-NODES-005"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-026",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-007",
+        "WP-APP-020",
+        "WP-APP-021",
+        "WP-APP-022",
+        "WP-APP-023",
+        "WP-APP-024",
+        "WP-APP-025"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-027",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-ARCH-020",
+        "WP-APP-020",
+        "WP-APP-021",
+        "WP-APP-022",
+        "WP-APP-023",
+        "WP-APP-024",
+        "WP-APP-025",
+        "WP-APP-026"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-028",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-027"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-NET-OPS-020",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-NET-OPS-001",
+        "WP-NET-CREATE-005",
+        "WP-NET-JOIN-005",
+        "WP-NET-OPS-003",
+        "WP-NET-OPS-006",
+        "WP-AI-LOCAL-005",
+        "WP-AI-LOCAL-006",
+        "WP-SECURITY-001",
+        "WP-SECURITY-006"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-029",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-025",
+        "WP-APP-026",
+        "WP-APP-028",
+        "WP-NET-OPS-020",
+        "WP-MARKET-003",
+        "WP-MARKET-005",
+        "WP-ORDER-004",
+        "WP-ORDER-006",
+        "WP-ORDER-009",
+        "WP-DELIVERY-002",
+        "WP-DELIVERY-004",
+        "WP-FEEDBACK-002",
+        "WP-IDENTITY-004",
+        "WP-REPUTATION-004",
+        "WP-CHAIN-003",
+        "WP-CHAIN-004",
+        "WP-WALLET-003",
+        "WP-WALLET-005",
+        "WP-WALLET-006",
+        "WP-SETTLEMENT-FINAL-004"
+      ],
+      "status": "not_started"
+    },
+    {
+      "id": "WP-APP-030",
+      "depends_on": [
+        "WP-INIT-003",
+        "WP-APP-027",
+        "WP-APP-028",
+        "WP-APP-029",
+        "WP-SECURITY-001"
+      ],
+      "status": "not_started"
     }
   ]
 }

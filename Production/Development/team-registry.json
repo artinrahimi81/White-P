@@ -11,7 +11,7 @@
     {
       "team_id": "team-01-app-ux",
       "name": "Application & User Experience",
-      "responsibility": "Project initialization, product architecture boundaries, Windows desktop application, navigation, interaction and user experience.",
+      "responsibility": "Project initialization, product architecture boundaries, Windows desktop application implementation, navigation, interaction, UI integration, Windows build/package and desktop release acceptance.",
       "task_id_prefixes": [
         "WP-INIT-",
         "WP-ARCH-",
@@ -92,7 +92,8 @@
       "Production/task-decomposition",
       ".github/workflows",
       "Production/Development/team-readiness-history.md",
-      "Production/Development/github-api-snapshot-execution.md"
+      "Production/Development/github-api-snapshot-execution.md",
+      "Production/Development/product-delivery-contract.json"
     ],
     "team_branch_creation_allowed": false,
     "team_pull_requests_allowed": false,

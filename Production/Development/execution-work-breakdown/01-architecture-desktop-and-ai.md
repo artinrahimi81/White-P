@@ -408,9 +408,10 @@
 
 ### WP-MODEL-009 — Approved origin and immutable revision policy
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
+- **Consumed by implementation task:** WP-MODEL-003
 - **Source:** §§2,4.1.
 - **Objective:** Define source trust rules for model retrieval.
 - **In scope:** Specify permitted repository origins, publisher identity, revision pinning, redirect allowlist and metadata retained for each retrieval.
@@ -422,9 +423,10 @@
 
 ### WP-MODEL-010 — Acquisition adapter behavior and failure handling
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
+- **Consumed by implementation task:** WP-MODEL-003
 - **Source:** §§2,4.1.
 - **Objective:** Specify the download adapter contract and recoverable failure semantics.
 - **In scope:** Handle metadata lookup, redirects, rate limits, partial transfers, retries, unavailable files and source changes.
@@ -438,9 +440,10 @@
 
 ### WP-MODEL-011 — Streaming artifact digest and signature verification
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
+- **Consumed by implementation task:** WP-MODEL-004
 - **Source:** §§4.1,5.
 - **Objective:** Define artifact authenticity checks before model activation.
 - **In scope:** Specify digest calculation, trusted digest source, signature/key evidence, streaming verification and exact artifact identity.
@@ -452,9 +455,10 @@
 
 ### WP-MODEL-012 — Manifest consistency, interrupted downloads and quarantine
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
+- **Consumed by implementation task:** WP-MODEL-004
 - **Source:** §§4.1,5.
 - **Objective:** Define integrity behavior across multi-file models and partial transfers.
 - **In scope:** Verify manifest/file set consistency, resume boundaries, atomic promotion and quarantine/cleanup after failures.
@@ -528,9 +532,10 @@
 
 ### WP-AI-LOCAL-007 — Windows hardware capability probes
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
+- **Consumed by implementation task:** WP-AI-LOCAL-002
 - **Source:** §5.1.
 - **Objective:** Specify reliable collection of CPU, GPU, RAM, VRAM, storage, driver and runtime data.
 - **In scope:** Define supported system APIs, permission handling, missing sensors and distinction between detected and inferred capabilities.
@@ -542,9 +547,10 @@
 
 ### WP-AI-LOCAL-008 — Normalized hardware snapshot and provenance
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
+- **Consumed by implementation task:** WP-AI-LOCAL-002
 - **Source:** §5.1.
 - **Objective:** Normalize heterogeneous hardware reports for compatibility decisions.
 - **In scope:** Define canonical units, device identity, multi-GPU representation, driver/runtime versions and snapshot invalidation.
@@ -588,9 +594,10 @@
 
 ### WP-AI-LOCAL-011 — Model transfer progress, resume and cancellation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
+- **Consumed by implementation task:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
 - **Objective:** Specify reliable download behavior for large model artifacts.
 - **In scope:** Define progress stages, resumable chunks, cancellation, timeout, retry and disk-space preflight.
@@ -602,9 +609,10 @@
 
 ### WP-AI-LOCAL-012 — Verified installation and atomic cache activation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
+- **Consumed by implementation task:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
 - **Objective:** Define the transition from downloaded artifact to available model cache.
 - **In scope:** Bind verification results to cache metadata, activation, version isolation, rollback and concurrent installer behavior.
@@ -616,9 +624,10 @@
 
 ### WP-AI-LOCAL-013 — Cache quota, cleanup and retention behavior
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
+- **Consumed by implementation task:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
 - **Objective:** Specify cleanup of temporary, obsolete and failed model artifacts.
 - **In scope:** Define reference tracking, safe eviction, user-visible storage use, retry after cleanup and protection of in-use models.
@@ -632,9 +641,10 @@
 
 ### WP-AI-LOCAL-014 — Inference runtime adapter contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
+- **Consumed by implementation task:** WP-AI-LOCAL-005
 - **Source:** §5.3.
 - **Objective:** Define a stable adapter boundary between application services and the selected model runtime.
 - **In scope:** Specify model open/run/stream/stop/close operations, typed inputs/outputs, runtime capabilities and error mapping.
@@ -646,9 +656,10 @@
 
 ### WP-AI-LOCAL-015 — Model load/unload and memory reservation lifecycle
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
+- **Consumed by implementation task:** WP-AI-LOCAL-005
 - **Source:** §5.3.
 - **Objective:** Specify memory reservation and safe lifecycle transitions.
 - **In scope:** Define unloaded/loading/ready/running/unloading/failed states, concurrent access, cleanup and resource release.
@@ -660,9 +671,10 @@
 
 ### WP-AI-LOCAL-016 — Runtime isolation and failure containment
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
+- **Consumed by implementation task:** WP-AI-LOCAL-005
 - **Source:** §5.3.
 - **Objective:** Define process/resource isolation and failure reporting for local inference.
 - **In scope:** Specify permissions, filesystem/network access, resource limits, crash containment and diagnostic redaction.
@@ -676,9 +688,10 @@
 
 ### WP-AI-LOCAL-017 — Session identity, context window and message ordering
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
+- **Consumed by implementation task:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
 - **Objective:** Define local conversation session persistence and context management.
 - **In scope:** Specify session IDs, ordered messages, context truncation/overflow behavior, model binding and concurrent session isolation.
@@ -690,9 +703,10 @@
 
 ### WP-AI-LOCAL-018 — Cancellation, retry and response presentation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
+- **Consumed by implementation task:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
 - **Objective:** Specify user controls and response behavior during inference.
 - **In scope:** Define stop token/cancel acknowledgement, retry semantics, partial outputs, formatting and completion/error notifications.
@@ -736,9 +750,10 @@
 
 ### WP-AI-TASK-008 — Parameter field type, bounds and required validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
+- **Consumed by implementation task:** WP-AI-TASK-003
 - **Source:** §6.1.
 - **Objective:** Define validation rules for each supported input parameter type.
 - **In scope:** Cover long-form text, single-choice fields, required/optional flags, maximum 100 fields and invalid/empty input behavior.
@@ -750,9 +765,10 @@
 
 ### WP-AI-TASK-009 — Choice options, labels and keyword uniqueness
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
+- **Consumed by implementation task:** WP-AI-TASK-003
 - **Source:** §6.1.
 - **Objective:** Specify the rules for choice options and prompt-reference keywords.
 - **In scope:** Enforce four choices per single-choice field, unique keyword identity and the 32-character keyword limit; define rename/delete validation.
@@ -766,9 +782,10 @@
 
 ### WP-AI-TASK-010 — Prompt template grammar and keyword tokenization
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
+- **Consumed by implementation task:** WP-AI-TASK-004
 - **Source:** §6.2.
 - **Objective:** Define the grammar for /keyword references and how templates are parsed.
 - **In scope:** Specify token boundaries, whitespace/escape rules, duplicate use and autocomplete insertion behavior.
@@ -780,9 +797,10 @@
 
 ### WP-AI-TASK-011 — Reference integrity and published prompt snapshot
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
+- **Consumed by implementation task:** WP-AI-TASK-004
 - **Source:** §6.2.
 - **Objective:** Ensure all prompt references resolve to exact parameter definitions and versions.
 - **In scope:** Define unknown/deleted/renamed reference handling, publish-time validation and immutable snapshot used by orders.
@@ -856,9 +874,10 @@
 
 ### WP-AI-HISTORY-007 — Ownership-scoped history persistence and indexing
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
+- **Consumed by implementation task:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.
 - **Objective:** Define storage ownership and indexes for execution and order history.
 - **In scope:** Specify transaction boundaries, user/customer/provider scope, order correlation and indexes supporting source-defined filters.
@@ -870,9 +889,10 @@
 
 ### WP-AI-HISTORY-008 — Stable pagination, filters and retention hooks
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
+- **Consumed by implementation task:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.
 - **Objective:** Specify reliable history queries and future retention-policy integration.
 - **In scope:** Define stable sort keys, cursor pagination, status/date filters and configurable retention hooks without choosing a retention period.

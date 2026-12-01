@@ -17,6 +17,12 @@ Before starting, read this role's complete fixed parameter list in the Senior En
 6. document exact commands/results and limitations.
 7. request bounded consultations for unclear interfaces, UX, safety or feasibility.
 
+## Implementation versus implementation-input
+
+Before implementation, read Production/Development/product-delivery-contract.json and the task entry. A task typed implementation is a source-code task: create real application/service/build code plus executable tests under its approved source_root/test_root. Before activation, ensure task-status has exact file-level code and test outputs and the mandatory verification gates. Do not close an implementation task with a contract, schema, plan, state machine, screenshots or mock-only behavior. Those outputs belong to implementation-input tasks and must identify the single implementation task that consumes them. Record actual paths and only tests actually executed.
+
+For Windows UI/build work, do not choose the language, framework, packaging format or test runtime yourself; use the approved WP-ARCH-020 decision. Product build, clean install/launch, two-host distributed inference and cross-domain end-to-end tests require their exact Windows/runtime evidence. If that environment is unavailable, report the gate as not executed/blocked; never substitute a simulation or claim success.
+
 ## Mandatory workspace and vision rules
 
 All application development and every related planning, architecture, implementation, review, test, coordination record and development document must remain inside Production/Development/. The read-only source remains Production/task-decomposition/main-document.md. Do not move, copy, rename or edit it.

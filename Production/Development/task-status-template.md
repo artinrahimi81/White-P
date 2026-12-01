@@ -46,6 +46,10 @@ Do not treat a preferred sequence as a prerequisite. Do not start normal executi
 
 A generated document, directory, placeholder, mock, claim or expected path is not proof of implementation. Record only actual files, behavior, commands and results. Explain every not_applicable status.
 
+Implementation-only acceptance rule: When the Catalog type is implementation, task-status task_definition.outputs[] must include at least one code output and one test output. Each expected_path must be an exact file path under the task source/test roots in product-delivery-contract.json; folders, globs, placeholders, contracts or screenshots are not substitutes. The task must define and pass every required verification gate (at minimum static analysis, unit and integration; add runtime/product-build/manual gates where the contract requires them). A task cannot become done with documents only: actual source and executable test files must exist at recorded paths and have passing evidence.
+
+Implementation-input rule: A task whose output is a schema, contract, state machine, policy, matrix, test design or other specification must use type implementation-input, name exactly one Consumed by implementation task, and be a direct prerequisite of that implementation task.
+
 ## 5. Agent execution order
 
 Record the complete intended order before activating the first specialist. Only selected roles receive a normal turn. Keep one role active at a time unless the project owner explicitly authorizes parallel work and the Senior Engineer records collision controls.

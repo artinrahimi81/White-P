@@ -36,9 +36,10 @@
 
 ### WP-CHAIN-010 — Peer identity handshake, protocol version and admission
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
+- **Consumed by implementation task:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
 - **Objective:** Define authenticated connection establishment between blockchain peers.
 - **In scope:** Specify peer identity proof, protocol/version negotiation, capability exchange, authorization, connection refusal and key rollover.
@@ -50,9 +51,10 @@
 
 ### WP-CHAIN-011 — Gossip, synchronization, rate limits and partition recovery
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
+- **Consumed by implementation task:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
 - **Objective:** Specify message propagation and synchronization under normal and degraded network conditions.
 - **In scope:** Define message envelope, duplicate suppression, sync checkpoints, resource caps, partition detection and reconnect behavior.
@@ -66,9 +68,10 @@
 
 ### WP-CHAIN-012 — Transaction canonical format, signature and nonce validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
+- **Consumed by implementation task:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
 - **Objective:** Define deterministic validation of transaction bytes and signer authority.
 - **In scope:** Specify canonical fields, signature verification, nonce/sequence, account/network binding, amount precision and malformed transaction outcomes.
@@ -80,9 +83,10 @@
 
 ### WP-CHAIN-013 — Mempool policy, replay/double-spend and resource bounds
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
+- **Consumed by implementation task:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
 - **Objective:** Define pending transaction admission and conflict management.
 - **In scope:** Specify duplicate/replay keys, conflicting spends, fee policy slots, expiry, eviction, capacity and reorg reinsertion.
@@ -126,9 +130,10 @@
 
 ### WP-CHAIN-016 — Versioned RPC command/query contract
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
+- **Consumed by implementation task:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
 - **Objective:** Define public and authenticated RPC operations used by app, wallet and protocol services.
 - **In scope:** Specify endpoints/commands, request identity, schema version, pagination, error semantics, rate limits and authorization boundary.
@@ -140,9 +145,10 @@
 
 ### WP-CHAIN-017 — Block/transaction explorer data dictionary and privacy filtering
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
+- **Consumed by implementation task:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
 - **Objective:** Define the public data fields available for blockchain inspection.
 - **In scope:** Map block height, transaction ID, sender/recipient representation, fee, status, confirmation/finality, validator and public event data; exclude private order fields/files/prompts.
@@ -216,9 +222,10 @@
 
 ### WP-WALLET-010 — Wallet creation/import and address-network binding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
+- **Consumed by implementation task:** WP-WALLET-003
 - **Source:** §16.2.
 - **Objective:** Specify key/address creation and import within the approved custody model.
 - **In scope:** Define key generation/import, seed/private-key handling, derivation path, network selection, duplicate import and address validation.
@@ -230,9 +237,10 @@
 
 ### WP-WALLET-011 — Backup verification and restore activation workflow
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
+- **Consumed by implementation task:** WP-WALLET-003
 - **Source:** §16.2.
 - **Objective:** Define the point at which a wallet is considered safely backed up and usable.
 - **In scope:** Specify backup confirmation, restore test, incorrect recovery material, interrupted restore and account activation.
@@ -276,9 +284,10 @@
 
 ### WP-WALLET-014 — Transaction payload construction and field validation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
+- **Consumed by implementation task:** WP-WALLET-005
 - **Source:** §16.3.
 - **Objective:** Define canonical unsigned transactions from user-entered send details.
 - **In scope:** Validate recipient, amount, asset/network, memo, precision, balance, fee and destination format.
@@ -290,9 +299,10 @@
 
 ### WP-WALLET-015 — Signing boundary, user confirmation and anti-substitution checks
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
+- **Consumed by implementation task:** WP-WALLET-005
 - **Source:** §16.3.
 - **Objective:** Specify the handoff from transaction preview to secure signing.
 - **In scope:** Bind signing request to canonical transaction hash, user confirmation, signer identity, expiry and broadcast result.
@@ -306,9 +316,10 @@
 
 ### WP-WALLET-016 — Send/receive lifecycle and confirmation semantics
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
+- **Consumed by implementation task:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
 - **Objective:** Define the states shown for outgoing and incoming transfers.
 - **In scope:** Map signed, broadcast, pending, included, confirmed, finalized, failed and reorged evidence with source-defined distinction.
@@ -320,9 +331,10 @@
 
 ### WP-WALLET-017 — Transaction history categories, details and reconciliation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
+- **Consumed by implementation task:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
 - **Objective:** Specify searchable history and its relation to rewards, fees, stakes and settlements.
 - **In scope:** Define category, transaction ID, amount/asset, timestamp/block, fee, status, recipient/sender display and duplicate ingestion controls.
@@ -396,9 +408,10 @@
 
 ### WP-VALIDATOR-008 — Eight-stage validator registration workflow
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
+- **Consumed by implementation task:** WP-VALIDATOR-003
 - **Source:** §18.2.
 - **Objective:** Specify the full source-described progression from application to active validator.
 - **In scope:** Map application, validation, approval, stake lock, key registration, on-chain submission, activation queue and active status.
@@ -410,9 +423,10 @@
 
 ### WP-VALIDATOR-009 — Consensus-key binding, activation queue and retry safety
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
+- **Consumed by implementation task:** WP-VALIDATOR-003
 - **Source:** §18.2.
 - **Objective:** Define binding of consensus signing identity and stake to one validator registration.
 - **In scope:** Specify key proof, chain transaction, pending activation, duplicate registration, failed submission and status reconciliation.
@@ -426,9 +440,10 @@
 
 ### WP-VALIDATOR-010 — Stake lock, unbonding and withdrawal eligibility
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
+- **Consumed by implementation task:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
 - **Objective:** Specify the lifecycle of validator stake and conditions for release.
 - **In scope:** Model stake deposit, locked balance, exit request, duty completion, unbonding period, release and chain reconciliation.
@@ -440,9 +455,10 @@
 
 ### WP-VALIDATOR-011 — Slashing/penalty authority, evidence and appeal boundary
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
+- **Consumed by implementation task:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
 - **Objective:** Define how penalties can be proposed, applied and contested.
 - **In scope:** Map duty evidence, violation categories, severity parameters, decision authority, appeal, accounting and irreversible consequences.
@@ -486,9 +502,10 @@
 
 ### WP-VERIFY-NODES-008 — Verifier enrollment identity and role separation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
+- **Consumed by implementation task:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
 - **Objective:** Define verifier registration distinct from normal compute and blockchain-validation identities.
 - **In scope:** Capture principal/node identity, role credential, software, availability, stake reference, conflict declaration and audit events.
@@ -500,9 +517,10 @@
 
 ### WP-VERIFY-NODES-009 — Verifier eligibility, stake and activation policy gate
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
+- **Consumed by implementation task:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
 - **Objective:** Define the review needed before a verifier can receive assignments.
 - **In scope:** Map eligibility evidence, approved stake threshold, availability, software state and approval/revocation conditions.
@@ -576,9 +594,10 @@
 
 ### WP-VERIFY-NODES-014 — Committee eligibility snapshot and 100-member set selection
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
+- **Consumed by implementation task:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
 - **Objective:** Define the membership snapshot and selection for stage one and stage two.
 - **In scope:** Validate stake/role/availability/conflict evidence; capture 100-member sets and first-stage membership snapshot.
@@ -590,9 +609,10 @@
 
 ### WP-VERIFY-NODES-015 — Disjoint second committee, assignment record and evidence persistence
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
+- **Consumed by implementation task:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
 - **Objective:** Ensure the second 100-member committee is independent from the first.
 - **In scope:** Apply approved ownership/conflict exclusions, preserve random selection proof and persist both sets against same order/version.
@@ -606,9 +626,10 @@
 
 ### WP-VERIFY-NODES-016 — Capacity shortage and Pending Verification state
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
+- **Consumed by implementation task:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
 - **Objective:** Define the safe order state when 200 eligible independent members are unavailable.
 - **In scope:** Track available candidates, missing slots, reason, queue/retry policy and operator visibility without manufacturing a committee.
@@ -620,9 +641,10 @@
 
 ### WP-VERIFY-NODES-017 — Absence, replacement and committee continuity rules
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
+- **Consumed by implementation task:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
 - **Objective:** Specify how selected but absent/unavailable members are handled.
 - **In scope:** Record timeout evidence, replacement candidate source, disjointness recheck, selection proof update and effect on already submitted votes.
@@ -666,9 +688,10 @@
 
 ### WP-PROTOCOL-REWARDS-007 — Genesis/protocol start and block-height time anchor
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
 - **Objective:** Define the authoritative start point for the twenty-year protocol reward schedule.
 - **In scope:** Specify genesis/start block reference, canonical height source, network upgrade/reorg consideration and protocol-year numbering.
@@ -680,9 +703,10 @@
 
 ### WP-PROTOCOL-REWARDS-008 — Completed protocol-year boundary calculation and reorg behavior
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
 - **Objective:** Define the exact point when a completed protocol year changes the emission multiplier.
 - **In scope:** Specify block-height intervals, exact boundary semantics, chain reorganization handling and deterministic recomputation.
@@ -756,9 +780,10 @@
 
 ### WP-PROTOCOL-REWARDS-013 — Reward accrual identity and chain event binding
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.
 - **Objective:** Define canonical records for protocol reward accrual.
 - **In scope:** Bind protocol year/block, source emission, role identity, eligible duty, amount, asset, transaction/event and claim state.
@@ -770,9 +795,10 @@
 
 ### WP-PROTOCOL-REWARDS-014 — Claim, replay prevention and cross-ledger reconciliation
 
-- **Type:** implementation.
+- **Type:** implementation-input.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
+- **Consumed by implementation task:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.
 - **Objective:** Specify the claim lifecycle and reconciliation with reward balances.
 - **In scope:** Define pending/accrued/claimable/claimed/reversed states, idempotency, chain receipt and source-stream separation.
