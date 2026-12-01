@@ -42,7 +42,7 @@ LEGACY_FIXED_PARAMETER_IDS={**FIXED_PARAMETER_IDS,"senior-engineer":[f"SE-{i:02d
 SUPPORTED_SCHEMA_VERSIONS={"1.0","1.1","1.2","1.3","1.4"}
 VERIFICATION_GATE_KINDS={"static_analysis","unit","integration","security","product_build","runtime","manual_acceptance","documentation"}
 SCHEDULING_MODES={"sequential_default","controlled_parallel"}
-MAX_ACTIVE_TEAM_TASKS=4
+MAX_ACTIVE_TASKS=4
 CHANGE_REGISTER_STATES={"identified","impact_mapped","reconciliation_in_progress","accepted","rejected"}
 IMPACT_CLASSIFICATIONS={"direct","transitive","contract","behavioral","documentation","none"}
 RECONCILIATION_DECISIONS={"unchanged","re_review_required","superseded","split","merged","not_affected","reopened","blocked"}
@@ -1244,8 +1244,8 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  try: registry=json.loads(registry_path.read_text(encoding="utf-8"))
  except (OSError,UnicodeError,json.JSONDecodeError) as exc:
   return [Finding("ERROR","TEAM_REGISTRY_READ",f"Cannot read team-registry.json: {exc}.")]
- if not isinstance(registry,dict) or registry.get("schema_version")!="1.3":
-  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.3.")]
+ if not isinstance(registry,dict) or registry.get("schema_version")!="1.4":
+  return [Finding("ERROR","TEAM_REGISTRY_SCHEMA","team-registry.json must use schema_version 1.4.")]
  authorization=registry.get("authorization")
  if not isinstance(authorization,dict) or authorization.get("approved") is not True or not isinstance(authorization.get("approved_by"),str) or not authorization.get("approved_by").strip():
   out.append(Finding("ERROR","TEAM_PARALLEL_AUTHORIZATION_MISSING","Controlled four-team execution requires explicit owner authorization."))
@@ -1266,7 +1266,7 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
    else: prefix_owner[prefix]=tid
  policy=registry.get("execution_policy")
  if not isinstance(policy,dict): out.append(Finding("ERROR","TEAM_REGISTRY_POLICY","execution_policy must be an object.")); policy={}
- expected={"max_concurrent_tasks":4,"max_active_tasks_per_team":1,"default_scheduling_mode":"sequential_default",
+ expected={"max_concurrent_tasks":4,"max_active_tasks_per_team":None,"default_scheduling_mode":"sequential_default",
   "parallel_scheduling_mode":"controlled_parallel","allow_multiple_active_batches":True,
   "require_same_execution_wave":True,"require_same_base_main_sha_per_batch":True,"workspace_mode":"github_api_snapshot",
   "workspace_provider":"github_connector","candidate_transport":"github_git_database_api",
@@ -1274,7 +1274,7 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
   "main_target_branch":"main","team_branch_creation_allowed":False,"team_pull_requests_allowed":False,
   "require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,"require_disjoint_exclusive_resources":True}
  for field,value in expected.items():
-  if policy.get(field)!=value: out.append(Finding("ERROR","TEAM_REGISTRY_POLICY",f"execution_policy.{field} must equal {value!r}."))
+  if field not in policy or policy.get(field)!=value: out.append(Finding("ERROR","TEAM_REGISTRY_POLICY",f"execution_policy.{field} must equal {value!r}."))
  coordinator=registry.get("coordinator_integration")
  expected_coordinator={"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
   "target_branch":"main","max_open_pull_requests":1,"merge_method":"squash","require_successful_ci":True,
@@ -1299,10 +1299,10 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
   elif len(matches)>1: out.append(Finding("ERROR","AMBIGUOUS_TASK_TEAM_ASSIGNMENT",f"{tid}: multiple team prefixes match."))
   else: team_for_task[tid]=matches[0]
  active=active_records
- limit=policy.get("max_concurrent_tasks",MAX_ACTIVE_TEAM_TASKS)
- if not isinstance(limit,int) or isinstance(limit,bool) or limit<1: limit=MAX_ACTIVE_TEAM_TASKS
+ limit=policy.get("max_concurrent_tasks",MAX_ACTIVE_TASKS)
+ if not isinstance(limit,int) or isinstance(limit,bool) or limit<1: limit=MAX_ACTIVE_TASKS
  if len(active)>limit: out.append(Finding("ERROR","TEAM_ACTIVE_TASK_LIMIT",f"At most {limit} Tasks may be active; found {[x[0] for x in active]}."))
- team_active={}; waves=set(); batch_waves=defaultdict(set); batch_bases=defaultdict(set); workspaces=set()
+ waves=set(); batch_waves=defaultdict(set); batch_bases=defaultdict(set); workspaces=set()
  claims=[]; contract_owners={}; resource_owners={}; records=[]
  for tid,node,record in tracked_records:
   plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
@@ -1396,9 +1396,7 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
      if resource in resource_owners and resource_owners[resource]!=tid: out.append(Finding("ERROR","ACTIVE_RESOURCE_COLLISION",f"Exclusive resource {resource!r} is claimed by multiple active Tasks."))
      else: resource_owners[resource]=tid
   if node.get("status")=="in_progress":
-   if team in team_active: out.append(Finding("ERROR","DUPLICATE_ACTIVE_TEAM",f"Team {team!r} has multiple active Tasks."))
-   else: team_active[team]=tid
-   plan=record.get("execution_plan")
+    plan=record.get("execution_plan")
    if isinstance(plan,dict):
     if plan.get("scheduling_mode") not in SCHEDULING_MODES: out.append(Finding("ERROR","INVALID_TEAM_SCHEDULING_MODE",f"{tid}: invalid scheduling mode."))
     if len(active)>1 and (plan.get("scheduling_mode")!="controlled_parallel" or plan.get("parallelism_authorized") is not True or not plan.get("parallelism_evidence")):
@@ -1419,8 +1417,7 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
    if task_a!=task_b and any(x[0]==task_b for x in active) and _team_paths_overlap(path_a,path_b):
     out.append(Finding("ERROR","TEAM_PATH_COLLISION",f"{task_a} and {task_b} claim overlapping paths."))
  if len(active)>1:
-  if len(team_active)!=len(active): out.append(Finding("ERROR","DUPLICATE_ACTIVE_TEAM","Concurrent Tasks must belong to distinct teams."))
-  if len(waves)!=1: out.append(Finding("ERROR","TEAM_WAVE_MISMATCH","All active Tasks across concurrent Batches must share one graph-derived wave."))
+   if len(waves)!=1: out.append(Finding("ERROR","TEAM_WAVE_MISMATCH","All active Tasks across concurrent Batches must share one graph-derived wave."))
  for batch_id, values in batch_waves.items():
   if len(values)!=1: out.append(Finding("ERROR","TEAM_BATCH_WAVE_MISMATCH",f"Batch {batch_id} contains Tasks from different graph-derived waves."))
  for batch_id, values in batch_bases.items():
@@ -1448,7 +1445,7 @@ def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
   return [Finding("ERROR","INVALID_GRAPH_DOCUMENT","graph must contain only a tasks array.")]
  tasks=graph["tasks"]; ids=[]; by_id={}
  active_tasks=[x.get("id") for x in tasks if isinstance(x,dict) and x.get("status")=="in_progress"]
- if len(active_tasks)>MAX_ACTIVE_TEAM_TASKS: out.append(Finding("ERROR","PARALLEL_TASK_LIMIT",f"At most {MAX_ACTIVE_TEAM_TASKS} Tasks may be active; found {active_tasks}."))
+ if len(active_tasks)>MAX_ACTIVE_TASKS: out.append(Finding("ERROR","PARALLEL_TASK_LIMIT",f"At most {MAX_ACTIVE_TASKS} Tasks may be active; found {active_tasks}."))
  for index,node in enumerate(tasks):
   if not isinstance(node,dict): out.append(Finding("ERROR","INVALID_NODE",f"Task index {index} is not an object.")); continue
   if set(node)!={"id","depends_on","status"}: out.append(Finding("ERROR","INVALID_NODE_SHAPE",f"Task index {index} must have exactly id, depends_on, status.")); continue
