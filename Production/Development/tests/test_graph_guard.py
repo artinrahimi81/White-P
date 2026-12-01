@@ -174,13 +174,13 @@ class ExecutionWaveTests(unittest.TestCase):
 
 class TeamExecutionTests(unittest.TestCase):
  def registry(self):
-  return {"schema_version":"1.3","authorization":{"approved":True,"approved_by":"project-owner",
+  return {"schema_version":"1.4","authorization":{"approved":True,"approved_by":"project-owner",
    "branch_policy":"Team workspaces remain detached and branchless; only the Senior Engineer may create temporary validation branches and pull requests targeting main."},
    "teams":[{"team_id":"team-01-app-ux","task_id_prefixes":["WP-APP-"]},
     {"team_id":"team-02-ai-compute","task_id_prefixes":["WP-MODEL-"]},
     {"team_id":"team-03-platform","task_id_prefixes":["WP-ORDER-"]},
     {"team_id":"team-04-blockchain-financial","task_id_prefixes":["WP-CHAIN-"]}],
-   "execution_policy":{"max_concurrent_tasks":4,"max_active_tasks_per_team":1,
+   "execution_policy":{"max_concurrent_tasks":4,"max_active_tasks_per_team":None,
     "default_scheduling_mode":"sequential_default","parallel_scheduling_mode":"controlled_parallel",
     "allow_multiple_active_batches":True,"require_same_execution_wave":True,"require_same_base_main_sha_per_batch":True,
     "workspace_mode":"github_api_snapshot","workspace_provider":"github_connector","candidate_transport":"github_git_database_api",
@@ -240,10 +240,43 @@ class TeamExecutionTests(unittest.TestCase):
    self.entry("WP-ORDER-001","team-03-platform","Production/Development/src/platform/orders.py"),
    self.entry("WP-CHAIN-001","team-04-blockchain-financial","Production/Development/src/chain/core.py")]
   self.assertEqual(set(),self.validate_entries(entries))
- def test_duplicate_active_team_is_rejected(self):
-  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
-   self.entry("WP-APP-002","team-01-app-ux","Production/Development/src/app/b.py")]
-  self.assertIn("DUPLICATE_ACTIVE_TEAM",self.validate_entries(entries))
+ def test_same_team_can_run_multiple_tasks_in_separate_batches(self):
+  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",
+    batch="BATCH-20261201-001",base="a"*40),
+   self.entry("WP-APP-002","team-01-app-ux","Production/Development/src/app/b.py",
+    batch="BATCH-20261201-002",base="b"*40)]
+  self.assertEqual(set(),self.validate_entries(entries))
+
+ def test_same_team_can_run_multiple_tasks_in_one_batch(self):
+  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",
+    batch="BATCH-20261201-001",base="a"*40),
+   self.entry("WP-APP-002","team-01-app-ux","Production/Development/src/app/b.py",
+    batch="BATCH-20261201-001",base="a"*40)]
+  self.assertEqual(set(),self.validate_entries(entries))
+
+ def test_four_tasks_from_one_team_are_allowed_by_global_cap(self):
+  entries=[self.entry(f"WP-APP-00{i}","team-01-app-ux",f"Production/Development/src/app/{i}.py",
+    batch=f"BATCH-20261201-00{i}",base=hex(i+9)[2:]*40) for i in range(1,5)]
+  self.assertEqual(set(),self.validate_entries(entries))
+
+ def test_fifth_active_task_is_rejected_by_global_cap_even_for_same_team(self):
+  entries=[self.entry(f"WP-APP-00{i}","team-01-app-ux",f"Production/Development/src/app/{i}.py",
+    batch=f"BATCH-20261201-00{i}",base=hex(i+9)[2:]*40) for i in range(1,6)]
+  self.assertIn("TEAM_ACTIVE_TASK_LIMIT",self.validate_entries(entries))
+
+ def test_same_team_parallel_tasks_with_overlapping_paths_are_rejected(self):
+  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/shared"),
+   self.entry("WP-APP-002","team-01-app-ux","Production/Development/src/app/shared/view.py",
+    batch="BATCH-20261201-002")]
+  self.assertIn("TEAM_PATH_COLLISION",self.validate_entries(entries))
+
+ def test_same_team_parallel_tasks_must_share_one_graph_wave(self):
+  entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",
+    batch="BATCH-20261201-001"),
+   self.entry("WP-APP-002","team-01-app-ux","Production/Development/src/app/b.py",
+    batch="BATCH-20261201-002")]
+  entries[1][1]["execution_plan"]["wave_id"]="WAVE-002"
+  self.assertIn("TEAM_WAVE_MISMATCH",self.validate_entries(entries))
  def test_overlapping_paths_are_rejected(self):
   entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/shared"),
    self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/shared/model.py")]
