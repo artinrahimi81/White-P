@@ -821,7 +821,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "pre_upgrade_post_upgrade_snapshot": "Not applicable; no upgrade operation was performed. The immutable Task Snapshot and exact Candidate/PR/Merge SHAs are documented.",
       "follow_up": "Safety Engineer is the next sequential normal specialist and is activated by the Coordinator lifecycle PR after its exact-head PR CI, Squash merge and exact-SHA Post-merge CI succeed. QA and final Project Mapping remain queued. Task acceptance remains pending.",
       "previous_attempt_hash": "d6199869bd855f9d6cc6a65b8f4ae3f9450e16291a52d0d571596d57d12465a4",
-      "attempt_hash": "144352a8b0a13f8fc1048a90409c8f93bc4c6be40b3f18528c8d8a568d93bbde"
+      "attempt_hash": "6d41b2841b7125869d06c77ddc5e70d0f5402bfa4a9ca81f53e2ba366fb6d0cb"
     }
   ],
   "execution_summary": {
@@ -836,12 +836,12 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
     ],
     "related_commits": [
       "9079a881212333d68098fa161ba18bdbae0aaba3",
-      "6fbb26108674fc2869d31b74f737b99eb5df2c26",
       "2d8e294f61aed0fc14aad12c145716c259961d74",
       "a26e05799ae522e1884e27e536542f8fa0451431",
-      "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+      "6fbb26108674fc2869d31b74f737b99eb5df2c26",
       "0bfc56be73fb0a786b53f64bb8a065050ad64f45",
-      "ce661d5f3a89cb40870348d7f009624994b311e3"
+      "ce661d5f3a89cb40870348d7f009624994b311e3",
+      "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c"
     ],
     "tests_passed": [
       "GitHub Actions quality workflow; PR CI Run 46697583358 and Post-merge Push Run 46697717867",
@@ -2364,7 +2364,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
@@ -2389,7 +2389,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
@@ -2414,7 +2414,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
@@ -2439,7 +2439,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
@@ -2464,7 +2464,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
@@ -2489,7 +2489,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
@@ -2514,7 +2514,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
@@ -2833,7 +2833,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-        "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+        "https://github.com/artinrahimi81/White-P/commit/83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
         "https://github.com/artinrahimi81/White-P/pull/40",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
         "https://github.com/artinrahimi81/White-P/actions/runs/46706654533"
