@@ -10,9 +10,9 @@
 - Graph status: in_progress
 - Execution phase: specialist_execution
 - Selected by: senior-engineer
-- Selection reason: First eligible Team 03 Platform Task. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives topological order 5 / WAVE-003. The other Teams' next eligible Wave-003 Tasks are not selected because the Registry requires sequential_default.
+- Selection reason: Owner-authorized controlled parallel execution. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives WP-MODEL-001 at topological order 4 and WP-IDENTITY-001 at order 5, both in WAVE-003. Exactly two Tasks are active (within the global limit of four); their immutable Batches, Base SHAs, Snapshots and Workspaces remain separate, their claimed Work Log paths do not overlap, and neither has Contract ownership/consumption or exclusive resource claims. Coordinator integration remains serialized.
 - Created at: 2026-12-01T14:30:31.840Z
-- Last updated at: 2026-12-01T17:28:37.693Z
+- Last updated at: 2026-12-01T18:05:32.773Z
 - Current normal specialist turn: feasibility-engineer (active; normal_activation_count=1; substantive review starts only after this Coordinator activation PR's exact-head CI and exact-SHA Post-merge CI pass)
 - Orchestration state: active
 - Team: team-03-platform
@@ -429,6 +429,7 @@ Project Structure Engineer and Idea Alignment Engineer completed their single no
 | 2026-12-01T16:45:27.816Z | senior-engineer | Structure integration reconciliation / Idea Alignment activation | Reconciled the accepted Project Structure Candidate/Coordinator merge and activated Idea Alignment as the sole next normal specialist; no identity-domain content was created. | PR #33 Head `e4ae741f7b2bd08c85ab0d140a99f02ecf452e0f`, tested merge-ref `32a305c074bc7718bd5cb62365f0c901719523b4`, Squash Merge `82eb24a81566e20b2fdcd83871c4a90979a028b0`; PR CI `46674198348` and Post-merge CI `46674322948` passed. |
 | 2026-12-01T14:30:31.840Z | senior-engineer | Task selection / Schema 1.4 baseline | Created the selected Team 03 Task control record; no product content. | Live main bc872004d93049c00417e5c26b9de74b3b84a25a; Graph/Catalog/Registry/Template/Guard at same SHA; WP-INIT-002 done. |
 | 2026-12-01T14:39:07.342Z | senior-engineer | Project Structure Engineer activation | Activated the first normal specialist with count 1 and same_assistant_sequential_role_scoped_pass; no downstream role activated. | Bootstrap PR #30 merged at `941d3934615b86195bf7af24dc9b90d4121ac5fb`; PR CI Run `46668926930` success; Post-merge Push CI Run `46669142810` success on exact merge SHA. |
+| 2026-12-01T18:05:32.773Z | senior-engineer | Scheduling / Wave execution | Authorized controlled parallel execution with WP-MODEL-001 (Team 02) in WAVE-003; preserved existing Identity Batch, Base, Snapshot, Workspace, claimed paths, active Feasibility role and Candidate/PR history. | Live Registry owner authorization; same graph-derived Wave (Model order 4 / Identity order 5); two active Tasks within global maximum four; disjoint Task-specific Work Log paths; unique Workspaces; no Contract/resource claims; pinned main ce661d5f3a89cb40870348d7f009624994b311e3. |
 
 ## 11. Dependency-edge review register
 
@@ -488,10 +489,17 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
     "topological_order": 5,
     "wave_id": "WAVE-003",
     "wave_index": 3,
-    "scheduling_mode": "sequential_default",
-    "parallelism_authorized": false,
-    "parallelism_reason": "Registry default is sequential_default. Four teams have separate Wave-003 candidates, but no controlled-parallel Batch authorization or evidence exists. Only the invoking owner's Team 03 task is selected.",
-    "parallelism_evidence": [],
+    "scheduling_mode": "controlled_parallel",
+    "parallelism_authorized": true,
+    "parallelism_reason": "Owner-authorized controlled parallel execution under the live Schema 1.4 Team Registry. WP-IDENTITY-001 (Team 03, topological order 5) and WP-MODEL-001 (Team 02, topological order 4) are both in WAVE-003; exactly two Tasks are active (within the global limit of four). Both retain separate immutable Batch/Base/Snapshot/Workspace values. Their six claimed Work Logs per Task are disjoint by Task directory; both declare no owned or consumed Contract IDs and no exclusive resource claims. Workspaces are unique. Coordinator integration remains serialized under the one-open-PR rule.",
+    "parallelism_evidence": [
+      "Production/Development/dependency-graph.json",
+      "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+      "Production/Development/team-readiness-history.md",
+      "Production/Development/team-registry.json",
+      "Production/Development/main-only-integration-protocol.md",
+      "https://github.com/artinrahimi81/White-P/commit/ce661d5f3a89cb40870348d7f009624994b311e3"
+    ],
     "team_execution": {
       "team_id": "team-03-platform",
       "execution_batch_id": "BATCH-20261201-001",
@@ -2694,7 +2702,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T17:28:37.693Z"
+  "last_updated_at": "2026-12-01T18:05:32.773Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
@@ -2718,7 +2726,7 @@ The Senior Engineer derives the stable topological position and wave ID from the
 
 | Topological position | Wave ID | Wave number | Scheduling mode | Parallel execution authorized? | Collision/resource assessment and evidence |
 |---:|---|---:|---|---|---|
-| 5 | WAVE-003 | 3 | sequential_default | false | Registry policy requires sequential execution; no controlled-parallel authorization or collision evidence exists. |
+| 5 | WAVE-003 | 3 | controlled_parallel | true | Owner-authorized two-Task execution with WP-MODEL-001 (Team 02, order 4). Both active Tasks share WAVE-003; six claimed Work Logs per Task are disjoint by Task directory; Workspaces are unique; no Contract IDs or exclusive resources are claimed; each Task retains its separate immutable Batch/Base/Snapshot; Coordinator integration remains serialized. Evidence: dependency-graph.json, both Task Status records, team-readiness-history.md, team-registry.json and main-only-integration-protocol.md at pinned main ce661d5f3a89cb40870348d7f009624994b311e3.
 
 A wave indicates readiness, not concurrency permission. Sequential scheduling remains the default. The project owner has authorized controlled batches of up to four active Tasks, with no more than one per registered team. Every active Task must share one wave, execution_batch_id and base_main_sha; use immutable commit-pinned GitHub API snapshots, disjoint claimed_paths, unique owned_contract_ids and non-overlapping exclusive_resource_claims. Cross-team consumers require a direct validated contract_or_interface_dependency. Teams create only unreferenced Candidate Commit objects; only the Senior Engineer creates coordinator-owned Bootstrap/Validation PRs and integrates them serially onto main. A team Task is not done until its Candidate is integrated, its main integration commit SHA and integrated state are recorded, and all required CI/evidence gates pass. Never add scheduling/team metadata to dependency-graph.json.
 

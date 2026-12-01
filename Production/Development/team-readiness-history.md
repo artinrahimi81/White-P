@@ -694,3 +694,60 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Reserve `v 0.1.52` for Coordinator lifecycle acceptance/activation PR `senior-validation/WP-IDENTITY-001/attempt-009`. Reuse this reservation on retry.
 - Task Status Blob is intentionally unchanged in this integration PR; it will be updated only in the subsequent Coordinator acceptance/activation transition after this integration's PR and exact-SHA Post-merge CI pass.
 
+## 2026-12-01T18:00:09.672Z — BATCH-20261201-002 — NEW_BATCH — WP-MODEL-001
+
+### Preflight and immutable baseline
+- Repository/account: `artinrahimi81/White-P`; authenticated GitHub login verified exactly as `artinrahimi81`; repository owner/name, default branch `main` and Admin/push permission verified.
+- Current `refs/heads/main`: `ce661d5f3a89cb40870348d7f009624994b311e3`; exact Commit Tree: `09989762a18a4603e664514367e92977abb24a0b`. The current main ref was re-read immediately before the first Write. No open PR exists; no same-attempt Coordinator Bootstrap branch exists.
+- Source: `Production/task-decomposition/main-document.md`, Version `1.0`, Blob `5253d29bd2f70043719777d6335200b498c81ffb`.
+- Canonical Graph Blob: `4e1602a24e816d476902bc453126ce86d3e0d08c`; Catalog Blob: `1674819ac024f152cf9a538db989b859501de550`; Registry Blob: `5688e35a5e81b4933948048020eb9602f68ac4b1`; Template Blob: `2fdc0d468be31044739e1a18e0269a264f19f651`; Protocol Blob: `743a8ade2a93ddfd5251638bb9cd4d5b701ac06c`; Graph Guard Blob: `632f0f447e4f21f456623732f03e2771f570ffcb`; Graph Guard Tests Blob: `7d5c6d2df2a8abd7b8f68ffe47e470324bd571c6`.
+- Active Batch `BATCH-20261201-001` for WP-IDENTITY-001 is preserved with original Task Base `bc872004d93049c00417e5c26b9de74b3b84a25a`, Snapshot Tree `4ad9d4df3d83334ed2c5d38d5eb3d7a12827e3ef` and Workspace `WP-IDENTITY-001-bc872004-API-SNAPSHOT-001`. It is not resumed or rewritten by this NEW_BATCH.
+- Deferred-final queue was inspected and is empty. No Branch or PR for this new Batch exists.
+- Graph summary at Base: 459 nodes, 1187 edges; 3 done, 1 in_progress, 0 blocked, 0 deferred_final, 455 not_started. Derived 23 topological waves; the canonical Graph Guard derivation and array-order tie-breaker were used. Graph completion is 3 / 459 = 0.7%.
+- Current main commit version is `v 0.1.51`. Existing `v 0.1.52` is already reserved for WP-IDENTITY-001 lifecycle acceptance/activation PR `senior-validation/WP-IDENTITY-001/attempt-009`; it is not reused or moved. Reserve `v 0.1.53` for this Bootstrap attempt-001 only, `v 0.1.54` for the Team 02 branchless Candidate attempt-001, and `v 0.1.55` for Coordinator replay/integration PR `senior-validation/WP-MODEL-001/attempt-001`. Each reservation is exclusive to its named attempt; retries reuse the same version.
+
+### Four-team readiness and controlled-parallel selection
+| Team | Owned Task count | First eligible Task at Base | Decision |
+|---|---:|---|---|
+| team-01-app-ux | 52 | WP-APP-001; order 3; WAVE-003 | Not selected; no Task Status/Batch is created for this Team. |
+| team-02-ai-compute | 106 | WP-MODEL-001; order 4; WAVE-003 | Selected Task for this new Batch. |
+| team-03-platform | 103 | WP-IDENTITY-001; order 5; WAVE-003 | Existing active Task preserved in BATCH-20261201-001; no new Task or Batch for Team 03. |
+| team-04-blockchain-financial | 198 | WP-SECURITY-001; order 6; WAVE-003 | Not selected; no Task Status/Batch is created for this Team. |
+- Selected Task: `WP-MODEL-001`, Team `team-02-ai-compute`, topological order `4`, Wave `WAVE-003`.
+- Sole direct prerequisite: `WP-INIT-002`, Graph state `done`; edge `blocks`, classified as a hard dependency and independently recorded as validated in Task Status.
+- Owner authorization: live Team Registry Schema 1.4 explicitly authorizes controlled parallel execution of up to four active Tasks globally, including multiple Teams, subject to one shared Graph-derived Wave, per-Task conflict controls and serialized Coordinator integration. The project owner's prior explicit instruction to operate in parallel is also present in this conversation.
+- Parallel set: `WP-MODEL-001` (Team 02, order 4, Base `ce661d5f3a89cb40870348d7f009624994b311e3`) and `WP-IDENTITY-001` (Team 03, order 5, original Base `bc872004d93049c00417e5c26b9de74b3b84a25a`); both are WAVE-003, total active Tasks 2 / global maximum 4. Each Batch maintains its own immutable Base and Snapshot.
+- Collision assessment: Model claims six exact Work Logs only under `Production/Development/Tasks/WP-MODEL-001/`; Identity claims six exact Work Logs only under `Production/Development/Tasks/WP-IDENTITY-001/`. Claimed paths do not overlap. Both active Task records declare empty owned/consumed Contract ID arrays and empty exclusive resource claims. Workspace IDs are unique. No Graph/Catalog/Registry/Template/Protocol/Guard/Test/Vision/Mapping shared path is team-claimed.
+- Parallel evidence: `Production/Development/dependency-graph.json`; `Production/Development/Tasks/WP-IDENTITY-001/task-status.md`; `Production/Development/team-readiness-history.md`; `Production/Development/team-registry.json`; `Production/Development/main-only-integration-protocol.md`; exact main commit `ce661d5f3a89cb40870348d7f009624994b311e3`.
+- Coordinator integration is still serialized under one-open-PR global lock. No two Coordinator PRs are opened simultaneously.
+
+### Immutable GitHub API Snapshot
+- Team: `team-02-ai-compute`
+- Workspace ID: `WP-MODEL-001-ce661d5f-API-SNAPSHOT-001`
+- workspace_mode: `github_api_snapshot`; workspace_provider: `github_connector`
+- snapshot_commit_sha and base_main_sha: `ce661d5f3a89cb40870348d7f009624994b311e3`
+- snapshot_tree_sha: `09989762a18a4603e664514367e92977abb24a0b`
+- snapshot_captured_at: `2026-12-01T18:00:09.672Z`
+- candidate_transport: `github_git_database_api`; main_target_branch: `main`; branch_created: false; branch_name: null.
+- This logical Workspace ID is not a local clone, Worktree or filesystem. All Task inputs remain pinned to the immutable Base.
+
+### Scope, outputs and path ownership
+- Catalog classification: Domain baseline / specification gate; primary owner `feasibility-engineer`. Product feature implementation, model selection/download, runtime/network/database/service creation, and duplicate child implementation ownership are excluded.
+- Existing direct child work packages `WP-MODEL-002` through `WP-MODEL-006` are preserved. No Task or Graph edge is added, removed, weakened or reassigned.
+- Four expected outputs map to existing Coordinator-owned Project Mapping partitions: domain-model/data; decisions/risks/open questions; interfaces/contracts/dependencies; security/trust/privacy. No shared Mapping file is modified in this Team Candidate.
+- Team claimed_paths are exactly six selected non-Coordinator Work Logs: Project Structure, Idea Alignment, Feasibility, Safety, QA and final Project Mapping. No Task Status, Graph, Catalog, Registry, shared Base Document, Vision or another Role Work Log is team-claimed.
+- Ten initialization-only role Work Logs are created; no normal Role is activated at Bootstrap. The Task Status uses live Schema 1.4, ten canonical roles, the full 81 fixed checks and 21 Task-specific checks. All five Acceptance criteria remain pending. The Task Status Blob is `3b336aee8d42d11046dfb3ab3e47d463a65951fb`; the Graph change Blob is `1dea9a46d0c1f14ed295f51bd3d51da25b5a734c`; the Identity scheduling update Blob is `6cc01eac22a900ed41395153b4b51ae3a141a3b5`. They are unreferenced Git objects as of this manifest append; no Branch, PR, Candidate or main update is claimed by this manifest itself.
+- Canonical fixed parameter registry: all 81 checks copied in full. Twenty-one Task-specific checks are defined. Execution, Design and UX are not_applicable with role-specific reasons. No Specialist has been activated.
+- Required CI workflow is `.github/workflows/quality.yml`; expected gates include Graph Guard, tests/compile and Product Delivery Guard. No CI has been reported as executed for this new Batch.
+- No concrete model, model revision, weight file, source URL, hash, quantization, licence text or runtime is selected. No actual model artifact, hardware/network capacity, registered Model/Runtime/Node/Network Contract, Provider/Consumer or service is invented.
+- Model downloads, hash checks, specific licence-file inspection, local inference, Windows runtime, GPU/VRAM, network, multi-node partitioning, failure recovery and end-to-end execution are not executed. Repository control-plane CI cannot prove them.
+
+### Bootstrap Candidate and Coordinator lifecycle
+- Bootstrap attempt: `attempt-001`; reserved message version `v 0.1.53`.
+- Team 02 creates only a branchless Candidate Commit with its single Parent exactly `ce661d5f3a89cb40870348d7f009624994b311e3`. Team creates no Branch/Ref/PR and does not merge.
+- Coordinator may create `senior-validation/bootstrap/BATCH-20261201-002/attempt-001` only after Candidate verification, exact Base, no conflicting Branch/PR and one-open-PR lock.
+- Bootstrap PR targets `main`; Squash only. PR CI and Post-merge Push CI must be separately verified on exact PR Head/Base/tested merge-ref and exact returned Merge SHA. No specialist may activate until Bootstrap PR merge and exact-SHA Post-merge CI succeed.
+- Graph Task is in_progress only as a control-plane selection. No Acceptance criterion is passed, no actual product output is claimed, integration_status=not_ready and main_integration_commit_sha=null. No model product implementation, Candidate team output, Task completion or merge is claimed by this Manifest.
+
+### Append-only manifest parser compatibility correction
+- Base SHA: `ce661d5f3a89cb40870348d7f009624994b311e3`
