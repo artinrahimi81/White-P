@@ -7,9 +7,9 @@
 - Objective: Produce the pre-implementation model catalogue, provenance/integrity and per-version licence/deployment-eligibility baseline.
 - Graph status: in_progress
 - Selected by: senior-engineer
-- Selection reason: Registry assigns WP-MODEL-001 to team-02-ai-compute. Its sole direct prerequisite WP-INIT-002 is done and validated. It is topological order 4 in WAVE-003. The only other active Task, WP-IDENTITY-001, is order 5 in WAVE-003. Owner-authorized controlled parallel is enabled for these two Tasks only after both records include path/resource/workspace evidence.
+- Selection reason: Owner-authorized controlled parallel execution. WP-IDENTITY-001 (Team 03, order 5), WP-MODEL-001 (Team 02, order 4) and WP-SECURITY-001 (Team 04, order 6) all share WAVE-003; three active Tasks remain within the global limit of four. Each retains its separate immutable Batch/Base/Snapshot/Workspace. Six claimed Work Logs per Task are disjoint by Task directory; Workspaces are unique; no Contract IDs or exclusive resources are claimed. Coordinator integration remains serialized.
 - Created at: 2026-12-01T17:59:05.578Z
-- Last updated at: 2026-12-01T17:59:05.578Z
+- Last updated at: 2026-12-01T18:20:24.832Z
 - Current normal specialist turn: none; Project Structure Engineer is queued and cannot activate before Bootstrap merge and exact-SHA Post-merge CI.
 - Team: team-02-ai-compute
 - Execution Batch: BATCH-20261201-002
@@ -423,6 +423,7 @@ Before completion, all four deliverables must exist in Coordinator-owned expecte
 | Date/time | Author | Section | Change | Reason/evidence |
 |---|---|---|---|---|
 | 2026-12-01T17:59:05.578Z | senior-engineer | Task selection / Schema 1.4 / WAVE-003 Bootstrap | Selected WP-MODEL-001 for Team 02; initialized immutable API Snapshot, NEW_BATCH manifest and ten initialization-only Work Logs; set only the Model Graph node in_progress; coordinated controlled parallel with active WP-IDENTITY-001 without changing its existing Base, Snapshot, Batch, Workspace, claims or Feasibility activation. No product implementation is claimed. | Main ce661d5f3a89cb40870348d7f009624994b311e3; Tree 09989762a18a4603e664514367e92977abb24a0b; source/Graph/Catalog Blob SHAs recorded in source_baseline; WP-INIT-002 done; WAVE-003 order4; Identity Batch BATCH-20261201-001 retained at Base bc872004d93049c00417e5c26b9de74b3b84a25a; new Batch BATCH-20261201-002; reserved versions 0.1.53 / 0.1.54 / 0.1.55. |
+| 2026-12-01T18:20:24.832Z | senior-engineer | Scheduling / Wave execution | Added WP-SECURITY-001 (Team 04, order 6) as third controlled-parallel Task; preserved this Task's immutable Base, Snapshot, Batch, Workspace, claimed paths, dependencies and role states. | Owner-authorized Schema 1.4 Registry; 3 active / 4 maximum; same WAVE-003; disjoint Task-specific Work Logs; unique Workspaces; no Contract/resource claims; pinned main 671be1b2722c991858196abf54eece0905b1f121. |
 
 ## 11. Dependency-edge review register
 
@@ -468,14 +469,16 @@ No WP-MODEL-001 Task execution attempt exists at Bootstrap creation. Coordinator
     "wave_index": 3,
     "scheduling_mode": "controlled_parallel",
     "parallelism_authorized": true,
-    "parallelism_reason": "Owner-authorized controlled parallel execution under the live Schema 1.4 Team Registry. WP-MODEL-001 (Team 02, order 4) and WP-IDENTITY-001 (Team 03, order 5) are both WAVE-003; exactly two Tasks are active (global limit four). Both retain separate immutable Batch/Base/Snapshot/Workspace values. Six claimed Work Logs per Task are disjoint by Task directory; both declare no owned/consumed Contract IDs and no exclusive resource claims. Workspaces are unique. Coordinator integration remains serialized under the one-open-PR rule.",
+    "parallelism_reason": "Owner-authorized controlled parallel execution under live Team Registry Schema 1.4. WP-MODEL-001 (Team 02, order 4, Batch BATCH-20261201-002, immutable Base ce661d5f3a89cb40870348d7f009624994b311e3), WP-IDENTITY-001 (Team 03, order 5, Batch BATCH-20261201-001, immutable Base bc872004d93049c00417e5c26b9de74b3b84a25a) and WP-SECURITY-001 (Team 04, order 6, Batch BATCH-20261201-003, immutable Base 671be1b2722c991858196abf54eece0905b1f121) all derive WAVE-003; exactly three Tasks are active (within global cap four). Each Task retains its own Batch/Base/Snapshot/Workspace. Six claimed specialist Work Logs per Task are disjoint by Task directory; Workspaces are unique; no active Task claims owned/consumed Contract IDs or exclusive resources. Coordinator integration remains globally serialized to one open PR.",
     "parallelism_evidence": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+      "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+      "Production/Development/Tasks/WP-SECURITY-001/task-status.md",
       "Production/Development/team-readiness-history.md",
       "Production/Development/team-registry.json",
       "Production/Development/main-only-integration-protocol.md",
-      "https://github.com/artinrahimi81/White-P/commit/ce661d5f3a89cb40870348d7f009624994b311e3"
+      "https://github.com/artinrahimi81/White-P/commit/671be1b2722c991858196abf54eece0905b1f121"
     ],
     "team_execution": {
       "team_id": "team-02-ai-compute",
@@ -2172,7 +2175,7 @@ No WP-MODEL-001 Task execution attempt exists at Bootstrap creation. Coordinator
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T17:59:05.578Z"
+  "last_updated_at": "2026-12-01T18:20:24.832Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
@@ -2197,7 +2200,7 @@ The Senior Engineer derives the stable topological position and wave ID from the
 
 | Topological position | Wave ID | Wave number | Scheduling mode | Parallel execution authorized? | Collision/resource assessment and evidence |
 |---:|---|---:|---|---|---|
-| 4 | WAVE-003 | 3 | controlled_parallel | true | Two active Tasks only (2/4). WP-MODEL-001 order 4 and WP-IDENTITY-001 order 5 share WAVE-003. Six claimed Work Logs per Task are disjoint by Task directory; Workspaces are unique; no Contract IDs or exclusive resources are claimed; Batches retain independent immutable Base/Snapshot values. |
+| 4 | WAVE-003 | 3 | controlled_parallel | true | Owner-authorized controlled parallel execution under live Team Registry Schema 1.4. WP-MODEL-001 (Team 02, order 4, Batch BATCH-20261201-002, immutable Base ce661d5f3a89cb40870348d7f009624994b311e3), WP-IDENTITY-001 (Team 03, order 5, Batch BATCH-20261201-001, immutable Base bc872004d93049c00417e5c26b9de74b3b84a25a) and WP-SECURITY-001 (Team 04, order 6, Batch BATCH-20261201-003, immutable Base 671be1b2722c991858196abf54eece0905b1f121) all derive WAVE-003; exactly three Tasks are active (within global cap four). Each Task retains its own Batch/Base/Snapshot/Workspace. Six claimed specialist Work Logs per Task are disjoint by Task directory; Workspaces are unique; no active Task claims owned/consumed Contract IDs or exclusive resources. Coordinator integration remains globally serialized to one open PR. Evidence: Graph, the three Task Status records, Readiness History, Registry, Protocol and pinned main 671be1b2722c991858196abf54eece0905b1f121. |
 
 A Wave indicates prerequisite readiness, not concurrency permission. Sequential_default remains the default. Controlled parallel execution may include up to four active Tasks globally, with no per-Team active-Task cap; multiple active Tasks may belong to the same registered Team or to different Teams. This is explicitly represented in team-registry.json by max_active_tasks_per_team=null. All concurrently active Tasks must share one graph-derived Wave. Tasks belonging to the same Batch must share one exact immutable base_main_sha; separate Batch IDs may use different Base SHAs. Each Task's snapshot_commit_sha, base_main_sha and source_baseline.main_commit_sha remain identical, and snapshots are never silently rebased. Every active Batch has one unique execution_batch_id and exactly one matching append-only NEW_BATCH Manifest listing its Task/Team members and Base SHA. Every concurrently active Task must explicitly use controlled_parallel with parallelism_authorized=true and evidence. Keep claimed_paths disjoint, shared/serialized paths protected, contract owners unique, exclusive resources non-overlapping, workspaces unique per Task and cross-team contract providers as direct validated prerequisites. Only the Senior Engineer creates Coordinator Bootstrap/Validation PRs and integrates them serially onto main, with at most one open Coordinator PR globally. Team Candidate commits remain unreferenced and use the exact Task Base as sole parent; stale Candidates are replayed and revalidated against current main before PR. A Task is not done until its Candidate is integrated, its main integration commit SHA and integrated state are recorded, and all required CI/evidence gates pass. Never add scheduling/team metadata to dependency-graph.json.
 
