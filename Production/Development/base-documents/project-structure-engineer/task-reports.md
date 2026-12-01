@@ -60,3 +60,12 @@ No task reports have been recorded yet.
 - Preserved all IDs, source, prior initialization records and other project files.
 - 447 unique graph/catalog IDs and 1,077 edges; no deletion or path outside Production/Development.
 - Same-assistant sequential role-scoped review; not independent agent execution.
+
+## WP-IDENTITY-001 — Project Structure Engineer report
+
+- Paths inspected: the immutable Base recursive Tree, current selected Task workspace, all ten role prompts/work-log paths, all five Base Document folders and their core files, and the twelve Project Mapping partitions.
+- Path decision: reuse the ten existing Project Mapping partitions already named in the Task Status; no new identity-specific folder, source root, Task-root output, README or convenience file is justified.
+- Ownership: the selected Project Mapping partition files remain shared Coordinator/Mapping-owned documents; the Project Structure role verifies their names and placement only.
+- Preservation: source specification remains read-only; no existing file was moved, renamed, deleted or overwritten; no shared Base Document was edited by this specialist.
+- Evidence: Base Tree `4ad9d4df3d83334ed2c5d38d5eb3d7a12827e3ef`; post-Bootstrap Tree `ea8895586657721ee362daf5c47c1dbd370fcfb7`; prompt/vision/task-report Blob SHAs and exact path inventory recorded in the WP-IDENTITY-001 Project Structure Work Log.
+- Acceptance: PS-01..PS-07 and PS-T01 pass by structural static review. This does not pass product/runtime tests or the Task's domain acceptance criteria.
