@@ -585,3 +585,8 @@ This section is an explicit, narrowly scoped exception to the earlier general st
 ## WP-IDENTITY-001 — Project Structure Engineer durable note
 
 The Identity domain baseline reuses the ten exact pre-existing Project Mapping partitions listed in the Task Status. Those shared files are not Task-owned deliverable copies and are not to be duplicated inside a Task workspace or a new identity directory. Task Status and the ten fixed role Work Logs remain coordination-only records under `Production/Development/Tasks/<TASK_ID>/`; shared Base Documents remain Coordinator-owned, and the Project Mapping folder's twelve-file allowlist remains its only approved detailed-partition exception.
+
+
+## WP-SECURITY-001 — structural path routing note
+
+For the cross-cutting Security/Privacy/Trust baseline, reuse the existing Safety report index and the ten existing canonical Project Mapping partitions for the eleven expected report destinations. Do not create a duplicate Security architecture folder or copy shared Base Documents into the Task workspace. The shared reports remain Coordinator-owned; specialist history remains under `Production/Development/Tasks/WP-SECURITY-001/<role-id>/work-log.md`. Preserve the existing twelve-partition Project Mapping allowlist and the standard two core Project Structure files. This note records only path reuse, naming and ownership; it does not imply product implementation, security-control effectiveness, a selected cryptographic or consensus design, or Mainnet readiness.
