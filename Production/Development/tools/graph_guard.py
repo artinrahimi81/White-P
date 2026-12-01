@@ -1396,7 +1396,7 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
      if resource in resource_owners and resource_owners[resource]!=tid: out.append(Finding("ERROR","ACTIVE_RESOURCE_COLLISION",f"Exclusive resource {resource!r} is claimed by multiple active Tasks."))
      else: resource_owners[resource]=tid
   if node.get("status")=="in_progress":
-    plan=record.get("execution_plan")
+   plan=record.get("execution_plan")
    if isinstance(plan,dict):
     if plan.get("scheduling_mode") not in SCHEDULING_MODES: out.append(Finding("ERROR","INVALID_TEAM_SCHEDULING_MODE",f"{tid}: invalid scheduling mode."))
     if len(active)>1 and (plan.get("scheduling_mode")!="controlled_parallel" or plan.get("parallelism_authorized") is not True or not plan.get("parallelism_evidence")):
