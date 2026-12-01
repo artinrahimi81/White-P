@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: Owner-authorized controlled parallel execution. WP-IDENTITY-001 (Team 03, order 5), WP-MODEL-001 (Team 02, order 4) and WP-SECURITY-001 (Team 04, order 6) all share WAVE-003; three active Tasks remain within the global limit of four. Each retains its separate immutable Batch/Base/Snapshot/Workspace. Six claimed Work Logs per Task are disjoint by Task directory; Workspaces are unique; no Contract IDs or exclusive resources are claimed. Coordinator integration remains serialized.
 - Created at: 2026-12-01T14:30:31.840Z
-- Last updated at: 2026-12-01T21:10:02.215Z
-- Current normal specialist turn: safety-engineer (active; normal_activation_count=1; substantive review starts only after this Coordinator activation PR's exact-head PR CI, Squash merge and exact-SHA Post-merge CI pass)
+- Last updated at: 2026-12-01T22:21:22Z
+- Current normal specialist turn: qa-testing-engineer (active; normal_activation_count=1; activated after Safety Work Log integration PR #48 and successful exact-SHA Post-merge CI).
 - Orchestration state: active
 - Team: team-03-platform
 - Execution Batch: BATCH-20261201-001
@@ -77,8 +77,8 @@ One normal specialist at a time. Project Structure Engineer is first. Safety Eng
 | 1 | project-structure-engineer | First structural gate: validate exact expected Project Mapping partition paths, protected ownership and work-log paths. | PS-T01. | Production/Development/agents/project-structure-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
 | 2 | idea-alignment-engineer | Preserve source-defined identity/role language and boundaries; reject scope drift and unsupported assumptions. | IA-T01. | Production/Development/agents/idea-alignment-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
 | 3 | feasibility-engineer | Assess evidence, service, owner, credential, policy and operational dependencies without choosing unapproved mechanisms. | FE-T01. | Production/Development/agents/feasibility-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
-| 4 | safety-engineer | Catalog primary owner: identity ownership, role credentials, authentication/authorization, lifecycle, key separation, Sybil/privacy and risk baseline. | SAF-T01..SAF-T06. | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | active |
-| 5 | qa-testing-engineer | Acceptance-to-check traceability, GraphGuard/CI versus product/runtime verification boundaries. | QA-T01..QA-T02. | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | queued |
+| 4 | safety-engineer | Catalog primary owner: identity ownership, role credentials, authentication/authorization, lifecycle, key separation, Sybil/privacy and risk baseline. | SAF-T01..SAF-T06. | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
+| 5 | qa-testing-engineer | Acceptance-to-check traceability, GraphGuard/CI versus product/runtime verification boundaries. | QA-T01..QA-T02. | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | active |
 | 6 | project-mapping-engineer | Final normal specialist: inspect all ten logs and map accepted findings/unknowns into current canonical partitions. | PM-T01..PM-T02. | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | queued |
 | — | execution-engineer | No implementation work. | Not applicable: specification-only baseline. | Production/Development/agents/execution-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/execution-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | not_applicable |
 | — | design-engineer | No visual design work. | Not applicable: no visual deliverable. | Production/Development/agents/design-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/design-engineer/work-log.md | Production/Development/base-documents/design-engineer | not_applicable |
@@ -86,7 +86,7 @@ One normal specialist at a time. Project Structure Engineer is first. Safety Eng
 
 ## 6. Agent lifecycle and parameter registers
 
-The ten fixed role entries are retained in canonical Registry order. Project Structure Engineer, Idea Alignment Engineer and Feasibility Engineer have each completed one normal activation and their Work Logs are integrated. Safety Engineer is the sole active normal specialist (count 1); QA and final Project Mapping remain queued at count 0; three explicitly excluded specialist roles remain not_applicable at count 0. Senior Engineer is Coordinator only. Project Mapping is final_mapping_only because Safety is the Catalog owner and primary author. No primary_owner_authoring_and_mapping exception is invoked.
+The ten fixed role entries are retained in canonical Registry order. Project Structure Engineer, Idea Alignment Engineer, Feasibility Engineer and Safety Engineer have each completed one normal activation and their Work Logs are integrated. QA Testing Engineer is the sole active normal specialist (count 1); final Project Mapping remains queued at count 0; three explicitly excluded specialist roles remain not_applicable at count 0. Senior Engineer is Coordinator only. Project Mapping is final_mapping_only because Safety is the Catalog owner and primary author. No primary_owner_authoring_and_mapping exception is invoked.
 
 ### senior-engineer
 
@@ -151,9 +151,9 @@ No task-specific parameter assigned at Bootstrap; no placeholder parameter ID is
 
 ### qa-testing-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Start / end / result: not started; no normal activation recorded.
+- State: active
+- Normal activation_count: 1
+- Start / end / result: activated by Coordinator attempt-013 at 2026-12-01T22:21:22Z; substantive QA review has not yet started and no QA result is claimed.
 - Assigned scope and deliverables: Map every identity-domain acceptance criterion to objective document/contract checks; classify repository CI versus product/runtime tests and preserve unexecuted gates.
 - Work log: Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/safety-engineer
@@ -181,9 +181,9 @@ No task-specific parameter assigned at Bootstrap; no placeholder parameter ID is
 
 ### safety-engineer
 
-- State: active
+- State: completed
 - Normal activation_count: 1
-- Start / end / result: activated by Coordinator attempt-009 at 2026-12-01T21:10:02.215Z; substantive Safety review begins only after this PR's exact-head PR CI, Squash merge and exact-SHA Post-merge CI succeed; no Safety hand-off or parameter result is claimed yet.
+- Start / end / result: activated by Coordinator attempt-009; the one normal Safety review was completed at 2026-12-01T21:34:14.398Z UTC and accepted after PR #48 exact-Head CI, Squash merge and exact-SHA Post-merge CI succeeded.
 - Assigned scope and deliverables: Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls.
 - Work log: Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/safety-engineer
@@ -193,24 +193,26 @@ No task-specific parameter assigned at Bootstrap; no placeholder parameter ID is
 
 | Parameter ID | Group | Exact check/action | Expected result | Evidence required | Status |
 |---|---:|---|---|---|---|
-| SAF-01 | 1 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | pending |
-| SAF-02 | 1 | Identify realistic threats, misuse, failures and harm scenarios. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | pending |
-| SAF-03 | 1 | Assess likelihood and impact/severity separately and explain uncertainty. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | pending |
-| SAF-04 | 1 | Identify preventive controls. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | pending |
-| SAF-05 | 1 | Identify detection, containment, correction, rollback and recovery controls. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | pending |
-| SAF-06 | 1 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | pending |
-| SAF-07 | 1 | Record residual risk, assumptions, owners and decisions requiring approval. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | pending |
+| SAF-01 | 1 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | passed |
+| SAF-02 | 1 | Identify realistic threats, misuse, failures and harm scenarios. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | passed |
+| SAF-03 | 1 | Assess likelihood and impact/severity separately and explain uncertainty. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | passed |
+| SAF-04 | 1 | Identify preventive controls. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | passed |
+| SAF-05 | 1 | Identify detection, containment, correction, rollback and recovery controls. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | passed |
+| SAF-06 | 1 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | issue_found |
+| SAF-07 | 1 | Record residual risk, assumptions, owners and decisions requiring approval. | Primary owner. Define source-grounded identity/ownership/role/credential/authentication/authorization/lifecycle/key-separation/Sybil/security/privacy baseline; distinguish current controls from proposed/unverified controls. The fixed check is completed only when its assigned result is evidenced. | Pinned source/map path, structural/role work-log evidence, actual diff or exact test/CI output as relevant; distinguish static review from execution. | passed |
 
 **Group 2 — task-specific parameters**
 
 | Parameter ID | Group | Task-specific check/action | Expected result | Evidence required | Status |
 |---|---:|---|---|---|---|
-| SAF-T01 | 2 | Define actors, sensitive assets, identity/ownership boundaries and authority separation for customers/users, providers, network owners, hosts/nodes, managers, full nodes, validators and task verifiers. | Identity types and trust boundaries are explicit; no identifier or alias is treated as proof of authority. | Source §§9,10,14,17,18 and the pinned context/components/domain/security map partitions. | pending |
-| SAF-T02 | 2 | Separate Authentication from Authorization and specify the required ownership/eligibility evidence without inventing a verification service, legal identity standard, credential issuer or proof algorithm. | The matrix distinguishes identity evidence, authentication, authorization, ownership and service/order eligibility; unknown mechanisms remain open. | Source §§9,10,14,15,17,18; interface/contract map; exact unresolved-decision references. | pending |
-| SAF-T03 | 2 | Document role credential boundaries and source-defined node/validator lifecycle states, including admission, role change, suspension, exit and revocation gaps. | Compute Node, Full Node, Validator, Task Verification Node and Network Manager privileges/credentials are separated; only source-defined states are asserted. | Source §§10,14,17,18 and workflow/security partitions; no unsupported state transition is claimed. | pending |
-| SAF-T04 | 2 | Specify key-separation requirements for wallet/private, node identity, validator/consensus, network manager and treasury keys; preserve unknown custody/rotation/recovery mechanisms. | Required separation is explicit; key algorithms, custody, storage, rotation, recovery and owners remain unapproved unless source evidence exists. | Source §15 and security/operations/decisions map partitions. | pending |
-| SAF-T05 | 2 | Translate source Sybil/collusion/committee independence constraints into traceable acceptance checks without inventing a selection algorithm or eligibility proof. | 100-member first committee with at least 80 valid approvals, separate non-overlapping 100-member second committee with at least 90 valid approvals, and at least 200 independent eligible nodes are preserved as source requirements; mechanism remains open. | Source §19, security/workflow/decision partitions and append-only Safety Work Log. | pending |
-| SAF-T06 | 2 | Record privacy, minimization, audit, retention, recovery, impersonation, replay, collusion and denial-of-service risks; separate proposed mitigations from implemented/verified controls. | Risks and control proposals are explicit; no product control is called implemented or tested, and retention/legal decisions remain open. | Source §28, security/operations/decisions map partitions, repository Tree and evidence-level labels. | pending |
+| SAF-T01 | 2 | Define actors, sensitive assets, identity/ownership boundaries and authority separation for customers/users, providers, network owners, hosts/nodes, managers, full nodes, validators and task verifiers. | Identity types and trust boundaries are explicit; no identifier or alias is treated as proof of authority. | Source §§9,10,14,17,18 and the pinned context/components/domain/security map partitions. | passed |
+| SAF-T02 | 2 | Separate Authentication from Authorization and specify the required ownership/eligibility evidence without inventing a verification service, legal identity standard, credential issuer or proof algorithm. | The matrix distinguishes identity evidence, authentication, authorization, ownership and service/order eligibility; unknown mechanisms remain open. | Source §§9,10,14,15,17,18; interface/contract map; exact unresolved-decision references. | passed |
+| SAF-T03 | 2 | Document role credential boundaries and source-defined node/validator lifecycle states, including admission, role change, suspension, exit and revocation gaps. | Compute Node, Full Node, Validator, Task Verification Node and Network Manager privileges/credentials are separated; only source-defined states are asserted. | Source §§10,14,17,18 and workflow/security partitions; no unsupported state transition is claimed. | passed |
+| SAF-T04 | 2 | Specify key-separation requirements for wallet/private, node identity, validator/consensus, network manager and treasury keys; preserve unknown custody/rotation/recovery mechanisms. | Required separation is explicit; key algorithms, custody, storage, rotation, recovery and owners remain unapproved unless source evidence exists. | Source §15 and security/operations/decisions map partitions. | passed |
+| SAF-T05 | 2 | Translate source Sybil/collusion/committee independence constraints into traceable acceptance checks without inventing a selection algorithm or eligibility proof. | 100-member first committee with at least 80 valid approvals, separate non-overlapping 100-member second committee with at least 90 valid approvals, and at least 200 independent eligible nodes are preserved as source requirements; mechanism remains open. | Source §19, security/workflow/decision partitions and append-only Safety Work Log. | passed |
+| SAF-T06 | 2 | Record privacy, minimization, audit, retention, recovery, impersonation, replay, collusion and denial-of-service risks; separate proposed mitigations from implemented/verified controls. | Risks and control proposals are explicit; no product control is called implemented or tested, and retention/legal decisions remain open. | Source §28, security/operations/decisions map partitions, repository Tree and evidence-level labels. | passed |
+
+**Safety hand-off accepted by Senior Engineer (PR #48 / Coordinator attempt-013):** SAF-01..SAF-05 passed, SAF-06 remains `issue_found` because no Identity/AuthN/AuthZ/ownership/key/peer/storage/committee implementation or effectiveness-test target exists, SAF-07 passed, and SAF-T01..SAF-T06 passed as static source/map review only. Candidate `598ce86099b0089b118a658e2fbbbf6a0b25d340` was integrated by PR #48 (Head `7cba5c772f428ddc4c3b1fbd8ed278804586c435`, Base `99f23cf7fe743859b845f950682238db210927ae`, tested merge-ref `8e072475270291a5b94ab8d1af19462353ad25cd`); PR CI Run `46751273858` and exact-Merge-SHA Post-merge Push CI Run `46758527466` succeeded. The Work Log remains source/map evidence only; no Identity Task Acceptance Criterion, deployed control, security effectiveness or product/runtime test is passed. QA is activated next; all QA checks remain pending.
 
 ### project-structure-engineer
 
@@ -392,32 +394,35 @@ No consultation has been requested or answered at Bootstrap. A consultation requ
   
 ## 8. Integration and hand-off
 
-Project Structure Engineer, Idea Alignment Engineer and Feasibility Engineer have completed their single normal activations; Senior independently accepted the integrated Work Logs. Project Structure PS-01..PS-07 and PS-T01 passed by structural static review. Idea Alignment IA-01, IA-02, IA-04, IA-05, IA-06 and IA-T01 passed by source/map review; IA-03 remains issue_found because validated personas/user-needs/success evidence is absent. Feasibility FE-01..FE-04 are issue_found; FE-05..FE-07 and FE-T01 passed as review checks, with no Task acceptance or product behavior passed. Feasibility Candidate 83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c was integrated by PR #40 at ce661d5f3a89cb40870348d7f009624994b311e3; PR CI Run 46706513615 and exact-SHA Post-merge Push CI Run 46706654533 succeeded. Safety Engineer is the sole active normal specialist (count 1) by this Coordinator attempt-009; normal review begins only after this PR's exact-head PR CI, Squash merge and exact-SHA Post-merge CI succeed. QA and final Project Mapping remain queued. This is not Identity Task acceptance.
+Project Structure Engineer, Idea Alignment Engineer, Feasibility Engineer and Safety Engineer have completed their single normal activations; the Senior Engineer accepted each Work Log after the corresponding Coordinator integration and exact-SHA CI. Project Structure PS-01..PS-07 and PS-T01 passed by structural static review. Idea Alignment IA-01, IA-02, IA-04, IA-05, IA-06 and IA-T01 passed while IA-03 remains issue_found because validated personas/user-needs/success evidence is absent. Feasibility FE-01..FE-04 are issue_found; FE-05..FE-07 and FE-T01 passed as review checks only. Safety SAF-01..SAF-05 and SAF-07 passed, SAF-06 remains issue_found, and SAF-T01..SAF-T06 passed as static source/map review. Safety Candidate `598ce86099b0089b118a658e2fbbbf6a0b25d340` was integrated by PR #48 at `d61c892b4b566ebe298b06c9c9b235b72fd9efe7`; PR CI Run `46751273858` and exact-SHA Post-merge Push CI Run `46758527466` succeeded. QA Testing Engineer is now the sole active normal specialist (count 1) by Coordinator attempt-013; no QA result is claimed yet. Project Mapping remains queued as the final gate. This is not Identity Task acceptance.
+
 
 | From role | To role | Information handed over | Paths/evidence | Accepted by recipient | Follow-up |
 |---|---|---|---|---|---|
 | project-structure-engineer | senior-engineer | Structural path/ownership hand-off; PS-01..PS-07 and PS-T01 passed by static review. | `Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md`; Candidate `9079a881212333d68098fa161ba18bdbae0aaba3`; Parent `bc872004d93049c00417e5c26b9de74b3b84a25a`; Tree `21f61f1d6ab0d36ef5e91d8bd46b31c7b3437ba7`; one Work Log file added, no other file change. | accepted by senior-engineer | Next queued role: idea-alignment-engineer; requires separate Coordinator activation. |
 | idea-alignment-engineer | senior-engineer | Source/intent alignment hand-off; IA-01, IA-02, IA-04, IA-05, IA-06 and IA-T01 passed; IA-03 issue_found. | `Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md`; Candidate `6fbb26108674fc2869d31b74f737b99eb5df2c26`; Parent `bc872004d93049c00417e5c26b9de74b3b84a25a`; Tree `4dea079e94f428eadef54f3d1bb072cb1353773a`; PR #37 Squash Merge `a26e05799ae522e1884e27e536542f8fa0451431`; PR CI `46697583358`; Post-merge CI `46697717867`. | accepted by senior-engineer | Feasibility Engineer is next; requires separate Coordinator activation PR after this reconciliation. |
 | feasibility-engineer | senior-engineer | Feasibility hand-off; FE-01..FE-04 issue_found; FE-05..FE-07 and FE-T01 passed as review checks; all Task acceptance remains pending. | `Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md`; Candidate `83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c`; Parent `bc872004d93049c00417e5c26b9de74b3b84a25a`; Tree `d8e260ea02e8f6362d4ea95ee46cc43b75067990`; PR #40 Head `0bfc56be73fb0a786b53f64bb8a065050ad64f45`; Squash Merge `ce661d5f3a89cb40870348d7f009624994b311e3`; PR CI `46706513615`; Post-merge CI `46706654533`. | accepted by senior-engineer | Safety Engineer is next and activated by Coordinator attempt-009 after exact PR/Post-merge CI gates. |
+| safety-engineer | senior-engineer | Safety source/map risk and identity-boundary review; SAF-01..SAF-05/SAF-07 and SAF-T01..SAF-T06 passed as review checks; SAF-06 issue_found. | `Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md`; Candidate `598ce86099b0089b118a658e2fbbbf6a0b25d340`; PR #48 Head `7cba5c772f428ddc4c3b1fbd8ed278804586c435`; Squash Merge `d61c892b4b566ebe298b06c9c9b235b72fd9efe7`; PR CI `46751273858`; Post-merge CI `46758527466`. | accepted by senior-engineer | QA Testing Engineer activated next; QA results remain pending. |
+| senior-engineer | qa-testing-engineer | Activated the next normal specialist after accepting the Safety hand-off. QA fixed checks QA-01..QA-08 and task-specific QA-T01..QA-T02 remain pending at activation. | Task Status/Readiness History Coordinator attempt-013; PR #49 exact-Head CI and Post-merge CI will be recorded after validation. | activation recorded; substantive QA review not started | QA may begin only from this canonical active transition; no product test is claimed. |
 
 - Changed files at Bootstrap: task-status.md, dependency-graph.json (one node status only), ten initialization-only Work Logs and append-only team-readiness-history.md.
 - Actual identity/product domain outputs created/updated: none. Coordinator appended the Project Structure report/durable note and the concise Idea Alignment report to the canonical Base Documents. The ten identity-domain partitions remain pending; no product implementation output was created.
-- Role checks: PS-01..PS-07 and PS-T01 passed by structural static review; IA-01, IA-02, IA-04, IA-05, IA-06 and IA-T01 passed while IA-03 remains issue_found; FE-01..FE-04 issue_found and FE-05..FE-07/FE-T01 passed as review checks. Safety is active and all SAF controls remain pending until its role review. No product/runtime test was executed.
-- Control-plane CI: Bootstrap PR #30 Run 46668926930 / Post-merge 46669142810 passed; role activation PR #31 Run 46670093582 / Post-merge 46670224924 passed; version reservation PR #32 Run 46671227049 / Post-merge 46671327514 passed; Structure integration PR #33 Run 46674198348 / Post-merge 46674322948 passed; Structure/Idea activation reconciliation PR #36 Run 46695508925 / Post-merge 46695643666 passed; Idea Alignment integration PR #37 Run 46697583358 / Post-merge 46697717867 passed. PR #37 exact Head 2d8e294f61aed0fc14aad12c145716c259961d74 / Base 635baeb6a0a36bc8e1c509782cc64e4c44d28d89 / tested merge-ref 79937a6d88762e9f94132504f45759cf968cb195 integrated as a26e05799ae522e1884e27e536542f8fa0451431. All cited runs validate control-plane integrity, not identity product behavior. Feasibility integration PR #40 exact-Head CI Run 46706513615 and exact-Merge-SHA Post-merge Push Run 46706654533 also succeeded (95 Guard tests, Graph Guard and Product Delivery Guard). These are control-plane checks only.
+- Role checks: PS-01..PS-07/PS-T01 passed by structural static review; IA-03 remains issue_found and other accepted IA checks passed; FE-01..FE-04 issue_found; Safety SAF-06 remains issue_found while SAF-01..05/07 and SAF-T01..06 passed as static review. QA is newly active with all QA-01..08 and QA-T01..02 pending. No product/runtime test was executed.
+- Control-plane CI: Bootstrap PR #30 Run 46668926930 / Post-merge 46669142810 passed; role activation PR #31 Run 46670093582 / Post-merge 46670224924 passed; version reservation PR #32 Run 46671227049 / Post-merge 46671327514 passed; Structure integration PR #33 Run 46674198348 / Post-merge 46674322948 passed; Structure/Idea activation reconciliation PR #36 Run 46695508925 / Post-merge 46695643666 passed; Idea Alignment integration PR #37 Run 46697583358 / Post-merge 46697717867 passed; Feasibility integration PR #40 Run 46706513615 / Post-merge 46706654533 passed. Safety Work Log integration PR #48 Head 7cba5c772f428ddc4c3b1fbd8ed278804586c435 / Base 99f23cf7fe743859b845f950682238db210927ae / tested merge-ref 8e072475270291a5b94ab8d1af19462353ad25cd; PR CI Run 46751273858 passed; Squash Merge SHA d61c892b4b566ebe298b06c9c9b235b72fd9efe7; exact-SHA Post-merge Push CI Run 46758527466 passed. These checks cover repository/control-plane integrity only, not Identity product behavior.
 - Consultations resolved: none.
 - Limitations: no Shell/Runner/Database/Service/Network/Product runtime available through the immutable API Snapshot.
 - Open decisions: ownership proof, credentials, authn/authz, lifecycle transitions, key custody, Sybil/committee selection, privacy retention and real Contract metadata.
 
 ## 9. Final acceptance and graph decision
 
-- All selected agents completed: no.
-- Every required Group 1 fixed parameter reviewed: no; Project Structure, Idea Alignment and Feasibility are completed. Safety is active (SAF-01..SAF-07 pending at activation); QA and final Mapping remain queued with their Group 1 checks pending.
-- Every applicable Group 2 task-specific parameter reviewed: no; PS-T01, IA-T01 and Feasibility FE-T01 are reviewed; SAF-T01..SAF-T06 remain pending for the active Safety role; QA and PM task-specific checks remain pending.
+- All selected agents completed: no; QA Testing Engineer is active and final Project Mapping remains queued.
+- Every required Group 1 fixed parameter reviewed: no; Project Structure, Idea Alignment, Feasibility and Safety are completed. Safety SAF-06 is issue_found; the remaining Safety Group 1 results are reviewed; QA Group 1 checks remain pending.
+- Every applicable Group 2 task-specific parameter reviewed: no; PS-T01, IA-T01, FE-T01 and SAF-T01..SAF-T06 are reviewed; QA-T01..QA-T02 and PM task-specific checks remain pending.
 - Required consultations resolved or accepted as open: not applicable yet; none requested.
 - Actual deliverables exist: no.
 - Acceptance criteria passed with inspectable evidence: no; all ACC rows pending.
-- Independent QA required and completed: required; not started.
-- Safety risks requiring owner approval: Safety Engineer is active; its risk assessment and hand-off are not yet completed, and no risk is accepted by this Coordinator transition.
+- Independent QA required and completed: required; started (QA Testing Engineer is active; no QA result is yet recorded).
+- Safety risks requiring owner approval: Safety hand-off is complete, but SAF-06 remains issue_found due to absent product controls/effectiveness evidence; no residual risk is accepted by this Coordinator transition.
 - Remaining blockers/open decisions: IA-03 / DEC-001 approved personas and validated user-needs/success evidence are absent; DEC-002 real cross-domain Contracts, DEC-006 node identity/peer authentication/key lifecycle, DEC-013 committee selection/independence and DEC-017 privacy/retention/legal obligations remain open. No implementation mechanism is approved; product/runtime and anti-Sybil/security effectiveness tests remain unexecuted.
 - Senior Engineer's current decision: accept the Feasibility Work Log as a completed static feasibility review; record FE-01..FE-04 as issue_found and FE-05..FE-07/FE-T01 as passed. Candidate 83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c was integrated by PR #40 (Head 0bfc56be73fb0a786b53f64bb8a065050ad64f45 / Base b4b8170e54f9171cd0e973d6cd7d0792aeb2512f / Merge ce661d5f3a89cb40870348d7f009624994b311e3); PR CI 46706513615 and exact-SHA Post-merge CI 46706654533 passed. Coordinator attempt-009 closes Feasibility's lifecycle and activates Safety, gated on this PR's own exact-head PR CI, Squash merge and exact-SHA Post-merge CI. Task acceptance is not granted.
 - Final graph status: in_progress.
@@ -436,6 +441,8 @@ Project Structure Engineer, Idea Alignment Engineer and Feasibility Engineer hav
 | 2026-12-01T18:05:32.773Z | senior-engineer | Scheduling / Wave execution | Authorized controlled parallel execution with WP-MODEL-001 (Team 02) in WAVE-003; preserved existing Identity Batch, Base, Snapshot, Workspace, claimed paths, active Feasibility role and Candidate/PR history. | Live Registry owner authorization; same graph-derived Wave (Model order 4 / Identity order 5); two active Tasks within global maximum four; disjoint Task-specific Work Log paths; unique Workspaces; no Contract/resource claims; pinned main ce661d5f3a89cb40870348d7f009624994b311e3. |
 | 2026-12-01T18:20:24.832Z | senior-engineer | Scheduling / Wave execution | Added WP-SECURITY-001 (Team 04, order 6) as third controlled-parallel Task; preserved this Task's immutable Base, Snapshot, Batch, Workspace, claimed paths, dependencies and role states. | Owner-authorized Schema 1.4 Registry; 3 active / 4 maximum; same WAVE-003; disjoint Task-specific Work Logs; unique Workspaces; no Contract/resource claims; pinned main 671be1b2722c991858196abf54eece0905b1f121. |
 
+| 2026-12-01T22:21:22Z | senior-engineer | Safety acceptance / QA activation | Accepted the Safety Work Log after PR #48 and its exact-SHA Post-merge CI; recorded SAF-01..SAF-05/07 and SAF-T01..SAF-T06 as review results, retained SAF-06 issue_found, completed Safety's sole activation and activated QA once. | Candidate `598ce86099b0089b118a658e2fbbbf6a0b25d340`; PR #48 Head `7cba5c772f428ddc4c3b1fbd8ed278804586c435` / Base `99f23cf7fe743859b845f950682238db210927ae` / Merge `d61c892b4b566ebe298b06c9c9b235b72fd9efe7`; PR CI `46751273858`; Post-merge CI `46758527466`; reserved Version `v 0.1.64`. Task remains in_progress; acceptance and product tests remain pending. |
+
 ## 11. Dependency-edge review register
 
 | Prerequisite task ID | Edge type | Classification | Validation status | Observed status | Required/consumed artifact | Consumer reason and impact | Evidence | Reviewer / timestamp | Scheduling effect |
@@ -444,7 +451,7 @@ Project Structure Engineer, Idea Alignment Engineer and Feasibility Engineer hav
 
 ## 12. Task-level execution attempt ledger
 
-Project Structure, Idea Alignment and Feasibility have completed their three normal role-scoped review attempts. Idea Alignment IA-03 remains issue_found. Feasibility FE-01..FE-04 are issue_found; FE-05..FE-07 and FE-T01 passed as feasibility review checks only. Safety Engineer is activated as the next sequential specialist by Coordinator attempt-009, subject to this PR's exact-SHA CI gates. No identity product implementation attempt is complete.
+Project Structure, Idea Alignment, Feasibility and Safety have completed their four normal role-scoped review hand-offs. IA-03 remains issue_found; FE-01..FE-04 are issue_found; SAF-06 remains issue_found; no identity product implementation attempt or product runtime test is complete. QA Testing Engineer is the sole active normal specialist under Coordinator attempt-013; Project Mapping remains the mandatory final gate.
 
 | Attempt ID | Start/end | Result/summary | Changed files | Commit SHA + reason | Related commits | Tests/checks | Failure | Blocker/reopen | Contract changes | Device/host | Model revision/hash | Pre/post snapshot | Follow-up |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -533,25 +540,25 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
-      "patch_commit_sha": "83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c",
+      "patch_commit_sha": "598ce86099b0089b118a658e2fbbbf6a0b25d340",
       "candidate_parent_sha": "bc872004d93049c00417e5c26b9de74b3b84a25a",
-      "candidate_tree_sha": "d8e260ea02e8f6362d4ea95ee46cc43b75067990",
-      "main_integration_commit_sha": "ce661d5f3a89cb40870348d7f009624994b311e3",
+      "candidate_tree_sha": "a24b7cff2e8d1bf3d14d87656d33d327a237becf",
+      "main_integration_commit_sha": "d61c892b4b566ebe298b06c9c9b235b72fd9efe7",
       "integration_status": "integrated",
       "coordinator_validation": {
         "created_by_role": "senior-engineer",
-        "branch_name": "senior-validation/WP-IDENTITY-001/attempt-008",
+        "branch_name": "senior-validation/WP-IDENTITY-001/attempt-012",
         "base_branch": "main",
-        "pull_request_number": 40,
-        "pull_request_url": "https://github.com/artinrahimi81/White-P/pull/40",
+        "pull_request_number": 48,
+        "pull_request_url": "https://github.com/artinrahimi81/White-P/pull/48",
         "pull_request_state": "merged",
-        "head_sha": "0bfc56be73fb0a786b53f64bb8a065050ad64f45",
-        "base_sha": "b4b8170e54f9171cd0e973d6cd7d0792aeb2512f",
+        "head_sha": "7cba5c772f428ddc4c3b1fbd8ed278804586c435",
+        "base_sha": "99f23cf7fe743859b845f950682238db210927ae",
         "ci_status": "passed",
-        "ci_run_id": "46706513615",
-        "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46706513615",
-        "merge_commit_sha": "ce661d5f3a89cb40870348d7f009624994b311e3",
-        "merged_at": "2026-12-01T17:44:22Z"
+        "ci_run_id": "46751273858",
+        "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46751273858",
+        "merge_commit_sha": "d61c892b4b566ebe298b06c9c9b235b72fd9efe7",
+        "merged_at": "2026-12-01T22:19:41Z"
       }
     }
   },
@@ -893,12 +900,21 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
     },
     {
       "role_id": "qa-testing-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "QA-01",
+        "QA-02",
+        "QA-03",
+        "QA-04",
+        "QA-05",
+        "QA-06",
+        "QA-07",
+        "QA-08"
+      ],
       "task_specific_parameter_ids": [
         "QA-T01",
         "QA-T02"
@@ -907,7 +923,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
     },
     {
       "role_id": "safety-engineer",
-      "state": "active",
+      "state": "completed",
       "normal_activation_count": 1,
       "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md",
