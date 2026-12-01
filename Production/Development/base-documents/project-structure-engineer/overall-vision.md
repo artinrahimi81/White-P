@@ -581,3 +581,7 @@ Creation rules:
 - Project Structure Engineer must preserve and validate this approved exception and must not delete, rename or reject a listed partition as an unrelated artifact.
 
 This section is an explicit, narrowly scoped exception to the earlier general statement that each of the five base-document directories contains exactly two canonical files. That earlier rule continues to apply to the four non-mapping directories and to the two core files inside project-mapping-engineer/.
+
+## WP-IDENTITY-001 — Project Structure Engineer durable note
+
+The Identity domain baseline reuses the ten exact pre-existing Project Mapping partitions listed in the Task Status. Those shared files are not Task-owned deliverable copies and are not to be duplicated inside a Task workspace or a new identity directory. Task Status and the ten fixed role Work Logs remain coordination-only records under `Production/Development/Tasks/<TASK_ID>/`; shared Base Documents remain Coordinator-owned, and the Project Mapping folder's twelve-file allowlist remains its only approved detailed-partition exception.
