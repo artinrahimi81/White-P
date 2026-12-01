@@ -12,8 +12,8 @@
 - Selected by: senior-engineer
 - Selection reason: First eligible Team 03 Platform Task. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives topological order 5 / WAVE-003. The other Teams' next eligible Wave-003 Tasks are not selected because the Registry requires sequential_default.
 - Created at: 2026-12-01T14:30:31.840Z
-- Last updated at: 2026-12-01T17:10:59.602Z
-- Current normal specialist turn: feasibility-engineer (queued; next sequential specialist; activate only after this reconciliation PR and exact-SHA Post-merge CI)
+- Last updated at: 2026-12-01T17:28:37.693Z
+- Current normal specialist turn: feasibility-engineer (active; normal_activation_count=1; substantive review starts only after this Coordinator activation PR's exact-head CI and exact-SHA Post-merge CI pass)
 - Orchestration state: active
 - Team: team-03-platform
 - Execution Batch: BATCH-20261201-001
@@ -76,7 +76,7 @@ One normal specialist at a time. Project Structure Engineer is first. Safety Eng
 | 0 | senior-engineer | Coordinator only: preflight, Batch control, integration and independent acceptance. | Not a normal specialist turn. | Production/Development/agents/senior-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | not_scheduled |
 | 1 | project-structure-engineer | First structural gate: validate exact expected Project Mapping partition paths, protected ownership and work-log paths. | PS-T01. | Production/Development/agents/project-structure-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
 | 2 | idea-alignment-engineer | Preserve source-defined identity/role language and boundaries; reject scope drift and unsupported assumptions. | IA-T01. | Production/Development/agents/idea-alignment-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
-| 3 | feasibility-engineer | Assess evidence, service, owner, credential, policy and operational dependencies without choosing unapproved mechanisms. | FE-T01. | Production/Development/agents/feasibility-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | queued |
+| 3 | feasibility-engineer | Assess evidence, service, owner, credential, policy and operational dependencies without choosing unapproved mechanisms. | FE-T01. | Production/Development/agents/feasibility-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | active |
 | 4 | safety-engineer | Catalog primary owner: identity ownership, role credentials, authentication/authorization, lifecycle, key separation, Sybil/privacy and risk baseline. | SAF-T01..SAF-T06. | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | queued |
 | 5 | qa-testing-engineer | Acceptance-to-check traceability, GraphGuard/CI versus product/runtime verification boundaries. | QA-T01..QA-T02. | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | queued |
 | 6 | project-mapping-engineer | Final normal specialist: inspect all ten logs and map accepted findings/unknowns into current canonical partitions. | PM-T01..PM-T02. | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | queued |
@@ -86,7 +86,7 @@ One normal specialist at a time. Project Structure Engineer is first. Safety Eng
 
 ## 6. Agent lifecycle and parameter registers
 
-The ten fixed role entries are retained in canonical Registry order. Project Structure Engineer and Idea Alignment Engineer have each completed one normal activation and their Work Logs are integrated. The other four selected specialists (Feasibility, Safety, QA and final Project Mapping) remain queued at count 0; three explicitly excluded specialist roles remain not_applicable at count 0. Senior Engineer is Coordinator only. Project Mapping is final_mapping_only because Safety is the Catalog owner and primary author. No primary_owner_authoring_and_mapping exception is invoked.
+The ten fixed role entries are retained in canonical Registry order. Project Structure Engineer and Idea Alignment Engineer have each completed one normal activation and their Work Logs are integrated. Feasibility Engineer is now the sole active normal specialist (count 1); Safety, QA and final Project Mapping remain queued at count 0; three explicitly excluded specialist roles remain not_applicable at count 0. Senior Engineer is Coordinator only. Project Mapping is final_mapping_only because Safety is the Catalog owner and primary author. No primary_owner_authoring_and_mapping exception is invoked.
 
 ### senior-engineer
 
@@ -296,9 +296,9 @@ No task-specific parameter assigned at Bootstrap; no placeholder parameter ID is
 
 ### feasibility-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Start / end / result: not started; no normal activation recorded.
+- State: active
+- Normal activation_count: 1
+- Start / end / result: activation transition prepared at 2026-12-01T17:23:43.566Z UTC; substantive feasibility review begins only after this Coordinator activation PR is merged and exact-SHA Post-merge CI passes; no specialist hand-off recorded yet.
 - Assigned scope and deliverables: Assess identity/ownership proof, role credentials, authorization, lifecycle and key-management feasibility; identify actual external providers/approvals and unknowns without inventing technology or dependencies.
 - Work log: Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/project-structure-engineer
@@ -390,7 +390,7 @@ No consultation has been requested or answered at Bootstrap. A consultation requ
   
 ## 8. Integration and hand-off
 
-Project Structure Engineer and Idea Alignment Engineer completed their single normal activations. Senior independently accepted both role Work Logs and their scoped findings. Project Structure PS-01..PS-07 and PS-T01 passed; Idea Alignment IA-01, IA-02, IA-04, IA-05, IA-06 and IA-T01 passed, while IA-03 remains issue_found because validated personas/user-needs evidence is absent. Idea Alignment Candidate was integrated by PR #37 at a26e05799ae522e1884e27e536542f8fa0451431; exact PR CI Run 46697583358 and Post-merge Push CI Run 46697717867 succeeded. Feasibility Engineer is next and remains queued pending separate Coordinator activation.
+Project Structure Engineer and Idea Alignment Engineer completed their single normal activations. Senior independently accepted both role Work Logs and their scoped findings. Project Structure PS-01..PS-07 and PS-T01 passed; Idea Alignment IA-01, IA-02, IA-04, IA-05, IA-06 and IA-T01 passed, while IA-03 remains issue_found because validated personas/user-needs evidence is absent. Idea Alignment Candidate was integrated by PR #37 at a26e05799ae522e1884e27e536542f8fa0451431; exact PR CI Run 46697583358 and Post-merge Push CI Run 46697717867 succeeded. Coordinator PR #38 reconciled the Idea Alignment result and was merged at 758c40aded437a76c4a50c4223d3a6f4c830ffd6 after corrected PR CI Run 46701770251 and exact-SHA Post-merge Push CI Run 46701919748 succeeded. Feasibility Engineer is now the sole active normal specialist by this activation transition; substantive review begins only after this PR's exact-head CI, merge and Post-merge CI succeed.
 
 | From role | To role | Information handed over | Paths/evidence | Accepted by recipient | Follow-up |
 |---|---|---|---|---|---|
@@ -408,15 +408,15 @@ Project Structure Engineer and Idea Alignment Engineer completed their single no
 ## 9. Final acceptance and graph decision
 
 - All selected agents completed: no.
-- Every required Group 1 fixed parameter reviewed: no; Project Structure and Idea Alignment are completed; Feasibility, Safety and QA remain queued with their Group 1 checks pending.
-- Every applicable Group 2 task-specific parameter reviewed: no; PS-T01 and IA-T01 are reviewed, while Group 2 checks for queued roles remain pending.
+- Every required Group 1 fixed parameter reviewed: no; Project Structure and Idea Alignment are completed; Feasibility is active with FE-01..FE-07 pending; Safety and QA remain queued with their Group 1 checks pending.
+- Every applicable Group 2 task-specific parameter reviewed: no; PS-T01 and IA-T01 are reviewed; FE-T01 remains pending for the active Feasibility role, and task-specific checks for later queued roles remain pending.
 - Required consultations resolved or accepted as open: not applicable yet; none requested.
 - Actual deliverables exist: no.
 - Acceptance criteria passed with inspectable evidence: no; all ACC rows pending.
 - Independent QA required and completed: required; not started.
 - Safety risks requiring owner approval: pending Safety Engineer review; no risk is accepted by Bootstrap.
 - Remaining blockers/open decisions: IA-03 / DEC-001 approved personas and validated user-needs/success evidence are absent; DEC-002 real cross-domain Contracts, DEC-006 node identity/peer authentication/key lifecycle, DEC-013 committee selection/independence and DEC-017 privacy/retention/legal obligations remain open. No implementation mechanism is approved; product/runtime and anti-Sybil/security effectiveness tests remain unexecuted.
-- Senior Engineer's current decision: accept Idea Alignment's source/intent hand-off with IA-03 explicitly issue_found. Candidate 6fbb26108674fc2869d31b74f737b99eb5df2c26 was integrated by PR #37 at a26e05799ae522e1884e27e536542f8fa0451431; PR CI Run 46697583358 and exact-SHA Post-merge Run 46697717867 passed. Feasibility Engineer is next and remains queued until a separate Coordinator activation PR passes exact-SHA Post-merge CI. This is not Identity Task acceptance.
+- Senior Engineer's current decision: accept Idea Alignment's source/intent hand-off with IA-03 explicitly issue_found. Coordinator PR #38 reconciled this result and is integrated at 758c40aded437a76c4a50c4223d3a6f4c830ffd6; corrected PR CI Run 46701770251 and exact-SHA Post-merge Push CI Run 46701919748 passed. This PR records Feasibility as the sole active normal specialist; its substantive review remains gated on exact-head PR CI and exact-SHA Post-merge CI. This is not Identity Task acceptance.
 - Final graph status: in_progress.
 - Graph update evidence: WP-IDENTITY-001 remains in_progress; no Graph change is made. Structure and Idea Alignment Candidate integrations are recorded with exact PR/merge/CI evidence in the Task Status and append-only readiness history; no Task completion or product merge claim.
 
@@ -424,6 +424,7 @@ Project Structure Engineer and Idea Alignment Engineer completed their single no
 
 | Date/time | Author role | Section changed | Change | Reason/evidence |
 |---|---|---|---|---|
+| 2026-12-01T17:23:43.566Z | senior-engineer | Feasibility Engineer activation | Recorded Feasibility as the sole active normal specialist after acceptance/integration of Idea Alignment; all FE checks remain pending until its normal review is actually performed. | Prior PR #38 Merge `758c40aded437a76c4a50c4223d3a6f4c830ffd6` / PR CI `46701770251` / Post-merge CI `46701919748`; this activation PR must pass exact-head CI and exact-SHA Post-merge CI before substantive work starts. |
 | 2026-12-01T17:10:59.602Z | senior-engineer | Idea Alignment integration / role acceptance | Accepted the completed Idea Alignment Work Log, recorded IA-03 as issue_found, updated the current integrated Candidate metadata and queued Feasibility as the next sequential role. | Candidate `6fbb26108674fc2869d31b74f737b99eb5df2c26`; PR #37 Head `2d8e294f61aed0fc14aad12c145716c259961d74`; tested merge-ref `79937a6d88762e9f94132504f45759cf968cb195`; Squash Merge `a26e05799ae522e1884e27e536542f8fa0451431`; PR CI `46697583358`; Post-merge CI `46697717867`; all exact-SHA checks passed. |
 | 2026-12-01T16:45:27.816Z | senior-engineer | Structure integration reconciliation / Idea Alignment activation | Reconciled the accepted Project Structure Candidate/Coordinator merge and activated Idea Alignment as the sole next normal specialist; no identity-domain content was created. | PR #33 Head `e4ae741f7b2bd08c85ab0d140a99f02ecf452e0f`, tested merge-ref `32a305c074bc7718bd5cb62365f0c901719523b4`, Squash Merge `82eb24a81566e20b2fdcd83871c4a90979a028b0`; PR CI `46674198348` and Post-merge CI `46674322948` passed. |
 | 2026-12-01T14:30:31.840Z | senior-engineer | Task selection / Schema 1.4 baseline | Created the selected Team 03 Task control record; no product content. | Live main bc872004d93049c00417e5c26b9de74b3b84a25a; Graph/Catalog/Registry/Template/Guard at same SHA; WP-INIT-002 done. |
@@ -437,7 +438,7 @@ Project Structure Engineer and Idea Alignment Engineer completed their single no
 
 ## 12. Task-level execution attempt ledger
 
-Project Structure and Idea Alignment each completed one normal activation and handed off an accepted, integrated Work Log. Idea Alignment retains IA-03 as issue_found; the gap is not converted into a passed requirement. Feasibility Engineer is next and remains queued until a separate Coordinator activation. No identity product implementation attempt is complete.
+Project Structure and Idea Alignment each completed one normal activation and handed off an accepted, integrated Work Log. Idea Alignment retains IA-03 as issue_found; the gap is not converted into a passed requirement. Feasibility Engineer has been activated as the next sequential specialist (count 1); its substantive review has not started before this Coordinator activation PR's exact-SHA CI gates. No identity product implementation attempt is complete.
 
 | Attempt ID | Start/end | Result/summary | Changed files | Commit SHA + reason | Related commits | Tests/checks | Failure | Blocker/reopen | Contract changes | Device/host | Model revision/hash | Pre/post snapshot | Follow-up |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -896,12 +897,20 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
     },
     {
       "role_id": "feasibility-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "FE-01",
+        "FE-02",
+        "FE-03",
+        "FE-04",
+        "FE-05",
+        "FE-06",
+        "FE-07"
+      ],
       "task_specific_parameter_ids": [
         "FE-T01"
       ],
@@ -1217,7 +1226,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         "ci_required": false
       }
     ],
-    "start_condition": "Bootstrap and Project Structure gates are integrated and verified. Idea Alignment is now completed and integrated by PR #37 (Team Candidate 6fbb26108674fc2869d31b74f737b99eb5df2c26; Squash Merge a26e05799ae522e1884e27e536542f8fa0451431). IA-03 remains issue_found because validated personas/user-needs/success evidence is absent (DEC-001 stays open). Feasibility Engineer is the next queued specialist; activate it only after this Coordinator reconciliation PR's exact-head PR CI, Squash merge and exact-SHA Post-merge Push CI all pass.",
+    "start_condition": "Bootstrap and Project Structure gates are integrated and verified. Idea Alignment was accepted after its Work Log integration PR #37 and Coordinator reconciliation PR #38. The corrected PR #38 Head c6ff3d471b98e756f0b4ad605c7438e476ebc692 passed exact-head PR CI Run 46701770251 (tested merge-ref 0ce65ed763399421b48293ef097bf0708818d031), was Squash-merged as 758c40aded437a76c4a50c4223d3a6f4c830ffd6, and exact-SHA Post-merge Push CI Run 46701919748 passed. Feasibility Engineer is activated as the next sequential specialist by this Coordinator PR; substantive review begins only after this PR's exact-head PR CI, Squash merge and exact-SHA Post-merge Push CI all pass.",
     "acceptance_summary": "A source-traceable identity/role/ownership and security baseline is handed off into approved existing Project Mapping partitions; user/node/network/provider ownership concepts and compute/full-node/validator/task-verifier roles remain distinct; authentication, authorization, credentials, lifecycle/revocation, key separation, Sybil and committee requirements are specified only as far as source permits; no unregistered contract, credential system, data schema, technical policy or implemented control is invented; all gaps, owner decisions, child Task traceability and unexecuted runtime gates are explicit; final Mapping and independent Senior acceptance complete.",
     "status_label_fa": "در حال انجام",
     "notes": [
@@ -1234,7 +1243,9 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "Project Structure Candidate 9079a881212333d68098fa161ba18bdbae0aaba3 was independently reviewed and accepted; Coordinator PR #33 integrated it at 82eb24a81566e20b2fdcd83871c4a90979a028b0. PR CI Run 46674198348 and Post-merge Push CI Run 46674322948 passed on the exact relevant SHAs. The integration covers only the Structure Work Log and the Coordinator-authored Project Structure Base Document report/note; it does not claim Identity domain outputs or Task acceptance.",
       "Idea Alignment Engineer is the sole active normal specialist after the Coordinator activation PR is integrated; all six fixed IA checks and IA-T01 start pending. Its work is limited to source fidelity and distinction among explicit requirements, proposals, assumptions and open decisions; no identity mechanism or Contract is approved by this activation.",
       "Idea Alignment Candidate 6fbb26108674fc2869d31b74f737b99eb5df2c26, Tree 4dea079e94f428eadef54f3d1bb072cb1353773a, was integrated by Coordinator PR #37 as Merge SHA a26e05799ae522e1884e27e536542f8fa0451431. PR CI Run 46697583358 and Post-merge Push CI Run 46697717867 both succeeded with 95 Guard tests, Graph Guard 0 errors/0 warnings and Product Delivery Guard 0 errors. IA-03 remains issue_found; no persona or user research is invented. The Coordinator appended a concise Task-specific alignment report to the Project Mapping root index; no global Vision note or product output was created.",
-      "Feasibility Engineer is the next queued sequential specialist. It remains inactive until this metadata reconciliation PR records the completed Idea Alignment hand-off and exact-SHA Post-merge CI succeeds."
+      "At the PR #38 reconciliation checkpoint, Feasibility Engineer was the next queued sequential specialist. That historical queued state was superseded by Coordinator activation attempt-007; substantive review remains gated on exact-head PR CI, Squash merge and exact-SHA Post-merge CI for PR #39.",
+      "Coordinator PR #38 corrected the CI-required GATE-002 metadata to use environment=CI, preserving the exact PR Head/Base/tested merge-ref and Post-merge SHA/Run ID in the test note. The original CI failure Run 46700391021 was a record-format validation error (CI_GATE_WITHOUT_RUN_EVIDENCE), not a product/test failure; corrected PR CI Run 46701770251 and exact Merge SHA Post-merge Push Run 46701919748 succeeded.",
+      "Feasibility Engineer is the sole active normal specialist (activation count 1; same_assistant_sequential_role_scoped_pass). FE-01..FE-07 and FE-T01 all start pending. Its normal review is limited to evidenced feasibility, assumptions, resource/dependency constraints and options; no identity mechanism, provider, protocol, contract, schema or runtime behavior is approved by activation."
     ]
   },
   "expected_output_paths": [
@@ -2683,7 +2694,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T17:10:59.602Z"
+  "last_updated_at": "2026-12-01T17:28:37.693Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
