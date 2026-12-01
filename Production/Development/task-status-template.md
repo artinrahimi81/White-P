@@ -433,7 +433,7 @@ The ten role entries below are mandatory. Update each entry's state, activation 
     "parallelism_evidence": [],
     "team_execution": {
       "team_id": "<TEAM_ID_FROM_TEAM_REGISTRY>",
-      "execution_batch_id": "<BATCH_ID_SHARED_BY_ACTIVE_TEAM_TASKS>",
+      "execution_batch_id": "<UNIQUE_BATCH_ID_FOR_THIS_TASK_AND_ITS_BATCH>",
       "workspace_id": "<UNIQUE_GITHUB_API_SNAPSHOT_ID>",
       "workspace_mode": "github_api_snapshot",
       "workspace_provider": "github_connector",
@@ -1584,7 +1584,7 @@ The Senior Engineer derives the stable topological position and wave ID from the
 |---:|---|---:|---|---|---|
 | <DERIVED_POSITION> | <DERIVED_WAVE_ID> | <DERIVED_WAVE_NUMBER> | <sequential_default/controlled_parallel> | <false/true> | <REASON_AND_EVIDENCE> |
 
-A wave indicates readiness, not concurrency permission. Sequential scheduling remains the default. The project owner has authorized controlled batches of up to four active Tasks, with no more than one per registered team. Every active Task must share one wave, execution_batch_id and base_main_sha; use immutable commit-pinned GitHub API snapshots, disjoint claimed_paths, unique owned_contract_ids and non-overlapping exclusive_resource_claims. Cross-team consumers require a direct validated contract_or_interface_dependency. Teams create only unreferenced Candidate Commit objects; only the Senior Engineer creates coordinator-owned Bootstrap/Validation PRs and integrates them serially onto main. A team Task is not done until its Candidate is integrated, its main integration commit SHA and integrated state are recorded, and all required CI/evidence gates pass. Never add scheduling/team metadata to dependency-graph.json.
+A Wave indicates prerequisite readiness, not concurrency permission. Sequential_default remains the default. Controlled parallel execution may include up to four active Tasks globally, no more than one per registered Team, across one or more independent Batch IDs. All concurrently active Tasks must share one graph-derived Wave. Tasks belonging to the same Batch must share one exact immutable base_main_sha; separate Batch IDs may use different Base SHAs. Each Task's snapshot_commit_sha, base_main_sha and source_baseline.main_commit_sha remain identical, and snapshots are never silently rebased. Every active Batch has one unique execution_batch_id and exactly one matching append-only NEW_BATCH Manifest listing its Task/Team members and Base SHA. Every concurrently active Task must explicitly use controlled_parallel with parallelism_authorized=true and evidence. Keep claimed_paths disjoint, shared/serialized paths protected, contract owners unique, exclusive resources non-overlapping and cross-team contract providers as direct validated prerequisites. Only the Senior Engineer creates Coordinator Bootstrap/Validation PRs and integrates them serially onto main, with at most one open Coordinator PR globally. Team Candidate commits remain unreferenced and use the exact Task Base as sole parent; stale Candidates are replayed and revalidated against current main before PR. A Task is not done until its Candidate is integrated, its main integration commit SHA and integrated state are recorded, and all required CI/evidence gates pass. Never add scheduling/team metadata to dependency-graph.json.
 
 ## 18. Versioned requirement changes and affected-task reconciliation
 

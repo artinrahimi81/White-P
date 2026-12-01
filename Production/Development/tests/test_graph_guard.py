@@ -174,7 +174,7 @@ class ExecutionWaveTests(unittest.TestCase):
 
 class TeamExecutionTests(unittest.TestCase):
  def registry(self):
-  return {"schema_version":"1.2","authorization":{"approved":True,"approved_by":"project-owner",
+  return {"schema_version":"1.3","authorization":{"approved":True,"approved_by":"project-owner",
    "branch_policy":"Team workspaces remain detached and branchless; only the Senior Engineer may create temporary validation branches and pull requests targeting main."},
    "teams":[{"team_id":"team-01-app-ux","task_id_prefixes":["WP-APP-"]},
     {"team_id":"team-02-ai-compute","task_id_prefixes":["WP-MODEL-"]},
@@ -182,7 +182,7 @@ class TeamExecutionTests(unittest.TestCase):
     {"team_id":"team-04-blockchain-financial","task_id_prefixes":["WP-CHAIN-"]}],
    "execution_policy":{"max_concurrent_tasks":4,"max_active_tasks_per_team":1,
     "default_scheduling_mode":"sequential_default","parallel_scheduling_mode":"controlled_parallel",
-    "require_same_execution_wave":True,"require_same_execution_batch_id":True,"require_same_base_main_sha":True,
+    "allow_multiple_active_batches":True,"require_same_execution_wave":True,"require_same_base_main_sha_per_batch":True,
     "workspace_mode":"github_api_snapshot","workspace_provider":"github_connector","candidate_transport":"github_git_database_api",
     "require_pinned_commit_reads":True,"require_candidate_parent_equals_base":True,"local_worktree_required":False,
     "main_target_branch":"main","team_branch_creation_allowed":False,
@@ -194,9 +194,9 @@ class TeamExecutionTests(unittest.TestCase):
     "require_current_main_base":True,"delete_validation_branch_after_merge":True,"bootstrap_enabled":True,
     "bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main","bootstrap_merge_method":"squash",
     "governance_changes_enabled":True,"governance_branch_prefix":"senior-validation/governance/"}}
- def entry(self,tid,team_id,path,status="in_progress",base="a"*40):
+ def entry(self,tid,team_id,path,status="in_progress",base="a"*40,batch="BATCH-20261201-001"):
   task=node(tid,status=status)
-  te={"team_id":team_id,"execution_batch_id":"BATCH-001","workspace_id":tid+"-WORKSPACE",
+  te={"team_id":team_id,"execution_batch_id":batch,"workspace_id":tid+"-WORKSPACE",
    "workspace_mode":"github_api_snapshot","workspace_provider":"github_connector","snapshot_commit_sha":base,
    "snapshot_tree_sha":"f"*40,"snapshot_captured_at":"2026-11-30T00:00:00Z","candidate_transport":"github_git_database_api",
    "base_main_sha":base,"main_target_branch":"main",
@@ -209,12 +209,30 @@ class TeamExecutionTests(unittest.TestCase):
     "parallelism_evidence":["Production/Development/main-only-integration-protocol.md"],"team_execution":te},
    "prerequisite_reviews":[]}
   return task,record
- def validate_entries(self,entries):
+ def validate_entries(self,entries,write_manifest=True,legacy_snapshot_manifest=False):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); p=root/"Production"/"Development"/"team-registry.json"
    p.parent.mkdir(parents=True);p.write_text(json.dumps(self.registry()),encoding="utf-8")
    tasks=[x[0] for x in entries]; records=[(x[0]["id"],x[0],x[1]) for x in entries]
    active=[x for x in records if x[1]["status"]=="in_progress"]
+   history_path=p.parent/"team-readiness-history.md"
+   if write_manifest:
+    groups={}
+    for task,record in entries:
+     te=record["execution_plan"]["team_execution"]
+     groups.setdefault(te["execution_batch_id"],[]).append((task["id"],te["team_id"],te["base_main_sha"]))
+    history=[]
+    for batch_id,items in groups.items():
+     history.extend([f"## 2026-12-01T00:00:00Z — {batch_id} — NEW_BATCH",""])
+     if legacy_snapshot_manifest:
+      history.extend(["### Immutable GitHub API Snapshot","JSON:",json.dumps({"snapshot_commit_sha":items[0][2],"base_main_sha":items[0][2]}),"END-JSON"])
+     else:
+      history.append(f"- Base SHA: `{items[0][2]}`")
+     history.extend(f"- Selected Task: `{task_id}`, Team `{team_id}`, topological order 1, Wave WAVE-001." for task_id,team_id,_ in items)
+     history.append("")
+    history_path.write_text("\n".join(history),encoding="utf-8")
+   else:
+    history_path.write_text("",encoding="utf-8")
    return {f.code for f in validate_team_execution(root,tasks,active,records)}
  def test_four_different_teams_with_disjoint_claims_pass(self):
   entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/main.py"),
@@ -230,6 +248,13 @@ class TeamExecutionTests(unittest.TestCase):
   entries=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/shared"),
    self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/shared/model.py")]
   self.assertIn("TEAM_PATH_COLLISION",self.validate_entries(entries))
+ def test_parallel_tasks_still_require_explicit_controlled_authorization(self):
+  e1=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",batch="BATCH-20261201-001")
+  e2=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",batch="BATCH-20261201-002")
+  e2[1]["execution_plan"]["scheduling_mode"]="sequential_default"
+  e2[1]["execution_plan"]["parallelism_authorized"]=False
+  e2[1]["execution_plan"]["parallelism_evidence"]=[]
+  self.assertIn("TEAM_PARALLELISM_NOT_AUTHORIZED",self.validate_entries([e1,e2]))
  def test_shared_serialized_paths_are_protected(self):
   e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/base-documents/project-mapping-engineer/task-reports.md")]
   self.assertIn("PROTECTED_TEAM_PATH",self.validate_entries(e))
@@ -324,10 +349,24 @@ class TeamExecutionTests(unittest.TestCase):
    self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py")]
   for _,r in es:r["execution_plan"]["team_execution"]["exclusive_resource_claims"]=["GPU-0"]
   self.assertIn("ACTIVE_RESOURCE_COLLISION",self.validate_entries(es))
- def test_main_baseline_must_match_across_active_teams(self):
-  es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
-   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",base="b"*40)]
-  self.assertIn("TEAM_BASELINE_MISMATCH",self.validate_entries(es))
+ def test_independent_batches_may_use_distinct_pinned_baselines(self):
+  es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",base="a"*40,batch="BATCH-20261201-001"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",base="b"*40,batch="BATCH-20261201-002")]
+  self.assertEqual(set(),self.validate_entries(es))
+ def test_tasks_in_one_batch_must_share_the_same_pinned_baseline(self):
+  es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",base="a"*40,batch="BATCH-20261201-001"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",base="b"*40,batch="BATCH-20261201-001")]
+  self.assertIn("TEAM_BATCH_BASELINE_MISMATCH",self.validate_entries(es))
+ def test_independent_batches_with_same_baseline_are_allowed(self):
+  es=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",batch="BATCH-20261201-001"),
+   self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",batch="BATCH-20261201-002")]
+  self.assertEqual(set(),self.validate_entries(es))
+ def test_legacy_batch_manifest_uses_pinned_snapshot_json_base(self):
+  e=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/model.py")
+  self.assertEqual(set(),self.validate_entries([e],legacy_snapshot_manifest=True))
+ def test_active_tasks_require_a_batch_manifest(self):
+  e=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/model.py")
+  self.assertIn("MISSING_BATCH_MANIFEST",self.validate_entries([e],write_manifest=False))
  def test_consumed_contract_requires_direct_validated_provider(self):
   p=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/api.py",status="done")
   pt=p[1]["execution_plan"]["team_execution"];pt["owned_contract_ids"]=["APP-API-v1"]
