@@ -878,3 +878,29 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - The Project Structure handoff is accepted for the structural gate. Task Graph remains `in_progress`; Task acceptance criteria remain pending; expected domain deliverables remain expected only; `actual_output_paths=[]`.
 - Until this Coordinator PR is merged and exact-SHA Post-merge CI succeeds, the Team Candidate remains unintegrated, `integration_status=not_ready`, and `main_integration_commit_sha=null`.
 - No product security control, Wallet, Ledger, blockchain protocol, cryptographic mechanism, key custody, validator service, consensus/finality, reward/fee/issuance policy, settlement implementation, runtime test, security effectiveness or Mainnet readiness is claimed.
+
+## 2026-12-01T21:13:10.269Z — WP-IDENTITY-001 — FEASIBILITY ACCEPTANCE / SAFETY ACTIVATION — Coordinator replay attempt-010 (v 0.1.52)
+
+### Race reconciliation and Coordinator PR recovery
+- Live main at replay preflight: `a9441180d28e1ec37ff063b4d144757b9ea76588`; Tree `07f5e963d6ea97519af638d6a7866f2cf973e5fe`. Team 04 Security Project Structure integration PR #44 advanced main from `739743faed8cd2134bc000f9a2d431ece1b68d53` to this SHA; its files and append-only history are preserved.
+- The first lifecycle replay Candidate `f619569cdcb188581ba1e15ef236563b7626d3c6` had sole Parent `739743faed8cd2134bc000f9a2d431ece1b68d53`. PR #45 was opened with Base `a9441180d28e1ec37ff063b4d144757b9ea76588`, so it was stale and non-mergeable. PR #45 was closed unmerged before replacement; it did not change main and is not claimed integrated.
+- This is a replay of the same Coordinator lifecycle transition, not a second role activation, Batch or version reservation. Reuse the existing reserved `v 0.1.52`; new Coordinator branch namespace is `senior-validation/WP-IDENTITY-001/attempt-010`, based exactly on this current main. Preserve PR #44 and all Team 04 files/history.
+
+### Existing Identity Batch and snapshot preservation
+- Task/Team/Batch: `WP-IDENTITY-001` / `team-03-platform` / `BATCH-20261201-001`; WAVE-003; topological order 5.
+- Immutable Task Base/Snapshot: `bc872004d93049c00417e5c26b9de74b3b84a25a`; Snapshot Tree `4ad9d4df3d83334ed2c5d38d5eb3d7a12827e3ef`; Workspace `WP-IDENTITY-001-bc872004-API-SNAPSHOT-001`. These values remain unchanged despite main moving.
+- Three active Graph Tasks remain WP-MODEL-001 / WP-IDENTITY-001 / WP-SECURITY-001 in WAVE-003 (3 / global maximum 4). No new Batch, Task, Team assignment, Graph edge, dependency, Workspace, claimed path, Contract or exclusive-resource claim is introduced.
+
+### Accepted Feasibility hand-off
+- Team Candidate `83e3d26aa3f3ce7b6dc9ae63c653216187b3fe3c`; Tree `d8e260ea02e8f6362d4ea95ee46cc43b75067990`; its sole Parent is the immutable Task Base; exact changed path is only `Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md`.
+- Candidate integration PR #40 Head `0bfc56be73fb0a786b53f64bb8a065050ad64f45`; Base `b4b8170e54f9171cd0e973d6cd7d0792aeb2512f`; Squash Merge `ce661d5f3a89cb40870348d7f009624994b311e3`; PR CI Run `46706513615`; exact-SHA Post-merge Push CI Run `46706654533`. Both CI runs succeeded.
+- Senior acceptance: FE-01..FE-04 `issue_found`; FE-05..FE-07 and FE-T01 `passed` as review checks only. These are not product acceptance results. No identity service, schema, real Platform Identity Contract, Provider/Consumer contract, credential issuer, authentication/authorization runtime, node ownership-proof implementation or product test target was found in the pinned Tree. No product runtime, DB, network, Windows, ownership proof, credential, key or Sybil test was executed.
+
+### Safety Engineer activation
+- Role transition recorded in the Coordinator Task Status Blob `ecee388df6f3b40f32d9f5252c08775507889713`: Safety Engineer is the sole active normal specialist, `normal_activation_count=1`, `same_assistant_sequential_role_scoped_pass`; Feasibility is completed. All SAF-01..SAF-07 and SAF-T01..SAF-T06 remain pending at activation.
+- Safety Work Log allowed path: `Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md`. The specialist may change only this path, append-only. Shared Safety Task Reports, Project Mapping partitions, Task Status, Graph, Registry, Protocol and readiness history remain Coordinator-owned.
+- Safety substantive review starts only after the replacement PR's exact-Head CI, Squash merge, live-main SHA verification and exact-SHA Post-merge Push CI succeed.
+
+### Acceptance boundary
+- All 12 Identity Acceptance Criteria remain pending; actual output paths remain empty; Graph state remains `in_progress`. The recorded `integration_status=integrated` refers only to the Feasibility Candidate/PR #40 hand-off, not completion of the Identity Task.
+- This replay appends a control-plane event and preserves the concurrent Team 04 PR #44 changes; it does not edit product files or claim implementation/test effectiveness.
