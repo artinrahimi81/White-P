@@ -1,4 +1,4 @@
-import hashlib,json,sys,tempfile,unittest
+import hashlib,json,re,sys,tempfile,unittest
 
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
