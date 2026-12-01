@@ -736,11 +736,11 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
         {
           "name": "Coordinator PR and Post-merge control-plane CI",
           "command": "GitHub Actions quality workflow; PR CI Run 46697583358 and Post-merge Push Run 46697717867",
-          "environment": "PR Head 2d8e294f61aed0fc14aad12c145716c259961d74 / Base 635baeb6a0a36bc8e1c509782cc64e4c44d28d89 / tested merge-ref 79937a6d88762e9f94132504f45759cf968cb195; Post-merge Push on exact main Merge SHA a26e05799ae522e1884e27e536542f8fa0451431.",
+          "environment": "CI",
           "result": "passed",
           "run_id": 46697717867,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/46697717867",
-          "note": "Both PR CI and Post-merge CI completed successfully. Each run recorded 95 Graph Guard unit tests OK, Graph Guard 0 errors / 0 warnings and Product Delivery Guard 0 errors. These are repository/control-plane checks, not identity product/runtime tests.",
+          "note": "PR CI Run 46697583358 completed success for PR Head 2d8e294f61aed0fc14aad12c145716c259961d74 / Base 635baeb6a0a36bc8e1c509782cc64e4c44d28d89 / tested merge-ref 79937a6d88762e9f94132504f45759cf968cb195; Post-merge Push Run 46697717867 completed success on exact main Merge SHA a26e05799ae522e1884e27e536542f8fa0451431. Each run recorded 95 Graph Guard unit tests OK, Graph Guard 0 errors/0 warnings and Product Delivery Guard 0 errors. These are repository/control-plane checks, not identity product/runtime tests.",
           "gate_id": "GATE-002",
           "kind": "static_analysis"
         }
@@ -754,7 +754,7 @@ Keep exactly one JSON block between the markers. This record is synchronized wit
       "pre_upgrade_post_upgrade_snapshot": "Not applicable; no upgrade operation was performed. The immutable GitHub API snapshot and exact Candidate/PR/Merge SHAs are documented in the Work Log and readiness history.",
       "follow_up": "Feasibility Engineer is next in the sequential role order, but remains queued until this Coordinator Task Status reconciliation is merged and its exact-SHA Post-merge CI succeeds. No second normal specialist is active.",
       "previous_attempt_hash": "87e7243c9c30011993ffb1789c49499580c78fa6e007cf6ac6b8a6786c3458cb",
-      "attempt_hash": "d7e58ece8df0c7e46a6fbcaa980538353218c0610ef7038fd89c719e962c31a5"
+      "attempt_hash": "d6199869bd855f9d6cc6a65b8f4ae3f9450e16291a52d0d571596d57d12465a4"
     }
   ],
   "execution_summary": {
