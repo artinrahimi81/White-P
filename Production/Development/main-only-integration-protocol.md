@@ -131,3 +131,43 @@ If the Task is creating a previously unregistered baseline, missing contract IDs
 A consumed contract must have one owning Task. Its provider must be a direct graph prerequisite and the consumer's prerequisite review must classify the edge as `contract_or_interface_dependency` and mark it validated. Contract text in an unaccepted work log is not an approved interface.
 
 A team failure blocks only that Task and its actual dependants; independent teams continue only while all batch gates remain valid. Record attempts, conflicts, revalidation and main integration evidence append-only.
+
+
+## Specialist Activation, Candidate provenance and write authorization
+
+The claimed_paths field is the current write-authorization set, not a list of future Work Logs. A queued role may be listed in the Task execution sequence, but its Work Log must not appear in team_execution.claimed_paths until a separate Coordinator activation transition is merged and its exact-Merge-SHA Post-merge CI succeeds.
+
+Before constructing any NEW Candidate, the Coordinator must run candidate_guard.py against the exact Task Status and requested role. The gate succeeds only when the exact role is active, normal_activation_count is 1, and execution_mode is a real execution mode. queued, completed, not_applicable, blocked, an active state with count 0, and a not-run execution mode all fail. candidate_role_id records which activated specialist authored the existing Candidate. A completed role may be referenced for replay only when that exact Candidate SHA, role ID and pending integration state are already recorded; this is not a new activation or permission to create another Candidate. Once integration is recorded, remove that role's Work Log from the current claimed_paths set. Future queued roles stay out of the set.
+
+The Graph Guard validates Candidate role provenance and the current claim set. Coordinator validation must run the same Candidate Activation Gate before accepting a Team Candidate; role prompts and a non-empty path declaration are not substitutes for this gate.
+
+## Coordinator lease, queue, version-reservation and recovery protocol
+
+The single-open-Coordinator-PR limit remains one. It is an integration-capacity constraint, not a task-execution concurrency constraint. Do not raise it as a shortcut. All coordinator operations are serialized by the CAS ref senior-validation/coordinator-lock, whose lock document is Production/Development/coordinator-lock.json on that dedicated ref (not on main).
+
+The queue contract is:
+
+- Every requested operation has a stable unique operation_id, requester, owner role/account, priority (critical, high, normal, low), requested-at timestamp and monotonic FIFO sequence. Ordering is priority first, then ascending sequence within a priority. Active leases are never pre-empted by a newly arriving higher-priority request.
+- A queued operation has no reserved PATCH version yet. On successful lease acquisition, reserve the next unused version exactly once and append a reservation-ledger entry. A retry of the same operation_id and attempt_id reuses the same reservation; it never allocates a second PATCH. A different operation must receive a strictly new version. Reserved or consumed versions are never recycled.
+- Only one operation may hold a lease and only one Coordinator PR may be open. Opening a PR is recorded against the active lease with its exact PR number, URL, Head SHA and Base SHA. The active lease records its branch and immutable operation Base.
+- Lease duration is 30 minutes with a five-minute heartbeat. Heartbeat and every lease/queue/reservation mutation are separate child commits of the exact observed lock-ref head. Move the ref only with a non-forced fast-forward update and expected_sha equal to that exact prior head. If CAS rejects the update, stop, re-fetch the lock ref and reconcile; never blindly retry with a stale expected SHA.
+- Expiry does not release a lease automatically. It transitions to recovery_required. The operation remains reserved and blocks a new lease until the Coordinator verifies live main, zero open Coordinator PRs, branch/PR/Candidate state, the reservation ledger and lock-ref head; then it appends a recovery event and updates the ref using CAS. If the operation cannot be safely resumed, record an explicit cancelled/abandoned disposition and preserve its version forever.
+- A queued operation may be cancelled only by its requester or the project owner before lease acquisition. After acquisition, cancellation is forbidden; finish or perform the explicit recovery procedure. Cancellation leaves an audit event and does not create/recycle a version.
+- Every release records the completed operation, exact PR Head/Base, merge SHA, PR-CI run, Post-merge-CI run, verified live main SHA and open-PR count. Release is allowed only after successful exact-Head PR CI, Squash merge, live-main equality and successful Post-merge CI for that exact SHA.
+
+The checked-in coordinator_guard.py validates lock shape, CAS/lease policy, timestamps, queue priority/FIFO ordering, operation uniqueness, reservation uniqueness/high-watermark, active-lease ownership and contiguous audit history. The quality workflow fetches the dedicated lock ref and validates the exact fetched lock snapshot on every PR and main run. The workflow summary records the lock-ref SHA and lock-file SHA-256 used by that run.
+
+## Semantic Replay and concurrent metadata reconciliation
+
+Replay is not a blind file overwrite and is not equivalent to rerunning the whole Task. Before replay, fetch and pin the exact Base, current main and Candidate Tree/Commit. Compute the Candidate delta as Candidate minus Base; reject every changed path outside that Candidate's claimed_paths.
+
+Use the deterministic offline semantic_replay.py helper on exact exported snapshots before constructing the Coordinator replay Tree:
+
+- Unchanged current-main files are preserved.
+- A candidate-only change applies when current main still equals Base for that path.
+- Append-only Work Logs and readiness-history files merge only when both sides preserve the exact Base prefix; the current-main suffix is retained first and the Candidate suffix is appended once. Any rewrite/deletion of a prior prefix is a hard conflict.
+- Canonical task-status.md records use a three-way merge of their JSON execution records. Independent changed fields and independently appended keyed history/review entries are reconciled; incompatible changes to the same field or delete-versus-edit conflicts stop replay.
+- A concurrently changed non-append-only file is never silently resolved. The Coordinator must obtain a scoped decision or stop.
+- The helper returns the merged file map; re-fetch each resulting blob and verify exact changed-path set, current-main preservation, Task ID, Base/Snapshot immutability, Candidate role provenance, claim set and hashes before opening the one allowed PR.
+
+The helper is a reconciliation tool, not proof that product behavior is correct. Its regression tests cover independent Task Status edits, append-only suffixes, prefix rewrites, same-field conflicts, unclaimed paths and preservation of unrelated current-main changes.

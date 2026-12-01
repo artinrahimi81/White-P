@@ -3,7 +3,7 @@ import hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from tools.graph_guard import FIXED_PARAMETER_IDS,ROLE_IDS,STATUS_END,STATUS_START,derive_execution_waves,extract_status_record,fixed_ids_from_prompt,fixed_parameter_definitions_from_prompt,valid_task_parameter_id,validate_deferred_final_queue,validate_graph,validate_parameter_registry,validate_repository_planning_contract,validate_team_execution
+from tools.graph_guard import FIXED_PARAMETER_IDS,ROLE_IDS,STATUS_END,STATUS_START,derive_execution_waves,extract_status_record,validate_candidate_role_activation,fixed_ids_from_prompt,fixed_parameter_definitions_from_prompt,valid_task_parameter_id,validate_deferred_final_queue,validate_graph,validate_parameter_registry,validate_repository_planning_contract,validate_team_execution
 
 def node(tid,deps=None,status="not_started"): return {"id":tid,"depends_on":deps or [],"status":status}
 def graph_fixture(): return {"tasks":[node("WP-INIT-001"),node("WP-INIT-002",["WP-INIT-001"])]}
@@ -210,6 +210,20 @@ class TeamExecutionTests(unittest.TestCase):
    "prerequisite_reviews":[]}
   return task,record
  def validate_entries(self,entries,write_manifest=True,legacy_snapshot_manifest=False):
+  tasks=[x[0] for x in entries]
+  try: order_by_id,_=derive_execution_waves({"tasks":tasks})
+  except ValueError: order_by_id={}
+  active_items=[(task,record) for task,record in entries if task.get("status")=="in_progress"]
+  refs=[]
+  for task,record in active_items:
+   te=record["execution_plan"]["team_execution"]
+   team_number=re.search(r"team-(\d{2})-",te["team_id"]).group(1)
+   order=(order_by_id.get(task["id"]) or {}).get("topological_order",1)
+   refs.append(f'{task["id"]} (Team {team_number}, order {order}, Batch {te["execution_batch_id"]}, immutable Base {te["base_main_sha"]})')
+  generated_reason="Owner-authorized controlled parallel execution: "+"; ".join(refs)
+  for _,record in entries:
+   if record.get("execution_plan",{}).get("parallelism_reason")=="Owner-authorized batch with collision checks.":
+    record["execution_plan"]["parallelism_reason"]=generated_reason
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); p=root/"Production"/"Development"/"team-registry.json"
    p.parent.mkdir(parents=True);p.write_text(json.dumps(self.registry()),encoding="utf-8")
@@ -288,6 +302,19 @@ class TeamExecutionTests(unittest.TestCase):
   e2[1]["execution_plan"]["parallelism_authorized"]=False
   e2[1]["execution_plan"]["parallelism_evidence"]=[]
   self.assertIn("TEAM_PARALLELISM_NOT_AUTHORIZED",self.validate_entries([e1,e2]))
+
+ def test_parallelism_reason_rejects_wrong_team_for_task_reference(self):
+  e1=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",batch="BATCH-20261201-001",base="a"*40)
+  e2=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",batch="BATCH-20261201-002",base="b"*40)
+  e1[1]["execution_plan"]["parallelism_reason"]="WP-APP-001 (Team 02, order 1, Batch BATCH-20261201-001, immutable Base "+"a"*40+"); WP-MODEL-001 (Team 02, order 2, Batch BATCH-20261201-002, immutable Base "+"b"*40+")"
+  self.assertIn("PARALLELISM_REASON_TEAM_MISMATCH",self.validate_entries([e1,e2]))
+
+ def test_parallelism_reason_rejects_duplicate_or_missing_active_task(self):
+  e1=self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py",batch="BATCH-20261201-001",base="a"*40)
+  e2=self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/b.py",batch="BATCH-20261201-002",base="b"*40)
+  e1[1]["execution_plan"]["parallelism_reason"]="WP-APP-001 (Team 01, order 1, Batch BATCH-20261201-001, immutable Base "+"a"*40+"); WP-APP-001 (Team 01, order 1, Batch BATCH-20261201-001, immutable Base "+"a"*40+")"
+  self.assertIn("PARALLELISM_REASON_ACTIVE_SET_MISMATCH",self.validate_entries([e1,e2]))
+
  def test_shared_serialized_paths_are_protected(self):
   e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/base-documents/project-mapping-engineer/task-reports.md")]
   self.assertIn("PROTECTED_TEAM_PATH",self.validate_entries(e))
@@ -315,10 +342,39 @@ class TeamExecutionTests(unittest.TestCase):
   e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
   e[1]["execution_plan"]["team_execution"]["candidate_parent_sha"]="c"*40
   self.assertIn("TEAM_CANDIDATE_PARENT_BASE_MISMATCH",self.validate_entries([e]))
- def test_selected_specialist_work_log_is_claimable(self):
+ def test_active_specialist_work_log_is_claimable(self):
   e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md")
-  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued"}]
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"active","normal_activation_count":1,"execution_mode":"same_assistant_sequential_role_scoped_pass"}]
   self.assertNotIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
+
+ def test_queued_specialist_work_log_is_not_claimable(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md")
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued","normal_activation_count":0,"execution_mode":"not_run"}]
+  self.assertIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
+
+ def test_active_state_without_formal_activation_is_not_enough(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md")
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"active","normal_activation_count":0,"execution_mode":"not_run"}]
+  self.assertIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
+
+ def test_completed_role_cannot_start_new_work_log_without_pending_candidate(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md")
+  e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"completed","normal_activation_count":1,"execution_mode":"same_assistant_sequential_role_scoped_pass"}]
+  self.assertIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
+
+ def test_completed_role_can_replay_only_its_recorded_pending_candidate(self):
+  e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md")
+  record=e[1]; record["schema_version"]="1.4"
+  record["agent_reviews"]=[{"role_id":"execution-engineer","state":"completed","normal_activation_count":1,"execution_mode":"same_assistant_sequential_role_scoped_pass"}]
+  te=record["execution_plan"]["team_execution"]
+  te.update({"candidate_role_id":"execution-engineer","patch_commit_sha":"b"*40,"candidate_parent_sha":te["base_main_sha"],"candidate_tree_sha":"f"*40})
+  self.assertNotIn("PROTECTED_TEAM_TASK_PATH",self.validate_entries([e]))
+
+ def test_candidate_creation_requires_active_formal_role(self):
+  active={"agent_reviews":[{"role_id":"execution-engineer","state":"active","normal_activation_count":1,"execution_mode":"independent_agent"}]}
+  queued={"agent_reviews":[{"role_id":"execution-engineer","state":"queued","normal_activation_count":0,"execution_mode":"not_run"}]}
+  self.assertEqual([],validate_candidate_role_activation(active,"execution-engineer"))
+  self.assertIn("ROLE_NOT_ACTIVATED",{x.code for x in validate_candidate_role_activation(queued,"execution-engineer")})
  def test_unselected_or_control_task_path_is_rejected(self):
   e=self.entry("WP-APP-001","team-01-app-ux","Production/Development/Tasks/WP-APP-001/task-status.md")
   e[1]["agent_reviews"]=[{"role_id":"execution-engineer","state":"queued"}]
@@ -335,7 +391,7 @@ class TeamExecutionTests(unittest.TestCase):
   self.assertIn("TEAM_BRANCH_POLICY_VIOLATION",self.validate_entries(e))
  def schema14(self,e,status="validation_pending",ci="pending",pr_state="open"):
   record=e[1]; record["schema_version"]="1.4"
-  te=record["execution_plan"]["team_execution"]; te["integration_status"]=status; te["patch_commit_sha"]="b"*40
+  te=record["execution_plan"]["team_execution"]; te["integration_status"]=status; te["patch_commit_sha"]="b"*40; te["candidate_role_id"]="execution-engineer"; record["agent_reviews"]=[{"role_id":"execution-engineer","state":"active","normal_activation_count":1,"execution_mode":"same_assistant_sequential_role_scoped_pass"}]
   te["candidate_parent_sha"]=te["base_main_sha"]; te["candidate_tree_sha"]="f"*40
   te["coordinator_validation"]={"created_by_role":"senior-engineer","branch_name":"senior-validation/"+record["task_id"]+"/attempt-001",
    "base_branch":"main","pull_request_number":42,"pull_request_url":"https://github.com/example/white-p/pull/42",

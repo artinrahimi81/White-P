@@ -37,6 +37,21 @@ jobs:
             echo "- Tested merge-ref SHA: \`${TESTED_SHA}\`"
             echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Fetch and validate the atomic Coordinator lock
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          git fetch --no-tags origin refs/heads/senior-validation/coordinator-lock:refs/remotes/origin/senior-validation/coordinator-lock
+          LOCK_REF_SHA="$(git rev-parse refs/remotes/origin/senior-validation/coordinator-lock)"
+          git show "${LOCK_REF_SHA}:Production/Development/coordinator-lock.json" > "$RUNNER_TEMP/coordinator-lock.json"
+          LOCK_FILE_SHA256="$(sha256sum "$RUNNER_TEMP/coordinator-lock.json" | cut -d ' ' -f 1)"
+          {
+            echo "### Coordinator lock snapshot"
+            echo "- Lock ref: senior-validation/coordinator-lock"
+            echo "- Lock ref SHA: ${LOCK_REF_SHA}"
+            echo "- Lock document SHA-256: ${LOCK_FILE_SHA256}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          python Production/Development/tools/coordinator_guard.py "$RUNNER_TEMP/coordinator-lock.json" --expected-repository "$GITHUB_REPOSITORY"
       - name: Run graph-guard unit tests
         run: python -m unittest discover -s Production/Development/tests -v
       - name: Compile validation tools and tests
