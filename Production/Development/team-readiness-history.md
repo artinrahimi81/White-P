@@ -817,3 +817,8 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Coordinator may create `senior-validation/bootstrap/BATCH-20261201-003/attempt-001` only after verifying Candidate Parent/Tree/Diff, current main, no conflicting PR/Branch and one-open-PR lock.
 - PR target is `main`; Squash only. PR CI and Post-merge Push CI must be separately verified on exact PR Head/Base/tested merge-ref and exact returned Merge SHA. No specialist may activate until Bootstrap PR merge and exact-SHA Post-merge CI succeed.
 - Graph Task is in_progress only as a control-plane selection. All acceptance criteria remain pending; expected outputs are not actual outputs; integration_status is `not_ready`; main_integration_commit_sha is `null`. No product Security implementation, Candidate Team output, Task completion, control effectiveness, security certification or Mainnet readiness is claimed by this manifest.
+
+### Append-only manifest parser compatibility correction
+- Base SHA: `671be1b2722c991858196abf54eece0905b1f121`
+- Selected Task: `WP-SECURITY-001`, Team `team-04-blockchain-financial`, topological order 6, Wave WAVE-003.
+
