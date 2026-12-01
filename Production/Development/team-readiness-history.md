@@ -560,3 +560,24 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 ### Verification boundary
 - This governance PR must pass the repository's exact-head GitHub Actions quality workflow. The CI run must verify Graph Guard tests, compilation, graph/Task record validation and Product Delivery Guard on the exact PR Head/Base/tested merge-ref.
 - After Squash merge, Post-merge Push CI must be checked on the exact returned merge SHA. If either check is missing, pending or failed, this governance change is not reported as integrated/accepted.
+
+
+## 2026-12-01 — CHG-20261201-005 — Allow same-Team multi-Task controlled concurrency — v 0.1.44
+
+### Baseline and authorization
+- Repository: artinrahimi81/White-P; target branch: main.
+- Governance baseline: `3e4163a66814435d81ffffe6c339746d2d4e262f` (main at preflight); no open Pull Requests were present at preflight.
+- Change ID `CHG-20261201-005` is the next unique change after CHG-20261201-004. Version `v 0.1.44` is reserved for this Coordinator-owned governance change.
+- The project owner explicitly requested removal of the per-Team active-Task limit while preserving the same graph-derived Wave requirement and the other concurrency safety controls.
+- Existing active Task preserved: `WP-IDENTITY-001`, Team `team-03-platform`, Batch `BATCH-20261201-001`, Wave `WAVE-003`, immutable Base/Snapshot `bc872004d93049c00417e5c26b9de74b3b84a25a`, workspace `WP-IDENTITY-001-bc872004-API-SNAPSHOT-001`. This governance change does not alter its Task Status, graph status, role lifecycle, dependencies, scope, snapshot or Candidate metadata.
+
+### Exact policy change
+- Before: the Registry, Graph Guard, Senior Engineer prompt, protocol and Task Status template imposed at most one active Task per registered Team. That rule made same-Team parallel Tasks impossible even when they were in the same dependency Wave and had no resource/path conflict.
+- After: `max_active_tasks_per_team` is explicitly `null` (no per-Team cap). The hard project-wide limit remains four active Tasks. Multiple active Tasks may belong to the same Team or to different Teams, but every active Task must share one graph-derived Wave and pass the same prerequisites, explicit owner-authorized `controlled_parallel` decision, exact Batch Manifest/Base SHA, unique workspace, disjoint-path, serialized-path, contract-owner/provider and exclusive-resource checks.
+- A Batch may include multiple Task/Team membership pairs, including multiple Tasks from one Team, only while all members share the same exact immutable Base SHA and before the Batch's integration boundary. Otherwise use a distinct Batch and its own immutable Snapshot. Every active Task remains represented by exactly one valid Manifest.
+- Sequential_default remains the default; Specialist roles within a Task remain sequential unless separately authorized. The one-open-Coordinator-PR integration lock, Coordinator-only Bootstrap/Validation branches, branchless Team snapshots, Candidate-parent equality, serialized Squash integration, and exact-Head/Post-merge CI requirements remain unchanged.
+- The dependency graph remains unchanged: each node retains exactly `id`, `depends_on`, and `status`. No active Task is started by this governance change.
+
+### Verification boundary
+- The governance PR must pass the exact-Head GitHub Actions quality workflow, including Graph Guard unit tests, compilation, graph/Task record validation and Product Delivery Guard.
+- After Squash merge, Post-merge Push CI must pass on the exact returned Merge SHA. Until both results are observed, this entry records the policy change request and intended controls, not a claim that CI or integration has succeeded.
