@@ -136,6 +136,9 @@ For each Task Candidate:
 10. After main advances, mark every other open Task PR as requiring revalidation and clear its merge-ready CI evidence. Replay each remaining Candidate delta against current main, preserve the exact Candidate changed-path set, update only its own Task Status, obtain a new PR Head and rerun CI. Do not merge a stale PR.
 11. Delete a temporary branch only if an exposed delete-ref action confirms success. Otherwise record CLEANUP_PENDING and the exact branch name. Never claim cleanup succeeded without evidence.
 
+
+A control PR may be corrected after a failed exact-Head CI without changing its Task/Batch or opening a second PR. The refresh is permitted only as a direct-child commit of the previously Pool-pinned PR Head, with the same unchanged current-main Base, same branch/PR number, a non-empty reason and an observed changed-path set exactly equal to the pre-authorized path allowlist. The Coordinator records the new Head and clears all prior PR CI evidence in one CAS transition before relying on new CI. A stale green result is never reused; a changed Base or a changed path set requires stopping and reconciling, not a blind retry.
+
 The Coordinator Pool's CAS ref update must use the exact observed prior lock-ref SHA and a non-forced fast-forward update. A rejected CAS is a stop-and-re-read event; never retry against a stale lock SHA. No direct write to main, force update, force push, history rewrite or unverified fast-forward is allowed.
 
 ## Shared files and agent hand-offs

@@ -149,6 +149,10 @@ A Candidate may be based on an older main because Bootstrap or another Task has 
 
 For owner-authorized governance maintenance, use `senior-validation/governance/<CHANGE_ID>/attempt-NNN`. For Bootstrap use `senior-validation/bootstrap/<BATCH_ID>/attempt-NNN`. Task Validation branches/PRs are managed by their assigned Task Coordinator slot; control-plane branches/PRs are exclusive and managed by the Global Controller/Senior Engineer role.
 
+## 9A. Failed control PR correction and exact-head refresh
+
+A failed CI run must be recorded against its exact PR Head/Base. A corrected control branch may advance only by a direct-child Commit of the previously Pool-pinned Head and only while live main and PR Base remain the exact original reservation Base. Verify the actual changed-path set against the task/control PR allowlist, preserve the same PR number and branch, call the Pool control-PR refresh transition with a non-empty reason, and clear prior CI evidence before rerunning CI. Never reuse an earlier successful run for a changed Head. If the Base moved, the PR identity changed or the diff widened, stop for explicit reconciliation.
+
 ## 10. Branch cleanup and session limits
 
 The current connected tool set may not expose a delete-ref operation. If it does not, never claim the validation branch was deleted. Report `CLEANUP_PENDING` with its exact name. A merged PR is closed; its version reservation is consumed only after exact-main Post-merge CI and verification. A later Task may use a free slot after live main, PR inventory, Graph and admission gates are re-read.

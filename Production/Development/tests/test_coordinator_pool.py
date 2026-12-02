@@ -30,6 +30,7 @@ from tools.coordinator_pool import (
     refresh_task_pr_after_main_advance,
     reserve_control_operation,
     reserve_task_role_activation,
+    refresh_control_pr_head,
     validate_pool,
     validate_pool_against_repository,
     validate_pr_inventory,
@@ -674,7 +675,8 @@ class CoordinatorPoolTests(unittest.TestCase):
             "Production/Development/Tasks/WP-MODEL-001/task-status.md",
             "Production/Development/team-readiness-history.md",
         ], activation["changed_paths"])
-        self.assertEqual([], reserved["task_coordinators"][0]["assignment"]["claimed_paths"])
+        self.assertEqual(["Production/Development/src/wp-model-001/output.py"], reserved["task_coordinators"][0]["assignment"]["claimed_paths"])
+        self.assertNotIn("Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md", reserved["task_coordinators"][0]["assignment"]["claimed_paths"])
 
     def test_role_activation_is_exclusive_with_task_prs_and_expired_task_leases(self):
         d = admit(pool_fixture(), 1, "WP-MODEL-001")
@@ -759,6 +761,51 @@ class CoordinatorPoolTests(unittest.TestCase):
                 branch_name="senior-validation/governance/ROLE-ACTIVATION-WP-MODEL-001-PROJECT-STRUCTURE-ENGINEER/attempt-001",
                 live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
             )
+
+
+    def test_control_pr_refresh_requires_exact_fast_forward_base_and_changed_path_allowlist(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-REFRESH", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-REFRESH/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        branch = "senior-validation/governance/CHG-REFRESH/attempt-001"
+        d = record_control_branch_head(d, operation_id="GOV-REFRESH", branch_name=branch,
+                                       branch_head_sha=HEAD, live_main_sha=BASE, now=NOW)
+        d = record_control_pr(d, pr_number=81, pr_url=f"https://github.com/{REPO}/pull/81",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=81, head_sha=HEAD, base_sha=BASE,
+                              run_id=181, conclusion="failure", now=NOW)
+        paths = [
+            "Production/Development/tools/coordinator_pool.py",
+            "Production/Development/tests/test_coordinator_pool.py",
+        ]
+        common = {
+            "operation_id": "GOV-REFRESH", "pr_number": 81,
+            "previous_head_sha": HEAD, "new_head_sha": "1" * 40,
+            "new_head_parent_sha": HEAD, "new_base_sha": BASE, "live_main_sha": BASE,
+            "changed_paths": paths, "expected_changed_paths": paths,
+            "reason": "Correct one regression assertion after exact-Head CI failure.",
+            "now": "2026-12-02T10:01:00Z",
+        }
+        with self.assertRaises(TransitionError):
+            refresh_control_pr_head(d, **dict(common, new_head_parent_sha=CANDIDATE))
+        with self.assertRaises(TransitionError):
+            refresh_control_pr_head(d, **dict(common, new_base_sha="9" * 40))
+        with self.assertRaises(TransitionError):
+            refresh_control_pr_head(d, **dict(common, changed_paths=paths + ["README.md"]))
+        refreshed = refresh_control_pr_head(d, **common)
+        c = refreshed["global_controller"]["control_operation"]
+        p = c["pull_request"]
+        reservation = next(x for x in refreshed["reservation_ledger"] if x["operation_id"]=="GOV-REFRESH")
+        self.assertEqual("1" * 40, c["branch_head_sha"])
+        self.assertEqual("1" * 40, p["head_sha"])
+        self.assertEqual(81, p["number"])
+        self.assertIsNone(p["ci_run_id"])
+        self.assertIsNone(p["ci_conclusion"])
+        self.assertIsNone(reservation["pr_ci_run_id"])
+        self.assertEqual("reserved", reservation["state"])
+        self.assertEqual([], validate_pool(refreshed, REPO, datetime.fromisoformat("2026-12-02T10:01:00+00:00")))
 
     def test_control_pr_must_match_previously_pinned_branch_head(self):
         d, _ = reserve_control_operation(

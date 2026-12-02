@@ -830,6 +830,46 @@ def record_control_pr(d,*,pr_number,pr_url,head_sha,base_sha,now=None):
  event(x,"control_plane_pr_opened",t,operation_id=c["operation_id"],pr_number=pr_number,pr_url=pr_url,head_sha=head_sha,base_sha=base_sha)
  check(x,t);return x
 
+
+def refresh_control_pr_head(d,*,operation_id,pr_number,previous_head_sha,new_head_sha,new_head_parent_sha,
+                            new_base_sha,live_main_sha,changed_paths,expected_changed_paths,reason,now=None):
+ """Refresh one already-recorded control PR after a verified fast-forward branch update."""
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
+ if not isinstance(c,dict) or c.get("operation_id")!=operation_id or c.get("state")!="open":
+  raise TransitionError("exact open control operation required for PR refresh")
+ p=c.get("pull_request")
+ if not isinstance(p,dict) or p.get("state")!="open" or p.get("number")!=pr_number:
+  raise TransitionError("exact existing control PR required for refresh")
+ need_sha(previous_head_sha,"previous_head_sha");need_sha(new_head_sha,"new_head_sha")
+ need_sha(new_head_parent_sha,"new_head_parent_sha");need_sha(new_base_sha,"new_base_sha")
+ need_sha(live_main_sha,"live_main_sha")
+ if (c.get("branch_head_sha"),p.get("head_sha"))!=(previous_head_sha,previous_head_sha):
+  raise TransitionError("previous branch/PR Head differs from the exact Pool-pinned Head")
+ if new_head_parent_sha!=previous_head_sha:
+  raise TransitionError("updated control PR Head must be a direct child of the previously pinned Head")
+ if new_base_sha!=live_main_sha or new_base_sha!=c.get("base_main_sha") or p.get("base_sha")!=new_base_sha:
+  raise TransitionError("control PR refresh requires unchanged exact current-main Base")
+ if p.get("branch_name")!=c.get("branch_name"):
+  raise TransitionError("control PR branch differs from exact reservation")
+ if not isinstance(changed_paths,list) or not changed_paths or any(not isinstance(v,str) or not v for v in changed_paths) or len(changed_paths)!=len(set(changed_paths)):
+  raise TransitionError("refreshed changed_paths must be a unique non-empty string list")
+ if not isinstance(expected_changed_paths,list) or not expected_changed_paths or any(not isinstance(v,str) or not v for v in expected_changed_paths) or len(expected_changed_paths)!=len(set(expected_changed_paths)):
+  raise TransitionError("expected changed-path allowlist must be a unique non-empty string list")
+ if sorted(changed_paths)!=sorted(expected_changed_paths):
+  raise TransitionError("refreshed control PR changed paths differ from the explicit allowlist")
+ if not isinstance(reason,str) or not reason.strip():
+  raise TransitionError("control PR refresh reason is required")
+ c["branch_head_sha"]=new_head_sha
+ p["head_sha"]=new_head_sha;p["base_sha"]=new_base_sha
+ p["ci_run_id"]=None;p["ci_conclusion"]=None
+ r=ledger(x,operation_id)
+ r["pr_head_sha"]=new_head_sha;r["pr_base_sha"]=new_base_sha
+ r["pr_ci_run_id"]=None;r["pr_ci_conclusion"]=None
+ event(x,"control_plane_pr_head_refreshed",t,operation_id=operation_id,pr_number=pr_number,
+  previous_head_sha=previous_head_sha,new_head_sha=new_head_sha,new_head_parent_sha=new_head_parent_sha,
+  base_sha=new_base_sha,changed_paths=changed_paths,reason=reason)
+ check(x,t);return x
+
 def record_control_ci(d,*,pr_number,head_sha,base_sha,run_id,conclusion,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
  if not isinstance(c,dict) or c.get("state")!="open":raise TransitionError("open control PR required")
@@ -1264,7 +1304,7 @@ def apply_action(d,a):
  "acquire_integration":acquire_integration,"record_integration_merge":record_integration_merge,"complete_integration":complete_integration,
  "reserve_control_operation":reserve_control_operation,"reserve_task_role_activation":reserve_task_role_activation,"record_control_branch_head":record_control_branch_head,
  "heartbeat_control_operation":heartbeat_control_operation,"recover_control_operation":recover_control_operation,
- "record_control_pr":record_control_pr,"record_control_ci":record_control_ci,
+ "record_control_pr":record_control_pr,"refresh_control_pr_head":refresh_control_pr_head,"record_control_ci":record_control_ci,
  "begin_control_merge":begin_control_merge,"record_control_merge":record_control_merge,"release_control_operation":release_control_operation,
  "recover_task_coordinator":recover_task_coordinator,"release_task_coordinator":release_task_coordinator}
  f=funcs.get(name)
