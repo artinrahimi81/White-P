@@ -22,6 +22,7 @@ from tools.coordinator_pool import (
     record_control_branch_head,
     record_control_ci,
     record_control_merge,
+    record_control_pr,
     record_task_pr_ci,
     recover_task_coordinator,
     recover_control_operation,
@@ -327,6 +328,8 @@ class CoordinatorPoolTests(unittest.TestCase):
     def test_an_expired_peer_lease_does_not_block_another_coordinators_heartbeat(self):
         d = admit(pool_fixture(), 1, "WP-APP-001")
         d = admit(d, 2, "WP-MODEL-001")
+        d["task_coordinators"][1]["lease"]["acquired_at"] = "2026-12-02T09:35:00Z"
+        d["task_coordinators"][1]["lease"]["last_heartbeat_at"] = "2026-12-02T09:35:00Z"
         d["task_coordinators"][1]["lease"]["expires_at"] = "2026-12-02T10:05:00Z"
         continued = heartbeat_task(
             d, coordinator_id="COORD-01", lease_id="COORD-01-LEASE-01",
@@ -684,6 +687,8 @@ class CoordinatorPoolTests(unittest.TestCase):
             live_main_sha=BASE, now=NOW,
         )
         control = d["global_controller"]["control_operation"]
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
         control["expires_at"] = "2026-12-02T10:01:00Z"
         expired = heartbeat_control_operation(
             d, operation_id="GOV-RECOVERY", lease_id=control["lease_id"],
@@ -705,6 +710,8 @@ class CoordinatorPoolTests(unittest.TestCase):
             branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
         )
         control = d["global_controller"]["control_operation"]
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
         control["expires_at"] = "2026-12-02T10:01:00Z"
         expired = heartbeat_control_operation(d, operation_id="GOV-RECOVERY", lease_id=control["lease_id"],
                                               now="2026-12-02T10:02:00Z")
@@ -736,6 +743,8 @@ class CoordinatorPoolTests(unittest.TestCase):
         d = record_control_pr(d, pr_number=61, pr_url=f"https://github.com/{REPO}/pull/61",
                              head_sha=HEAD, base_sha=BASE, now=NOW)
         control = d["global_controller"]["control_operation"]
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
         control["expires_at"] = "2026-12-02T10:01:00Z"
         expired = heartbeat_control_operation(d, operation_id="GOV-PR", lease_id=control["lease_id"],
                                               now="2026-12-02T10:02:00Z")
