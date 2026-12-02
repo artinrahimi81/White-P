@@ -432,7 +432,7 @@ class TeamExecutionTests(unittest.TestCase):
    ("WP-ORDER-001","team-03-platform","Production/Development/src/platform/orders.py"),
    ("WP-CHAIN-001","team-04-blockchain-financial","Production/Development/src/chain/core.py")]
   entries=[self.schema14(self.entry(tid,team,path),pr_number=40+i) for i,(tid,team,path) in enumerate(specs)]
-  self.assertNotIn("COORDINATOR_OPEN_PR_LIMIT",{x.code for x in self.validate_entries(entries)})
+  self.assertNotIn("COORDINATOR_OPEN_PR_LIMIT",self.validate_entries(entries))
  def test_fifth_coordinator_validation_pr_is_rejected(self):
   specs=[
    ("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
@@ -441,11 +441,11 @@ class TeamExecutionTests(unittest.TestCase):
    ("WP-APP-004","team-01-app-ux","Production/Development/src/app/d.py"),
    ("WP-APP-005","team-01-app-ux","Production/Development/src/app/e.py")]
   entries=[self.schema14(self.entry(tid,team,path),pr_number=50+i) for i,(tid,team,path) in enumerate(specs)]
-  self.assertIn("COORDINATOR_OPEN_PR_LIMIT",{x.code for x in self.validate_entries(entries)})
+  self.assertIn("COORDINATOR_OPEN_PR_LIMIT",self.validate_entries(entries))
  def test_duplicate_open_pr_number_is_rejected(self):
   a=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),pr_number=50)
   b=self.schema14(self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/a.py"),pr_number=50)
-  self.assertIn("COORDINATOR_DUPLICATE_PR_NUMBER",{x.code for x in self.validate_entries([a,b])})
+  self.assertIn("COORDINATOR_DUPLICATE_PR_NUMBER",self.validate_entries([a,b]))
  def test_team_branch_policy_stays_restricted_when_coordinator_pr_is_open(self):
   e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
   e[1]["execution_plan"]["team_execution"]["branch_created"]=True
