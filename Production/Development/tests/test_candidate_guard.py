@@ -64,6 +64,6 @@ class CandidateGuardTests(unittest.TestCase):
     def test_manual_workflow_declares_all_exact_inputs_and_runs_guard(self):
         workflow=ROOT.parents[1]/".github"/"workflows"/"candidate-activation-gate.yml"
         text=workflow.read_text(encoding="utf-8")
-        for token in ("workflow_dispatch:","task_id:","role_id:","task_status_source_commit_sha:","task_status_blob_sha:","immutable_base_sha:","candidate_guard.py","git rev-parse","GITHUB_RUN_ID","GITHUB_SHA","GITHUB_STEP_SUMMARY"):
+        for token in ("push:","branches: [main]","workflow_dispatch:","task_id:","role_id:","task_status_source_commit_sha:","task_status_blob_sha:","immutable_base_sha:","candidate_guard.py","candidate_activation_gate.py","git rev-parse","GITHUB_RUN_ID","GITHUB_SHA","GITHUB_STEP_SUMMARY"):
             self.assertIn(token,text)
 if __name__=="__main__": unittest.main(verbosity=2)

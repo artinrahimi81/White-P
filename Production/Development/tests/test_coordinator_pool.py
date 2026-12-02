@@ -27,6 +27,7 @@ from tools.coordinator_pool import (
     release_control_operation,
     recover_task_coordinator,
     recover_control_operation,
+    reconcile_task_status_provenance,
     refresh_task_pr_after_main_advance,
     reserve_control_operation,
     reserve_task_role_activation,
@@ -499,8 +500,13 @@ class CoordinatorPoolTests(unittest.TestCase):
         d = complete_integration(
             d, merge_operation_id="MERGE-1", post_merge_ci_run_id=201,
             post_merge_ci_conclusion="success", verified_main_sha=MERGE,
-            now="2026-12-02T10:03:00Z",
+            task_status_blob_sha=STATUS_BLOB, now="2026-12-02T10:03:00Z",
         )
+        self.assertEqual(MERGE, d["task_coordinators"][0]["assignment"]["task_status_source_commit_sha"])
+        self.assertEqual(STATUS_BLOB, d["task_coordinators"][0]["assignment"]["task_status_blob_sha"])
+        self.assertEqual([], d["task_coordinators"][0]["assignment"]["claimed_paths"])
+        self.assertIn(f"Production/Development/Tasks/WP-APP-001/task-status.md#{STATUS_BLOB}",
+                      d["task_coordinators"][0]["assignment"]["readiness_evidence"]["evidence_refs"])
         stale = d["task_coordinators"][1]["pull_request"]
         self.assertTrue(stale["needs_revalidation"])
         self.assertEqual("pending", stale["ci_status"])
@@ -576,6 +582,85 @@ class CoordinatorPoolTests(unittest.TestCase):
         recovered = recover_task_coordinator(d, **common)
         self.assertEqual("active", recovered["task_coordinators"][0]["state"])
         self.assertEqual("active", recovered["task_coordinators"][1]["state"])
+
+    def test_reconcile_task_status_provenance_requires_exact_recovery_and_immutable_scope(self):
+        d = admit(pool_fixture(), 1, "WP-MODEL-001")
+        old_assignment = d["task_coordinators"][0]["assignment"]
+        d, _ = reserve_control_operation(
+            d, operation_id="RECOVERY-OP-1", attempt_id="attempt-001", purpose="recovery",
+            branch_name="senior-validation/recovery/RECOVERY-TEST/attempt-001",
+            live_main_sha=MERGE, owner_account="artinrahimii", now=NOW,
+        )
+        common = {
+            "coordinator_id": "COORD-01",
+            "task_id": "WP-MODEL-001",
+            "expected_status_source_commit_sha": BASE,
+            "expected_status_blob_sha": STATUS_BLOB,
+            "observed_status_source_commit_sha": MERGE,
+            "observed_status_blob_sha": "1" * 40,
+            "observed_task_id": "WP-MODEL-001",
+            "observed_graph_status": "in_progress",
+            "observed_team_id": old_assignment["team_id"],
+            "observed_batch_id": old_assignment["batch_id"],
+            "observed_base_main_sha": BASE,
+            "observed_snapshot_commit_sha": BASE,
+            "observed_claimed_paths": list(old_assignment["claimed_paths"]),
+            "observed_candidate_sha": None,
+            "observed_candidate_parent_sha": None,
+            "observed_integration_status": "not_ready",
+            "observed_main_integration_commit_sha": None,
+            "observed_pull_request_state": "not_created",
+            "source_is_ancestor": True,
+            "blob_verified": True,
+            "candidate_merge_is_ancestor": False,
+            "branch_exists": False,
+            "open_pr_exists": False,
+            "live_main_sha": MERGE,
+            "now": "2026-12-02T10:01:00Z",
+        }
+        invalid = dict(common, observed_base_main_sha="9" * 40)
+        with self.assertRaises(TransitionError):
+            reconcile_task_status_provenance(d, **invalid)
+        invalid = dict(common, observed_claimed_paths=["Production/Development/src/other-task/forbidden.py"])
+        with self.assertRaises(TransitionError):
+            reconcile_task_status_provenance(d, **invalid)
+        invalid = dict(common, blob_verified=False)
+        with self.assertRaises(TransitionError):
+            reconcile_task_status_provenance(d, **invalid)
+        reconciled = reconcile_task_status_provenance(d, **common)
+        assignment_after = reconciled["task_coordinators"][0]["assignment"]
+        self.assertEqual(MERGE, assignment_after["task_status_source_commit_sha"])
+        self.assertEqual("1" * 40, assignment_after["task_status_blob_sha"])
+        self.assertEqual(old_assignment["claimed_paths"], assignment_after["claimed_paths"])
+        self.assertEqual("task_status_provenance_reconciled", reconciled["audit_events"][-1]["event"])
+
+    def test_reconcile_integrated_candidate_preserves_candidate_parent_and_removes_only_stale_claims(self):
+        d = admit(pool_fixture(), 1, "WP-SECURITY-001")
+        old_assignment = d["task_coordinators"][0]["assignment"]
+        d, _ = reserve_control_operation(
+            d, operation_id="RECOVERY-OP-2", attempt_id="attempt-002", purpose="recovery",
+            branch_name="senior-validation/recovery/RECOVERY-TEST-002/attempt-002",
+            live_main_sha=MERGE, owner_account="artinrahimii", now=NOW,
+        )
+        observed_claims = []
+        reconciled = reconcile_task_status_provenance(
+            d, coordinator_id="COORD-01", task_id="WP-SECURITY-001",
+            expected_status_source_commit_sha=BASE, expected_status_blob_sha=STATUS_BLOB,
+            observed_status_source_commit_sha=MERGE, observed_status_blob_sha="2" * 40,
+            observed_task_id="WP-SECURITY-001", observed_graph_status="in_progress",
+            observed_team_id=old_assignment["team_id"], observed_batch_id=old_assignment["batch_id"],
+            observed_base_main_sha=BASE, observed_snapshot_commit_sha=BASE,
+            observed_claimed_paths=observed_claims,
+            observed_candidate_sha=CANDIDATE, observed_candidate_parent_sha=BASE,
+            observed_integration_status="integrated", observed_main_integration_commit_sha=MERGE,
+            observed_pull_request_state="merged", source_is_ancestor=True, blob_verified=True,
+            candidate_merge_is_ancestor=True, branch_exists=False, open_pr_exists=False,
+            live_main_sha=MERGE, now="2026-12-02T10:01:00Z",
+        )
+        assignment_after = reconciled["task_coordinators"][0]["assignment"]
+        self.assertEqual([], assignment_after["claimed_paths"])
+        self.assertIn(f"Production/Development/Tasks/WP-SECURITY-001/task-status.md#{'2' * 40}",
+                      assignment_after["readiness_evidence"]["evidence_refs"])
 
     def test_consumed_contract_is_allowed_with_one_verified_done_direct_provider(self):
         d = pool_fixture()

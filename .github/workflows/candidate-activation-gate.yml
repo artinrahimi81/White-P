@@ -1,8 +1,10 @@
 name: White-P Candidate Activation Gate
 
-run-name: Candidate Activation Gate — ${{ inputs.task_id }} / ${{ inputs.role_id }}
+run-name: Candidate Activation Gate — ${{ github.event_name }} — ${{ github.sha }}
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       task_id:
@@ -47,7 +49,16 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Pin and validate Task Status, then execute Candidate Guard
+      - name: Automatically validate all active specialist roles on exact main
+        if: github.event_name == 'push'
+        run: |
+          set -euo pipefail
+          python Production/Development/tools/candidate_activation_gate.py \
+            --repo-root . \
+            --workflow-sha "$GITHUB_SHA"
+
+      - name: Pin and validate one manually requested Task Status
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         env:
           TASK_ID: ${{ inputs.task_id }}
