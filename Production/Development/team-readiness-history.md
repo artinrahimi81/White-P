@@ -986,3 +986,11 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Reconciliation: the current Task Status now records PR #44, its exact branch/Head/Base, PR CI, Merge SHA and merged time; `integration_status` is `integrated`. No historical log text was removed or rewritten.
 - Preserved invariants: immutable Task Base/Snapshot `671be1b2722c991858196abf54eece0905b1f121`; Batch `BATCH-20261201-003`; Workspace `WP-SECURITY-001-671be1b2-API-SNAPSHOT-001`; branchless Candidate `33cdebaeff436f7269f61c225c0ce0b38ad872b9`; existing role activation count 1. No new Task, Batch, dependency, Contract, path claim or normal specialist activation was created.
 - Scope boundary: this reconciles Coordinator integration evidence only. WP-SECURITY-001 remains `in_progress`; all twelve Task acceptance criteria remain pending; `actual_output_paths` remains empty. No product implementation, security effectiveness, runtime, wallet/ledger, blockchain or Mainnet validation is claimed.
+
+
+## 2026-12-02T13:31:54Z — WP-SECURITY-001 — RECOVERY PR #54 REPLAY AFTER GUARD FEEDBACK
+
+- Original Recovery Head `3b130042459446b960fbbfc6e7d2b3bf07a274bd` produced failed exact-Head PR CI Runs `46891815250` and `46891852451`. The 192 unit tests, compile check and graph structural guard passed; repository-backed Graph Guard then identified two data-contract mismatches in the Task Status.
+- Corrective replay preserves the verified PR #44 CI run ID as numeric text (the exact Schema 1.4 requirement) and releases the completed Project Structure Work Log from current Task path claims after its Candidate was already integrated. No file or role history is deleted.
+- Recovery PR #54 remains the same operation, reserved Version `v 0.1.70`, same Base `7222115cba8351cba4e640ed52c6b8f9cc6eb371`, same Recovery branch and Task Status/Readiness History paths. New Head is separately recorded in the Coordinator Pool together with the prior Head and failed run IDs.
+- The Task Base/Snapshot `671be1b2722c991858196abf54eece0905b1f121`, Candidate `33cdebaeff436f7269f61c225c0ce0b38ad872b9`, Batch `BATCH-20261201-003`, Workspace, dependency, Team identity, specialist activation count and all twelve pending acceptance criteria remain unchanged.

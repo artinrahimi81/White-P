@@ -11,7 +11,7 @@
 - Selected by: senior-engineer
 - Selection reason: Registry assigns WP-SECURITY-001 to team-04-blockchain-financial. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives topological order 6 / WAVE-003. WP-MODEL-001 (order 4), WP-IDENTITY-001 (order 5) and WP-SECURITY-001 (order 6) are active in the same WAVE-003 with explicit controlled_parallel authorization; each retains a separate immutable Batch, Base and Snapshot under the global maximum of four.
 - Created at: 2026-12-01T18:17:35.508Z
-- Last updated at: 2026-12-02T13:27:27Z
+- Last updated at: 2026-12-02T13:31:54Z
 - Current normal specialist turn: none; next queued role is idea-alignment-engineer, pending a separate Coordinator activation transition after this handoff is merged and exact-SHA Post-merge CI succeeds.
 - Orchestration state: active
 - Team: team-04-blockchain-financial
@@ -524,9 +524,7 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
       "main_target_branch": "main",
       "branch_created": false,
       "branch_name": null,
-      "claimed_paths": [
-        "Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md"
-      ],
+      "claimed_paths": [],
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
@@ -545,7 +543,7 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
         "head_sha": "b126483ba5381d60199e14119427c159f554a67d",
         "base_sha": "739743faed8cd2134bc000f9a2d431ece1b68d53",
         "ci_status": "passed",
-        "ci_run_id": 46745635608,
+        "ci_run_id": "46745635608",
         "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46745635608",
         "merge_commit_sha": "a9441180d28e1ec37ff063b4d144757b9ea76588",
         "merged_at": "2026-12-01T21:09:52Z"
@@ -2475,7 +2473,7 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-02T13:27:27Z"
+  "last_updated_at": "2026-12-02T13:31:54Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
@@ -2586,3 +2584,12 @@ The live Graph Guard requires each role fixed_parameter_ids array to match the c
 - Exact PR CI: Run [46745635608](https://github.com/artinrahimi81/White-P/actions/runs/46745635608), completed `success` for PR Head `b126483ba5381d60199e14119427c159f554a67d`. Exact-SHA Post-merge Push CI: Run [46745793599](https://github.com/artinrahimi81/White-P/actions/runs/46745793599), completed `success` on Merge SHA `a9441180d28e1ec37ff063b4d144757b9ea76588`.
 - The canonical `execution_plan.team_execution` now records `integration_status=integrated`, the exact Merge SHA, PR branch/number/URL, Head/Base, CI run, and merge time. This is an evidence reconciliation only.
 - No Task Base, Snapshot, Batch, Workspace, dependency, Team assignment, Candidate, Work Log, specialist activation, expected output or acceptance result was reset or deleted. Project Structure Engineer was not rerun. Actual output paths remain empty; all twelve Task acceptance criteria remain pending; Graph status remains `in_progress`.
+
+
+## 24. Recovery PR replay — Graph Guard findings
+
+- Recovery attempt: PR #54 / reserved version `v 0.1.70`; this is a correction on the same recovery branch and operation, not a new Task, Batch, Candidate or specialist activation.
+- First validation runs `46891815250` and `46891852451` completed with failure. The exact job logs showed two Task Status contract errors only: (1) Graph Guard requires a successful coordinator `ci_run_id` as numeric text; (2) a completed Project Structure role's Work Log path cannot remain an active claimed path after its Candidate is already integrated.
+- Correction: preserve the verified PR #44 CI run ID as the string `"46745635608"` required by the current Schema 1.4 Guard; clear only the now-released `team_execution.claimed_paths` entry for the already-integrated Project Structure Candidate. The Work Log file, Candidate SHA, Task Base, Snapshot, Batch, Workspace, role activation count and append-only execution history are untouched.
+- The lock's immutable original assignment and its source Task Status Blob/Commit remain unchanged. The lock PR identity is advanced only to the new recovery branch Head, with the superseded failed Head and both failed CI run IDs retained in the audit/revision history.
+- No Graph status, dependency, Task acceptance, actual output, specialist activation, product source, security control or Mainnet readiness claim is changed.
