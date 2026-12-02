@@ -478,6 +478,8 @@ class CoordinatorPoolTests(unittest.TestCase):
             "observed_task_id": "WP-APP-001",
             "observed_status_blob_sha": STATUS_BLOB,
             "observed_source_commit_sha": BASE,
+            "observed_task_status_candidate_sha": CANDIDATE,
+            "observed_task_status_candidate_parent_sha": BASE,
             "branch_exists": True,
             "branch_name": "senior-validation/WP-APP-001/attempt-001",
             "branch_head_sha": HEAD,
@@ -600,6 +602,11 @@ class CoordinatorPoolTests(unittest.TestCase):
             pool_fixture(), operation_id="GOV-RECOVERY", attempt_id="attempt-001",
             purpose="governance", branch_name="senior-validation/governance/CHG-RECOVERY/attempt-001",
             live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
+        d = record_control_branch_head(
+            d, operation_id="GOV-RECOVERY", branch_name=control["branch_name"],
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
         )
         control = d["global_controller"]["control_operation"]
         control["expires_at"] = "2026-12-02T10:01:00Z"
