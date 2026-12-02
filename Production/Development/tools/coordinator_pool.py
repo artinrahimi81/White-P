@@ -826,13 +826,13 @@ def release_task_coordinator(d,*,coordinator_id,graph_status,acceptance_total,ac
  event(x,"task_coordinator_released",t,coordinator_id=coordinator_id,task_id=tid,main_integration_commit_sha=main_integration_commit_sha,task_status_blob_sha=task_status_blob_sha)
  check(x,t);return x
 
-def _extract_marked_json_object(text_value, marker):
- index=text_value.find(marker)
- if index<0:raise ValueError(f"Task Status is missing {marker}")
- start=text_value.find("{",index+len(marker))
- if start<0:raise ValueError(f"Task Status is missing JSON object for {marker}")
+def _extract_task_status_record(text_value):
+ fence=text_value.find("```json")
+ if fence<0:raise ValueError("Task Status is missing its canonical JSON record fence")
+ start=text_value.find("{",fence+len("```json"))
+ if start<0:raise ValueError("Task Status canonical JSON record is missing")
  value,_=json.JSONDecoder().raw_decode(text_value[start:])
- if not isinstance(value,dict):raise ValueError(f"Task Status {marker} value must be an object")
+ if not isinstance(value,dict):raise ValueError("Task Status canonical JSON record must be an object")
  return value
 
 def _git_value(root,args):
@@ -968,17 +968,22 @@ def validate_pool_against_repository(document,repo_root):
     errors.append(f"{coordinator_id}: TASK_STATUS_IDENTITY_MISMATCH: {task_id}")
    if not heading_status or heading_status.group(1)!=node.get("status"):
     errors.append(f"{coordinator_id}: TASK_STATUS_GRAPH_STATE_MISMATCH: {task_id}")
-   execution_plan=_extract_marked_json_object(status_source,'"execution_plan"')
+   task_status_record=_extract_task_status_record(status_source)
+   execution_plan=task_status_record.get("execution_plan")
+   if not isinstance(execution_plan,dict):
+    raise ValueError("canonical Task Status execution_plan missing or invalid")
    team_execution=execution_plan.get("team_execution")
    if not isinstance(team_execution,dict):
     raise ValueError("execution_plan.team_execution missing or invalid")
+   if task_status_record.get("task_id")!=task_id:
+    errors.append(f"{coordinator_id}: TASK_STATUS_CANONICAL_RECORD_ID_MISMATCH: {task_id}")
    if execution_plan.get("wave_id")!=expected_plan.get("wave_id") or execution_plan.get("topological_order")!=expected_plan.get("topological_order") or execution_plan.get("wave_index")!=expected_plan.get("wave_index"):
     errors.append(f"{coordinator_id}: TASK_STATUS_EXECUTION_PLAN_DIFFERS_FROM_GRAPH: {task_id}")
    if execution_plan.get("scheduling_mode")!="controlled_parallel" or execution_plan.get("parallelism_authorized") is not True:
     errors.append(f"{coordinator_id}: TASK_STATUS_PARALLELISM_NOT_AUTHORIZED: {task_id}")
    actual_fields={
     "team_id":team_execution.get("team_id"),
-    "execution_batch_id":team_execution.get("execution_batch_id"),
+    "batch_id":team_execution.get("execution_batch_id"),
     "workspace_id":team_execution.get("workspace_id"),
     "base_main_sha":team_execution.get("base_main_sha"),
     "snapshot_commit_sha":team_execution.get("snapshot_commit_sha"),
@@ -991,7 +996,7 @@ def validate_pool_against_repository(document,repo_root):
    for key,value in actual_fields.items():
     if assignment.get(key)!=value:
      errors.append(f"{coordinator_id}: TASK_STATUS_{key.upper()}_MISMATCH: {task_id}")
-   status_reviews=execution_plan.get("prerequisite_reviews",[])
+   status_reviews=task_status_record.get("prerequisite_reviews",[])
    if not isinstance(status_reviews,list):
     errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITE_REVIEWS_INVALID: {task_id}")
    else:
