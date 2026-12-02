@@ -1341,9 +1341,13 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
  for field,value in expected.items():
   if field not in policy or policy.get(field)!=value: out.append(Finding("ERROR","TEAM_REGISTRY_POLICY",f"execution_policy.{field} must equal {value!r}."))
  coordinator=registry.get("coordinator_integration")
- expected_coordinator={"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
+ expected_coordinator={"enabled":True,"coordinator_role":"senior-engineer","coordinator_instances":4,
+  "coordinator_assignment":"one_active_task_per_slot_dynamic_team_independent","validation_branch_prefix":"senior-validation/",
   "target_branch":"main","max_open_task_validation_prs":4,"max_open_control_plane_prs":1,
-  "max_concurrent_main_merges":1,"require_unique_task_pr":True,"control_plane_prs_exclusive":True,
+  "max_concurrent_main_merges":1,"require_distinct_task_ids":True,"require_one_graph_wave":True,
+  "require_unique_task_pr":True,"require_disjoint_pr_changed_paths":True,
+  "task_status_update_scope":"exact_own_task_only","shared_graph_updates":"serialized_control_plane_only",
+  "control_plane_prs_exclusive":True,"global_admission_lock":"short_cas_only","per_task_lease":True,
   "merge_method":"squash","require_successful_ci":True,"require_current_main_base":True,
   "delete_validation_branch_after_merge":True,"bootstrap_enabled":True,
   "bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main",
