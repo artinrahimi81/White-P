@@ -175,7 +175,9 @@ def _validate_slots(d,now,e):
   tids.append(tid)
   ws=a.get("workspace_id")
   if ws in workspaces:e.append(f"DUPLICATE_ACTIVE_WORKSPACE: {ws}")
-  workspaces.append(ws);waves.add(a.get("wave_id"))
+  workspaces.append(ws)
+  wave=a.get("wave_id")
+  if isinstance(wave,str):waves.add(wave)
   if state in {"active","recovery_required"}:
    if not isinstance(l,dict):e.append(f"{cid}: active slot requires Lease")
    else:
@@ -193,6 +195,7 @@ def _validate_slots(d,now,e):
   if state=="adoption_blocked" and (not isinstance(blockers,list) or not blockers):e.append(f"{cid}: adoption blocker evidence required")
   if state!="adoption_blocked" and blockers not in (None,[]):e.append(f"{cid}: unexpected adoption blockers")
   for path in a.get("claimed_paths",[]) if isinstance(a.get("claimed_paths"),list) else []:
+   if not isinstance(path,str):continue
    for old,oldtid in claims:
     if overlap(path,old):e.append(f"ACTIVE_TASK_PATH_COLLISION: {oldtid} vs {tid}: {path}")
    claims.append((path,tid))
@@ -315,9 +318,15 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
  q=gc.get("queue")
  if not isinstance(q,list):e.append("GLOBAL_QUEUE_INVALID");q=[]
  queued=[x for x in q if isinstance(x,dict) and x.get("state")=="queued"]
- ordered=sorted(queued,key=lambda x:(PRIORITIES.index(x.get("priority")) if x.get("priority") in PRIORITIES else 99,x.get("sequence",0)))
+ for index,item in enumerate(q):
+  if not isinstance(item,dict):e.append(f"GLOBAL_QUEUE_ENTRY_INVALID: {index}");continue
+  if not isinstance(item.get("request_id"),str) or not item["request_id"].strip():e.append(f"GLOBAL_QUEUE_REQUEST_ID_INVALID: {index}")
+  if not isinstance(item.get("operation_id"),str) or not item["operation_id"].strip():e.append(f"GLOBAL_QUEUE_OPERATION_ID_INVALID: {index}")
+  if item.get("priority") not in PRIORITIES:e.append(f"GLOBAL_QUEUE_PRIORITY_INVALID: {index}")
+  if not isinstance(item.get("sequence"),int) or isinstance(item.get("sequence"),bool) or item["sequence"]<1:e.append(f"GLOBAL_QUEUE_SEQUENCE_INVALID: {index}")
+ ordered=sorted(queued,key=lambda x:(PRIORITIES.index(x.get("priority")) if x.get("priority") in PRIORITIES else 99,x.get("sequence") if isinstance(x.get("sequence"),int) and not isinstance(x.get("sequence"),bool) else 0))
  if [x.get("request_id") for x in queued]!=[x.get("request_id") for x in ordered]:e.append("GLOBAL_QUEUE_PRIORITY_FIFO_INVALID")
- qseq=gc.get("queue_sequence"); sq=[x.get("sequence") for x in q if isinstance(x,dict) and isinstance(x.get("sequence"),int)]
+ qseq=gc.get("queue_sequence"); sq=[x.get("sequence") for x in q if isinstance(x,dict) and isinstance(x.get("sequence"),int) and not isinstance(x.get("sequence"),bool)]
  if not isinstance(qseq,int) or (sq and qseq<max(sq)):e.append("GLOBAL_QUEUE_SEQUENCE_INVALID")
  control=gc.get("control_operation")
  if control is not None:
