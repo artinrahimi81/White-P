@@ -183,7 +183,8 @@ def _validate_slots(d,now,e):
     ac=parse_ts(l.get("acquired_at"));hb=parse_ts(l.get("last_heartbeat_at"));ex=parse_ts(l.get("expires_at"))
     if not ac or not hb or not ex or not ac<=hb<=ex:e.append(f"{cid}: Lease timestamps invalid")
     elif not isinstance(l.get("lease_duration_seconds"),int) or int((ex-hb).total_seconds())!=l["lease_duration_seconds"]:e.append(f"{cid}: Lease duration mismatch")
-    elif state=="active" and now>=ex:e.append(f"{cid}: Lease expired; per-slot recovery required")
+    # An expired Task Lease consumes its slot but must not invalidate unrelated slots.
+    # The owning slot's _lease/heartbeat/recovery transition blocks only its own work.
   elif l is not None:e.append(f"{cid}: adoption slot cannot claim a Lease")
   blockers=s.get("adoption_blockers",[])
   if state=="adoption_blocked" and (not isinstance(blockers,list) or not blockers):e.append(f"{cid}: adoption blocker evidence required")
