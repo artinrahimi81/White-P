@@ -24,6 +24,7 @@ from tools.coordinator_pool import (
     validate_pool,
     validate_pr_inventory,
 )
+from tools.coordinator_guard import validate_lock
 
 REPO = "artinrahimi81/White-P"
 BASE = "a" * 40
@@ -178,6 +179,34 @@ def pr_inventory_item(pr):
 
 
 class CoordinatorPoolTests(unittest.TestCase):
+    def test_coordinator_guard_dispatches_schema_2_pool_without_legacy_downgrade(self):
+        d = pool_fixture()
+        self.assertEqual([], validate_lock(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00"))))
+        d["capacity"]["max_open_task_validation_prs"] = 1
+        self.assertIn("POOL_CAPACITY_POLICY_MISMATCH: max_open_task_validation_prs", validate_lock(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00"))))
+
+    def test_pool_validator_rejects_candidate_path_outside_own_claims(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        d = open_pr(d, 1, "WP-APP-001", 51)
+        d["task_coordinators"][0]["pull_request"]["candidate_changed_paths"] = ["Production/Development/src/other-task/forbidden.py"]
+        d["task_coordinators"][0]["pull_request"]["changed_paths"] = [
+            "Production/Development/src/other-task/forbidden.py",
+            "Production/Development/Tasks/WP-APP-001/task-status.md",
+        ]
+        errors = validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("Candidate changed an unclaimed path" in item for item in errors))
+
+    def test_pool_validator_rejects_cross_task_pr_changed_path_collision(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        d = admit(d, 2, "WP-MODEL-001")
+        d = open_pr(d, 1, "WP-APP-001", 51)
+        d = open_pr(d, 2, "WP-MODEL-001", 52)
+        second = d["task_coordinators"][1]["pull_request"]
+        second["candidate_changed_paths"] = ["Production/Development/src/wp-app-001/output.py"]
+        second["changed_paths"] = second["candidate_changed_paths"] + second["coordinator_changed_paths"]
+        errors = validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("TASK_PR_CHANGED_PATH_COLLISION" in item for item in errors))
+
     def test_empty_pool_has_exactly_four_idle_slots(self):
         d = pool_fixture()
         self.assertEqual([], validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00"))))
@@ -197,12 +226,24 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertEqual(4, len({p["number"] for p in open_prs}))
         self.assertEqual([], validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00"))))
 
-    def test_fifth_active_task_is_rejected(self):
+    def test_fifth_active_task_is_rejected_without_overwriting_any_slot(self):
         d = pool_fixture()
         for i in range(1, 5):
             d = admit(d, i, f"WP-APP-{i:03d}")
+        d = enqueue_request(
+            d, request_id="REQ-WP-APP-005", operation_id="OP-WP-APP-005",
+            requested_by="owner", priority="normal", kind="task",
+            task_id="WP-APP-005", now=NOW,
+        )
         with self.assertRaises(TransitionError):
-            admit(d, 1, "WP-APP-005")
+            admit_task(
+                d, request_id="REQ-WP-APP-005", coordinator_id="COORD-01",
+                assignment=assignment("WP-APP-005"), lease_id="LEASE-05",
+                attempt_id="attempt-001", owner_account="artinrahimii", now=NOW,
+            )
+        self.assertEqual(4, sum(s["state"] != "idle" for s in d["task_coordinators"]))
+        self.assertEqual(4, len({s["assignment"]["task_id"] for s in d["task_coordinators"]}))
+        self.assertEqual("queued", next(x for x in d["global_controller"]["queue"] if x["request_id"] == "REQ-WP-APP-005")["state"])
 
     def test_different_wave_is_rejected_without_disturbing_existing_slots(self):
         d = admit(pool_fixture(), 1, "WP-APP-001", wave="WAVE-003")
