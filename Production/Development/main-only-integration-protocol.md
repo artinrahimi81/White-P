@@ -171,3 +171,7 @@ Use the deterministic offline semantic_replay.py helper on exact exported snapsh
 - The helper returns the merged file map; re-fetch each resulting blob and verify exact changed-path set, current-main preservation, Task ID, Base/Snapshot immutability, Candidate role provenance, claim set and hashes before opening the one allowed PR.
 
 The helper is a reconciliation tool, not proof that product behavior is correct. Its regression tests cover independent Task Status edits, append-only suffixes, prefix rewrites, same-field conflicts, unclaimed paths and preservation of unrelated current-main changes.
+
+## Executable Coordinator state transitions
+
+Production/Development/tools/coordinator_queue.py implements enqueue, requester/owner cancellation, priority/FIFO acquisition, idempotent same-attempt retries, version reservation, heartbeat, PR-head tracking, exact-head PR-CI recording, merge recording, post-merge release and explicit expired-lease recovery/abandonment. Each transition validates the resulting lock and writes a proposed JSON document only; it never writes remotely. Apply a proposal as a child commit of the exact observed lock-ref head, then update senior-validation/coordinator-lock with force=false and expected_sha equal to that observed head. A rejected CAS must be reconciled from a fresh read.

@@ -108,8 +108,11 @@ def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=No
       if reservation.get(field)!=lease.get(field): errors.append("LEASE_RESERVATION_PR_IDENTITY_MISMATCH")
      for lease_field,reservation_field in (("pr_head_sha","pr_head_sha"),("pr_base_sha","pr_base_sha")):
       if reservation.get(reservation_field)!=lease.get(lease_field): errors.append("LEASE_RESERVATION_PR_SHA_MISMATCH")
-     if not isinstance(reservation.get("pr_ci_run_id"),int) or reservation.get("pr_ci_conclusion")!="success": errors.append("LEASE_PR_CI_EVIDENCE_MISSING")
-     if reservation.get("pr_head_sha")!=lease.get("pr_head_sha") or reservation.get("pr_base_sha")!=lease.get("pr_base_sha"): errors.append("LEASE_PR_CI_SHA_MISMATCH")
+     ci_run_id=reservation.get("pr_ci_run_id")
+     ci_conclusion=reservation.get("pr_ci_conclusion")
+     if ci_run_id is not None and (not isinstance(ci_run_id,int) or ci_run_id<1 or ci_conclusion not in {"success","failure","cancelled"}): errors.append("LEASE_PR_CI_EVIDENCE_INVALID")
+     if ci_conclusion=="success" and (reservation.get("pr_head_sha")!=lease.get("pr_head_sha") or reservation.get("pr_base_sha")!=lease.get("pr_base_sha")): errors.append("LEASE_PR_CI_SHA_MISMATCH")
+     if pr_state=="merged" and (not isinstance(ci_run_id,int) or ci_conclusion!="success"): errors.append("LEASE_PR_CI_EVIDENCE_MISSING")
    if lease.get("recovery_state") not in {"not_required","recovery_required","recovered"}: errors.append("LEASE_RECOVERY_STATE_INVALID")
   if len(reserved)!=1: errors.append("SINGLE_ACTIVE_LEASE_MUST_HAVE_ONE_RESERVED_VERSION")
  elif state=="released":
