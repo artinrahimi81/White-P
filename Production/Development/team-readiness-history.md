@@ -1016,3 +1016,37 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - Preserved immutable execution baseline: Batch `BATCH-20261201-002`, Workspace `WP-MODEL-001-ce661d5f-API-SNAPSHOT-001`, Base/Snapshot Commit `ce661d5f3a89cb40870348d7f009624994b311e3`, Snapshot Tree `09989762a18a4603e664514367e92977abb24a0b`.
 - No Team Candidate, candidate commit, candidate tree, Task validation branch/PR, product output or acceptance completion is created by Role Activation. Candidate construction remains separately gated by `.github/workflows/candidate-activation-gate.yml` with exact inputs and a successful real workflow run.
 - Scope: first sequential role-scoped pass; read/review only until the separate Candidate Activation Gate succeeds. The exact changed-path allowlist for this activation PR is this Task Status file and this append-only history file.
+
+
+## 2026-12-02T21:22:50Z — WAVE-003 — THREE COORDINATOR LEASES RECOVERED / TASK STATUS PROVENANCE RECONCILED (recovery attempt-002 / v 0.1.75)
+
+- Recovery operation: `TEAM-UNBLOCK-20261202:coordinator-recovery-002`; owner: Senior Engineer / `artinrahimi81`; exact live main at recovery: `981ac94e964ae4653b1509f582e05d86bcd48c88`; no open PRs and no active main merge. All three Task Lease expiration times had passed. Each recovery used the exact prior Lease ID, Task ID, prior Task Status source Commit/Blob and candidate evidence; the active Task IDs, graph status, Team, Batch, Wave, immutable Base and Snapshot were preserved.
+
+### COORD-01 — WP-MODEL-001 / Team 02
+
+- Previous source: Commit `77e683cad6cfc2bc87e8fa991c899fb0efb90e24`, Task Status Blob `3a560fbb735b7f5dd8a5d3bd8be48c8ee4746b18`. The same exact Blob is present in recovery main `981ac94e964ae4653b1509f582e05d86bcd48c88`.
+- Exact current adoption-attempt branch `senior-validation/WP-MODEL-001/ADOPT-20261202-001` and an open Task PR were absent. The Task Status has no Candidate; no Candidate was created by Recovery.
+- Lease `COORD-01-LEASE-MODEL-ADOPT-20261202-001` was renewed for the standard 30-minute interval. The current Project Structure Work Log claim remains unchanged.
+- Immutable Base/Snapshot `ce661d5f3a89cb40870348d7f009624994b311e3`, Snapshot Tree `09989762a18a4603e664514367e92977abb24a0b`, Batch `BATCH-20261201-002` and Workspace remain unchanged.
+
+### COORD-02 — WP-IDENTITY-001 / Team 03
+
+- Previous source: Commit `dfedbac8c864d5a5e568a22ae73d0829cc4e39d1`, Task Status Blob `8c6f66bef3de94620a20b5fbfb92f7b351763bae`. The exact same Task Status Blob is present in recovery main `981ac94e964ae4653b1509f582e05d86bcd48c88`; the previous source Commit is an ancestor of that main Commit.
+- Existing Safety Candidate `598ce86099b0089b118a658e2fbbbf6a0b25d340` retains sole parent / immutable Base `bc872004d93049c00417e5c26b9de74b3b84a25a`, Tree `a24b7cff2e8d1bf3d14d87656d33d327a237becf`, and merged PR #48 / integration Commit `d61c892b4b566ebe298b06c9c9b235b72fd9efe7`. The merge Commit is an ancestor of recovery main.
+- The current adoption-attempt branch `senior-validation/WP-IDENTITY-001/ADOPT-20261202-002` and an open Task PR were absent. The prior merged validation branch `senior-validation/WP-IDENTITY-001/attempt-012` is historical provenance and was not deleted or rewritten.
+- Lease `COORD-02-LEASE-IDENTITY-ADOPT-20261202-001` was renewed for the standard 30-minute interval. The current QA Work Log claim remains unchanged.
+- Immutable Base/Snapshot `bc872004d93049c00417e5c26b9de74b3b84a25a`, Snapshot Tree `4ad9d4df3d83334ed2c5d38d5eb3d7a12827e3ef`, Batch `BATCH-20261201-001` and Workspace remain unchanged.
+
+### COORD-03 — WP-SECURITY-001 / Team 04
+
+- Previous source: Commit `dfedbac8c864d5a5e568a22ae73d0829cc4e39d1`, Task Status Blob `dcf8b7bd04ec997ae3fa64fffb05609b62f528af`. The current main Task Status is Blob `c61c25caa38d76cdbee92c09c854a23b60775116` at recovery Commit `981ac94e964ae4653b1509f582e05d86bcd48c88`; the old source is an ancestor of that Commit.
+- Existing Project Structure Candidate `33cdebaeff436f7269f61c225c0ce0b38ad872b9` retains sole parent / immutable Base `671be1b2722c991858196abf54eece0905b1f121`, Tree `a985ecde164cb5e51e0f2a0b7120f1a98ed08555`, and merged PR #44 / integration Commit `a9441180d28e1ec37ff063b4d144757b9ea76588`. The merge Commit is an ancestor of recovery main.
+- The current adoption-attempt branch `senior-validation/WP-SECURITY-001/ADOPT-20261202-003` and an open Task PR were absent. The prior merged validation branch `senior-validation/WP-SECURITY-001/attempt-002` is historical provenance and was not deleted or rewritten.
+- The stale Project Structure Work Log claim was removed from the Coordinator slot because the exact current Task Status has `claimed_paths=[]`. The Work Log file and integrated Candidate were not deleted or modified.
+- Lease `COORD-03-LEASE-SECURITY-ADOPT-20261202-001` was renewed for the standard 30-minute interval. The next normal specialist, QA Testing Engineer, remains queued; it was not silently activated by Recovery.
+- Immutable Base/Snapshot `671be1b2722c991858196abf54eece0905b1f121`, Snapshot Tree `1eed1b28f075f89d1edd264394d097dea3746b93`, Batch `BATCH-20261201-003` and Workspace remain unchanged.
+
+### Gate and scope boundaries
+
+- Automatic Candidate Activation Gate Run `46968664293` completed success on exact main Commit `981ac94e964ae4653b1509f582e05d86bcd48c88`. It returned PASS for the active roles `WP-MODEL-001 / project-structure-engineer` and `WP-IDENTITY-001 / qa-testing-engineer`; `WP-SECURITY-001` had no active specialist, so it was a verified no-op and no Candidate was authorized.
+- This is Coordinator Lease and provenance recovery only. No Graph status, role activation count/state, Task acceptance criterion, actual output path, product file, Task Base, Snapshot, Candidate or existing Work Log content was completed, recreated, deleted or rewritten. All five WP-MODEL-001 and all twelve WP-IDENTITY-001 / WP-SECURITY-001 acceptance criteria remain pending as recorded in their Task Status files.
