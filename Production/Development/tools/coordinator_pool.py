@@ -345,7 +345,7 @@ def enqueue_request(d,*,request_id,operation_id,requested_by,priority,kind,task_
  q.append({"request_id":request_id,"operation_id":operation_id,"requested_by":requested_by,"priority":priority,
   "kind":kind,"task_id":task_id,"requested_at":iso(t),"sequence":seq,"state":"queued"})
  q.sort(key=lambda z:(PRIORITIES.index(z["priority"]) if z.get("state")=="queued" else 99,z.get("sequence",0)))
- event(x,"operation_queued",t,request_id=request_id,operation_id=operation_id,priority=priority,kind=kind,task_id=task_id,sequence=seq)
+ event(x,"operation_queued",t,request_id=request_id,operation_id=operation_id,priority=priority,kind=kind,task_id=task_id,queue_sequence=seq)
  check(x,t);return x
 
 def admit_task(d,*,request_id,coordinator_id,assignment,lease_id,attempt_id,owner_account,now=None,lease_duration_seconds=1800,heartbeat_interval_seconds=300):
