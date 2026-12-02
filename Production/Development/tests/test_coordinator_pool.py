@@ -274,6 +274,10 @@ class CoordinatorPoolTests(unittest.TestCase):
         expires = d["task_coordinators"][1]["lease"]["expires_at"]
         updated = heartbeat_task(d, coordinator_id="COORD-01", lease_id="COORD-01-LEASE-01",
                                  now="2026-12-02T10:05:00Z")
+        updated = heartbeat_task(updated, coordinator_id="COORD-03", lease_id="COORD-03-LEASE-03",
+                                 now="2026-12-02T10:05:00Z")
+        updated = heartbeat_task(updated, coordinator_id="COORD-04", lease_id="COORD-04-LEASE-04",
+                                 now="2026-12-02T10:05:00Z")
         self.assertEqual(expires, updated["task_coordinators"][1]["lease"]["expires_at"])
         expired = heartbeat_task(updated, coordinator_id="COORD-02", lease_id="COORD-02-LEASE-02",
                                   now="2026-12-02T10:31:00Z")
