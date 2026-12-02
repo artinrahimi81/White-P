@@ -30,6 +30,8 @@ def _event(doc,name,now,**details):
     doc["audit_events"].append({"sequence":seq,"event":name,"at":_iso(now),**details})
 
 def _valid(doc,now):
+    if not isinstance(doc,dict) or doc.get("schema_version")!="1.0":
+        raise TransitionError("legacy single-Coordinator queue cannot mutate schema 2.0; use coordinator_pool.py")
     errors=validate_lock(doc,doc.get("repository"),now)
     if errors: raise TransitionError("resulting lock is invalid: "+"; ".join(errors))
     return doc

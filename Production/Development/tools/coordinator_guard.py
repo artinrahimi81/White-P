@@ -15,7 +15,7 @@ def parse_time(value):
  try:
   dt=datetime.fromisoformat(value.replace("Z","+00:00")); return dt if dt.tzinfo is not None else None
  except ValueError: return None
-def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=None)->list[str]:
+def validate_legacy_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=None)->list[str]:
  errors=[]
  if not isinstance(doc,dict): return ["LOCK_DOCUMENT_INVALID"]
  required=("schema_version","repository","target_branch","lock_ref","sequence","state","version_high_watermark","next_patch_version","active_lease","queued_operations","reservation_ledger","audit_events","stale_lock_recovery","queue_policy","queue_sequence")
@@ -124,12 +124,45 @@ def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=No
  if sequences!=list(range(1,len(events)+1)) or doc["sequence"]!=len(events): errors.append("AUDIT_SEQUENCE_NOT_CONTIGUOUS")
  if events and any(not isinstance(x.get("event"),str) or not x["event"].strip() for x in events if isinstance(x,dict)): errors.append("AUDIT_EVENT_NAME_MISSING")
  return errors
+
+def validate_lock(doc:Any,expected_repository:str|None=None,now:datetime|None=None)->list[str]:
+ if isinstance(doc,dict) and doc.get("schema_version")=="2.0":
+  root=Path(__file__).resolve().parents[1]
+  if str(root) not in sys.path: sys.path.insert(0,str(root))
+  try:
+   from tools.coordinator_pool import validate_pool
+  except ImportError as exc:
+   return [f"COORDINATOR_POOL_IMPORT_FAILED: {exc}"]
+  return validate_pool(doc,expected_repository,now)
+ return validate_legacy_lock(doc,expected_repository,now)
+
 def main(argv=None):
- parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("lock_file",type=Path); parser.add_argument("--expected-repository")
+ parser=argparse.ArgumentParser(description=__doc__)
+ parser.add_argument("lock_file",type=Path)
+ parser.add_argument("--expected-repository")
+ parser.add_argument("--pr-inventory-file",type=Path)
+ parser.add_argument("--live-main-sha")
  args=parser.parse_args(argv)
  try: doc=json.loads(args.lock_file.read_text(encoding="utf-8"))
  except (OSError,UnicodeError,json.JSONDecodeError) as exc: print(f"ERROR COORDINATOR_LOCK_READ: {exc}",file=sys.stderr); return 2
  errors=validate_lock(doc,args.expected_repository)
+ if args.pr_inventory_file is not None or args.live_main_sha is not None:
+  if args.pr_inventory_file is None or args.live_main_sha is None:
+   errors.append("PR_INVENTORY_FILE_AND_LIVE_MAIN_SHA_MUST_BE_PROVIDED_TOGETHER")
+  elif not isinstance(doc,dict) or doc.get("schema_version")!="2.0":
+   errors.append("LIVE_PR_INVENTORY_REQUIRES_COORDINATOR_POOL_SCHEMA_2")
+  else:
+   try: inventory=json.loads(args.pr_inventory_file.read_text(encoding="utf-8"))
+   except (OSError,UnicodeError,json.JSONDecodeError) as exc:
+    errors.append(f"PR_INVENTORY_READ_FAILED: {exc}")
+   else:
+    root=Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path: sys.path.insert(0,str(root))
+    try:
+     from tools.coordinator_pool import validate_pr_inventory
+     errors.extend(validate_pr_inventory(doc,inventory,args.live_main_sha))
+    except ImportError as exc:
+     errors.append(f"COORDINATOR_POOL_IMPORT_FAILED: {exc}")
  for error in errors: print("ERROR "+error)
  print(f"Coordinator Guard: {len(errors)} error(s)."); return 1 if errors else 0
 if __name__=="__main__": raise SystemExit(main())

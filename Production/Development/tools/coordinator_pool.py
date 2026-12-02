@@ -1,0 +1,691 @@
+#!/usr/bin/env python3
+"""Four independently leased Task Coordinators, a short-CAS Global Controller and one Integration Controller.
+
+Candidate output paths remain Task-claimed. The Coordinator may additionally update only
+that Task's exact task-status.md path in its Task PR. The global dependency graph and
+other shared control-plane paths remain serialized and are never changed by Task PRs.
+Graph status finalization therefore requires a separately controlled, exclusive control
+operation after Task PRs close.
+"""
+from __future__ import annotations
+import argparse, copy, json, re, sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+SHA=re.compile(r"^[0-9a-f]{40}$")
+TASK=re.compile(r"^WP-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3}$")
+TASK_BRANCH=re.compile(r"^senior-validation/(WP-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3})/attempt-[0-9]{3}$")
+CONTROL_BRANCH=re.compile(r"^senior-validation/(governance|bootstrap)/[A-Z0-9-]+/attempt-[0-9]{3}$")
+VERSION=re.compile(r"^v ([0-9]+)\.([0-9]+)\.([0-9]+)$")
+SLOTS=tuple(f"COORD-{i:02d}" for i in range(1,5))
+PRIORITIES=("critical","high","normal","low")
+SERIAL_PATHS=(
+ "Production/Development/dependency-graph.json","Production/Development/task-catalog.md",
+ "Production/Development/task-status-template.md","Production/Development/team-registry.json",
+ "Production/Development/main-only-integration-protocol.md","Production/Development/agents",
+ "Production/Development/tools","Production/Development/tests","Production/Development/base-documents",
+ "Production/Development/execution-work-breakdown","Production/task-decomposition",".github/workflows",
+ "Production/Development/team-readiness-history.md","Production/Development/github-api-snapshot-execution.md",
+ "Production/Development/product-delivery-contract.json")
+
+class TransitionError(ValueError): pass
+def clone(x): return copy.deepcopy(x)
+def ts(v=None):
+ if v is None: return datetime.now(timezone.utc)
+ if isinstance(v,datetime): d=v
+ elif isinstance(v,str):
+  try: d=datetime.fromisoformat(v.replace("Z","+00:00"))
+  except ValueError as ex: raise TransitionError("invalid ISO-8601 timestamp") from ex
+ else: raise TransitionError("timestamp must be ISO-8601 text or datetime")
+ if d.tzinfo is None: raise TransitionError("timestamp needs timezone")
+ return d.astimezone(timezone.utc)
+def parse_ts(v):
+ try: return ts(v)
+ except (TypeError,TransitionError): return None
+def iso(v): return v.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+def valid_sha(v): return isinstance(v,str) and SHA.fullmatch(v) is not None
+def need_sha(v,n):
+ if not valid_sha(v): raise TransitionError(f"{n} must be a full lowercase Git SHA")
+ return v
+def vtuple(v):
+ m=VERSION.fullmatch(v) if isinstance(v,str) else None
+ return tuple(map(int,m.groups())) if m else None
+def vnext(v):
+ x=vtuple(v)
+ if x is None: raise TransitionError("invalid next patch version")
+ return f"v {x[0]}.{x[1]}.{x[2]+1}"
+def overlap(a,b):
+ a=a.strip("/"); b=b.strip("/")
+ return a==b or a.startswith(b+"/") or b.startswith(a+"/")
+def slot(d,cid):
+ rows=[x for x in d.get("task_coordinators",[]) if isinstance(x,dict) and x.get("coordinator_id")==cid]
+ if len(rows)!=1: raise TransitionError(f"unknown or duplicate Coordinator slot: {cid}")
+ return rows[0]
+def event(d,name,now,**fields):
+ d["sequence"]+=1
+ d["audit_events"].append({"sequence":d["sequence"],"event":name,"at":iso(now),**fields})
+def ledger(d,op):
+ rows=[x for x in d["reservation_ledger"] if isinstance(x,dict) and x.get("operation_id")==op]
+ if len(rows)!=1: raise TransitionError(f"reservation not uniquely found: {op}")
+ return rows[0]
+def reserve_version(d,op,task_id,coord_id,attempt,purpose,branch,base,now):
+ if any(x.get("operation_id")==op for x in d["reservation_ledger"]): raise TransitionError("operation already has a version")
+ v=d["next_patch_version"]; n=vtuple(v); high=vtuple("v "+d["version_high_watermark"])
+ if n is None or high is None or n<=high: raise TransitionError("next version is not above high-watermark")
+ d["reservation_ledger"].append({"version":v,"operation_id":op,"task_id":task_id,"coordinator_id":coord_id,
+  "attempt_id":attempt,"purpose":purpose,"state":"reserved","branch":branch,"base_main_sha":need_sha(base,"base"),"reserved_at":iso(now)})
+ d["version_high_watermark"]=f"{n[0]}.{n[1]}.{n[2]}"; d["next_patch_version"]=vnext(v)
+ return v
+
+def assignment_errors(a):
+ e=[]
+ if not isinstance(a,dict): return ["assignment must be an object"]
+ req=("task_id","team_id","batch_id","wave_id","workspace_id","base_main_sha","snapshot_commit_sha",
+ "snapshot_tree_sha","task_status_source_commit_sha","task_status_blob_sha","claimed_paths",
+ "owned_contract_ids","consumed_contract_ids","exclusive_resource_claims","readiness_evidence")
+ e += [f"{k} missing" for k in req if k not in a]
+ if e:return e
+ if not isinstance(a["task_id"],str) or not TASK.fullmatch(a["task_id"]):e.append("Task ID invalid")
+ for k in ("team_id","batch_id","wave_id","workspace_id"):
+  if not isinstance(a[k],str) or not a[k].strip():e.append(f"{k} must be non-empty text")
+ if not isinstance(a["batch_id"],str) or not re.fullmatch(r"BATCH-[0-9]{8}-[0-9]{3}",a["batch_id"]):e.append("Batch ID invalid")
+ for k in ("base_main_sha","snapshot_commit_sha","snapshot_tree_sha","task_status_source_commit_sha","task_status_blob_sha"):
+  if not valid_sha(a[k]):e.append(f"{k} must be a full Git SHA")
+ if a["snapshot_commit_sha"]!=a["base_main_sha"]:e.append("snapshot Commit must equal immutable Task Base")
+ paths=a["claimed_paths"]
+ if not isinstance(paths,list) or any(not isinstance(p,str) or not p.strip() for p in paths):e.append("claimed_paths must be a string array")
+ else:
+  if len(paths)!=len(set(paths)):e.append("claimed_paths duplicated")
+  for p in paths:
+   if p.startswith("/") or "\\" in p or any(x in {"",".",".."} for x in p.split("/")):e.append(f"invalid claimed path: {p}")
+   if any(overlap(p,x) for x in SERIAL_PATHS):e.append(f"Coordinator-serialized path claimed: {p}")
+ for k in ("owned_contract_ids","consumed_contract_ids","exclusive_resource_claims"):
+  v=a[k]
+  if not isinstance(v,list) or any(not isinstance(x,str) or not x.strip() for x in v):e.append(f"{k} must be a string array")
+  elif len(v)!=len(set(v)):e.append(f"{k} duplicated")
+ ev=a["readiness_evidence"]
+ if not isinstance(ev,dict):e.append("readiness_evidence must be an object")
+ else:
+  for k in ("owner_authorized","prerequisites_satisfied","same_wave_confirmed","batch_manifest_verified","claimed_paths_disjoint","contract_owners_unique","exclusive_resources_disjoint","workspace_unique"):
+   if ev.get(k) is not True:e.append(f"readiness_evidence.{k} must be true")
+  refs=ev.get("evidence_refs")
+  if not isinstance(refs,list) or not refs or any(not isinstance(x,str) or not x.strip() for x in refs):e.append("evidence_refs must be non-empty")
+  pre=ev.get("prerequisites",[])
+  if not isinstance(pre,list):e.append("prerequisites must be an array")
+  elif any(not isinstance(x,dict) or x.get("validation_status")!="validated" or x.get("observed_predecessor_status")!="done" for x in pre):
+   e.append("every prerequisite must be validated against a done predecessor")
+ return e
+
+def _validate_slots(d,now,e):
+ ss=d.get("task_coordinators")
+ if not isinstance(ss,list) or len(ss)!=4:e.append("POOL_MUST_HAVE_EXACTLY_FOUR_SLOTS");return
+ if tuple(x.get("coordinator_id") for x in ss if isinstance(x,dict))!=SLOTS:e.append("COORDINATOR_SLOT_IDS_OR_ORDER_INVALID")
+ occupied=[]; tids=[]; workspaces=[]; waves=set(); claims=[]; pr_claims=[]; contracts={}; resources={}; openprs=[]; nums=set(); branches=set()
+ for s in ss:
+  if not isinstance(s,dict):e.append("SLOT_INVALID");continue
+  cid=s.get("coordinator_id"); state=s.get("state"); a=s.get("assignment"); l=s.get("lease"); p=s.get("pull_request")
+  if state not in {"idle","adoption_required","adoption_blocked","active","recovery_required"}:e.append(f"{cid}: SLOT_STATE_INVALID")
+  if state=="idle":
+   if any(x is not None for x in (a,l,p)):e.append(f"{cid}: idle slot must be empty")
+   continue
+  occupied.append(s)
+  if not isinstance(a,dict):e.append(f"{cid}: assignment required");continue
+  e += [f"{cid}: {x}" for x in assignment_errors(a)]
+  tid=a.get("task_id")
+  if tid in tids:e.append(f"DUPLICATE_ACTIVE_TASK_ID: {tid}")
+  tids.append(tid)
+  ws=a.get("workspace_id")
+  if ws in workspaces:e.append(f"DUPLICATE_ACTIVE_WORKSPACE: {ws}")
+  workspaces.append(ws);waves.add(a.get("wave_id"))
+  if state in {"active","recovery_required"}:
+   if not isinstance(l,dict):e.append(f"{cid}: active slot requires Lease")
+   else:
+    for k in ("lease_id","operation_id","attempt_id","owner_role","owner_account","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds"):
+     if k not in l:e.append(f"{cid}: lease field missing {k}")
+    if not isinstance(l.get("lease_id"),str) or not l["lease_id"].startswith(cid+"-"):e.append(f"{cid}: Lease ID must be slot-scoped")
+    if l.get("owner_role")!="senior-engineer" or not l.get("owner_account"):e.append(f"{cid}: Lease owner invalid")
+    ac=parse_ts(l.get("acquired_at"));hb=parse_ts(l.get("last_heartbeat_at"));ex=parse_ts(l.get("expires_at"))
+    if not ac or not hb or not ex or not ac<=hb<=ex:e.append(f"{cid}: Lease timestamps invalid")
+    elif not isinstance(l.get("lease_duration_seconds"),int) or int((ex-hb).total_seconds())!=l["lease_duration_seconds"]:e.append(f"{cid}: Lease duration mismatch")
+    elif state=="active" and now>=ex:e.append(f"{cid}: Lease expired; per-slot recovery required")
+  elif l is not None:e.append(f"{cid}: adoption slot cannot claim a Lease")
+  blockers=s.get("adoption_blockers",[])
+  if state=="adoption_blocked" and (not isinstance(blockers,list) or not blockers):e.append(f"{cid}: adoption blocker evidence required")
+  if state!="adoption_blocked" and blockers not in (None,[]):e.append(f"{cid}: unexpected adoption blockers")
+  for path in a.get("claimed_paths",[]) if isinstance(a.get("claimed_paths"),list) else []:
+   for old,oldtid in claims:
+    if overlap(path,old):e.append(f"ACTIVE_TASK_PATH_COLLISION: {oldtid} vs {tid}: {path}")
+   claims.append((path,tid))
+  for k in ("owned_contract_ids","consumed_contract_ids"):
+   for item in a.get(k,[]) if isinstance(a.get(k),list) else []:
+    if item in contracts and contracts[item]!=tid:e.append(f"ACTIVE_CONTRACT_COLLISION: {item}")
+    contracts[item]=tid
+  for item in a.get("exclusive_resource_claims",[]) if isinstance(a.get("exclusive_resource_claims"),list) else []:
+   if item in resources and resources[item]!=tid:e.append(f"ACTIVE_RESOURCE_COLLISION: {item}")
+   resources[item]=tid
+  if p is not None:
+   if not isinstance(p,dict):e.append(f"{cid}: PR must be object or null");continue
+   if p.get("task_id")!=tid or p.get("coordinator_id")!=cid:e.append(f"{cid}: PR ownership mismatch")
+   if p.get("state") not in {"open","merged_pending_post_ci"}:e.append(f"{cid}: PR state invalid")
+   num=p.get("number")
+   if not isinstance(num,int) or isinstance(num,bool) or num<1:e.append(f"{cid}: PR number invalid")
+   elif num in nums:e.append(f"DUPLICATE_TASK_PR_NUMBER: {num}")
+   nums.add(num)
+   bm=TASK_BRANCH.fullmatch(p.get("branch_name","")) if isinstance(p.get("branch_name"),str) else None
+   if not bm or bm.group(1)!=tid:e.append(f"{cid}: PR branch must match Task ID")
+   elif p["branch_name"] in branches:e.append(f"DUPLICATE_TASK_PR_BRANCH: {p['branch_name']}")
+   branches.add(p.get("branch_name"))
+   if not isinstance(p.get("url"),str) or p["url"]!=f"https://github.com/{d.get('repository')}/pull/{num}":e.append(f"{cid}: PR URL invalid")
+   for k in ("head_sha","base_sha","candidate_sha","candidate_parent_sha"):
+    if not valid_sha(p.get(k)):e.append(f"{cid}: PR {k} invalid")
+   if p.get("candidate_parent_sha")!=a.get("base_main_sha"):e.append(f"{cid}: Candidate parent differs from immutable Task Base")
+   if p.get("ci_status") not in {"not_run","pending","passed","failed"}:e.append(f"{cid}: PR CI state invalid")
+   if not isinstance(p.get("needs_revalidation"),bool):e.append(f"{cid}: needs_revalidation must be boolean")
+   path_fields=("candidate_changed_paths","coordinator_changed_paths","changed_paths")
+   path_values={}
+   path_types_valid=True
+   for field in path_fields:
+    value=p.get(field)
+    if not isinstance(value,list):
+     e.append(f"{cid}: PR {field} must be an array")
+     value=[];path_types_valid=False
+    elif any(not isinstance(path,str) or not path.strip() for path in value):
+     e.append(f"{cid}: PR {field} must contain only non-empty strings")
+     value=[];path_types_valid=False
+    path_values[field]=value
+   if not isinstance(p.get("revision_history"),list):
+    e.append(f"{cid}: PR revision_history must be an array")
+   candidate_paths=path_values["candidate_changed_paths"]
+   coordinator_paths=path_values["coordinator_changed_paths"]
+   full_paths=path_values["changed_paths"]
+   if path_types_valid:
+    if len(full_paths)!=len(set(full_paths)):e.append(f"{cid}: PR changed paths duplicated")
+    if set(full_paths)!=set(candidate_paths+coordinator_paths):e.append(f"{cid}: full PR changed paths differ from Candidate plus Coordinator paths")
+   task_status_path=f"Production/Development/Tasks/{tid}/task-status.md"
+   if any(path!=task_status_path for path in coordinator_paths):e.append(f"{cid}: Coordinator may update only its own exact Task Status path")
+   for path in candidate_paths:
+    if not any(path==claim or path.startswith(claim.rstrip("/")+"/") for claim in a.get("claimed_paths",[])):
+     e.append(f"{cid}: Candidate changed an unclaimed path: {path}")
+   for path in full_paths:
+    if any(overlap(path,shared) for shared in SERIAL_PATHS):e.append(f"{cid}: PR changed a serialized Coordinator path: {path}")
+    for prior,prior_tid in pr_claims:
+     if overlap(path,prior):e.append(f"TASK_PR_CHANGED_PATH_COLLISION: {prior_tid} and {tid}: {path}")
+    pr_claims.append((path,tid))
+   if p.get("ci_status")=="passed":
+    rid=p.get("ci_run_id")
+    if not isinstance(rid,int) or isinstance(rid,bool) or rid<1 or p.get("ci_conclusion")!="success" or p.get("ci_url")!=f"https://github.com/{d.get('repository')}/actions/runs/{rid}":e.append(f"{cid}: exact PR CI evidence invalid")
+    if p.get("needs_revalidation"):e.append(f"{cid}: stale PR cannot be merge-ready")
+   elif any(p.get(field) is not None for field in ("ci_run_id","ci_url","ci_conclusion")):
+    if p.get("ci_status") in {"not_run","pending"}:e.append(f"{cid}: non-passed CI state cannot retain a completed CI result")
+   if vtuple(p.get("reserved_version")) is None:e.append(f"{cid}: reserved PR version invalid")
+   if p.get("state")=="open":openprs.append((cid,tid,p))
+ if len(occupied)>4:e.append("ACTIVE_TASK_COORDINATOR_LIMIT_EXCEEDED")
+ if len(waves)>1:e.append("ACTIVE_TASKS_MUST_SHARE_ONE_GRAPH_WAVE")
+ if len(openprs)>4:e.append("TASK_VALIDATION_PR_LIMIT_EXCEEDED")
+ if d.get("global_controller",{}).get("control_operation") is not None and openprs:e.append("CONTROL_PLANE_PR_CANNOT_COEXIST_WITH_TASK_PRS")
+
+def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None)->list[str]:
+ e=[]
+ if not isinstance(d,dict):return ["POOL_DOCUMENT_INVALID"]
+ required=("schema_version","repository","target_branch","lock_ref","sequence","state","version_high_watermark","next_patch_version","capacity","global_controller","task_coordinators","integration_controller","reservation_ledger","audit_events","stale_lock_recovery")
+ for k in required:
+  if k not in d:e.append(f"POOL_FIELD_MISSING: {k}")
+ if e:return e
+ if d.get("schema_version")!="2.0":e.append("POOL_SCHEMA_UNSUPPORTED")
+ if expected_repository and d.get("repository")!=expected_repository:e.append("POOL_REPOSITORY_MISMATCH")
+ if d.get("target_branch")!="main" or d.get("lock_ref")!="senior-validation/coordinator-lock":e.append("POOL_TARGET_OR_LOCK_REF_INVALID")
+ if d.get("state") not in {"ready","control_operation_held","recovery_required"}:e.append("POOL_STATE_INVALID")
+ now=now or datetime.now(timezone.utc)
+ cap=d.get("capacity")
+ expected={"max_task_coordinators":4,"max_active_tasks":4,"max_open_task_validation_prs":4,"max_open_control_plane_prs":1,"max_concurrent_main_merges":1,"require_distinct_task_ids":True,"require_one_graph_wave":True,"control_plane_prs_exclusive":True,"task_validation_prs_exclusive_per_task":True}
+ if not isinstance(cap,dict):e.append("POOL_CAPACITY_INVALID");cap={}
+ for k,v in expected.items():
+  if cap.get(k)!=v:e.append(f"POOL_CAPACITY_POLICY_MISMATCH: {k}")
+ gc=d.get("global_controller")
+ if not isinstance(gc,dict):e.append("GLOBAL_CONTROLLER_INVALID");gc={}
+ if gc.get("admission_lock") is not None:e.append("GLOBAL_ADMISSION_LOCK_MUST_BE_SHORT_CAS_ONLY")
+ q=gc.get("queue")
+ if not isinstance(q,list):e.append("GLOBAL_QUEUE_INVALID");q=[]
+ queued=[x for x in q if isinstance(x,dict) and x.get("state")=="queued"]
+ ordered=sorted(queued,key=lambda x:(PRIORITIES.index(x.get("priority")) if x.get("priority") in PRIORITIES else 99,x.get("sequence",0)))
+ if [x.get("request_id") for x in queued]!=[x.get("request_id") for x in ordered]:e.append("GLOBAL_QUEUE_PRIORITY_FIFO_INVALID")
+ qseq=gc.get("queue_sequence"); sq=[x.get("sequence") for x in q if isinstance(x,dict) and isinstance(x.get("sequence"),int)]
+ if not isinstance(qseq,int) or (sq and qseq<max(sq)):e.append("GLOBAL_QUEUE_SEQUENCE_INVALID")
+ control=gc.get("control_operation")
+ if control is not None:
+  if not isinstance(control,dict):e.append("CONTROL_OPERATION_INVALID")
+  else:
+   for k in ("operation_id","lease_id","attempt_id","owner_role","owner_account","purpose","base_main_sha","reserved_version","branch_name","state","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds","pull_request"):
+    if k not in control:e.append(f"CONTROL_OPERATION_FIELD_MISSING: {k}")
+   if control.get("owner_role")!="senior-engineer" or not control.get("owner_account"):e.append("CONTROL_OPERATION_OWNER_INVALID")
+   if control.get("purpose") not in {"governance","bootstrap","recovery"}:e.append("CONTROL_OPERATION_PURPOSE_INVALID")
+   if not valid_sha(control.get("base_main_sha")):e.append("CONTROL_OPERATION_BASE_INVALID")
+   if vtuple(control.get("reserved_version")) is None:e.append("CONTROL_OPERATION_VERSION_INVALID")
+   if not isinstance(control.get("branch_name"),str) or not (CONTROL_BRANCH.fullmatch(control["branch_name"]) or re.fullmatch(r"senior-validation/recovery/[A-Z0-9-]+/attempt-[0-9]{3}",control["branch_name"])):e.append("CONTROL_OPERATION_BRANCH_INVALID")
+   if control.get("state") not in {"reserved","open","recovery_required","merged_pending_post_ci"}:e.append("CONTROL_OPERATION_STATE_INVALID")
+   ac=parse_ts(control.get("acquired_at"));hb=parse_ts(control.get("last_heartbeat_at"));ex=parse_ts(control.get("expires_at"))
+   if not ac or not hb or not ex or not ac<=hb<=ex:e.append("CONTROL_OPERATION_TIMESTAMPS_INVALID")
+   elif not isinstance(control.get("lease_duration_seconds"),int) or int((ex-hb).total_seconds())!=control.get("lease_duration_seconds"):e.append("CONTROL_OPERATION_DURATION_MISMATCH")
+   elif control.get("state")=="open" and now>=ex:e.append("EXPIRED_CONTROL_OPERATION_REQUIRES_RECOVERY")
+   p=control.get("pull_request")
+   if not isinstance(p,dict):e.append("CONTROL_OPERATION_PR_INVALID")
+   elif p.get("state")=="not_created":
+    if any(p.get(k) is not None for k in ("number","url","head_sha","base_sha","ci_run_id","merge_commit_sha")):e.append("CONTROL_PR_EMPTY_METADATA_INVALID")
+   elif p.get("state") in {"open","merged_pending_post_ci"}:
+    if not isinstance(p.get("number"),int) or p.get("number")<1:e.append("CONTROL_PR_NUMBER_INVALID")
+    if p.get("url")!=f"https://github.com/{d.get('repository')}/pull/{p.get('number')}":e.append("CONTROL_PR_URL_INVALID")
+    if not valid_sha(p.get("head_sha")) or not valid_sha(p.get("base_sha")):e.append("CONTROL_PR_SHA_INVALID")
+    if p.get("base_sha")!=control.get("base_main_sha"):e.append("CONTROL_PR_BASE_MISMATCH")
+   else:e.append("CONTROL_PR_STATE_INVALID")
+  if d.get("state")!="control_operation_held":e.append("CONTROL_OPERATION_STATE_MISMATCH")
+ elif d.get("state")=="control_operation_held":e.append("CONTROL_OPERATION_STATE_MISMATCH")
+ _validate_slots(d,now,e)
+ ic=d.get("integration_controller")
+ if not isinstance(ic,dict):e.append("INTEGRATION_CONTROLLER_INVALID");ic={}
+ if ic.get("max_concurrent_merges")!=1:e.append("MAIN_MERGE_CONCURRENCY_MUST_REMAIN_ONE")
+ m=ic.get("active_merge")
+ if m is not None:
+  if not isinstance(m,dict) or m.get("phase") not in {"merge_in_flight","post_merge_ci"}:e.append("ACTIVE_MERGE_INVALID")
+  elif m.get("coordinator_id")=="CONTROL":
+   if not isinstance(control,dict) or control.get("pull_request",{}).get("number")!=m.get("pr_number"):e.append("ACTIVE_CONTROL_MERGE_MISMATCH")
+  else:
+   try:
+    s=slot(d,m.get("coordinator_id"));p=s.get("pull_request")
+    if not isinstance(p,dict) or p.get("number")!=m.get("pr_number") or p.get("head_sha")!=m.get("expected_head_sha"):e.append("ACTIVE_TASK_MERGE_MISMATCH")
+   except TransitionError as ex:e.append(str(ex))
+ if not isinstance(ic.get("queue"),list) or not isinstance(ic.get("queue_sequence"),int):e.append("INTEGRATION_QUEUE_INVALID")
+ rows=d.get("reservation_ledger")
+ if not isinstance(rows,list):e.append("RESERVATION_LEDGER_INVALID");rows=[]
+ versions=[];ops=[]
+ for i,r in enumerate(rows):
+  if not isinstance(r,dict):e.append(f"RESERVATION_ENTRY_INVALID:{i}");continue
+  if vtuple(r.get("version")) is None:e.append(f"RESERVATION_VERSION_INVALID:{i}")
+  else:versions.append(r["version"])
+  if not isinstance(r.get("operation_id"),str) or not r["operation_id"].strip():e.append(f"RESERVATION_OPERATION_INVALID:{i}")
+  else:ops.append(r["operation_id"])
+  if r.get("state") not in {"reserved","consumed","cancelled"}:e.append(f"RESERVATION_STATE_INVALID:{i}")
+ if len(versions)!=len(set(versions)):e.append("DUPLICATE_RESERVED_VERSION")
+ if len(ops)!=len(set(ops)):e.append("DUPLICATE_OPERATION_RESERVATION")
+ high=vtuple("v "+str(d.get("version_high_watermark")));nxt=vtuple(d.get("next_patch_version"));parsed=[vtuple(x) for x in versions if vtuple(x)]
+ if high is None or parsed and high<max(parsed):e.append("VERSION_HIGH_WATERMARK_BEHIND_LEDGER")
+ if high is None or nxt is None or nxt<=high:e.append("NEXT_PATCH_VERSION_NOT_MONOTONIC")
+ reserved={x.get("operation_id"):x for x in rows if isinstance(x,dict) and x.get("state")=="reserved"}
+ if isinstance(control,dict):
+  r=reserved.get(control.get("operation_id"))
+  if r is None or r.get("version")!=control.get("reserved_version") or r.get("branch")!=control.get("branch_name"):e.append("CONTROL_OPERATION_RESERVATION_MISMATCH")
+ for s in d.get("task_coordinators",[]) if isinstance(d.get("task_coordinators"),list) else []:
+  if isinstance(s,dict) and isinstance(s.get("pull_request"),dict):
+   p=s["pull_request"];r=reserved.get(p.get("operation_id"))
+   if r is None or r.get("version")!=p.get("reserved_version") or r.get("task_id")!=p.get("task_id"):e.append(f"{s.get('coordinator_id')}: TASK_PR_RESERVATION_MISMATCH")
+ audit=d.get("audit_events")
+ if not isinstance(audit,list):e.append("AUDIT_LOG_INVALID");audit=[]
+ seqs=[x.get("sequence") for x in audit if isinstance(x,dict)]
+ if seqs!=list(range(1,len(audit)+1)) or d.get("sequence")!=len(audit):e.append("AUDIT_SEQUENCE_NOT_CONTIGUOUS")
+ if any(not isinstance(x.get("event"),str) or not x.get("event","").strip() for x in audit if isinstance(x,dict)):e.append("AUDIT_EVENT_NAME_MISSING")
+ if not isinstance(d.get("stale_lock_recovery"),dict) or d["stale_lock_recovery"].get("automatic_expiry") is not False:e.append("AUTOMATIC_LEASE_EXPIRY_FORBIDDEN")
+ return e
+
+def check(d,now):
+ e=validate_pool(d,now=now)
+ if e:raise TransitionError("; ".join(e))
+def no_control(d):
+ if d.get("global_controller",{}).get("control_operation") is not None:raise TransitionError("control-plane operation active; admission paused")
+def live_lease(s,now):
+ l=s.get("lease")
+ if s.get("state")!="active" or not isinstance(l,dict):raise TransitionError("active Task Coordinator Lease required")
+ if now>=ts(l["expires_at"]):raise TransitionError("this Task Lease expired; recover this slot independently")
+ return l
+
+def enqueue_request(d,*,request_id,operation_id,requested_by,priority,kind,task_id=None,now=None):
+ x=clone(d);t=ts(now);q=x["global_controller"]["queue"]
+ if priority not in PRIORITIES or kind not in {"task","control"}:raise TransitionError("invalid queue priority/kind")
+ if any(z.get("request_id")==request_id for z in q):raise TransitionError("duplicate request_id")
+ seq=x["global_controller"]["queue_sequence"]+1;x["global_controller"]["queue_sequence"]=seq
+ q.append({"request_id":request_id,"operation_id":operation_id,"requested_by":requested_by,"priority":priority,
+  "kind":kind,"task_id":task_id,"requested_at":iso(t),"sequence":seq,"state":"queued"})
+ q.sort(key=lambda z:(PRIORITIES.index(z["priority"]) if z.get("state")=="queued" else 99,z.get("sequence",0)))
+ event(x,"operation_queued",t,request_id=request_id,operation_id=operation_id,priority=priority,kind=kind,task_id=task_id,queue_sequence=seq)
+ check(x,t);return x
+
+def admit_task(d,*,request_id,coordinator_id,assignment,lease_id,attempt_id,owner_account,now=None,lease_duration_seconds=1800,heartbeat_interval_seconds=300):
+ x=clone(d);t=ts(now);no_control(x);q=next((z for z in x["global_controller"]["queue"] if z.get("request_id")==request_id and z.get("state")=="queued"),None)
+ if q is None or q.get("kind")!="task":raise TransitionError("queued Task admission request required")
+ first=next((z for z in x["global_controller"]["queue"] if z.get("state")=="queued"),None)
+ if first is not q:raise TransitionError("Global Controller priority/FIFO order must be respected")
+ err=assignment_errors(assignment)
+ if err:raise TransitionError("; ".join(err))
+ s=slot(x,coordinator_id)
+ if s.get("state")!="idle":raise TransitionError("Coordinator slot is not idle")
+ occupied=[z for z in x["task_coordinators"] if z.get("state")!="idle"]
+ if len(occupied)>=4:raise TransitionError("all four Coordinator slots are occupied")
+ if any(z.get("assignment",{}).get("task_id")==assignment["task_id"] for z in occupied):raise TransitionError("Task already has a Coordinator")
+ for z in occupied:
+  a=z["assignment"]
+  if a.get("wave_id")!=assignment["wave_id"]:raise TransitionError("all active Tasks must share one Graph-derived Wave")
+  if a.get("workspace_id")==assignment["workspace_id"]:raise TransitionError("workspace_id must be unique")
+  if any(overlap(p,r) for p in a.get("claimed_paths",[]) for r in assignment["claimed_paths"]):raise TransitionError("claimed path collision")
+  if set(a.get("owned_contract_ids",[])+a.get("consumed_contract_ids",[])) & set(assignment["owned_contract_ids"]+assignment["consumed_contract_ids"]):raise TransitionError("contract ownership collision")
+  if set(a.get("exclusive_resource_claims",[])) & set(assignment["exclusive_resource_claims"]):raise TransitionError("exclusive resource collision")
+ if not isinstance(lease_duration_seconds,int) or lease_duration_seconds<60 or not isinstance(heartbeat_interval_seconds,int) or not 1<=heartbeat_interval_seconds<lease_duration_seconds:raise TransitionError("invalid Lease duration")
+ s.update({"state":"active","assignment":clone(assignment),"adoption_blockers":[],"lease":{
+  "lease_id":f"{coordinator_id}-{lease_id}","operation_id":f"TASK:{assignment['task_id']}:{attempt_id}","attempt_id":attempt_id,
+  "owner_role":"senior-engineer","owner_account":owner_account,"acquired_at":iso(t),"last_heartbeat_at":iso(t),
+  "expires_at":iso(t+timedelta(seconds=lease_duration_seconds)),"lease_duration_seconds":lease_duration_seconds,"heartbeat_interval_seconds":heartbeat_interval_seconds}})
+ q["state"]="admitted";event(x,"task_coordinator_admitted",t,coordinator_id=coordinator_id,task_id=assignment["task_id"],wave_id=assignment["wave_id"],batch_id=assignment["batch_id"],base_main_sha=assignment["base_main_sha"],workspace_id=assignment["workspace_id"])
+ check(x,t);return x
+
+def adopt_existing_task(d,*,coordinator_id,observed_task_id,observed_status_blob_sha,observed_source_commit_sha,lease_id,attempt_id,owner_account,now=None,lease_duration_seconds=1800,heartbeat_interval_seconds=300):
+ x=clone(d);t=ts(now);no_control(x);s=slot(x,coordinator_id)
+ if s.get("state")!="adoption_required":raise TransitionError("slot is not awaiting safe adoption")
+ a=s["assignment"]
+ if (observed_task_id,observed_status_blob_sha,observed_source_commit_sha)!=(a["task_id"],a["task_status_blob_sha"],a["task_status_source_commit_sha"]):raise TransitionError("Task Status provenance changed; re-read and reconcile")
+ if not isinstance(lease_id,str) or not lease_id.strip() or not isinstance(attempt_id,str) or not attempt_id.strip():raise TransitionError("new slot Lease ID and Attempt ID are required")
+ if not isinstance(owner_account,str) or not owner_account.strip():raise TransitionError("owner_account required")
+ if not isinstance(lease_duration_seconds,int) or lease_duration_seconds<60 or not isinstance(heartbeat_interval_seconds,int) or not 1<=heartbeat_interval_seconds<lease_duration_seconds:raise TransitionError("invalid Lease duration")
+ s.update({"state":"active","adoption_blockers":[],"lease":{"lease_id":f"{coordinator_id}-{lease_id}","operation_id":f"ADOPT:{a['task_id']}:{attempt_id}","attempt_id":attempt_id,"owner_role":"senior-engineer","owner_account":owner_account,"acquired_at":iso(t),"last_heartbeat_at":iso(t),"expires_at":iso(t+timedelta(seconds=lease_duration_seconds)),"lease_duration_seconds":lease_duration_seconds,"heartbeat_interval_seconds":heartbeat_interval_seconds}})
+ event(x,"existing_task_coordinator_adopted",t,coordinator_id=coordinator_id,task_id=a["task_id"],task_status_blob_sha=observed_status_blob_sha,task_status_source_commit_sha=observed_source_commit_sha,batch_id=a["batch_id"],immutable_base_sha=a["base_main_sha"],wave_id=a["wave_id"])
+ check(x,t);return x
+
+def heartbeat_task(d,*,coordinator_id,lease_id,now=None):
+ x=clone(d);t=ts(now);s=slot(x,coordinator_id);l=s.get("lease")
+ if s.get("state")!="active" or not isinstance(l,dict) or l.get("lease_id")!=lease_id:raise TransitionError("exact slot Lease required")
+ if t>=ts(l["expires_at"]):
+  s["state"]="recovery_required";event(x,"task_coordinator_lease_expired",t,coordinator_id=coordinator_id,task_id=s["assignment"]["task_id"],lease_id=lease_id)
+ else:
+  l["last_heartbeat_at"]=iso(t);l["expires_at"]=iso(t+timedelta(seconds=l["lease_duration_seconds"]))
+  event(x,"task_coordinator_heartbeat",t,coordinator_id=coordinator_id,task_id=s["assignment"]["task_id"],lease_id=lease_id,expires_at=l["expires_at"])
+ check(x,t);return x
+
+def open_task_validation_pr(d,*,coordinator_id,pr_number,pr_url,branch_name,head_sha,live_main_sha,candidate_sha,candidate_parent_sha,changed_paths,attempt_id,coordinator_paths=None,now=None):
+ x=clone(d);t=ts(now);no_control(x);s=slot(x,coordinator_id);l=live_lease(s,t);a=s["assignment"];tid=a["task_id"]
+ m=TASK_BRANCH.fullmatch(branch_name) if isinstance(branch_name,str) else None
+ if not m or m.group(1)!=tid:raise TransitionError("Task PR branch must match exact Task ID")
+ if not isinstance(pr_number,int) or isinstance(pr_number,bool) or pr_number<1 or pr_url!=f"https://github.com/{x['repository']}/pull/{pr_number}":raise TransitionError("PR number or URL invalid")
+ for z,n in ((head_sha,"head"),(live_main_sha,"live main"),(candidate_sha,"Candidate"),(candidate_parent_sha,"Candidate parent")):need_sha(z,n)
+ if candidate_parent_sha!=a["base_main_sha"]:raise TransitionError("Candidate parent must equal immutable Task Base")
+ if not isinstance(changed_paths,list) or not changed_paths or len(changed_paths)!=len(set(changed_paths)):raise TransitionError("Candidate changed_paths must be unique and non-empty")
+ for p in changed_paths:
+  if not isinstance(p,str) or not any(p==c or c.endswith("/") and p.startswith(c) for c in a["claimed_paths"]):raise TransitionError(f"unclaimed Candidate path: {p}")
+  if any(overlap(p,z) for z in SERIAL_PATHS):raise TransitionError(f"serialized path changed: {p}")
+ coordinator_paths=[] if coordinator_paths is None else coordinator_paths
+ task_status_path=f"Production/Development/Tasks/{tid}/task-status.md"
+ if not isinstance(coordinator_paths,list) or any(p!=task_status_path for p in coordinator_paths) or len(coordinator_paths)>1:raise TransitionError("Coordinator-owned PR may update only this Task's exact task-status.md path")
+ full_paths=list(changed_paths)+list(coordinator_paths)
+ if len(full_paths)!=len(set(full_paths)):raise TransitionError("Candidate and Coordinator changed paths overlap")
+ for other in x["task_coordinators"]:
+  other_pr=other.get("pull_request")
+  if isinstance(other_pr,dict) and other_pr.get("state")=="open":
+   if set(full_paths)&set(other_pr.get("changed_paths",[])):raise TransitionError("PR changed-path collision with another active Task Coordinator")
+ if s.get("pull_request") is not None:raise TransitionError("Task already has a pending PR")
+ if sum(1 for z in x["task_coordinators"] if isinstance(z.get("pull_request"),dict) and z["pull_request"].get("state")=="open")>=4:raise TransitionError("four Task PRs are already open")
+ op=f"TASK-PR:{tid}:{attempt_id}";version=reserve_version(x,op,tid,coordinator_id,attempt_id,"Task Validation",branch_name,live_main_sha,t)
+ s["pull_request"]={"coordinator_id":coordinator_id,"task_id":tid,"number":pr_number,"url":pr_url,"branch_name":branch_name,
+  "head_sha":head_sha,"base_sha":live_main_sha,"candidate_sha":candidate_sha,"candidate_parent_sha":candidate_parent_sha,
+  "candidate_changed_paths":list(changed_paths),"coordinator_changed_paths":list(coordinator_paths),"changed_paths":full_paths,
+  "reserved_version":version,"operation_id":op,"attempt_id":attempt_id,"state":"open","created_at":iso(t),
+  "ci_status":"not_run","ci_run_id":None,"ci_url":None,"ci_conclusion":None,"needs_revalidation":False,"revision_history":[]}
+ l["last_heartbeat_at"]=iso(t);l["expires_at"]=iso(t+timedelta(seconds=l["lease_duration_seconds"]))
+ event(x,"task_validation_pr_opened",t,coordinator_id=coordinator_id,task_id=tid,pr_number=pr_number,head_sha=head_sha,base_sha=live_main_sha,reserved_version=version,candidate_sha=candidate_sha,candidate_changed_paths=changed_paths,coordinator_changed_paths=coordinator_paths)
+ check(x,t);return x,version
+
+def record_task_pr_ci(d,*,coordinator_id,pr_number,head_sha,base_sha,run_id,conclusion,live_main_sha,now=None):
+ x=clone(d);t=ts(now);s=slot(x,coordinator_id);p=s.get("pull_request")
+ if not isinstance(p,dict) or p.get("state")!="open" or p.get("number")!=pr_number:raise TransitionError("exact open Task PR required")
+ if (head_sha,base_sha)!=(p.get("head_sha"),p.get("base_sha")):raise TransitionError("CI result must match exact Head and Base")
+ if not isinstance(run_id,int) or isinstance(run_id,bool) or run_id<1 or conclusion not in {"success","failure","cancelled"}:raise TransitionError("CI result invalid")
+ need_sha(live_main_sha,"live main")
+ p.update({"ci_status":"passed" if conclusion=="success" else "failed","ci_run_id":run_id,"ci_url":f"https://github.com/{d['repository']}/actions/runs/{run_id}","ci_conclusion":conclusion,"needs_revalidation":base_sha!=live_main_sha})
+ r=ledger(x,p["operation_id"]);r.update({"pr_number":pr_number,"pr_url":p["url"],"pr_head_sha":head_sha,"pr_base_sha":base_sha,"pr_ci_run_id":run_id,"pr_ci_conclusion":conclusion})
+ event(x,"task_validation_ci_recorded",t,coordinator_id=coordinator_id,task_id=p["task_id"],pr_number=pr_number,head_sha=head_sha,base_sha=base_sha,ci_run_id=run_id,ci_conclusion=conclusion,needs_revalidation=p["needs_revalidation"])
+ check(x,t);return x
+
+def refresh_task_pr_after_main_advance(d,*,coordinator_id,new_head_sha,new_base_sha,replayed_candidate_sha,replay_commit_sha,changed_paths,live_main_sha,now=None):
+ x=clone(d);t=ts(now);s=slot(x,coordinator_id);p=s.get("pull_request")
+ if not isinstance(p,dict) or p.get("state")!="open":raise TransitionError("open Task PR required")
+ for z,n in ((new_head_sha,"new Head"),(replayed_candidate_sha,"replayed Candidate"),(replay_commit_sha,"replay Commit"),(live_main_sha,"live main")):need_sha(z,n)
+ if new_base_sha!=live_main_sha or new_head_sha==p["head_sha"]:raise TransitionError("replay must create a new Head against current main")
+ if not isinstance(changed_paths,list) or sorted(changed_paths)!=sorted(p["changed_paths"]):raise TransitionError("replay must preserve exact full PR changed-path set")
+ p["revision_history"].append({"head_sha":p["head_sha"],"base_sha":p["base_sha"],"ci_run_id":p["ci_run_id"],"ci_conclusion":p["ci_conclusion"],"superseded_at":iso(t)})
+ p.update({"head_sha":new_head_sha,"base_sha":new_base_sha,"replayed_candidate_sha":replayed_candidate_sha,"replay_commit_sha":replay_commit_sha,
+  "ci_status":"pending","ci_run_id":None,"ci_url":None,"ci_conclusion":None,"needs_revalidation":True})
+ ledger(x,p["operation_id"]).update({"base_main_sha":new_base_sha,"pr_head_sha":new_head_sha,"pr_base_sha":new_base_sha,"pr_ci_run_id":None,"pr_ci_conclusion":None,"replay_commit_sha":replay_commit_sha,"replayed_candidate_sha":replayed_candidate_sha})
+ event(x,"task_validation_pr_replayed_for_current_main",t,coordinator_id=coordinator_id,task_id=p["task_id"],pr_number=p["number"],new_head_sha=new_head_sha,new_base_sha=new_base_sha,replay_commit_sha=replay_commit_sha)
+ check(x,t);return x
+
+def queue_task_for_integration(d,*,coordinator_id,now=None):
+ x=clone(d);t=ts(now);s=slot(x,coordinator_id);p=s.get("pull_request")
+ if not isinstance(p,dict) or p.get("state")!="open" or p.get("ci_status")!="passed" or p.get("needs_revalidation"):raise TransitionError("exact current PR Head/Base CI required")
+ ic=x["integration_controller"]
+ if any(z.get("coordinator_id")==coordinator_id and z.get("state")=="queued" for z in ic["queue"]):raise TransitionError("already in merge queue")
+ ic["queue_sequence"]+=1;ic["queue"].append({"coordinator_id":coordinator_id,"task_id":p["task_id"],"pr_number":p["number"],"sequence":ic["queue_sequence"],"queued_at":iso(t),"state":"queued"})
+ event(x,"task_pr_queued_for_integration",t,coordinator_id=coordinator_id,task_id=p["task_id"],pr_number=p["number"])
+ check(x,t);return x
+
+def acquire_integration(d,*,coordinator_id,live_main_sha,merge_operation_id,now=None):
+ x=clone(d);t=ts(now);need_sha(live_main_sha,"live main");no_control(x);ic=x["integration_controller"]
+ if ic.get("active_merge") is not None:raise TransitionError("another main merge is active")
+ s=slot(x,coordinator_id);p=s.get("pull_request")
+ q=next((z for z in ic["queue"] if z.get("coordinator_id")==coordinator_id and z.get("state")=="queued"),None)
+ if not isinstance(p,dict) or p.get("state")!="open" or q is None:raise TransitionError("queued open Task PR required")
+ if p.get("base_sha")!=live_main_sha:raise TransitionError("PR Base is stale; replay and revalidate first")
+ if p.get("ci_status")!="passed" or p.get("needs_revalidation"):raise TransitionError("successful CI on current Head/Base required")
+ ic["active_merge"]={"merge_operation_id":merge_operation_id,"coordinator_id":coordinator_id,"task_id":p["task_id"],"pr_number":p["number"],
+  "expected_head_sha":p["head_sha"],"expected_base_sha":p["base_sha"],"live_main_sha_at_acquisition":live_main_sha,"phase":"merge_in_flight","acquired_at":iso(t),"merge_commit_sha":None}
+ q["state"]="merging";event(x,"integration_controller_merge_acquired",t,merge_operation_id=merge_operation_id,coordinator_id=coordinator_id,task_id=p["task_id"],pr_number=p["number"],expected_head_sha=p["head_sha"],expected_base_sha=p["base_sha"])
+ check(x,t);return x
+
+def record_integration_merge(d,*,merge_operation_id,merge_commit_sha,merged_at,now=None):
+ x=clone(d);t=ts(now);m=x["integration_controller"].get("active_merge")
+ if not isinstance(m,dict) or m.get("merge_operation_id")!=merge_operation_id or m.get("phase")!="merge_in_flight":raise TransitionError("exact active merge required")
+ need_sha(merge_commit_sha,"merge SHA");mt=ts(merged_at)
+ if mt>t:raise TransitionError("merged_at cannot be future")
+ p=slot(x,m["coordinator_id"])["pull_request"];p.update({"state":"merged_pending_post_ci","merge_commit_sha":merge_commit_sha,"merged_at":iso(mt)})
+ m.update({"phase":"post_merge_ci","merge_commit_sha":merge_commit_sha,"merged_at":iso(mt)})
+ event(x,"task_pr_merge_recorded",t,merge_operation_id=merge_operation_id,coordinator_id=m["coordinator_id"],task_id=m["task_id"],pr_number=m["pr_number"],merge_commit_sha=merge_commit_sha,merged_at=iso(mt))
+ check(x,t);return x
+
+def complete_integration(d,*,merge_operation_id,post_merge_ci_run_id,post_merge_ci_conclusion,verified_main_sha,now=None):
+ x=clone(d);t=ts(now);m=x["integration_controller"].get("active_merge")
+ if not isinstance(m,dict) or m.get("merge_operation_id")!=merge_operation_id or m.get("phase")!="post_merge_ci":raise TransitionError("merge and Post-merge CI state required")
+ if need_sha(verified_main_sha,"main")!=m.get("merge_commit_sha"):raise TransitionError("main must equal exact returned merge SHA")
+ if not isinstance(post_merge_ci_run_id,int) or isinstance(post_merge_ci_run_id,bool) or post_merge_ci_run_id<1 or post_merge_ci_conclusion!="success":raise TransitionError("successful exact-SHA Post-merge CI required")
+ s=slot(x,m["coordinator_id"]);p=s["pull_request"];r=ledger(x,p["operation_id"])
+ r.update({"state":"consumed","pr_number":p["number"],"pr_url":p["url"],"pr_head_sha":p["head_sha"],"pr_base_sha":p["base_sha"],"pr_ci_run_id":p["ci_run_id"],"pr_ci_conclusion":p["ci_conclusion"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"post_merge_ci_conclusion":"success","verified_main_sha":verified_main_sha,"integrated_at":iso(t)})
+ s["history"].append({"task_id":p["task_id"],"pr_number":p["number"],"reserved_version":p["reserved_version"],"candidate_sha":p["candidate_sha"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"integrated_at":iso(t)})
+ s["pull_request"]=None;ic=x["integration_controller"];ic["queue"]=[z for z in ic["queue"] if z.get("pr_number")!=p["number"]];ic["active_merge"]=None;ic["last_integrated_main_sha"]=verified_main_sha
+ stale_prs=[]
+ for other in x["task_coordinators"]:
+  other_pr=other.get("pull_request")
+  if isinstance(other_pr,dict) and other_pr.get("state")=="open" and other_pr.get("base_sha")!=verified_main_sha:
+   other_pr["revision_history"].append({"head_sha":other_pr["head_sha"],"base_sha":other_pr["base_sha"],"ci_run_id":other_pr.get("ci_run_id"),"ci_conclusion":other_pr.get("ci_conclusion"),"superseded_at":iso(t),"reason":"main advanced after another Task PR merge"})
+   other_pr.update({"ci_status":"pending","ci_run_id":None,"ci_url":None,"ci_conclusion":None,"needs_revalidation":True})
+   row=ledger(x,other_pr["operation_id"])
+   row.update({"pr_ci_run_id":None,"pr_ci_conclusion":None,"revalidation_required_after_main_sha":verified_main_sha})
+   stale_prs.append({"coordinator_id":other["coordinator_id"],"task_id":other_pr["task_id"],"pr_number":other_pr["number"],"old_base_sha":other_pr["base_sha"],"new_required_base_sha":verified_main_sha})
+ event(x,"task_pr_integration_completed",t,coordinator_id=s["coordinator_id"],task_id=m["task_id"],pr_number=m["pr_number"],merge_commit_sha=verified_main_sha,post_merge_ci_run_id=post_merge_ci_run_id,other_prs_marked_for_revalidation=stale_prs)
+ check(x,t);return x
+
+def reserve_control_operation(d,*,operation_id,attempt_id,purpose,branch_name,live_main_sha,owner_account,now=None):
+ x=clone(d);t=ts(now);gc=x["global_controller"]
+ if gc.get("control_operation") is not None:raise TransitionError("control operation already reserved")
+ if any(isinstance(s.get("pull_request"),dict) and s["pull_request"].get("state")=="open" for s in x["task_coordinators"]):raise TransitionError("control PR exclusive with Task PRs")
+ if x["integration_controller"].get("active_merge") is not None:raise TransitionError("control operation cannot start during merge")
+ if purpose not in {"governance","bootstrap","recovery"}:raise TransitionError("control purpose invalid")
+ need_sha(live_main_sha,"live main")
+ if purpose=="governance" and not re.fullmatch(r"senior-validation/governance/[A-Z0-9-]+/attempt-[0-9]{3}",branch_name):raise TransitionError("governance branch invalid")
+ v=reserve_version(x,operation_id,None,None,attempt_id,f"{purpose} control operation",branch_name,live_main_sha,t)
+ gc["control_operation"]={"operation_id":operation_id,"lease_id":f"CONTROL-{attempt_id}-{operation_id}","attempt_id":attempt_id,
+  "owner_role":"senior-engineer","owner_account":owner_account,"purpose":purpose,"base_main_sha":live_main_sha,"reserved_version":v,
+  "branch_name":branch_name,"state":"reserved","acquired_at":iso(t),"last_heartbeat_at":iso(t),"expires_at":iso(t+timedelta(seconds=1800)),
+  "lease_duration_seconds":1800,"heartbeat_interval_seconds":300,
+  "pull_request":{"state":"not_created","number":None,"url":None,"head_sha":None,"base_sha":None,"ci_run_id":None,"ci_conclusion":None,"merge_commit_sha":None}}
+ x["state"]="control_operation_held";event(x,"control_operation_reserved",t,operation_id=operation_id,purpose=purpose,branch_name=branch_name,reserved_version=v,base_main_sha=live_main_sha)
+ check(x,t);return x,v
+
+def record_control_pr(d,*,pr_number,pr_url,head_sha,base_sha,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
+ if not isinstance(c,dict) or c.get("state")!="reserved":raise TransitionError("reserved control operation required")
+ if not isinstance(pr_number,int) or isinstance(pr_number,bool) or pr_number<1 or pr_url!=f"https://github.com/{x['repository']}/pull/{pr_number}":raise TransitionError("control PR identity invalid")
+ need_sha(head_sha,"head");need_sha(base_sha,"base")
+ if base_sha!=c["base_main_sha"]:raise TransitionError("control PR Base differs from reservation")
+ p=c["pull_request"];p.update({"state":"open","number":pr_number,"url":pr_url,"head_sha":head_sha,"base_sha":base_sha});c["state"]="open"
+ ledger(x,c["operation_id"]).update({"pr_number":pr_number,"pr_url":pr_url,"pr_head_sha":head_sha,"pr_base_sha":base_sha})
+ event(x,"control_plane_pr_opened",t,operation_id=c["operation_id"],pr_number=pr_number,pr_url=pr_url,head_sha=head_sha,base_sha=base_sha)
+ check(x,t);return x
+
+def record_control_ci(d,*,pr_number,head_sha,base_sha,run_id,conclusion,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
+ if not isinstance(c,dict) or c.get("state")!="open":raise TransitionError("open control PR required")
+ p=c["pull_request"]
+ if (p.get("number"),p.get("head_sha"),p.get("base_sha"))!=(pr_number,head_sha,base_sha):raise TransitionError("CI must match exact control PR Head/Base")
+ if not isinstance(run_id,int) or isinstance(run_id,bool) or run_id<1 or conclusion not in {"success","failure","cancelled"}:raise TransitionError("CI evidence invalid")
+ p["ci_run_id"]=run_id;p["ci_conclusion"]=conclusion
+ ledger(x,c["operation_id"]).update({"pr_ci_run_id":run_id,"pr_ci_conclusion":conclusion})
+ event(x,"control_plane_pr_ci_recorded",t,operation_id=c["operation_id"],pr_number=pr_number,head_sha=head_sha,base_sha=base_sha,ci_run_id=run_id,ci_conclusion=conclusion)
+ check(x,t);return x
+
+def begin_control_merge(d,*,live_main_sha,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation");ic=x["integration_controller"]
+ need_sha(live_main_sha,"live main")
+ if not isinstance(c,dict) or c.get("state")!="open" or ic.get("active_merge") is not None:raise TransitionError("open control PR and idle Integration Controller required")
+ p=c["pull_request"]
+ if p.get("ci_conclusion")!="success":raise TransitionError("exact control PR CI must pass")
+ if p.get("base_sha")!=live_main_sha or c.get("base_main_sha")!=live_main_sha:raise TransitionError("control PR stale; replay/revalidate")
+ ic["active_merge"]={"merge_operation_id":f"CONTROL-MERGE:{c['operation_id']}","coordinator_id":"CONTROL","task_id":None,"pr_number":p["number"],"expected_head_sha":p["head_sha"],"expected_base_sha":p["base_sha"],"live_main_sha_at_acquisition":live_main_sha,"phase":"merge_in_flight","acquired_at":iso(t),"merge_commit_sha":None}
+ event(x,"control_plane_merge_acquired",t,operation_id=c["operation_id"],pr_number=p["number"],head_sha=p["head_sha"],base_sha=p["base_sha"])
+ check(x,t);return x
+
+def record_control_merge(d,*,merge_commit_sha,merged_at,now=None):
+ x=clone(d);t=ts(now);m=x["integration_controller"].get("active_merge");c=x["global_controller"].get("control_operation")
+ if not isinstance(m,dict) or m.get("coordinator_id")!="CONTROL" or m.get("phase")!="merge_in_flight" or not isinstance(c,dict):raise TransitionError("active control merge required")
+ need_sha(merge_commit_sha,"merge SHA");mt=ts(merged_at)
+ if mt>t:raise TransitionError("merged_at cannot be future")
+ c["state"]="merged_pending_post_ci";c["pull_request"].update({"state":"merged_pending_post_ci","merge_commit_sha":merge_commit_sha,"merged_at":iso(mt)})
+ m.update({"phase":"post_merge_ci","merge_commit_sha":merge_commit_sha,"merged_at":iso(mt)})
+ event(x,"control_plane_merge_recorded",t,operation_id=c["operation_id"],pr_number=m["pr_number"],merge_commit_sha=merge_commit_sha,merged_at=iso(mt))
+ check(x,t);return x
+
+def release_control_operation(d,*,post_merge_ci_run_id,post_merge_ci_conclusion,verified_main_sha,open_pr_count,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation");m=x["integration_controller"].get("active_merge")
+ if not isinstance(c,dict) or c.get("state")!="merged_pending_post_ci" or not isinstance(m,dict) or m.get("phase")!="post_merge_ci":raise TransitionError("control Post-merge state required")
+ if need_sha(verified_main_sha,"main")!=m.get("merge_commit_sha"):raise TransitionError("main not at exact merge SHA")
+ if not isinstance(open_pr_count,int) or isinstance(open_pr_count,bool) or open_pr_count!=0 or not isinstance(post_merge_ci_run_id,int) or isinstance(post_merge_ci_run_id,bool) or post_merge_ci_run_id<1 or post_merge_ci_conclusion!="success":raise TransitionError("zero open PRs and successful exact-SHA Post-merge CI required")
+ r=ledger(x,c["operation_id"]);r.update({"state":"consumed","merge_commit_sha":verified_main_sha,"merged_at":c["pull_request"]["merged_at"],"post_merge_ci_run_id":post_merge_ci_run_id,"post_merge_ci_conclusion":"success","verified_main_sha":verified_main_sha,"open_coordinator_pr_count":0,"released_at":iso(t)})
+ event(x,"control_operation_released",t,operation_id=c["operation_id"],reserved_version=c["reserved_version"],pr_number=c["pull_request"]["number"],merge_commit_sha=verified_main_sha,post_merge_ci_run_id=post_merge_ci_run_id,verified_main_sha=verified_main_sha,open_pr_count=0)
+ x["global_controller"]["control_operation"]=None;x["integration_controller"]["active_merge"]=None;x["integration_controller"]["last_integrated_main_sha"]=verified_main_sha;x["state"]="ready"
+ check(x,t);return x
+
+def recover_task_coordinator(d,*,coordinator_id,lease_id,branch_exists,branch_head_sha,open_pr_exists,open_pr_number,open_pr_head_sha,open_pr_base_sha,live_main_sha,ci_run_id,ci_conclusion,now=None):
+ x=clone(d);t=ts(now);s=slot(x,coordinator_id);l=s.get("lease")
+ if s.get("state") not in {"active","recovery_required"} or not isinstance(l,dict) or l.get("lease_id")!=lease_id:raise TransitionError("exact slot Lease required")
+ if t<ts(l["expires_at"]):raise TransitionError("Lease has not expired")
+ if not isinstance(branch_exists,bool) or not isinstance(open_pr_exists,bool):raise TransitionError("existence evidence must be verified")
+ if branch_exists:need_sha(branch_head_sha,"branch head")
+ elif branch_head_sha is not None:raise TransitionError("absent branch cannot have a head")
+ p=s.get("pull_request")
+ if open_pr_exists:
+  if not isinstance(p,dict) or p.get("state")!="open" or p.get("number")!=open_pr_number:raise TransitionError("open PR must match Task slot")
+  if (open_pr_head_sha,open_pr_base_sha,branch_head_sha)!=(p.get("head_sha"),p.get("base_sha"),p.get("head_sha")):raise TransitionError("branch and PR identity mismatch")
+  if not isinstance(ci_run_id,int) or ci_run_id<1 or ci_conclusion!="success" or open_pr_base_sha!=live_main_sha:raise TransitionError("exact current-base PR CI success required")
+ elif p is not None or not branch_exists:raise TransitionError("recorded PR or branch is missing")
+ l["last_heartbeat_at"]=iso(t);l["expires_at"]=iso(t+timedelta(seconds=l["lease_duration_seconds"]));s["state"]="active"
+ event(x,"task_coordinator_lease_recovered",t,coordinator_id=coordinator_id,task_id=s["assignment"]["task_id"],lease_id=lease_id,branch_head_sha=branch_head_sha,open_pr_exists=open_pr_exists,open_pr_number=open_pr_number,ci_run_id=ci_run_id,ci_conclusion=ci_conclusion)
+ check(x,t);return x
+
+def release_task_coordinator(d,*,coordinator_id,graph_status,acceptance_total,acceptance_passed,main_integration_commit_sha,task_status_blob_sha,now=None):
+ x=clone(d);t=ts(now);s=slot(x,coordinator_id)
+ if s.get("state")!="active" or not isinstance(s.get("lease"),dict):raise TransitionError("active Task Coordinator required")
+ if s.get("pull_request") is not None:raise TransitionError("cannot release while PR or integration pending")
+ if graph_status!="done" or not isinstance(acceptance_total,int) or acceptance_total<1 or acceptance_passed!=acceptance_total:raise TransitionError("Task and all acceptance criteria must be done")
+ need_sha(main_integration_commit_sha,"main integration SHA");need_sha(task_status_blob_sha,"Task Status blob SHA")
+ tid=s["assignment"]["task_id"]
+ s["history"].append({"task_id":tid,"completed_at":iso(t),"main_integration_commit_sha":main_integration_commit_sha,"task_status_blob_sha":task_status_blob_sha,"acceptance_total":acceptance_total,"acceptance_passed":acceptance_passed})
+ s.update({"state":"idle","assignment":None,"lease":None,"pull_request":None,"adoption_blockers":[]})
+ event(x,"task_coordinator_released",t,coordinator_id=coordinator_id,task_id=tid,main_integration_commit_sha=main_integration_commit_sha,task_status_blob_sha=task_status_blob_sha)
+ check(x,t);return x
+
+def validate_pr_inventory(d,inventory,live_main_sha):
+ e=[]
+ if not valid_sha(live_main_sha):return ["LIVE_MAIN_SHA_INVALID"]
+ if not isinstance(inventory,list):return ["PR_INVENTORY_MUST_BE_ARRAY"]
+ actual={}
+ for p in inventory:
+  if not isinstance(p,dict):e.append("PR_INVENTORY_ITEM_INVALID");continue
+  n=p.get("number")
+  if not isinstance(n,int) or isinstance(n,bool) or n<1 or n in actual:e.append("PR_NUMBER_INVALID_OR_DUPLICATED");continue
+  actual[n]=p
+ expected={}
+ for s in d.get("task_coordinators",[]):
+  if isinstance(s,dict) and isinstance(s.get("pull_request"),dict) and s["pull_request"].get("state")=="open":
+   p=s["pull_request"];expected[p["number"]]=(s["coordinator_id"],p["branch_name"],p["head_sha"],p["base_sha"])
+ c=d.get("global_controller",{}).get("control_operation")
+ if isinstance(c,dict) and isinstance(c.get("pull_request"),dict) and c["pull_request"].get("state")=="open":
+  p=c["pull_request"];expected[p["number"]]=("CONTROL",c["branch_name"],p["head_sha"],p["base_sha"])
+ for n,p in actual.items():
+  h=p.get("head") if isinstance(p.get("head"),dict) else {};b=p.get("base") if isinstance(p.get("base"),dict) else {}
+  if b.get("ref")!="main":e.append(f"PR #{n} must target main")
+  if n not in expected:
+   if p.get("draft") is True:
+    # A newly-created Draft is an uncommitted hand-off window; it is not reviewable
+    # and is deliberately omitted until its exact identity is CAS-recorded.
+    continue
+   e.append(f"UNTRACKED_OPEN_COORDINATOR_PR: #{n}")
+   continue
+  owner,expected_branch,expected_head,expected_base=expected[n]
+  if (h.get("ref"),h.get("sha"))!=(expected_branch,expected_head):
+   e.append(f"OPEN_PR_IDENTITY_MISMATCH: #{n}")
+  actual_base=b.get("sha")
+  if actual_base!=expected_base:
+   slot_record=next((x for x in d.get("task_coordinators",[]) if x.get("coordinator_id")==owner),None) if owner!="CONTROL" else None
+   expected_pr=slot_record.get("pull_request") if slot_record else (control.get("pull_request") if isinstance(control,dict) else None)
+   stale_ok=owner!="CONTROL" and isinstance(expected_pr,dict) and expected_pr.get("needs_revalidation") is True
+   stale_ok=stale_ok and (actual_base==live_main_sha or actual_base==expected_base)
+   if not stale_ok:e.append(f"OPEN_PR_BASE_IDENTITY_MISMATCH: #{n}")
+ for n,ident in expected.items():
+  if n not in actual:
+   m=d.get("integration_controller",{}).get("active_merge")
+   allowed=isinstance(m,dict) and m.get("phase")=="merge_in_flight" and m.get("pr_number")==n and m.get("expected_base_sha")!=live_main_sha
+   if not allowed:e.append(f"LOCK_RECORDS_MISSING_OPEN_PR: #{n} ({ident[0]})")
+ tasks=[x for x in expected.values() if x[0]!="CONTROL"];controls=[x for x in expected.values() if x[0]=="CONTROL"]
+ if len(tasks)>4:e.append("OPEN_TASK_PR_LIMIT_EXCEEDED")
+ if tasks and controls:e.append("CONTROL_AND_TASK_PR_EXCLUSIVITY_VIOLATION")
+ if len(controls)>1:e.append("MULTIPLE_CONTROL_PRS")
+ m=d.get("integration_controller",{}).get("active_merge")
+ if isinstance(m,dict) and m.get("pr_number") in actual:
+  p=actual[m["pr_number"]];h=p.get("head",{});b=p.get("base",{})
+  if h.get("sha")!=m.get("expected_head_sha") or b.get("sha")!=live_main_sha:e.append("ACTIVE_MERGE_NOT_PINNED_TO_LIVE_MAIN")
+ return e
+
+def apply_action(d,a):
+ if not isinstance(a,dict) or not isinstance(a.get("action"),str):raise TransitionError("action name required")
+ name=a["action"];args={k:v for k,v in a.items() if k!="action"}
+ funcs={"enqueue_request":enqueue_request,"admit_task":admit_task,"adopt_existing_task":adopt_existing_task,
+ "heartbeat_task":heartbeat_task,"open_task_validation_pr":open_task_validation_pr,"record_task_pr_ci":record_task_pr_ci,
+ "refresh_task_pr_after_main_advance":refresh_task_pr_after_main_advance,"queue_task_for_integration":queue_task_for_integration,
+ "acquire_integration":acquire_integration,"record_integration_merge":record_integration_merge,"complete_integration":complete_integration,
+ "reserve_control_operation":reserve_control_operation,"record_control_pr":record_control_pr,"record_control_ci":record_control_ci,
+ "begin_control_merge":begin_control_merge,"record_control_merge":record_control_merge,"release_control_operation":release_control_operation,
+ "recover_task_coordinator":recover_task_coordinator,"release_task_coordinator":release_task_coordinator}
+ f=funcs.get(name)
+ if f is None:raise TransitionError(f"unsupported action: {name}")
+ r=f(d,**args)
+ return r[0] if isinstance(r,tuple) else r
+
+def main(argv=None):
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument("lock_file",type=Path);p.add_argument("--action-file",type=Path);p.add_argument("--output",type=Path);p.add_argument("--expected-repository")
+ a=p.parse_args(argv)
+ try:
+  d=json.loads(a.lock_file.read_text(encoding="utf-8"))
+  if a.action_file:d=apply_action(d,json.loads(a.action_file.read_text(encoding="utf-8")))
+  errors=validate_pool(d,a.expected_repository)
+  if errors:
+   for item in errors:print("ERROR "+item,file=sys.stderr)
+   return 1
+  rendered=json.dumps(d,ensure_ascii=False,indent=2)+"\n"
+  if a.output:a.output.write_text(rendered,encoding="utf-8")
+  else:sys.stdout.write(rendered)
+  return 0
+ except (OSError,UnicodeError,json.JSONDecodeError,TransitionError,TypeError,KeyError) as ex:
+  print(f"ERROR COORDINATOR_POOL: {ex}",file=sys.stderr);return 2
+if __name__=="__main__":raise SystemExit(main())
