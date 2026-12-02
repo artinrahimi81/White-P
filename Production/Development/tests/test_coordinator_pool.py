@@ -530,7 +530,36 @@ class CoordinatorPoolTests(unittest.TestCase):
                               assignment=consumer, lease_id="LEASE-02", attempt_id="attempt-001",
                               owner_account="artinrahimii", now=NOW)
         self.assertEqual(["API-v1"], admitted["task_coordinators"][1]["assignment"]["consumed_contract_ids"])
+        second_consumer = assignment("WP-APP-002", path="Production/Development/src/wp-app-002/output.py",
+                                     consumed_contracts=["API-v1"], contract_dependencies=[dependency])
+        second_request = "REQ-WP-APP-002"
+        admitted = enqueue_request(admitted, request_id=second_request, operation_id="OP-WP-APP-002",
+                                   requested_by="owner", priority="normal", kind="task",
+                                   task_id="WP-APP-002", now=NOW)
+        admitted = admit_task(admitted, request_id=second_request, coordinator_id="COORD-03",
+                              assignment=second_consumer, lease_id="LEASE-03", attempt_id="attempt-001",
+                              owner_account="artinrahimii", now=NOW)
+        self.assertEqual(["API-v1"], admitted["task_coordinators"][2]["assignment"]["consumed_contract_ids"])
         self.assertEqual([], validate_pool(admitted, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00"))))
+
+    def test_control_pr_must_match_previously_pinned_branch_head(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-HEAD", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-HEAD/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-HEAD", branch_name="senior-validation/governance/CHG-HEAD/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        with self.assertRaises(TransitionError):
+            record_control_pr(d, pr_number=62, pr_url=f"https://github.com/{REPO}/pull/62",
+                              head_sha=CANDIDATE, base_sha=BASE, now=NOW)
+        recorded = record_control_pr(
+            d, pr_number=62, pr_url=f"https://github.com/{REPO}/pull/62",
+            head_sha=HEAD, base_sha=BASE, now=NOW,
+        )
+        self.assertEqual(HEAD, recorded["global_controller"]["control_operation"]["branch_head_sha"])
 
     def test_consumed_contract_without_direct_validated_provider_is_rejected(self):
         d = pool_fixture()
