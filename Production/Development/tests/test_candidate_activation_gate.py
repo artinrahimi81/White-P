@@ -150,5 +150,55 @@ class AutomaticCandidateGateTests(unittest.TestCase):
             self.assertEqual(2, result)
 
 
+
+    def test_all_active_roles_across_multiple_tasks_are_validated_independently(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            task_roles = {
+                "WP-IDENTITY-001": [{
+                    "role_id": "qa-testing-engineer",
+                    "state": "active",
+                    "normal_activation_count": 1,
+                    "execution_mode": MODE,
+                }],
+                "WP-MODEL-001": [{
+                    "role_id": "project-structure-engineer",
+                    "state": "active",
+                    "normal_activation_count": 1,
+                    "execution_mode": MODE,
+                }],
+            }
+            blobs = {}
+            for task_id, roles in task_roles.items():
+                folder = root / "Production" / "Development" / "Tasks" / task_id
+                folder.mkdir(parents=True)
+                path = folder / "task-status.md"
+                path.write_text(status_text(active_roles=roles, task_id=task_id), encoding="utf-8")
+                blobs[path.relative_to(root).as_posix()] = blob_sha(path.read_bytes())
+
+            def fake_git(repo_root, *args):
+                if args == ("rev-parse", "HEAD"):
+                    return WORKFLOW_SHA
+                if len(args) == 2 and args[0] == "rev-parse" and ":" in args[1]:
+                    commit_sha, relative_path = args[1].split(":", 1)
+                    self.assertEqual(WORKFLOW_SHA, commit_sha)
+                    return blobs[relative_path]
+                raise AssertionError(f"unexpected Git request: {args}")
+
+            guard = Mock(return_value=0)
+            result = run_all_active(root, WORKFLOW_SHA, git_reader=fake_git, guard_runner=guard)
+            self.assertEqual(0, result)
+            observed = set()
+            for call in guard.call_args_list:
+                args = call.args[0]
+                observed.add((
+                    args[args.index("--expected-task-id") + 1],
+                    args[args.index("--role-id") + 1],
+                ))
+            self.assertEqual({
+                ("WP-IDENTITY-001", "qa-testing-engineer"),
+                ("WP-MODEL-001", "project-structure-engineer"),
+            }, observed)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

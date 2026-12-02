@@ -149,7 +149,7 @@ Set exactly one normal specialist to `active`, activation count `1`, and `same_a
 
 Pin the exact branch Head, create the Draft PR, record it in the Pool with CAS, mark it Ready, verify actual open-PR inventory and exact-Head/Base CI, merge Squash with the expected Head SHA, then verify Post-merge CI on the exact returned main SHA. Release the control operation using the new Task Status Blob SHA; the release must update only that existing Task slot's Task Status source/blob and Work Log claim.
 
-The Candidate Activation Gate remains a separate required workflow_dispatch immediately before any new Candidate. It does not authorize role activation and is not replaced by ordinary quality CI. If dispatch is unavailable, the specialist may remain formally active and perform bounded read/review work, but no Candidate Commit may be constructed or recorded until the exact-input gate succeeds.
+The required Candidate Activation proof is a successful automatic `push`-triggered run of `.github/workflows/candidate-activation-gate.yml` for the exact current `main` Commit. Before Candidate construction, the Coordinator must verify the workflow Commit SHA equals the exact current `main` SHA and the successful run contains a PASS row for the exact Task ID, Role ID, Task Status Blob SHA and immutable Task Base SHA. The manual `workflow_dispatch` interface is optional and used only for targeted diagnostics/fallback; it is not a prerequisite for Candidate construction. The manual path does not activate a Role and cannot bypass exact-source validation. An ordinary `quality.yml` pass alone is not sufficient. Record the successful run ID and attempt with all exact pins; never invent or reuse a Run ID.
 
 ## 9. Candidate replay and Coordinator integration
 
