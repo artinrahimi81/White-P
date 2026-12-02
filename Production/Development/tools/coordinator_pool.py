@@ -121,7 +121,7 @@ def _validate_slots(d,now,e):
  ss=d.get("task_coordinators")
  if not isinstance(ss,list) or len(ss)!=4:e.append("POOL_MUST_HAVE_EXACTLY_FOUR_SLOTS");return
  if tuple(x.get("coordinator_id") for x in ss if isinstance(x,dict))!=SLOTS:e.append("COORDINATOR_SLOT_IDS_OR_ORDER_INVALID")
- occupied=[]; tids=[]; workspaces=[]; waves=set(); claims=[]; contracts={}; resources={}; openprs=[]; nums=set(); branches=set()
+ occupied=[]; tids=[]; workspaces=[]; waves=set(); claims=[]; pr_claims=[]; contracts={}; resources={}; openprs=[]; nums=set(); branches=set()
  for s in ss:
   if not isinstance(s,dict):e.append("SLOT_INVALID");continue
   cid=s.get("coordinator_id"); state=s.get("state"); a=s.get("assignment"); l=s.get("lease"); p=s.get("pull_request")
@@ -176,15 +176,37 @@ def _validate_slots(d,now,e):
    if not bm or bm.group(1)!=tid:e.append(f"{cid}: PR branch must match Task ID")
    elif p["branch_name"] in branches:e.append(f"DUPLICATE_TASK_PR_BRANCH: {p['branch_name']}")
    branches.add(p.get("branch_name"))
-   if not isinstance(p.get("url"),str) or not p["url"].endswith(f"/pull/{num}"):e.append(f"{cid}: PR URL invalid")
+   if not isinstance(p.get("url"),str) or p["url"]!=f"https://github.com/{d.get('repository')}/pull/{num}":e.append(f"{cid}: PR URL invalid")
    for k in ("head_sha","base_sha","candidate_sha","candidate_parent_sha"):
     if not valid_sha(p.get(k)):e.append(f"{cid}: PR {k} invalid")
+   if p.get("candidate_parent_sha")!=a.get("base_main_sha"):e.append(f"{cid}: Candidate parent differs from immutable Task Base")
    if p.get("ci_status") not in {"not_run","pending","passed","failed"}:e.append(f"{cid}: PR CI state invalid")
    if not isinstance(p.get("needs_revalidation"),bool):e.append(f"{cid}: needs_revalidation must be boolean")
+   for field in ("candidate_changed_paths","coordinator_changed_paths","changed_paths","revision_history"):
+    if not isinstance(p.get(field),list):e.append(f"{cid}: PR {field} must be an array")
+   candidate_paths=p.get("candidate_changed_paths",[])
+   coordinator_paths=p.get("coordinator_changed_paths",[])
+   full_paths=p.get("changed_paths",[])
+   if any(not isinstance(path,str) or not path.strip() for path in candidate_paths+coordinator_paths+full_paths):
+    e.append(f"{cid}: PR changed paths must be non-empty strings")
+   if len(full_paths)!=len(set(full_paths)):e.append(f"{cid}: PR changed paths duplicated")
+   if set(full_paths)!=set(candidate_paths+coordinator_paths):e.append(f"{cid}: full PR changed paths differ from Candidate plus Coordinator paths")
+   task_status_path=f"Production/Development/Tasks/{tid}/task-status.md"
+   if any(path!=task_status_path for path in coordinator_paths):e.append(f"{cid}: Coordinator may update only its own exact Task Status path")
+   for path in candidate_paths:
+    if not any(path==claim or path.startswith(claim.rstrip("/")+"/") for claim in a.get("claimed_paths",[])):
+     e.append(f"{cid}: Candidate changed an unclaimed path: {path}")
+   for path in full_paths:
+    if any(overlap(path,shared) for shared in SERIAL_PATHS):e.append(f"{cid}: PR changed a serialized Coordinator path: {path}")
+    for prior,prior_tid in pr_claims:
+     if overlap(path,prior):e.append(f"TASK_PR_CHANGED_PATH_COLLISION: {prior_tid} and {tid}: {path}")
+    pr_claims.append((path,tid))
    if p.get("ci_status")=="passed":
     rid=p.get("ci_run_id")
     if not isinstance(rid,int) or isinstance(rid,bool) or rid<1 or p.get("ci_conclusion")!="success" or p.get("ci_url")!=f"https://github.com/{d.get('repository')}/actions/runs/{rid}":e.append(f"{cid}: exact PR CI evidence invalid")
     if p.get("needs_revalidation"):e.append(f"{cid}: stale PR cannot be merge-ready")
+   elif any(p.get(field) is not None for field in ("ci_run_id","ci_url","ci_conclusion")):
+    if p.get("ci_status") in {"not_run","pending"}:e.append(f"{cid}: non-passed CI state cannot retain a completed CI result")
    if vtuple(p.get("reserved_version")) is None:e.append(f"{cid}: reserved PR version invalid")
    if p.get("state")=="open":openprs.append((cid,tid,p))
  if len(occupied)>4:e.append("ACTIVE_TASK_COORDINATOR_LIMIT_EXCEEDED")
