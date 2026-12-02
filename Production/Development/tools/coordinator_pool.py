@@ -185,6 +185,9 @@ def _validate_slots(d,now,e):
      if k not in l:e.append(f"{cid}: lease field missing {k}")
     if not isinstance(l.get("lease_id"),str) or not l["lease_id"].startswith(cid+"-"):e.append(f"{cid}: Lease ID must be slot-scoped")
     if l.get("owner_role")!="senior-engineer" or not l.get("owner_account"):e.append(f"{cid}: Lease owner invalid")
+    expected_operation=f"TASK:{tid}:{l.get('attempt_id')}"
+    expected_adoption=f"ADOPT:{tid}:{l.get('attempt_id')}"
+    if l.get("operation_id") not in {expected_operation,expected_adoption}:e.append(f"{cid}: Lease operation does not match exact Task/Attempt")
     ac=parse_ts(l.get("acquired_at"));hb=parse_ts(l.get("last_heartbeat_at"));ex=parse_ts(l.get("expires_at"))
     if not ac or not hb or not ex or not ac<=hb<=ex:e.append(f"{cid}: Lease timestamps invalid")
     elif not isinstance(l.get("lease_duration_seconds"),int) or int((ex-hb).total_seconds())!=l["lease_duration_seconds"]:e.append(f"{cid}: Lease duration mismatch")
@@ -222,6 +225,9 @@ def _validate_slots(d,now,e):
    if not bm or bm.group(1)!=tid:e.append(f"{cid}: PR branch must match Task ID")
    elif p["branch_name"] in branches:e.append(f"DUPLICATE_TASK_PR_BRANCH: {p['branch_name']}")
    branches.add(p.get("branch_name"))
+   if isinstance(l,dict):
+    if p.get("attempt_id")!=l.get("attempt_id") or p.get("branch_name")!=f"senior-validation/{tid}/{l.get('attempt_id')}":
+     e.append(f"{cid}: PR branch/Attempt must match exact Task Lease Attempt")
    if not isinstance(p.get("url"),str) or p["url"]!=f"https://github.com/{d.get('repository')}/pull/{num}":e.append(f"{cid}: PR URL invalid")
    for k in ("head_sha","base_sha","candidate_sha","candidate_parent_sha"):
     if not valid_sha(p.get(k)):e.append(f"{cid}: PR {k} invalid")
@@ -356,6 +362,8 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
     if p.get("url")!=f"https://github.com/{d.get('repository')}/pull/{p.get('number')}":e.append("CONTROL_PR_URL_INVALID")
     if not valid_sha(p.get("head_sha")) or not valid_sha(p.get("base_sha")):e.append("CONTROL_PR_SHA_INVALID")
     if p.get("base_sha")!=control.get("base_main_sha"):e.append("CONTROL_PR_BASE_MISMATCH")
+    if p.get("branch_name")!=control.get("branch_name"):e.append("CONTROL_PR_BRANCH_MISMATCH")
+    if p.get("head_sha")!=control.get("branch_head_sha"):e.append("CONTROL_PR_HEAD_MISMATCH")
    else:e.append("CONTROL_PR_STATE_INVALID")
   if control.get("state")=="recovery_required":
    if d.get("state")!="recovery_required":e.append("CONTROL_OPERATION_STATE_MISMATCH")
@@ -495,6 +503,7 @@ def open_task_validation_pr(d,*,coordinator_id,pr_number,pr_url,branch_name,head
  x=clone(d);t=ts(now);no_control(x);s=slot(x,coordinator_id);l=live_lease(s,t);a=s["assignment"];tid=a["task_id"]
  m=TASK_BRANCH.fullmatch(branch_name) if isinstance(branch_name,str) else None
  if not m or m.group(1)!=tid:raise TransitionError("Task PR branch must match exact Task ID")
+ if branch_name!=f"senior-validation/{tid}/{l['attempt_id']}":raise TransitionError("Task PR branch Attempt must equal the exact slot Lease Attempt")
  if not isinstance(pr_number,int) or isinstance(pr_number,bool) or pr_number<1 or pr_url!=f"https://github.com/{x['repository']}/pull/{pr_number}":raise TransitionError("PR number or URL invalid")
  for z,n in ((head_sha,"head"),(live_main_sha,"live main"),(candidate_sha,"Candidate"),(candidate_parent_sha,"Candidate parent")):need_sha(z,n)
  if candidate_parent_sha!=a["base_main_sha"]:raise TransitionError("Candidate parent must equal immutable Task Base")
