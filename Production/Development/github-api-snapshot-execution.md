@@ -128,11 +128,30 @@ The quality workflow validates the Pool schema on PR and main CI. On a non-draft
 
 Every Pool transition is a child Commit of the exact observed lock-ref head, updated with `force=false` and `expected_sha` equal to that exact head. On CAS rejection, re-read the ref and reconcile; never retry a stale document. Versions are globally monotonic and are never recycled.
 
+
+## 8A. Formal specialist Role Activation
+
+Before a specialist creates any new Candidate, the Senior Engineer must perform a separate one-time Role Activation control operation through Coordinator Pool Schema 2.0. Use the pool's `reserve_task_role_activation` action with the exact active Task slot, unexpired Task Lease, exact Task Status source Commit/blob, selected role ID, observed state `queued`, activation count `0`, unique `attempt-NNN`, and exact governance-prefixed activation branch. This is a control-plane operation and is exclusive with Task Validation PRs and main merges.
+
+The activation PR must change only:
+- `Production/Development/Tasks/<TASK_ID>/task-status.md`
+- `Production/Development/team-readiness-history.md`
+
+Set exactly one normal specialist to `active`, activation count `1`, and `same_assistant_sequential_role_scoped_pass`; preserve all other role states, fixed parameter definitions and pending parameter statuses. Add only that role's exact Work Log to `team_execution.claimed_paths`. Append the matching activation event to readiness history. Do not edit the Graph, Task Catalog, Task Work Log, Base Documents or any product output in this transition.
+
+Pin the exact branch Head, create the Draft PR, record it in the Pool with CAS, mark it Ready, verify actual open-PR inventory and exact-Head/Base CI, merge Squash with the expected Head SHA, then verify Post-merge CI on the exact returned main SHA. Release the control operation using the new Task Status Blob SHA; the release must update only that existing Task slot's Task Status source/blob and Work Log claim.
+
+The Candidate Activation Gate remains a separate required workflow_dispatch immediately before any new Candidate. It does not authorize role activation and is not replaced by ordinary quality CI. If dispatch is unavailable, the specialist may remain formally active and perform bounded read/review work, but no Candidate Commit may be constructed or recorded until the exact-input gate succeeds.
+
 ## 9. Candidate replay and Coordinator integration
 
 A Candidate may be based on an older main because Bootstrap or another Task has since merged. The owning Task Coordinator must read live main SHA and Candidate parent, compare the Candidate against its exact parent, then apply only the verified delta to the current main Tree using Git Blob/Tree/Commit APIs. Preserve unrelated Coordinator records and earlier merged Task files. Re-run all path, contract, ownership, prerequisite and CI checks through that Task's PR. Create only `senior-validation/<TASK_ID>/attempt-NNN` for the assigned Task; do not create a second PR for the same Task.
 
 For owner-authorized governance maintenance, use `senior-validation/governance/<CHANGE_ID>/attempt-NNN`. For Bootstrap use `senior-validation/bootstrap/<BATCH_ID>/attempt-NNN`. Task Validation branches/PRs are managed by their assigned Task Coordinator slot; control-plane branches/PRs are exclusive and managed by the Global Controller/Senior Engineer role.
+
+## 9A. Failed control PR correction and exact-head refresh
+
+A failed CI run must be recorded against its exact PR Head/Base. A corrected control branch may advance only by a direct-child Commit of the previously Pool-pinned Head and only while live main and PR Base remain the exact original reservation Base. Verify the actual changed-path set against the task/control PR allowlist, preserve the same PR number and branch, call the Pool control-PR refresh transition with a non-empty reason, and clear prior CI evidence before rerunning CI. Never reuse an earlier successful run for a changed Head. If the Base moved, the PR identity changed or the diff widened, stop for explicit reconciliation.
 
 ## 10. Branch cleanup and session limits
 
