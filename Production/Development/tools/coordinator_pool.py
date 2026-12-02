@@ -117,8 +117,8 @@ def assignment_errors(a):
    e.append("every prerequisite must be validated against a done predecessor")
   dependencies=ev.get("contract_dependencies",[])
   if not isinstance(dependencies,list):e.append("contract_dependencies must be an array");dependencies=[]
-  consumed=set(assignment["consumed_contract_ids"])
-  if consumed & set(assignment["owned_contract_ids"]):
+  consumed=set(a["consumed_contract_ids"])
+  if consumed & set(a["owned_contract_ids"]):
    e.append("a Task cannot both own and consume the same Contract ID")
   dependency_ids=[]
   for dependency in dependencies:
@@ -705,6 +705,7 @@ def begin_control_merge(d,*,live_main_sha,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation");ic=x["integration_controller"]
  need_sha(live_main_sha,"live main")
  if not isinstance(c,dict) or c.get("state")!="open" or ic.get("active_merge") is not None:raise TransitionError("open control PR and idle Integration Controller required")
+ if t>=ts(c["expires_at"]):raise TransitionError("control preparation Lease expired; heartbeat/recover before acquiring the merge slot")
  p=c["pull_request"]
  if p.get("ci_conclusion")!="success":raise TransitionError("exact control PR CI must pass")
  if p.get("base_sha")!=live_main_sha or c.get("base_main_sha")!=live_main_sha:raise TransitionError("control PR stale; replay/revalidate")
