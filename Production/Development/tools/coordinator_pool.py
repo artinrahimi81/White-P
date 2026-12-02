@@ -117,8 +117,9 @@ def assignment_errors(a):
    e.append("every prerequisite must be validated against a done predecessor")
   dependencies=ev.get("contract_dependencies",[])
   if not isinstance(dependencies,list):e.append("contract_dependencies must be an array");dependencies=[]
-  consumed=set(a["consumed_contract_ids"])
-  if consumed & set(a["owned_contract_ids"]):
+  consumed={item for item in a["consumed_contract_ids"] if isinstance(item,str)} if isinstance(a["consumed_contract_ids"],list) else set()
+  owned={item for item in a["owned_contract_ids"] if isinstance(item,str)} if isinstance(a["owned_contract_ids"],list) else set()
+  if consumed & owned:
    e.append("a Task cannot both own and consume the same Contract ID")
   dependency_ids=[]
   for dependency in dependencies:
@@ -131,7 +132,7 @@ def assignment_errors(a):
     e.append("contract dependency evidence must reference an exact consumed Contract ID")
    else:
     dependency_ids.append(contract_id)
-   if not isinstance(provider_task_id,str) or not TASK.fullmatch(provider_task_id) or provider_task_id==assignment["task_id"]:
+   if not isinstance(provider_task_id,str) or not TASK.fullmatch(provider_task_id) or provider_task_id==a["task_id"]:
     e.append("contract dependency must identify a different canonical provider Task ID")
    if dependency.get("provider_graph_status")!="done" or dependency.get("provider_integration_status")!="integrated":
     e.append("consumed Contract provider must be graph-done and integrated on main")
@@ -196,12 +197,14 @@ def _validate_slots(d,now,e):
     if overlap(path,old):e.append(f"ACTIVE_TASK_PATH_COLLISION: {oldtid} vs {tid}: {path}")
    claims.append((path,tid))
   for item in a.get("owned_contract_ids",[]) if isinstance(a.get("owned_contract_ids"),list) else []:
+   if not isinstance(item,str):continue
    if item in contract_owners and contract_owners[item]!=tid:
     e.append(f"ACTIVE_CONTRACT_OWNER_COLLISION: {item} is owned by both {contract_owners[item]} and {tid}")
    contract_owners[item]=tid
   for item in a.get("consumed_contract_ids",[]) if isinstance(a.get("consumed_contract_ids"),list) else []:
    consumed_contracts.append((tid,item,a))
   for item in a.get("exclusive_resource_claims",[]) if isinstance(a.get("exclusive_resource_claims"),list) else []:
+   if not isinstance(item,str):continue
    if item in resources and resources[item]!=tid:e.append(f"ACTIVE_RESOURCE_COLLISION: {item}")
    resources[item]=tid
   if p is not None:
@@ -262,7 +265,14 @@ def _validate_slots(d,now,e):
    if p.get("state")=="open":openprs.append((cid,tid,p))
  consumed_provider_by_id={}
  for consumer_task_id,contract_id,consumer_assignment in consumed_contracts:
-  evidence=consumer_assignment.get("readiness_evidence",{}).get("contract_dependencies",[])
+  readiness=consumer_assignment.get("readiness_evidence")
+  evidence=readiness.get("contract_dependencies",[]) if isinstance(readiness,dict) else []
+  if not isinstance(contract_id,str):
+   e.append(f"{consumer_task_id}: consumed Contract ID must be text")
+   continue
+  if not isinstance(evidence,list):
+   e.append(f"{consumer_task_id}: contract_dependencies must be an array")
+   continue
   matching=[item for item in evidence if isinstance(item,dict) and item.get("contract_id")==contract_id]
   if len(matching)!=1:
    e.append(f"{consumer_task_id}: consumed Contract {contract_id} requires exactly one provider evidence record")
@@ -413,7 +423,7 @@ def enqueue_request(d,*,request_id,operation_id,requested_by,priority,kind,task_
  check(x,t);return x
 
 def admit_task(d,*,request_id,coordinator_id,assignment,lease_id,attempt_id,owner_account,now=None,lease_duration_seconds=1800,heartbeat_interval_seconds=300):
- x=clone(d);t=ts(now);no_control(x);q=next((z for z in x["global_controller"]["queue"] if z.get("request_id")==request_id and z.get("state")=="queued"),None)
+ x=clone(d);t=ts(now);check(x,t);no_control(x);q=next((z for z in x["global_controller"]["queue"] if z.get("request_id")==request_id and z.get("state")=="queued"),None)
  if q is None or q.get("kind")!="task":raise TransitionError("queued Task admission request required")
  first=next((z for z in x["global_controller"]["queue"] if z.get("state")=="queued"),None)
  if first is not q:raise TransitionError("Global Controller priority/FIFO order must be respected")
