@@ -18,6 +18,7 @@ from tools.coordinator_pool import (
     open_task_validation_pr,
     queue_task_for_integration,
     record_integration_merge,
+    record_control_branch_head,
     record_task_pr_ci,
     recover_task_coordinator,
     recover_control_operation,
@@ -550,6 +551,12 @@ class CoordinatorPoolTests(unittest.TestCase):
             live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
         )
         control = d["global_controller"]["control_operation"]
+        d = record_control_branch_head(
+            d, operation_id="GOV-RECOVERY",
+            branch_name=control["branch_name"], branch_head_sha=HEAD,
+            live_main_sha=BASE, now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
         control["expires_at"] = "2026-12-02T10:01:00Z"
         expired = heartbeat_control_operation(
             d, operation_id="GOV-RECOVERY", lease_id=control["lease_id"],
@@ -589,6 +596,10 @@ class CoordinatorPoolTests(unittest.TestCase):
             pool_fixture(), operation_id="GOV-PR", attempt_id="attempt-001",
             purpose="governance", branch_name="senior-validation/governance/CHG-PR/attempt-001",
             live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-PR", branch_name="senior-validation/governance/CHG-PR/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
         )
         d = record_control_pr(d, pr_number=61, pr_url=f"https://github.com/{REPO}/pull/61",
                              head_sha=HEAD, base_sha=BASE, now=NOW)
