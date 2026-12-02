@@ -1,0 +1,128 @@
+name: White-P Candidate Activation Gate
+
+run-name: Candidate Activation Gate — ${{ inputs.task_id }} / ${{ inputs.role_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: Exact canonical Task ID from the dependency graph
+        required: true
+        type: string
+      role_id:
+        description: Exact activated specialist role ID
+        required: true
+        type: string
+      task_status_source_commit_sha:
+        description: Full commit SHA containing the exact canonical Task Status record
+        required: true
+        type: string
+      task_status_blob_sha:
+        description: Full Git blob SHA of Tasks/<TASK_ID>/task-status.md at the source commit
+        required: true
+        type: string
+      immutable_base_sha:
+        description: Exact base_main_sha recorded for the Task's immutable API Snapshot
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-activation:
+    name: Verify exact Task Status and specialist activation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the selected main commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+
+      - name: Pin and validate Task Status, then execute Candidate Guard
+        shell: bash
+        env:
+          TASK_ID: ${{ inputs.task_id }}
+          ROLE_ID: ${{ inputs.role_id }}
+          TASK_STATUS_SOURCE_COMMIT_SHA: ${{ inputs.task_status_source_commit_sha }}
+          TASK_STATUS_BLOB_SHA: ${{ inputs.task_status_blob_sha }}
+          IMMUTABLE_BASE_SHA: ${{ inputs.immutable_base_sha }}
+        run: |
+          set -euo pipefail
+
+          ACTUAL_STATUS_BLOB_SHA="not_checked"
+          TASK_STATUS_PATH="not_resolved"
+          GUARD_EXIT_CODE="not_run"
+          trap 'rc=$?; { \
+            echo "### Candidate Activation Gate evidence"; \
+            echo "- Task ID: $TASK_ID"; \
+            echo "- Role ID: $ROLE_ID"; \
+            echo "- Task Status source commit SHA: $TASK_STATUS_SOURCE_COMMIT_SHA"; \
+            echo "- Task Status path: $TASK_STATUS_PATH"; \
+            echo "- Expected Task Status blob SHA: $TASK_STATUS_BLOB_SHA"; \
+            echo "- Actual Task Status blob SHA: $ACTUAL_STATUS_BLOB_SHA"; \
+            echo "- Immutable Task Base SHA: $IMMUTABLE_BASE_SHA"; \
+            echo "- Workflow commit SHA: $GITHUB_SHA"; \
+            echo "- Workflow run ID: $GITHUB_RUN_ID"; \
+            echo "- Workflow run attempt: $GITHUB_RUN_ATTEMPT"; \
+            echo "- Candidate Guard exit code: $GUARD_EXIT_CODE"; \
+            echo "- Workflow step exit code: $rc"; \
+          } >> "$GITHUB_STEP_SUMMARY"' EXIT
+
+          [[ "$GITHUB_REF" == "refs/heads/main" ]] || {
+            echo "ERROR: Candidate Activation Gate may run only from refs/heads/main."
+            exit 2
+          }
+          [[ "$TASK_ID" =~ ^WP-[A-Z0-9]+(-[A-Z0-9]+)*-[0-9]{3}$ ]] || {
+            echo "ERROR: invalid canonical Task ID."
+            exit 2
+          }
+          [[ "$ROLE_ID" =~ ^(execution-engineer|qa-testing-engineer|safety-engineer|project-structure-engineer|design-engineer|ux-interaction-engineer|feasibility-engineer|idea-alignment-engineer|project-mapping-engineer)$ ]] || {
+            echo "ERROR: role ID is not a normal Candidate-producing specialist."
+            exit 2
+          }
+          [[ "$TASK_STATUS_SOURCE_COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "ERROR: invalid Task Status source commit SHA."
+            exit 2
+          }
+          [[ "$TASK_STATUS_BLOB_SHA" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "ERROR: invalid Task Status blob SHA."
+            exit 2
+          }
+          [[ "$IMMUTABLE_BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "ERROR: invalid immutable Task Base SHA."
+            exit 2
+          }
+
+          TASK_STATUS_PATH="Production/Development/Tasks/$TASK_ID/task-status.md"
+          git fetch --no-tags origin "$TASK_STATUS_SOURCE_COMMIT_SHA"
+          git cat-file -e "$TASK_STATUS_SOURCE_COMMIT_SHA:$TASK_STATUS_PATH"
+          git merge-base --is-ancestor "$TASK_STATUS_SOURCE_COMMIT_SHA" "$GITHUB_SHA"
+          ACTUAL_STATUS_BLOB_SHA="$(git rev-parse "$TASK_STATUS_SOURCE_COMMIT_SHA:$TASK_STATUS_PATH")"
+          [[ "$ACTUAL_STATUS_BLOB_SHA" == "$TASK_STATUS_BLOB_SHA" ]] || {
+            echo "ERROR: Task Status blob SHA does not match the supplied exact source."
+            exit 2
+          }
+
+          git show "$TASK_STATUS_SOURCE_COMMIT_SHA:$TASK_STATUS_PATH" > "$RUNNER_TEMP/task-status.md"
+          set +e
+          python Production/Development/tools/candidate_guard.py \
+            "$RUNNER_TEMP/task-status.md" \
+            --role-id "$ROLE_ID" \
+            --expected-task-id "$TASK_ID" \
+            --expected-status-blob-sha "$TASK_STATUS_BLOB_SHA" \
+            --expected-base-main-sha "$IMMUTABLE_BASE_SHA" \
+            > "$RUNNER_TEMP/candidate-guard.log" 2>&1
+          GUARD_EXIT_CODE=$?
+          set -e
+
+          cat "$RUNNER_TEMP/candidate-guard.log"
+          exit "$GUARD_EXIT_CODE"

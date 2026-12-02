@@ -89,7 +89,7 @@ class CoordinatorQueueTests(unittest.TestCase):
   d["active_lease"]["acquired_at"]="2026-12-01T22:30:00Z"; d["active_lease"]["last_heartbeat_at"]="2026-12-01T22:31:00Z"; d["active_lease"]["expires_at"]="2026-12-01T23:01:00Z"
   with self.assertRaises(TransitionError): heartbeat(d,lease_id=LEASE_ID,now="2026-12-01T23:02:00Z",observed_lock_ref_sha=LOCK_REF)
   d=recover_expired_lease(d,lease_id=LEASE_ID,decision="resume",live_main_sha="e"*40,branch_head_sha="f"*40,
-   branch_exists=True,open_coordinator_pr_count=0,candidate_disposition="replay_required",reason="main advanced",
+   branch_exists=True,candidate_exists=False,candidate_sha=None,task_status_exists=False,open_coordinator_pr_count=0,candidate_disposition="replay_required",reason="main advanced",
    now="2026-12-01T23:02:00Z",observed_lock_ref_sha=LOCK_REF)
   self.assertEqual("recovered",d["active_lease"]["recovery_state"])
 
@@ -97,9 +97,49 @@ class CoordinatorQueueTests(unittest.TestCase):
   d=acquire(add_queue(base_lock(),"r1","op1","normal",1))
   d["active_lease"]["acquired_at"]="2026-12-01T22:30:00Z"; d["active_lease"]["last_heartbeat_at"]="2026-12-01T22:31:00Z"; d["active_lease"]["expires_at"]="2026-12-01T23:01:00Z"
   d=recover_expired_lease(d,lease_id=LEASE_ID,decision="abandon",live_main_sha="e"*40,branch_head_sha="f"*40,
-   branch_exists=True,open_coordinator_pr_count=0,candidate_disposition="abandoned",reason="owner abandoned",
+   branch_exists=True,candidate_exists=False,candidate_sha=None,task_status_exists=False,open_coordinator_pr_count=0,candidate_disposition="abandoned",reason="owner abandoned",
    now="2026-12-01T23:02:00Z",observed_lock_ref_sha=LOCK_REF)
   self.assertIsNone(d["active_lease"]); self.assertEqual("cancelled",d["reservation_ledger"][-1]["state"])
   self.assertEqual("v 0.1.66",d["reservation_ledger"][-1]["version"]); self.assertEqual("v 0.1.67",d["next_patch_version"])
+
+
+ def test_abandon_expired_lease_without_branch_candidate_or_task_status_is_audited(self):
+  d=acquire(add_queue(base_lock(),"r1","op1","normal",1))
+  d["active_lease"]["acquired_at"]="2026-12-01T22:30:00Z"; d["active_lease"]["last_heartbeat_at"]="2026-12-01T22:31:00Z"; d["active_lease"]["expires_at"]="2026-12-01T23:01:00Z"
+  d=recover_expired_lease(d,lease_id=LEASE_ID,decision="abandon",live_main_sha="e"*40,branch_head_sha=None,branch_exists=False,
+   candidate_exists=False,candidate_sha=None,task_status_exists=False,open_coordinator_pr_count=0,candidate_disposition="abandoned",
+   reason="Expired before branch creation; branch, Candidate and Task Status absent.",
+   now="2026-12-01T23:02:00Z",observed_lock_ref_sha=LOCK_REF)
+  self.assertIsNone(d["active_lease"]); self.assertEqual("released",d["state"])
+  row=d["reservation_ledger"][-1]
+  self.assertEqual("cancelled",row["state"]); self.assertEqual("v 0.1.66",row["version"])
+  self.assertFalse(row["branch_exists_at_recovery"]); self.assertFalse(row["candidate_exists_at_recovery"])
+  self.assertFalse(row["task_status_exists_at_recovery"])
+  self.assertIn("branch_absence_evidence",row); self.assertNotIn("last_verified_branch_head_sha",row)
+  self.assertEqual("v 0.1.67",d["next_patch_version"])
+  event=d["audit_events"][-1]
+  self.assertEqual("coordinator_lease_abandoned",event["event"]); self.assertFalse(event["branch_exists"])
+  self.assertFalse(event["candidate_exists"]); self.assertFalse(event["task_status_exists"]); self.assertIsNone(event["branch_head_sha"])
+ def test_abandon_missing_branch_rejects_existing_candidate(self):
+  d=acquire(add_queue(base_lock(),"r1","op1","normal",1))
+  d["active_lease"]["acquired_at"]="2026-12-01T22:30:00Z"; d["active_lease"]["last_heartbeat_at"]="2026-12-01T22:31:00Z"; d["active_lease"]["expires_at"]="2026-12-01T23:01:00Z"
+  with self.assertRaises(TransitionError):
+   recover_expired_lease(d,lease_id=LEASE_ID,decision="abandon",live_main_sha="e"*40,branch_head_sha=None,branch_exists=False,
+    candidate_exists=True,candidate_sha="c"*40,task_status_exists=False,open_coordinator_pr_count=0,
+    candidate_disposition="abandoned",reason="Candidate exists.",now="2026-12-01T23:02:00Z",observed_lock_ref_sha=LOCK_REF)
+ def test_abandon_missing_branch_rejects_existing_task_status(self):
+  d=acquire(add_queue(base_lock(),"r1","op1","normal",1))
+  d["active_lease"]["acquired_at"]="2026-12-01T22:30:00Z"; d["active_lease"]["last_heartbeat_at"]="2026-12-01T22:31:00Z"; d["active_lease"]["expires_at"]="2026-12-01T23:01:00Z"
+  with self.assertRaises(TransitionError):
+   recover_expired_lease(d,lease_id=LEASE_ID,decision="abandon",live_main_sha="e"*40,branch_head_sha=None,branch_exists=False,
+    candidate_exists=False,candidate_sha=None,task_status_exists=True,open_coordinator_pr_count=0,
+    candidate_disposition="abandoned",reason="Task Status exists.",now="2026-12-01T23:02:00Z",observed_lock_ref_sha=LOCK_REF)
+ def test_resume_rejects_missing_branch(self):
+  d=acquire(add_queue(base_lock(),"r1","op1","normal",1))
+  d["active_lease"]["acquired_at"]="2026-12-01T22:30:00Z"; d["active_lease"]["last_heartbeat_at"]="2026-12-01T22:31:00Z"; d["active_lease"]["expires_at"]="2026-12-01T23:01:00Z"
+  with self.assertRaises(TransitionError):
+   recover_expired_lease(d,lease_id=LEASE_ID,decision="resume",live_main_sha="e"*40,branch_head_sha=None,branch_exists=False,
+    candidate_exists=False,candidate_sha=None,task_status_exists=False,open_coordinator_pr_count=0,
+    candidate_disposition="replay_required",reason="Recorded branch absent.",now="2026-12-01T23:02:00Z",observed_lock_ref_sha=LOCK_REF)
 
 if __name__=="__main__": unittest.main()
