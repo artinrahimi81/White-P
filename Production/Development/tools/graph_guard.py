@@ -1342,9 +1342,11 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
   if field not in policy or policy.get(field)!=value: out.append(Finding("ERROR","TEAM_REGISTRY_POLICY",f"execution_policy.{field} must equal {value!r}."))
  coordinator=registry.get("coordinator_integration")
  expected_coordinator={"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
-  "target_branch":"main","max_open_pull_requests":1,"merge_method":"squash","require_successful_ci":True,
-  "require_current_main_base":True,"delete_validation_branch_after_merge":True,
-  "bootstrap_enabled":True,"bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main",
+  "target_branch":"main","max_open_task_validation_prs":4,"max_open_control_plane_prs":1,
+  "max_concurrent_main_merges":1,"require_unique_task_pr":True,"control_plane_prs_exclusive":True,
+  "merge_method":"squash","require_successful_ci":True,"require_current_main_base":True,
+  "delete_validation_branch_after_merge":True,"bootstrap_enabled":True,
+  "bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main",
   "bootstrap_merge_method":"squash","governance_changes_enabled":True,"governance_branch_prefix":"senior-validation/governance/"}
  if not isinstance(coordinator,dict):
   out.append(Finding("ERROR","COORDINATOR_INTEGRATION_POLICY","coordinator_integration must be an object.")); coordinator={}
@@ -1378,13 +1380,17 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
   plan=record.get("execution_plan"); te=plan.get("team_execution") if isinstance(plan,dict) else None
   if not isinstance(te,dict): out.append(Finding("ERROR","MISSING_TEAM_EXECUTION",f"{tid}: active Task requires execution_plan.team_execution.")); continue
   if not any(x[0]==tid for x in records): records.append((tid,node,record,te))
- open_validation_prs=[]
+ open_validation_prs=[]; open_pr_numbers=[]; open_pr_branches=[]
  for tid,node,record,te in records:
   ctx=f"{tid} team_execution"; owner=team_for_task.get(tid); team=te.get("team_id")
   if record.get("schema_version")=="1.4":
    validate_coordinator_validation(node,te,out)
    cv=te.get("coordinator_validation")
-   if isinstance(cv,dict) and cv.get("pull_request_state")=="open": open_validation_prs.append(tid)
+   if isinstance(cv,dict) and cv.get("pull_request_state")=="open":
+    open_validation_prs.append(tid)
+    number=cv.get("pull_request_number"); branch=cv.get("branch_name")
+    if isinstance(number,int) and not isinstance(number,bool) and number>0: open_pr_numbers.append(number)
+    if isinstance(branch,str) and branch: open_pr_branches.append(branch)
   if team not in team_by_id: out.append(Finding("ERROR","INVALID_TEAM_ASSIGNMENT",f"{ctx}: invalid team_id {team!r}."))
   elif owner is not None and team!=owner: out.append(Finding("ERROR","TEAM_ASSIGNMENT_MISMATCH",f"{tid}: registry owner is {owner}, not {team}."))
   if (te.get("workspace_mode")!="github_api_snapshot" or te.get("workspace_provider")!="github_connector"
@@ -1502,8 +1508,10 @@ def validate_team_execution(root:Path,tasks:list[dict[str,Any]],active_records:l
   if len(values)!=1: out.append(Finding("ERROR","TEAM_BATCH_BASELINE_MISMATCH",f"Batch {batch_id} contains Tasks with different immutable base_main_sha values."))
  if len(workspaces)!=len(active): out.append(Finding("ERROR","TEAM_WORKSPACE_COLLISION","Every active Task must have a unique workspace_id."))
  validate_active_batch_manifests(root,active,out)
- max_open_prs=coordinator.get("max_open_pull_requests",1) if isinstance(coordinator,dict) else 1
- if len(open_validation_prs)>max_open_prs: out.append(Finding("ERROR","COORDINATOR_OPEN_PR_LIMIT",f"At most {max_open_prs} coordinator validation PR may be open; found {open_validation_prs}."))
+ max_open_prs=coordinator.get("max_open_task_validation_prs",4) if isinstance(coordinator,dict) else 4
+ if len(open_validation_prs)>max_open_prs: out.append(Finding("ERROR","COORDINATOR_OPEN_PR_LIMIT",f"At most {max_open_prs} Task Validation PRs may be open; found {open_validation_prs}."))
+ if len(open_pr_numbers)!=len(set(open_pr_numbers)): out.append(Finding("ERROR","COORDINATOR_DUPLICATE_PR_NUMBER","Every open Task Validation PR must have a unique GitHub PR number."))
+ if len(open_pr_branches)!=len(set(open_pr_branches)): out.append(Finding("ERROR","COORDINATOR_DUPLICATE_PR_BRANCH","Every open Task Validation PR must have a unique branch."))
  for tid,node,record,te in records:
   for cid in te.get("consumed_contract_ids",[]) if isinstance(te.get("consumed_contract_ids",[]),list) else []:
    provider=contract_owners.get(cid)
