@@ -189,9 +189,14 @@ class TeamExecutionTests(unittest.TestCase):
     "team_pull_requests_allowed":False,"require_disjoint_claimed_paths":True,"require_unique_contract_owners":True,
     "require_disjoint_exclusive_resources":True,
     "shared_paths_serialized":["Production/Development/dependency-graph.json","Production/Development/base-documents","Production/Development/team-readiness-history.md","Production/Development/github-api-snapshot-execution.md"]},
-   "coordinator_integration":{"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
-    "target_branch":"main","max_open_task_validation_prs":4,"max_open_control_plane_prs":1,"max_concurrent_main_merges":1,"require_unique_task_pr":True,"control_plane_prs_exclusive":True,"merge_method":"squash","require_successful_ci":True,
-    "require_current_main_base":True,"delete_validation_branch_after_merge":True,"bootstrap_enabled":True,
+   "coordinator_integration":{"enabled":True,"coordinator_role":"senior-engineer","coordinator_instances":4,
+    "coordinator_assignment":"one_active_task_per_slot_dynamic_team_independent","validation_branch_prefix":"senior-validation/",
+    "target_branch":"main","max_open_task_validation_prs":4,"max_open_control_plane_prs":1,"max_concurrent_main_merges":1,
+    "require_distinct_task_ids":True,"require_one_graph_wave":True,"require_unique_task_pr":True,"require_disjoint_pr_changed_paths":True,
+    "task_status_update_scope":"exact_own_task_only","shared_graph_updates":"serialized_control_plane_only",
+    "control_plane_prs_exclusive":True,"global_admission_lock":"short_cas_only","per_task_lease":True,
+    "merge_method":"squash","require_successful_ci":True,"require_current_main_base":True,
+    "delete_validation_branch_after_merge":True,"bootstrap_enabled":True,
     "bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main","bootstrap_merge_method":"squash",
     "governance_changes_enabled":True,"governance_branch_prefix":"senior-validation/governance/"}}
  def entry(self,tid,team_id,path,status="in_progress",base="a"*40,batch="BATCH-20261201-001"):
