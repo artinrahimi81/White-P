@@ -175,6 +175,7 @@ def pr_inventory_item(pr):
         "number": pr["number"],
         "head": {"ref": pr["branch_name"], "sha": pr["head_sha"]},
         "base": {"ref": "main", "sha": pr["base_sha"]},
+        "draft": False,
     }
 
 
@@ -342,6 +343,31 @@ class CoordinatorPoolTests(unittest.TestCase):
         extra = pr_inventory_item(pr)
         extra["number"] = 99
         self.assertTrue(any("UNTRACKED_OPEN_COORDINATOR_PR" in x for x in validate_pr_inventory(d, [pr_inventory_item(pr), extra], BASE)))
+
+    def test_untracked_draft_pr_is_ignored_until_ready_for_review(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        d = open_pr(d, 1, "WP-APP-001", 51)
+        tracked = pr_inventory_item(d["task_coordinators"][0]["pull_request"])
+        draft = {
+            "number": 99,
+            "head": {"ref": "feature/untracked-draft", "sha": "9" * 40},
+            "base": {"ref": "main", "sha": BASE},
+            "draft": True,
+        }
+        self.assertEqual([], validate_pr_inventory(d, [tracked, draft], BASE))
+        draft["draft"] = False
+        self.assertTrue(any("UNTRACKED_OPEN_COORDINATOR_PR: #99" in x for x in validate_pr_inventory(d, [tracked, draft], BASE)))
+
+    def test_stale_pr_inventory_allows_current_base_only_when_pool_marks_revalidation(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        d = open_pr(d, 1, "WP-APP-001", 51)
+        pr = d["task_coordinators"][0]["pull_request"]
+        pr["needs_revalidation"] = True
+        actual = pr_inventory_item(pr)
+        actual["base"]["sha"] = MERGE
+        self.assertEqual([], validate_pr_inventory(d, [actual], MERGE))
+        pr["needs_revalidation"] = False
+        self.assertTrue(any("OPEN_PR_BASE_IDENTITY_MISMATCH: #51" in x for x in validate_pr_inventory(d, [actual], MERGE)))
 
     def test_control_plane_operation_is_exclusive_with_task_validation_prs(self):
         d = admit(pool_fixture(), 1, "WP-APP-001")
