@@ -641,7 +641,8 @@ def heartbeat_control_operation(d,*,operation_id,lease_id,now=None):
 
 def recover_control_operation(d,*,operation_id,lease_id,branch_exists,branch_name,branch_head_sha,
                               open_pr_exists,open_pr_number,open_pr_head_sha,open_pr_base_sha,
-                              ci_run_id,ci_conclusion,open_coordinator_pr_count,live_main_sha,now=None):
+                              ci_run_id,ci_conclusion,open_coordinator_pr_count,live_main_sha,
+                              open_pr_is_draft=False,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
  if not isinstance(c,dict) or c.get("operation_id")!=operation_id or c.get("lease_id")!=lease_id:
   raise TransitionError("exact control operation and Lease identity required")
@@ -658,27 +659,52 @@ def recover_control_operation(d,*,operation_id,lease_id,branch_exists,branch_nam
  if not branch_exists or branch_name!=c["branch_name"]:
   raise TransitionError("control recovery requires the exact recorded branch to exist")
  need_sha(branch_head_sha,"branch_head_sha")
- if branch_head_sha!=c.get("branch_head_sha"):
-  raise TransitionError("observed control branch Head differs from the exact Pool-recorded Head")
+ if not isinstance(open_pr_is_draft,bool):
+  raise TransitionError("open_pr_is_draft must be a verified boolean")
  p=c.get("pull_request")
  if not isinstance(p,dict):raise TransitionError("control PR record missing")
  if p.get("state")=="not_created":
-  if open_pr_exists or open_coordinator_pr_count!=0 or any(v is not None for v in (open_pr_number,open_pr_head_sha,open_pr_base_sha,ci_run_id,ci_conclusion)):
-   raise TransitionError("uncreated control PR must be absent from live inventory")
-  next_state="reserved"
+  if not open_pr_exists:
+   if open_coordinator_pr_count!=0 or any(v is not None for v in (open_pr_number,open_pr_head_sha,open_pr_base_sha,ci_run_id,ci_conclusion)) or open_pr_is_draft:
+    raise TransitionError("uncreated control PR must be absent from live inventory")
+   if branch_head_sha!=c.get("branch_head_sha"):
+    raise TransitionError("no-PR recovery cannot silently change the pinned control branch Head")
+   next_state="reserved"
+  else:
+   if not open_pr_is_draft or open_coordinator_pr_count!=1:
+    raise TransitionError("an unrecorded control PR can be adopted only as the sole Draft PR")
+   if not isinstance(open_pr_number,int) or isinstance(open_pr_number,bool) or open_pr_number<1:
+    raise TransitionError("Draft control PR number must be positive")
+   if open_pr_head_sha!=branch_head_sha or open_pr_base_sha!=live_main_sha:
+    raise TransitionError("Draft control PR must match exact live branch Head and current main Base")
+   if any(v is not None for v in (ci_run_id,ci_conclusion)):
+    raise TransitionError("Draft adoption does not reuse an untracked CI result")
+   c["branch_head_sha"]=branch_head_sha
+   p.update({"state":"open","number":open_pr_number,"url":f"https://github.com/{d['repository']}/pull/{open_pr_number}",
+             "branch_name":branch_name,"head_sha":open_pr_head_sha,"base_sha":open_pr_base_sha,
+             "ci_run_id":None,"ci_conclusion":None})
+   ledger(x,c["operation_id"]).update({"pr_number":open_pr_number,"pr_url":p["url"],"pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha})
+   next_state="open"
  elif p.get("state")=="open":
   if not open_pr_exists or open_coordinator_pr_count!=1 or p.get("number")!=open_pr_number:
    raise TransitionError("live control PR inventory must contain exactly the recorded control PR")
   if (p.get("url")!=f"https://github.com/{d['repository']}/pull/{open_pr_number}" or
-      p.get("branch_name",c["branch_name"])!=c["branch_name"] or
-      p.get("head_sha")!=open_pr_head_sha or p.get("base_sha")!=open_pr_base_sha):
-   raise TransitionError("live control PR number/branch/Head/Base differs from the exact Pool record")
-  if branch_head_sha!=open_pr_head_sha or open_pr_base_sha!=live_main_sha:
-   raise TransitionError("control branch Head and PR Base must match exact live main")
-  if not isinstance(ci_run_id,int) or isinstance(ci_run_id,bool) or ci_run_id<1 or ci_conclusion!="success":
-   raise TransitionError("exact control PR Head/Base CI success is required to resume")
-  p["ci_run_id"]=ci_run_id;p["ci_conclusion"]="success"
-  ledger(x,c["operation_id"]).update({"pr_ci_run_id":ci_run_id,"pr_ci_conclusion":"success","pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha})
+      p.get("branch_name")!=c["branch_name"] or
+      open_pr_base_sha!=live_main_sha):
+   raise TransitionError("live control PR number/branch/Base differs from the exact Pool record or current main")
+  if open_pr_is_draft:
+   if open_pr_head_sha!=branch_head_sha:
+    raise TransitionError("Draft PR Head must equal the observed branch Head")
+   c["branch_head_sha"]=branch_head_sha
+   p.update({"head_sha":open_pr_head_sha,"base_sha":open_pr_base_sha,"ci_run_id":None,"ci_conclusion":None})
+   ledger(x,c["operation_id"]).update({"pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha,"pr_ci_run_id":None,"pr_ci_conclusion":None})
+  else:
+   if branch_head_sha!=c.get("branch_head_sha") or open_pr_head_sha!=p.get("head_sha") or open_pr_base_sha!=p.get("base_sha"):
+    raise TransitionError("ready control PR must match the exact previously pinned Pool branch/PR Head/Base")
+   if not isinstance(ci_run_id,int) or isinstance(ci_run_id,bool) or ci_run_id<1 or ci_conclusion!="success":
+    raise TransitionError("exact control PR Head/Base CI success is required to resume a ready PR")
+   p["ci_run_id"]=ci_run_id;p["ci_conclusion"]="success"
+   ledger(x,c["operation_id"]).update({"pr_ci_run_id":ci_run_id,"pr_ci_conclusion":"success","pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha})
   next_state="open"
  else:
   raise TransitionError("merged/pending control operation cannot be Lease-recovered; complete Post-merge CI/release instead")
