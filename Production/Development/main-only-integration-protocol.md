@@ -195,6 +195,19 @@ The Coordinator Guard validates Pool Schema 2.0, four slots, leases, queue order
 
 The executable state-transition library is Production/Development/tools/coordinator_pool.py. The legacy coordinator_queue.py remains only for validating/historically recovering old Schema 1.0 documents; it must refuse Schema 2.0 mutations.
 
+
+### One-time specialist Role Activation before Candidate construction
+
+Role activation is a separate Coordinator control operation; it is not a Team Candidate and does not create a Task Validation PR. The Senior Engineer may activate exactly one normal specialist for an active Task only when that Task has an unexpired slot Lease, the recorded Task Status source Commit/blob exactly match the slot assignment, the selected role is `queued` with `normal_activation_count=0`, no control operation or Task Validation PR is open, and no main merge is in flight.
+
+Use `reserve_task_role_activation` in `Production/Development/tools/coordinator_pool.py`. It reserves the global exclusive control operation and a unique version, bound to the exact Task ID, Coordinator slot, role ID, Task Status source Commit/blob, role Work Log path and Attempt. The Coordinator branch is `senior-validation/governance/ROLE-ACTIVATION-<TASK_ID>-<ROLE_ID>/attempt-NNN`; only the Senior Engineer creates it. The PR changes exactly two files: that Task's `task-status.md` and the append-only `team-readiness-history.md`. It does not change the Graph, Batch, immutable Task Base/Snapshot, any other Task, product output, specialist Work Log or Candidate SHA.
+
+The Task Status transition must set only the selected role to `active`, `normal_activation_count=1`, and the approved execution mode; keep all unperformed parameter reviews `pending`; set `team_execution.claimed_paths` to include the exact selected role Work Log; update the human-readable lifecycle section; and append one timestamped activation event to readiness history. The Work Log remains its truthful initialization record until the specialist begins its own work after merge and Post-merge CI.
+
+The PR is a Draft until its exact branch Head is pinned with a Pool CAS update and its exact PR number/URL/Head/Base are recorded. Then mark it Ready for Review, verify actual open-PR inventory and exact-Head/Base CI, merge Squash with the expected Head SHA, and verify Post-merge CI on the exact returned main SHA. Call `release_control_operation` with the merged Task Status Blob SHA. That release updates the same Task slot's Task Status source Commit/blob and claims the exact Work Log; it does not release the active Task Coordinator or change its immutable Task Base/Snapshot.
+
+Only after that successful release may the specialist begin its normal one-time work. Before constructing its new Candidate, the separate `candidate-activation-gate.yml` workflow_dispatch remains mandatory and must pass for the exact Task, role, source Commit/blob and immutable Base. A missing dispatch capability blocks Candidate construction, not the already-authorized role activation. Never invent or reuse a workflow Run ID.
+
 ## Semantic Replay and concurrent metadata reconciliation
 
 Replay is not a blind file overwrite and is not equivalent to rerunning the whole Task. Before replay, fetch and pin the exact Base, current main and Candidate Tree/Commit. Compute the Candidate delta as Candidate minus Base; reject every changed path outside that Candidate's claimed_paths.

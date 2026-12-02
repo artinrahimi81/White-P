@@ -19,6 +19,7 @@ TASK_BRANCH=re.compile(r"^senior-validation/(WP-[A-Z0-9]+(?:-[A-Z0-9]+)*-[0-9]{3
 CONTROL_BRANCH=re.compile(r"^senior-validation/(governance|bootstrap)/[A-Z0-9-]+/attempt-[0-9]{3}$")
 VERSION=re.compile(r"^v ([0-9]+)\.([0-9]+)\.([0-9]+)$")
 SLOTS=tuple(f"COORD-{i:02d}" for i in range(1,5))
+ROLE_IDS=("execution-engineer","qa-testing-engineer","safety-engineer","project-structure-engineer","design-engineer","ux-interaction-engineer","feasibility-engineer","idea-alignment-engineer","project-mapping-engineer")
 PRIORITIES=("critical","high","normal","low")
 SERIAL_PATHS=(
  "Production/Development/dependency-graph.json","Production/Development/task-catalog.md",
@@ -341,7 +342,7 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
    for k in ("operation_id","lease_id","attempt_id","owner_role","owner_account","purpose","base_main_sha","branch_head_sha","reserved_version","branch_name","state","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds","pull_request"):
     if k not in control:e.append(f"CONTROL_OPERATION_FIELD_MISSING: {k}")
    if control.get("owner_role")!="senior-engineer" or not control.get("owner_account"):e.append("CONTROL_OPERATION_OWNER_INVALID")
-   if control.get("purpose") not in {"governance","bootstrap","recovery"}:e.append("CONTROL_OPERATION_PURPOSE_INVALID")
+   if control.get("purpose") not in {"governance","bootstrap","recovery","role_activation"}:e.append("CONTROL_OPERATION_PURPOSE_INVALID")
    if not valid_sha(control.get("base_main_sha")):e.append("CONTROL_OPERATION_BASE_INVALID")
    if not valid_sha(control.get("branch_head_sha")):e.append("CONTROL_OPERATION_BRANCH_HEAD_INVALID")
    if vtuple(control.get("reserved_version")) is None:e.append("CONTROL_OPERATION_VERSION_INVALID")
@@ -365,6 +366,43 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
     if p.get("branch_name")!=control.get("branch_name"):e.append("CONTROL_PR_BRANCH_MISMATCH")
     if p.get("head_sha")!=control.get("branch_head_sha"):e.append("CONTROL_PR_HEAD_MISMATCH")
    else:e.append("CONTROL_PR_STATE_INVALID")
+   if control.get("purpose")=="role_activation":
+    activation=control.get("role_activation")
+    if not isinstance(activation,dict):
+     e.append("ROLE_ACTIVATION_RECORD_INVALID")
+    else:
+     fields=("task_id","coordinator_id","role_id","task_status_source_commit_sha","task_status_blob_sha","work_log_path","task_status_path","readiness_history_path","changed_paths","activated_at")
+     for key in fields:
+      if key not in activation:e.append(f"ROLE_ACTIVATION_FIELD_MISSING: {key}")
+     tid=activation.get("task_id");cid=activation.get("coordinator_id");role=activation.get("role_id")
+     if not isinstance(tid,str) or not TASK.fullmatch(tid):e.append("ROLE_ACTIVATION_TASK_ID_INVALID")
+     if cid not in SLOTS:e.append("ROLE_ACTIVATION_COORDINATOR_INVALID")
+     if role not in ROLE_IDS:e.append("ROLE_ACTIVATION_ROLE_INVALID")
+     if isinstance(tid,str) and isinstance(role,str):
+      expected_operation=f"ROLE-ACTIVATION:{tid}:{role}:{control.get('attempt_id')}"
+      if control.get("operation_id")!=expected_operation:e.append("ROLE_ACTIVATION_OPERATION_ID_INVALID")
+      expected_branch=f"senior-validation/governance/ROLE-ACTIVATION-{tid.upper()}-{role.upper()}/{control.get('attempt_id')}"
+      if control.get("branch_name")!=expected_branch:e.append("ROLE_ACTIVATION_BRANCH_IDENTITY_INVALID")
+      expected_status=f"Production/Development/Tasks/{tid}/task-status.md"
+      expected_log=f"Production/Development/Tasks/{tid}/{role}/work-log.md"
+      if activation.get("task_status_path")!=expected_status:e.append("ROLE_ACTIVATION_TASK_STATUS_PATH_INVALID")
+      if activation.get("work_log_path")!=expected_log:e.append("ROLE_ACTIVATION_WORK_LOG_PATH_INVALID")
+     if activation.get("readiness_history_path")!="Production/Development/team-readiness-history.md":e.append("ROLE_ACTIVATION_HISTORY_PATH_INVALID")
+     changed=activation.get("changed_paths")
+     if changed!=[activation.get("task_status_path"),activation.get("readiness_history_path")]:e.append("ROLE_ACTIVATION_CHANGED_PATHS_INVALID")
+     if not valid_sha(activation.get("task_status_source_commit_sha")) or not valid_sha(activation.get("task_status_blob_sha")):e.append("ROLE_ACTIVATION_SOURCE_PROVENANCE_INVALID")
+     try:
+      assigned=slot(d,cid).get("assignment")
+      lease=slot(d,cid).get("lease")
+      if not isinstance(assigned,dict) or assigned.get("task_id")!=tid:e.append("ROLE_ACTIVATION_SLOT_TASK_MISMATCH")
+      else:
+       if assigned.get("task_status_source_commit_sha")!=activation.get("task_status_source_commit_sha") or assigned.get("task_status_blob_sha")!=activation.get("task_status_blob_sha"):e.append("ROLE_ACTIVATION_TASK_STATUS_BASELINE_MISMATCH")
+      if not isinstance(lease,dict) or slot(d,cid).get("state")!="active":e.append("ROLE_ACTIVATION_TASK_SLOT_NOT_ACTIVE")
+     except (TransitionError,TypeError):
+      e.append("ROLE_ACTIVATION_COORDINATOR_SLOT_MISSING")
+     reservation=next((x for x in d.get("reservation_ledger",[]) if isinstance(x,dict) and x.get("operation_id")==control.get("operation_id")),None)
+     if not isinstance(reservation,dict) or reservation.get("task_id")!=tid or reservation.get("coordinator_id")!=cid:e.append("ROLE_ACTIVATION_RESERVATION_OWNERSHIP_MISMATCH")
+   elif "role_activation" in control:e.append("UNEXPECTED_ROLE_ACTIVATION_METADATA")
   if control.get("state")=="recovery_required":
    if d.get("state")!="recovery_required":e.append("CONTROL_OPERATION_STATE_MISMATCH")
   elif control.get("state") in {"reserved","open","merge_in_progress","merged_pending_post_ci"}:
@@ -626,6 +664,54 @@ def reserve_control_operation(d,*,operation_id,attempt_id,purpose,branch_name,li
  x["state"]="control_operation_held";event(x,"control_operation_reserved",t,operation_id=operation_id,purpose=purpose,branch_name=branch_name,reserved_version=v,base_main_sha=live_main_sha)
  check(x,t);return x,v
 
+
+def reserve_task_role_activation(d,*,coordinator_id,task_id,role_id,observed_role_state,observed_normal_activation_count,
+                                 task_status_source_commit_sha,task_status_blob_sha,operation_id,attempt_id,
+                                 branch_name,live_main_sha,owner_account,now=None):
+ """Reserve one exclusive Coordinator control operation for a single queued specialist activation."""
+ x=clone(d);t=ts(now);check(x,t);gc=x["global_controller"]
+ if gc.get("control_operation") is not None:raise TransitionError("another control operation is already reserved")
+ if any(isinstance(s.get("pull_request"),dict) and s["pull_request"].get("state")=="open" for s in x["task_coordinators"]):
+  raise TransitionError("role activation is exclusive with every open Task Validation PR")
+ if x["integration_controller"].get("active_merge") is not None:raise TransitionError("role activation cannot start during a main merge")
+ if coordinator_id not in SLOTS or role_id not in ROLE_IDS:raise TransitionError("registered Coordinator slot and normal specialist role required")
+ if not isinstance(task_id,str) or not TASK.fullmatch(task_id):raise TransitionError("canonical Task ID required")
+ if observed_role_state!="queued" or observed_normal_activation_count!=0:raise TransitionError("only a queued role with zero prior normal activations may be activated")
+ if not isinstance(attempt_id,str) or not re.fullmatch(r"attempt-[0-9]{3}",attempt_id):raise TransitionError("role activation Attempt must use attempt-NNN")
+ expected_operation=f"ROLE-ACTIVATION:{task_id}:{role_id}:{attempt_id}"
+ if operation_id!=expected_operation:raise TransitionError("role activation operation ID must bind exact Task, role and Attempt")
+ expected_branch=f"senior-validation/governance/ROLE-ACTIVATION-{task_id.upper()}-{role_id.upper()}/{attempt_id}"
+ if branch_name!=expected_branch:raise TransitionError("role activation branch must bind exact Task, role and Attempt")
+ need_sha(task_status_source_commit_sha,"Task Status source Commit SHA")
+ need_sha(task_status_blob_sha,"Task Status Blob SHA")
+ need_sha(live_main_sha,"live main SHA")
+ s=slot(x,coordinator_id);lease=live_lease(s,t);a=s.get("assignment")
+ if not isinstance(a,dict) or a.get("task_id")!=task_id:raise TransitionError("Coordinator slot is not assigned to the exact Task")
+ if (a.get("task_status_source_commit_sha"),a.get("task_status_blob_sha"))!=(task_status_source_commit_sha,task_status_blob_sha):
+  raise TransitionError("Task Status source provenance must equal the immutable Coordinator assignment")
+ if a.get("pull_request") is not None:raise TransitionError("Task already has a pending integration PR")
+ work_log=f"Production/Development/Tasks/{task_id}/{role_id}/work-log.md"
+ task_status=f"Production/Development/Tasks/{task_id}/task-status.md"
+ history="Production/Development/team-readiness-history.md"
+ if work_log in a.get("claimed_paths",[]):raise TransitionError("the role Work Log is already claimed; duplicate activation is forbidden")
+ version=reserve_version(x,operation_id,task_id,coordinator_id,attempt_id,"Task role activation",branch_name,live_main_sha,t)
+ activation={"task_id":task_id,"coordinator_id":coordinator_id,"role_id":role_id,
+  "task_status_source_commit_sha":task_status_source_commit_sha,"task_status_blob_sha":task_status_blob_sha,
+  "work_log_path":work_log,"task_status_path":task_status,"readiness_history_path":history,
+  "changed_paths":[task_status,history],"activated_at":iso(t)}
+ gc["control_operation"]={"operation_id":operation_id,"lease_id":f"CONTROL-{attempt_id}-{operation_id}","attempt_id":attempt_id,
+  "owner_role":"senior-engineer","owner_account":owner_account,"purpose":"role_activation","base_main_sha":live_main_sha,
+  "reserved_version":version,"branch_name":branch_name,"branch_head_sha":live_main_sha,"state":"reserved",
+  "acquired_at":iso(t),"last_heartbeat_at":iso(t),"expires_at":iso(t+timedelta(seconds=1800)),
+  "lease_duration_seconds":1800,"heartbeat_interval_seconds":300,"role_activation":activation,
+  "pull_request":{"state":"not_created","number":None,"url":None,"head_sha":None,"base_sha":None,
+   "ci_run_id":None,"ci_conclusion":None,"merge_commit_sha":None}}
+ x["state"]="control_operation_held"
+ event(x,"task_role_activation_reserved",t,operation_id=operation_id,task_id=task_id,coordinator_id=coordinator_id,
+  role_id=role_id,attempt_id=attempt_id,branch_name=branch_name,reserved_version=version,
+  task_status_source_commit_sha=task_status_source_commit_sha,task_status_blob_sha=task_status_blob_sha)
+ check(x,t);return x,version
+
 def heartbeat_control_operation(d,*,operation_id,lease_id,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
  if not isinstance(c,dict) or c.get("operation_id")!=operation_id or c.get("lease_id")!=lease_id:
@@ -779,12 +865,42 @@ def record_control_merge(d,*,merge_commit_sha,merged_at,now=None):
  event(x,"control_plane_merge_recorded",t,operation_id=c["operation_id"],pr_number=m["pr_number"],merge_commit_sha=merge_commit_sha,merged_at=iso(mt))
  check(x,t);return x
 
-def release_control_operation(d,*,post_merge_ci_run_id,post_merge_ci_conclusion,verified_main_sha,open_pr_count,now=None):
+def release_control_operation(d,*,post_merge_ci_run_id,post_merge_ci_conclusion,verified_main_sha,open_pr_count,role_activation_task_status_blob_sha=None,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation");m=x["integration_controller"].get("active_merge")
  if not isinstance(c,dict) or c.get("state")!="merged_pending_post_ci" or not isinstance(m,dict) or m.get("phase")!="post_merge_ci":raise TransitionError("control Post-merge state required")
  if need_sha(verified_main_sha,"main")!=m.get("merge_commit_sha"):raise TransitionError("main not at exact merge SHA")
  if not isinstance(open_pr_count,int) or isinstance(open_pr_count,bool) or open_pr_count!=0 or not isinstance(post_merge_ci_run_id,int) or isinstance(post_merge_ci_run_id,bool) or post_merge_ci_run_id<1 or post_merge_ci_conclusion!="success":raise TransitionError("zero open PRs and successful exact-SHA Post-merge CI required")
  r=ledger(x,c["operation_id"]);r.update({"state":"consumed","merge_commit_sha":verified_main_sha,"merged_at":c["pull_request"]["merged_at"],"post_merge_ci_run_id":post_merge_ci_run_id,"post_merge_ci_conclusion":"success","verified_main_sha":verified_main_sha,"open_coordinator_pr_count":0,"released_at":iso(t)})
+ if c.get("purpose")=="role_activation":
+  activation=c.get("role_activation")
+  if not isinstance(activation,dict):raise TransitionError("role activation metadata required at release")
+  status_blob=need_sha(role_activation_task_status_blob_sha,"merged Task Status Blob SHA")
+  s=slot(x,activation.get("coordinator_id"));live_lease(s,t);a=s.get("assignment")
+  if not isinstance(a,dict) or a.get("task_id")!=activation.get("task_id"):raise TransitionError("activated Task no longer owns its Coordinator slot")
+  if (a.get("task_status_source_commit_sha"),a.get("task_status_blob_sha"))!=(activation.get("task_status_source_commit_sha"),activation.get("task_status_blob_sha")):
+   raise TransitionError("Task Status baseline changed during role activation")
+  work_log=activation.get("work_log_path")
+  if not isinstance(work_log,str) or work_log in a.get("claimed_paths",[]):raise TransitionError("role Work Log path is invalid or already claimed")
+  for other in x["task_coordinators"]:
+   if other is s or not isinstance(other.get("assignment"),dict):continue
+   if any(overlap(work_log,p) for p in other["assignment"].get("claimed_paths",[])):raise TransitionError("role Work Log collides with another active Task claim")
+  claims=a.get("claimed_paths")
+  if not isinstance(claims,list):raise TransitionError("Task claimed_paths must be a list")
+  claims.append(work_log)
+  a["task_status_source_commit_sha"]=verified_main_sha
+  a["task_status_blob_sha"]=status_blob
+  refs=a.get("readiness_evidence",{}).get("evidence_refs")
+  if not isinstance(refs,list):raise TransitionError("Task readiness evidence references are invalid")
+  status_ref=f"{activation['task_status_path']}#{status_blob}"
+  if status_ref not in refs:refs.append(status_ref)
+  r.update({"task_id":activation["task_id"],"coordinator_id":activation["coordinator_id"],
+   "activated_role_id":activation["role_id"],"task_status_source_commit_sha":verified_main_sha,
+   "task_status_blob_sha":status_blob,"claimed_work_log_path":work_log})
+  event(x,"task_role_activation_integrated",t,operation_id=c["operation_id"],task_id=activation["task_id"],
+   coordinator_id=activation["coordinator_id"],role_id=activation["role_id"],work_log_path=work_log,
+   task_status_source_commit_sha=verified_main_sha,task_status_blob_sha=status_blob)
+ elif role_activation_task_status_blob_sha is not None:
+  raise TransitionError("Task Status Blob SHA is accepted only for a role activation operation")
  event(x,"control_operation_released",t,operation_id=c["operation_id"],reserved_version=c["reserved_version"],pr_number=c["pull_request"]["number"],merge_commit_sha=verified_main_sha,post_merge_ci_run_id=post_merge_ci_run_id,verified_main_sha=verified_main_sha,open_pr_count=0)
  x["global_controller"]["control_operation"]=None;x["integration_controller"]["active_merge"]=None;x["integration_controller"]["last_integrated_main_sha"]=verified_main_sha;x["state"]="ready"
  check(x,t);return x
@@ -1035,6 +1151,56 @@ def validate_pool_against_repository(document,repo_root):
       errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITE_NOT_VALIDATED: {task_id} -> {dependency_id}")
   except (ValueError,KeyError,TypeError,IndexError) as exc:
    errors.append(f"{coordinator_id}: TASK_STATUS_OR_GIT_EVIDENCE_INVALID: {task_id}: {exc}")
+
+ control_operation=document.get("global_controller",{}).get("control_operation")
+ if isinstance(control_operation,dict) and control_operation.get("purpose")=="role_activation":
+  activation=control_operation.get("role_activation",{})
+  task_id=activation.get("task_id") if isinstance(activation,dict) else None
+  role_id=activation.get("role_id") if isinstance(activation,dict) else None
+  status_path=activation.get("task_status_path") if isinstance(activation,dict) else None
+  try:
+   if not isinstance(activation,dict):raise ValueError("role activation metadata missing")
+   if status_path!=f"Production/Development/Tasks/{task_id}/task-status.md":raise ValueError("role activation Task Status path mismatch")
+   if activation.get("changed_paths")!=[status_path,"Production/Development/team-readiness-history.md"]:raise ValueError("role activation changed-path scope mismatch")
+   source_sha=activation.get("task_status_source_commit_sha")
+   source_blob=activation.get("task_status_blob_sha")
+   source_status=_git_value(root,["show",f"{source_sha}:{status_path}"])
+   actual_source_blob=_git_value(root,["rev-parse",f"{source_sha}:{status_path}"])
+   if actual_source_blob!=source_blob:raise ValueError("queued Task Status source Blob SHA mismatch")
+   source_record=_extract_task_status_record(source_status)
+   source_roles=[row for row in source_record.get("agent_reviews",[]) if isinstance(row,dict) and row.get("role_id")==role_id]
+   if len(source_roles)!=1 or source_roles[0].get("state")!="queued" or source_roles[0].get("normal_activation_count")!=0:
+    raise ValueError("exact source Task Status must show the role queued with zero prior normal activations")
+   if source_record.get("task_id")!=task_id or source_record.get("graph_status")!="in_progress":
+    raise ValueError("source Task Status identity/state mismatch")
+   if source_record.get("execution_plan",{}).get("team_execution",{}).get("base_main_sha")!=slot(document,activation.get("coordinator_id"))["assignment"].get("base_main_sha"):
+    raise ValueError("role activation must preserve the slot's immutable Task Base")
+   expected_changed=sorted(activation.get("changed_paths",[]))
+   actual_changed=sorted(filter(None,_git_value(root,["diff","--name-only",f"{control_operation.get('base_main_sha')}...HEAD"]).splitlines()))
+   if actual_changed!=expected_changed:
+    raise ValueError(f"role activation PR changed paths differ from the exact two-file allowlist: {actual_changed!r}")
+   current_status=(root/status_path).read_text(encoding="utf-8")
+   current_record=_extract_task_status_record(current_status)
+   role_rows=[row for row in current_record.get("agent_reviews",[]) if isinstance(row,dict) and row.get("role_id")==role_id]
+   if len(role_rows)!=1:raise ValueError("activated role must have exactly one canonical agent_reviews record")
+   role_record=role_rows[0]
+   if role_record.get("state")!="active" or role_record.get("normal_activation_count")!=1 or role_record.get("execution_mode")!="same_assistant_sequential_role_scoped_pass":
+    raise ValueError("Task Status does not contain the exact active one-time role lifecycle")
+   expected_work_log=f"Production/Development/Tasks/{task_id}/{role_id}/work-log.md"
+   if activation.get("work_log_path")!=expected_work_log or not (root/expected_work_log).is_file():
+    raise ValueError("activated role Work Log path is missing or incorrect")
+   team_execution=current_record.get("execution_plan",{}).get("team_execution",{})
+   if expected_work_log not in team_execution.get("claimed_paths",[]):
+    raise ValueError("activated role Work Log is not in the current Task write-authorization set")
+   markdown_heading=f"### {role_id}"
+   if markdown_heading not in current_status:raise ValueError("human-readable role lifecycle section is missing")
+   section=current_status.split(markdown_heading,1)[1].split("\n### ",1)[0]
+   if "- State: active" not in section or "- Normal activation count: 1" not in section or "- Execution mode: same_assistant_sequential_role_scoped_pass" not in section:
+    raise ValueError("human-readable role lifecycle differs from canonical JSON")
+   activation_header=f"## {activation.get('activated_at')} — {task_id} — ROLE ACTIVATION — {role_id}"
+   if readiness.count(activation_header)!=1:raise ValueError("append-only readiness history is missing the unique activation event")
+  except (OSError,UnicodeError,ValueError,TypeError,KeyError,IndexError) as exc:
+   errors.append(f"ROLE_ACTIVATION_REPOSITORY_EVIDENCE_INVALID: {exc}")
  return errors
 
 def validate_pr_inventory(d,inventory,live_main_sha):
@@ -1096,7 +1262,7 @@ def apply_action(d,a):
  "heartbeat_task":heartbeat_task,"open_task_validation_pr":open_task_validation_pr,"record_task_pr_ci":record_task_pr_ci,
  "refresh_task_pr_after_main_advance":refresh_task_pr_after_main_advance,"queue_task_for_integration":queue_task_for_integration,
  "acquire_integration":acquire_integration,"record_integration_merge":record_integration_merge,"complete_integration":complete_integration,
- "reserve_control_operation":reserve_control_operation,"record_control_branch_head":record_control_branch_head,
+ "reserve_control_operation":reserve_control_operation,"reserve_task_role_activation":reserve_task_role_activation,"record_control_branch_head":record_control_branch_head,
  "heartbeat_control_operation":heartbeat_control_operation,"recover_control_operation":recover_control_operation,
  "record_control_pr":record_control_pr,"record_control_ci":record_control_ci,
  "begin_control_merge":begin_control_merge,"record_control_merge":record_control_merge,"release_control_operation":release_control_operation,

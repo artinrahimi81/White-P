@@ -29,6 +29,7 @@ from tools.coordinator_pool import (
     recover_control_operation,
     refresh_task_pr_after_main_advance,
     reserve_control_operation,
+    reserve_task_role_activation,
     validate_pool,
     validate_pool_against_repository,
     validate_pr_inventory,
@@ -643,6 +644,121 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertTrue(any("GLOBAL_QUEUE_OPERATION_ID_INVALID" in item for item in errors))
         self.assertTrue(any("GLOBAL_QUEUE_PRIORITY_INVALID" in item for item in errors))
         self.assertTrue(any("GLOBAL_QUEUE_SEQUENCE_INVALID" in item for item in errors))
+
+
+    def test_role_activation_reservation_requires_exact_queued_role_and_task_baseline(self):
+        d = admit(pool_fixture(), 1, "WP-MODEL-001")
+        operation_id = "ROLE-ACTIVATION:WP-MODEL-001:project-structure-engineer:attempt-001"
+        branch = "senior-validation/governance/ROLE-ACTIVATION-WP-MODEL-001-PROJECT-STRUCTURE-ENGINEER/attempt-001"
+        common = {
+            "coordinator_id": "COORD-01", "task_id": "WP-MODEL-001",
+            "role_id": "project-structure-engineer", "observed_role_state": "queued",
+            "observed_normal_activation_count": 0, "task_status_source_commit_sha": BASE,
+            "task_status_blob_sha": STATUS_BLOB, "operation_id": operation_id,
+            "attempt_id": "attempt-001", "branch_name": branch, "live_main_sha": BASE,
+            "owner_account": "artinrahimii", "now": NOW,
+        }
+        with self.assertRaises(TransitionError):
+            reserve_task_role_activation(d, **dict(common, observed_normal_activation_count=1))
+        with self.assertRaises(TransitionError):
+            reserve_task_role_activation(d, **dict(common, task_status_blob_sha="0" * 40))
+        with self.assertRaises(TransitionError):
+            reserve_task_role_activation(d, **dict(common, role_id="senior-engineer"))
+        reserved, version = reserve_task_role_activation(d, **common)
+        activation = reserved["global_controller"]["control_operation"]["role_activation"]
+        self.assertEqual("v 0.1.1", version)
+        self.assertEqual("role_activation", reserved["global_controller"]["control_operation"]["purpose"])
+        self.assertEqual("WP-MODEL-001", activation["task_id"])
+        self.assertEqual("project-structure-engineer", activation["role_id"])
+        self.assertEqual([
+            "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+            "Production/Development/team-readiness-history.md",
+        ], activation["changed_paths"])
+        self.assertEqual([], reserved["task_coordinators"][0]["assignment"]["claimed_paths"])
+
+    def test_role_activation_is_exclusive_with_task_prs_and_expired_task_leases(self):
+        d = admit(pool_fixture(), 1, "WP-MODEL-001")
+        d = open_pr(d, 1, "WP-MODEL-001", 51)
+        with self.assertRaises(TransitionError):
+            reserve_task_role_activation(
+                d, coordinator_id="COORD-01", task_id="WP-MODEL-001",
+                role_id="project-structure-engineer", observed_role_state="queued",
+                observed_normal_activation_count=0, task_status_source_commit_sha=BASE,
+                task_status_blob_sha=STATUS_BLOB,
+                operation_id="ROLE-ACTIVATION:WP-MODEL-001:project-structure-engineer:attempt-001",
+                attempt_id="attempt-001",
+                branch_name="senior-validation/governance/ROLE-ACTIVATION-WP-MODEL-001-PROJECT-STRUCTURE-ENGINEER/attempt-001",
+                live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+            )
+        d = admit(pool_fixture(), 1, "WP-MODEL-001")
+        d["task_coordinators"][0]["lease"]["expires_at"] = "2026-12-02T09:59:00Z"
+        with self.assertRaises(TransitionError):
+            reserve_task_role_activation(
+                d, coordinator_id="COORD-01", task_id="WP-MODEL-001",
+                role_id="project-structure-engineer", observed_role_state="queued",
+                observed_normal_activation_count=0, task_status_source_commit_sha=BASE,
+                task_status_blob_sha=STATUS_BLOB,
+                operation_id="ROLE-ACTIVATION:WP-MODEL-001:project-structure-engineer:attempt-001",
+                attempt_id="attempt-001",
+                branch_name="senior-validation/governance/ROLE-ACTIVATION-WP-MODEL-001-PROJECT-STRUCTURE-ENGINEER/attempt-001",
+                live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+            )
+
+    def test_role_activation_release_updates_exact_task_status_provenance_and_work_log_claim(self):
+        d = admit(pool_fixture(), 1, "WP-MODEL-001")
+        operation_id = "ROLE-ACTIVATION:WP-MODEL-001:project-structure-engineer:attempt-001"
+        branch = "senior-validation/governance/ROLE-ACTIVATION-WP-MODEL-001-PROJECT-STRUCTURE-ENGINEER/attempt-001"
+        d, _ = reserve_task_role_activation(
+            d, coordinator_id="COORD-01", task_id="WP-MODEL-001",
+            role_id="project-structure-engineer", observed_role_state="queued",
+            observed_normal_activation_count=0, task_status_source_commit_sha=BASE,
+            task_status_blob_sha=STATUS_BLOB, operation_id=operation_id,
+            attempt_id="attempt-001", branch_name=branch, live_main_sha=BASE,
+            owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(d, operation_id=operation_id, branch_name=branch,
+                                       branch_head_sha=HEAD, live_main_sha=BASE, now=NOW)
+        d = record_control_pr(d, pr_number=61, pr_url=f"https://github.com/{REPO}/pull/61",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=61, head_sha=HEAD, base_sha=BASE,
+                              run_id=161, conclusion="success", now=NOW)
+        d = begin_control_merge(d, live_main_sha=BASE, now="2026-12-02T10:01:00Z")
+        d = record_control_merge(d, merge_commit_sha=MERGE,
+                                 merged_at="2026-12-02T10:01:30Z",
+                                 now="2026-12-02T10:02:00Z")
+        with self.assertRaises(TransitionError):
+            release_control_operation(
+                d, post_merge_ci_run_id=162, post_merge_ci_conclusion="success",
+                verified_main_sha=MERGE, open_pr_count=0, now="2026-12-02T10:03:00Z",
+            )
+        completed = release_control_operation(
+            d, post_merge_ci_run_id=162, post_merge_ci_conclusion="success",
+            verified_main_sha=MERGE, open_pr_count=0,
+            role_activation_task_status_blob_sha="9" * 40, now="2026-12-02T10:03:00Z",
+        )
+        assignment_after = completed["task_coordinators"][0]["assignment"]
+        self.assertEqual(MERGE, assignment_after["task_status_source_commit_sha"])
+        self.assertEqual("9" * 40, assignment_after["task_status_blob_sha"])
+        self.assertEqual([
+            "Production/Development/src/wp-model-001/output.py",
+            "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+        ], assignment_after["claimed_paths"])
+        self.assertIsNone(completed["global_controller"]["control_operation"])
+        self.assertEqual([], validate_pool(completed, REPO, datetime.fromisoformat("2026-12-02T10:03:00+00:00")))
+
+    def test_role_activation_pool_record_rejects_mismatched_slot_and_task_provenance(self):
+        d = admit(pool_fixture(), 1, "WP-MODEL-001")
+        with self.assertRaises(TransitionError):
+            reserve_task_role_activation(
+                d, coordinator_id="COORD-01", task_id="WP-MODEL-001",
+                role_id="project-structure-engineer", observed_role_state="queued",
+                observed_normal_activation_count=0, task_status_source_commit_sha=BASE,
+                task_status_blob_sha="7" * 40,
+                operation_id="ROLE-ACTIVATION:WP-MODEL-001:project-structure-engineer:attempt-001",
+                attempt_id="attempt-001",
+                branch_name="senior-validation/governance/ROLE-ACTIVATION-WP-MODEL-001-PROJECT-STRUCTURE-ENGINEER/attempt-001",
+                live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+            )
 
     def test_control_pr_must_match_previously_pinned_branch_head(self):
         d, _ = reserve_control_operation(
