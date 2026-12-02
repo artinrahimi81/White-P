@@ -9,8 +9,8 @@
 - Selected by: senior-engineer
 - Selection reason: Owner-authorized controlled parallel execution. WP-IDENTITY-001 (Team 03, order 5), WP-MODEL-001 (Team 02, order 4) and WP-SECURITY-001 (Team 04, order 6) all share WAVE-003; three active Tasks remain within the global limit of four. Each retains its separate immutable Batch/Base/Snapshot/Workspace. Six claimed Work Logs per Task are disjoint by Task directory; Workspaces are unique; no Contract IDs or exclusive resources are claimed. Coordinator integration remains serialized.
 - Created at: 2026-12-01T17:59:05.578Z
-- Last updated at: 2026-12-01T18:20:24.832Z
-- Current normal specialist turn: none; Project Structure Engineer is queued and cannot activate before Bootstrap merge and exact-SHA Post-merge CI.
+- Last updated at: 2026-12-02T19:34:18.952Z
+- Current normal specialist turn: Project Structure Engineer is active for the first sequential role-scoped pass. Work is bounded to read/review; Candidate construction remains blocked until the separate exact-input Candidate Activation Gate succeeds.
 - Team: team-02-ai-compute
 - Execution Batch: BATCH-20261201-002
 - Workspace ID: WP-MODEL-001-ce661d5f-API-SNAPSHOT-001
@@ -215,9 +215,9 @@ The live Senior Engineer fixed register contains 81 checks across ten roles. Thi
 
 ### project-structure-engineer
 
-- State: queued
-- Normal activation count: 0
-- Execution mode: not_run
+- State: active
+- Normal activation count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md
 - Base-document destination: Production/Development/base-documents/project-structure-engineer
 - Fixed parameter IDs: PS-01, PS-02, PS-03, PS-04, PS-05, PS-06, PS-07
@@ -494,7 +494,9 @@ No WP-MODEL-001 Task execution attempt exists at Bootstrap creation. Coordinator
       "main_target_branch": "main",
       "branch_created": false,
       "branch_name": null,
-      "claimed_paths": [],
+      "claimed_paths": [
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md"
+      ],
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
@@ -713,9 +715,9 @@ No WP-MODEL-001 Task execution attempt exists at Bootstrap creation. Coordinator
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
       "fixed_parameter_ids": [
@@ -2169,7 +2171,7 @@ No WP-MODEL-001 Task execution attempt exists at Bootstrap creation. Coordinator
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T18:20:24.832Z"
+  "last_updated_at": "2026-12-02T19:34:18.952Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
