@@ -8,7 +8,7 @@ Graph status finalization therefore requires a separately controlled, exclusive 
 operation after Task PRs close.
 """
 from __future__ import annotations
-import argparse, copy, json, re, sys
+import argparse, copy, json, re, sys, subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -112,16 +112,54 @@ def assignment_errors(a):
   refs=ev.get("evidence_refs")
   if not isinstance(refs,list) or not refs or any(not isinstance(x,str) or not x.strip() for x in refs):e.append("evidence_refs must be non-empty")
   pre=ev.get("prerequisites",[])
-  if not isinstance(pre,list):e.append("prerequisites must be an array")
+  if not isinstance(pre,list):e.append("prerequisites must be an array");pre=[]
   elif any(not isinstance(x,dict) or x.get("validation_status")!="validated" or x.get("observed_predecessor_status")!="done" for x in pre):
    e.append("every prerequisite must be validated against a done predecessor")
+  dependencies=ev.get("contract_dependencies",[])
+  if not isinstance(dependencies,list):e.append("contract_dependencies must be an array");dependencies=[]
+  consumed={item for item in a["consumed_contract_ids"] if isinstance(item,str)} if isinstance(a["consumed_contract_ids"],list) else set()
+  owned={item for item in a["owned_contract_ids"] if isinstance(item,str)} if isinstance(a["owned_contract_ids"],list) else set()
+  if consumed & owned:
+   e.append("a Task cannot both own and consume the same Contract ID")
+  dependency_ids=[]
+  for dependency in dependencies:
+   if not isinstance(dependency,dict):
+    e.append("contract dependency evidence entries must be objects")
+    continue
+   contract_id=dependency.get("contract_id")
+   provider_task_id=dependency.get("provider_task_id")
+   if not isinstance(contract_id,str) or not contract_id.strip() or contract_id not in consumed:
+    e.append("contract dependency evidence must reference an exact consumed Contract ID")
+   else:
+    dependency_ids.append(contract_id)
+   if not isinstance(provider_task_id,str) or not TASK.fullmatch(provider_task_id) or provider_task_id==a["task_id"]:
+    e.append("contract dependency must identify a different canonical provider Task ID")
+   if dependency.get("provider_graph_status")!="done" or dependency.get("provider_integration_status")!="integrated":
+    e.append("consumed Contract provider must be graph-done and integrated on main")
+   if dependency.get("provider_contract_owner_verified") is not True:
+    e.append("consumed Contract provider ownership must be independently verified")
+   if dependency.get("direct_graph_prerequisite") is not True or dependency.get("validation_status")!="validated":
+    e.append("consumed Contract must be a directly validated graph prerequisite")
+   if not isinstance(dependency.get("provider_task_status_blob_sha"),str) or not SHA.fullmatch(dependency["provider_task_status_blob_sha"]):
+    e.append("contract provider Task Status blob SHA must be exact")
+   if not isinstance(dependency.get("provider_main_integration_commit_sha"),str) or not SHA.fullmatch(dependency["provider_main_integration_commit_sha"]):
+    e.append("contract provider main integration SHA must be exact")
+   refs=dependency.get("evidence_refs")
+   if not isinstance(refs,list) or not refs or any(not isinstance(item,str) or not item.strip() for item in refs):
+    e.append("contract dependency evidence_refs must be a non-empty string array")
+   if isinstance(provider_task_id,str) and not any(isinstance(item,dict) and item.get("task_id")==provider_task_id and item.get("validation_status")=="validated" and item.get("observed_predecessor_status")=="done" for item in pre):
+    e.append("Contract provider must also appear as a validated direct Task prerequisite")
+  if len(dependency_ids)!=len(set(dependency_ids)):
+   e.append("contract_dependencies must not duplicate a consumed Contract ID")
+  if consumed-set(dependency_ids):
+   e.append("every consumed Contract ID requires its own provider and direct-prerequisite evidence")
  return e
 
 def _validate_slots(d,now,e):
  ss=d.get("task_coordinators")
  if not isinstance(ss,list) or len(ss)!=4:e.append("POOL_MUST_HAVE_EXACTLY_FOUR_SLOTS");return
  if tuple(x.get("coordinator_id") for x in ss if isinstance(x,dict))!=SLOTS:e.append("COORDINATOR_SLOT_IDS_OR_ORDER_INVALID")
- occupied=[]; tids=[]; workspaces=[]; waves=set(); claims=[]; pr_claims=[]; contracts={}; resources={}; openprs=[]; nums=set(); branches=set()
+ occupied=[]; tids=[]; workspaces=[]; waves=set(); claims=[]; pr_claims=[]; contract_owners={}; consumed_contracts=[]; resources={}; openprs=[]; nums=set(); branches=set()
  for s in ss:
   if not isinstance(s,dict):e.append("SLOT_INVALID");continue
   cid=s.get("coordinator_id"); state=s.get("state"); a=s.get("assignment"); l=s.get("lease"); p=s.get("pull_request")
@@ -137,7 +175,9 @@ def _validate_slots(d,now,e):
   tids.append(tid)
   ws=a.get("workspace_id")
   if ws in workspaces:e.append(f"DUPLICATE_ACTIVE_WORKSPACE: {ws}")
-  workspaces.append(ws);waves.add(a.get("wave_id"))
+  workspaces.append(ws)
+  wave=a.get("wave_id")
+  if isinstance(wave,str):waves.add(wave)
   if state in {"active","recovery_required"}:
    if not isinstance(l,dict):e.append(f"{cid}: active slot requires Lease")
    else:
@@ -145,23 +185,32 @@ def _validate_slots(d,now,e):
      if k not in l:e.append(f"{cid}: lease field missing {k}")
     if not isinstance(l.get("lease_id"),str) or not l["lease_id"].startswith(cid+"-"):e.append(f"{cid}: Lease ID must be slot-scoped")
     if l.get("owner_role")!="senior-engineer" or not l.get("owner_account"):e.append(f"{cid}: Lease owner invalid")
+    expected_operation=f"TASK:{tid}:{l.get('attempt_id')}"
+    expected_adoption=f"ADOPT:{tid}:{l.get('attempt_id')}"
+    if l.get("operation_id") not in {expected_operation,expected_adoption}:e.append(f"{cid}: Lease operation does not match exact Task/Attempt")
     ac=parse_ts(l.get("acquired_at"));hb=parse_ts(l.get("last_heartbeat_at"));ex=parse_ts(l.get("expires_at"))
     if not ac or not hb or not ex or not ac<=hb<=ex:e.append(f"{cid}: Lease timestamps invalid")
     elif not isinstance(l.get("lease_duration_seconds"),int) or int((ex-hb).total_seconds())!=l["lease_duration_seconds"]:e.append(f"{cid}: Lease duration mismatch")
-    elif state=="active" and now>=ex:e.append(f"{cid}: Lease expired; per-slot recovery required")
+    # An expired Task Lease consumes its slot but must not invalidate unrelated slots.
+    # The owning slot's _lease/heartbeat/recovery transition blocks only its own work.
   elif l is not None:e.append(f"{cid}: adoption slot cannot claim a Lease")
   blockers=s.get("adoption_blockers",[])
   if state=="adoption_blocked" and (not isinstance(blockers,list) or not blockers):e.append(f"{cid}: adoption blocker evidence required")
   if state!="adoption_blocked" and blockers not in (None,[]):e.append(f"{cid}: unexpected adoption blockers")
   for path in a.get("claimed_paths",[]) if isinstance(a.get("claimed_paths"),list) else []:
+   if not isinstance(path,str):continue
    for old,oldtid in claims:
     if overlap(path,old):e.append(f"ACTIVE_TASK_PATH_COLLISION: {oldtid} vs {tid}: {path}")
    claims.append((path,tid))
-  for k in ("owned_contract_ids","consumed_contract_ids"):
-   for item in a.get(k,[]) if isinstance(a.get(k),list) else []:
-    if item in contracts and contracts[item]!=tid:e.append(f"ACTIVE_CONTRACT_COLLISION: {item}")
-    contracts[item]=tid
+  for item in a.get("owned_contract_ids",[]) if isinstance(a.get("owned_contract_ids"),list) else []:
+   if not isinstance(item,str):continue
+   if item in contract_owners and contract_owners[item]!=tid:
+    e.append(f"ACTIVE_CONTRACT_OWNER_COLLISION: {item} is owned by both {contract_owners[item]} and {tid}")
+   contract_owners[item]=tid
+  for item in a.get("consumed_contract_ids",[]) if isinstance(a.get("consumed_contract_ids"),list) else []:
+   consumed_contracts.append((tid,item,a))
   for item in a.get("exclusive_resource_claims",[]) if isinstance(a.get("exclusive_resource_claims"),list) else []:
+   if not isinstance(item,str):continue
    if item in resources and resources[item]!=tid:e.append(f"ACTIVE_RESOURCE_COLLISION: {item}")
    resources[item]=tid
   if p is not None:
@@ -176,6 +225,9 @@ def _validate_slots(d,now,e):
    if not bm or bm.group(1)!=tid:e.append(f"{cid}: PR branch must match Task ID")
    elif p["branch_name"] in branches:e.append(f"DUPLICATE_TASK_PR_BRANCH: {p['branch_name']}")
    branches.add(p.get("branch_name"))
+   if isinstance(l,dict):
+    if p.get("attempt_id")!=l.get("attempt_id") or p.get("branch_name")!=f"senior-validation/{tid}/{l.get('attempt_id')}":
+     e.append(f"{cid}: PR branch/Attempt must match exact Task Lease Attempt")
    if not isinstance(p.get("url"),str) or p["url"]!=f"https://github.com/{d.get('repository')}/pull/{num}":e.append(f"{cid}: PR URL invalid")
    for k in ("head_sha","base_sha","candidate_sha","candidate_parent_sha"):
     if not valid_sha(p.get(k)):e.append(f"{cid}: PR {k} invalid")
@@ -220,6 +272,30 @@ def _validate_slots(d,now,e):
     if p.get("ci_status") in {"not_run","pending"}:e.append(f"{cid}: non-passed CI state cannot retain a completed CI result")
    if vtuple(p.get("reserved_version")) is None:e.append(f"{cid}: reserved PR version invalid")
    if p.get("state")=="open":openprs.append((cid,tid,p))
+ consumed_provider_by_id={}
+ for consumer_task_id,contract_id,consumer_assignment in consumed_contracts:
+  if not isinstance(contract_id,str):
+   e.append(f"{consumer_task_id}: consumed Contract ID must be text")
+   continue
+  readiness=consumer_assignment.get("readiness_evidence")
+  evidence=readiness.get("contract_dependencies",[]) if isinstance(readiness,dict) else []
+  if not isinstance(evidence,list):
+   e.append(f"{consumer_task_id}: contract_dependencies must be an array")
+   continue
+  matching=[item for item in evidence if isinstance(item,dict) and item.get("contract_id")==contract_id]
+  if len(matching)!=1:
+   e.append(f"{consumer_task_id}: consumed Contract {contract_id} requires exactly one provider evidence record")
+   continue
+  provider_task_id=matching[0].get("provider_task_id")
+  if provider_task_id in tids:
+   e.append(f"{consumer_task_id}: Contract {contract_id} provider {provider_task_id} is still active and cannot be consumed")
+  recorded_owner=contract_owners.get(contract_id)
+  if recorded_owner is not None and recorded_owner!=provider_task_id:
+   e.append(f"{consumer_task_id}: Contract {contract_id} provider evidence conflicts with active owner {recorded_owner}")
+  prior_provider=consumed_provider_by_id.get(contract_id)
+  if prior_provider is not None and prior_provider!=provider_task_id:
+   e.append(f"{consumer_task_id}: Contract {contract_id} is attributed to multiple providers")
+  consumed_provider_by_id[contract_id]=provider_task_id
  if len(occupied)>4:e.append("ACTIVE_TASK_COORDINATOR_LIMIT_EXCEEDED")
  if len(waves)>1:e.append("ACTIVE_TASKS_MUST_SHARE_ONE_GRAPH_WAVE")
  if len(openprs)>4:e.append("TASK_VALIDATION_PR_LIMIT_EXCEEDED")
@@ -248,26 +324,35 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
  q=gc.get("queue")
  if not isinstance(q,list):e.append("GLOBAL_QUEUE_INVALID");q=[]
  queued=[x for x in q if isinstance(x,dict) and x.get("state")=="queued"]
- ordered=sorted(queued,key=lambda x:(PRIORITIES.index(x.get("priority")) if x.get("priority") in PRIORITIES else 99,x.get("sequence",0)))
+ for index,item in enumerate(q):
+  if not isinstance(item,dict):e.append(f"GLOBAL_QUEUE_ENTRY_INVALID: {index}");continue
+  if not isinstance(item.get("request_id"),str) or not item["request_id"].strip():e.append(f"GLOBAL_QUEUE_REQUEST_ID_INVALID: {index}")
+  if not isinstance(item.get("operation_id"),str) or not item["operation_id"].strip():e.append(f"GLOBAL_QUEUE_OPERATION_ID_INVALID: {index}")
+  if item.get("priority") not in PRIORITIES:e.append(f"GLOBAL_QUEUE_PRIORITY_INVALID: {index}")
+  if not isinstance(item.get("sequence"),int) or isinstance(item.get("sequence"),bool) or item["sequence"]<1:e.append(f"GLOBAL_QUEUE_SEQUENCE_INVALID: {index}")
+ ordered=sorted(queued,key=lambda x:(PRIORITIES.index(x.get("priority")) if x.get("priority") in PRIORITIES else 99,x.get("sequence") if isinstance(x.get("sequence"),int) and not isinstance(x.get("sequence"),bool) else 0))
  if [x.get("request_id") for x in queued]!=[x.get("request_id") for x in ordered]:e.append("GLOBAL_QUEUE_PRIORITY_FIFO_INVALID")
- qseq=gc.get("queue_sequence"); sq=[x.get("sequence") for x in q if isinstance(x,dict) and isinstance(x.get("sequence"),int)]
+ qseq=gc.get("queue_sequence"); sq=[x.get("sequence") for x in q if isinstance(x,dict) and isinstance(x.get("sequence"),int) and not isinstance(x.get("sequence"),bool)]
  if not isinstance(qseq,int) or (sq and qseq<max(sq)):e.append("GLOBAL_QUEUE_SEQUENCE_INVALID")
  control=gc.get("control_operation")
  if control is not None:
   if not isinstance(control,dict):e.append("CONTROL_OPERATION_INVALID")
   else:
-   for k in ("operation_id","lease_id","attempt_id","owner_role","owner_account","purpose","base_main_sha","reserved_version","branch_name","state","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds","pull_request"):
+   for k in ("operation_id","lease_id","attempt_id","owner_role","owner_account","purpose","base_main_sha","branch_head_sha","reserved_version","branch_name","state","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds","pull_request"):
     if k not in control:e.append(f"CONTROL_OPERATION_FIELD_MISSING: {k}")
    if control.get("owner_role")!="senior-engineer" or not control.get("owner_account"):e.append("CONTROL_OPERATION_OWNER_INVALID")
    if control.get("purpose") not in {"governance","bootstrap","recovery"}:e.append("CONTROL_OPERATION_PURPOSE_INVALID")
    if not valid_sha(control.get("base_main_sha")):e.append("CONTROL_OPERATION_BASE_INVALID")
+   if not valid_sha(control.get("branch_head_sha")):e.append("CONTROL_OPERATION_BRANCH_HEAD_INVALID")
    if vtuple(control.get("reserved_version")) is None:e.append("CONTROL_OPERATION_VERSION_INVALID")
    if not isinstance(control.get("branch_name"),str) or not (CONTROL_BRANCH.fullmatch(control["branch_name"]) or re.fullmatch(r"senior-validation/recovery/[A-Z0-9-]+/attempt-[0-9]{3}",control["branch_name"])):e.append("CONTROL_OPERATION_BRANCH_INVALID")
-   if control.get("state") not in {"reserved","open","recovery_required","merged_pending_post_ci"}:e.append("CONTROL_OPERATION_STATE_INVALID")
+   if control.get("state") not in {"reserved","open","merge_in_progress","recovery_required","merged_pending_post_ci"}:e.append("CONTROL_OPERATION_STATE_INVALID")
    ac=parse_ts(control.get("acquired_at"));hb=parse_ts(control.get("last_heartbeat_at"));ex=parse_ts(control.get("expires_at"))
    if not ac or not hb or not ex or not ac<=hb<=ex:e.append("CONTROL_OPERATION_TIMESTAMPS_INVALID")
    elif not isinstance(control.get("lease_duration_seconds"),int) or int((ex-hb).total_seconds())!=control.get("lease_duration_seconds"):e.append("CONTROL_OPERATION_DURATION_MISMATCH")
-   elif control.get("state")=="open" and now>=ex:e.append("EXPIRED_CONTROL_OPERATION_REQUIRES_RECOVERY")
+   elif control.get("state") in {"reserved","open"} and now>=ex:e.append("EXPIRED_CONTROL_OPERATION_REQUIRES_RECOVERY")
+   elif control.get("state")=="recovery_required" and d.get("state")!="recovery_required":e.append("CONTROL_RECOVERY_STATE_MISMATCH")
+   elif control.get("state")!="recovery_required" and d.get("state")=="recovery_required":e.append("CONTROL_RECOVERY_STATE_MISMATCH")
    p=control.get("pull_request")
    if not isinstance(p,dict):e.append("CONTROL_OPERATION_PR_INVALID")
    elif p.get("state")=="not_created":
@@ -277,9 +362,15 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
     if p.get("url")!=f"https://github.com/{d.get('repository')}/pull/{p.get('number')}":e.append("CONTROL_PR_URL_INVALID")
     if not valid_sha(p.get("head_sha")) or not valid_sha(p.get("base_sha")):e.append("CONTROL_PR_SHA_INVALID")
     if p.get("base_sha")!=control.get("base_main_sha"):e.append("CONTROL_PR_BASE_MISMATCH")
+    if p.get("branch_name")!=control.get("branch_name"):e.append("CONTROL_PR_BRANCH_MISMATCH")
+    if p.get("head_sha")!=control.get("branch_head_sha"):e.append("CONTROL_PR_HEAD_MISMATCH")
    else:e.append("CONTROL_PR_STATE_INVALID")
-  if d.get("state")!="control_operation_held":e.append("CONTROL_OPERATION_STATE_MISMATCH")
- elif d.get("state")=="control_operation_held":e.append("CONTROL_OPERATION_STATE_MISMATCH")
+  if control.get("state")=="recovery_required":
+   if d.get("state")!="recovery_required":e.append("CONTROL_OPERATION_STATE_MISMATCH")
+  elif control.get("state") in {"reserved","open","merge_in_progress","merged_pending_post_ci"}:
+   if d.get("state")!="control_operation_held":e.append("CONTROL_OPERATION_STATE_MISMATCH")
+  else:e.append("CONTROL_OPERATION_STATE_MISMATCH")
+ elif d.get("state") in {"control_operation_held","recovery_required"}:e.append("CONTROL_OPERATION_STATE_MISMATCH")
  _validate_slots(d,now,e)
  ic=d.get("integration_controller")
  if not isinstance(ic,dict):e.append("INTEGRATION_CONTROLLER_INVALID");ic={}
@@ -349,7 +440,7 @@ def enqueue_request(d,*,request_id,operation_id,requested_by,priority,kind,task_
  check(x,t);return x
 
 def admit_task(d,*,request_id,coordinator_id,assignment,lease_id,attempt_id,owner_account,now=None,lease_duration_seconds=1800,heartbeat_interval_seconds=300):
- x=clone(d);t=ts(now);no_control(x);q=next((z for z in x["global_controller"]["queue"] if z.get("request_id")==request_id and z.get("state")=="queued"),None)
+ x=clone(d);t=ts(now);check(x,t);no_control(x);q=next((z for z in x["global_controller"]["queue"] if z.get("request_id")==request_id and z.get("state")=="queued"),None)
  if q is None or q.get("kind")!="task":raise TransitionError("queued Task admission request required")
  first=next((z for z in x["global_controller"]["queue"] if z.get("state")=="queued"),None)
  if first is not q:raise TransitionError("Global Controller priority/FIFO order must be respected")
@@ -365,7 +456,18 @@ def admit_task(d,*,request_id,coordinator_id,assignment,lease_id,attempt_id,owne
   if a.get("wave_id")!=assignment["wave_id"]:raise TransitionError("all active Tasks must share one Graph-derived Wave")
   if a.get("workspace_id")==assignment["workspace_id"]:raise TransitionError("workspace_id must be unique")
   if any(overlap(p,r) for p in a.get("claimed_paths",[]) for r in assignment["claimed_paths"]):raise TransitionError("claimed path collision")
-  if set(a.get("owned_contract_ids",[])+a.get("consumed_contract_ids",[])) & set(assignment["owned_contract_ids"]+assignment["consumed_contract_ids"]):raise TransitionError("contract ownership collision")
+  existing_owned=set(a.get("owned_contract_ids",[]))
+  new_owned=set(assignment.get("owned_contract_ids",[]))
+  existing_consumed=set(a.get("consumed_contract_ids",[]))
+  new_consumed=set(assignment.get("consumed_contract_ids",[]))
+  if existing_owned & new_owned:raise TransitionError("Contract IDs must have one active owner")
+  if existing_owned & new_consumed:raise TransitionError("an active Task cannot provide a Contract that another Task claims is already consumed/integrated")
+  if new_owned & existing_consumed:raise TransitionError("a newly active Contract owner conflicts with an existing consumer's completed-provider evidence")
+  for contract_id in existing_consumed & new_consumed:
+   left=next((x for x in a.get("readiness_evidence",{}).get("contract_dependencies",[]) if x.get("contract_id")==contract_id),None)
+   right=next((x for x in assignment.get("readiness_evidence",{}).get("contract_dependencies",[]) if x.get("contract_id")==contract_id),None)
+   if not left or not right or left.get("provider_task_id")!=right.get("provider_task_id"):
+    raise TransitionError("consumers of the same Contract must cite the same unique integrated provider")
   if set(a.get("exclusive_resource_claims",[])) & set(assignment["exclusive_resource_claims"]):raise TransitionError("exclusive resource collision")
  if not isinstance(lease_duration_seconds,int) or lease_duration_seconds<60 or not isinstance(heartbeat_interval_seconds,int) or not 1<=heartbeat_interval_seconds<lease_duration_seconds:raise TransitionError("invalid Lease duration")
  s.update({"state":"active","assignment":clone(assignment),"adoption_blockers":[],"lease":{
@@ -401,6 +503,7 @@ def open_task_validation_pr(d,*,coordinator_id,pr_number,pr_url,branch_name,head
  x=clone(d);t=ts(now);no_control(x);s=slot(x,coordinator_id);l=live_lease(s,t);a=s["assignment"];tid=a["task_id"]
  m=TASK_BRANCH.fullmatch(branch_name) if isinstance(branch_name,str) else None
  if not m or m.group(1)!=tid:raise TransitionError("Task PR branch must match exact Task ID")
+ if branch_name!=f"senior-validation/{tid}/{l['attempt_id']}":raise TransitionError("Task PR branch Attempt must equal the exact slot Lease Attempt")
  if not isinstance(pr_number,int) or isinstance(pr_number,bool) or pr_number<1 or pr_url!=f"https://github.com/{x['repository']}/pull/{pr_number}":raise TransitionError("PR number or URL invalid")
  for z,n in ((head_sha,"head"),(live_main_sha,"live main"),(candidate_sha,"Candidate"),(candidate_parent_sha,"Candidate parent")):need_sha(z,n)
  if candidate_parent_sha!=a["base_main_sha"]:raise TransitionError("Candidate parent must equal immutable Task Base")
@@ -517,11 +620,117 @@ def reserve_control_operation(d,*,operation_id,attempt_id,purpose,branch_name,li
  v=reserve_version(x,operation_id,None,None,attempt_id,f"{purpose} control operation",branch_name,live_main_sha,t)
  gc["control_operation"]={"operation_id":operation_id,"lease_id":f"CONTROL-{attempt_id}-{operation_id}","attempt_id":attempt_id,
   "owner_role":"senior-engineer","owner_account":owner_account,"purpose":purpose,"base_main_sha":live_main_sha,"reserved_version":v,
-  "branch_name":branch_name,"state":"reserved","acquired_at":iso(t),"last_heartbeat_at":iso(t),"expires_at":iso(t+timedelta(seconds=1800)),
+  "branch_name":branch_name,"branch_head_sha":live_main_sha,"state":"reserved","acquired_at":iso(t),"last_heartbeat_at":iso(t),"expires_at":iso(t+timedelta(seconds=1800)),
   "lease_duration_seconds":1800,"heartbeat_interval_seconds":300,
   "pull_request":{"state":"not_created","number":None,"url":None,"head_sha":None,"base_sha":None,"ci_run_id":None,"ci_conclusion":None,"merge_commit_sha":None}}
  x["state"]="control_operation_held";event(x,"control_operation_reserved",t,operation_id=operation_id,purpose=purpose,branch_name=branch_name,reserved_version=v,base_main_sha=live_main_sha)
  check(x,t);return x,v
+
+def heartbeat_control_operation(d,*,operation_id,lease_id,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
+ if not isinstance(c,dict) or c.get("operation_id")!=operation_id or c.get("lease_id")!=lease_id:
+  raise TransitionError("exact control operation and Lease identity required")
+ if c.get("state") not in {"reserved","open"}:raise TransitionError("only a reserved/open control Lease can heartbeat")
+ if t>=ts(c["expires_at"]):
+  c["state"]="recovery_required";x["state"]="recovery_required"
+  event(x,"control_operation_lease_expired",t,operation_id=operation_id,lease_id=lease_id,branch_name=c["branch_name"],pr_state=c["pull_request"].get("state"))
+ else:
+  c["last_heartbeat_at"]=iso(t);c["expires_at"]=iso(t+timedelta(seconds=c["lease_duration_seconds"]))
+  event(x,"control_operation_heartbeat",t,operation_id=operation_id,lease_id=lease_id,expires_at=c["expires_at"])
+ check(x,t);return x
+
+def recover_control_operation(d,*,operation_id,lease_id,branch_exists,branch_name,branch_head_sha,
+                              open_pr_exists,open_pr_number,open_pr_head_sha,open_pr_base_sha,
+                              ci_run_id,ci_conclusion,open_coordinator_pr_count,live_main_sha,
+                              open_pr_is_draft=False,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
+ if not isinstance(c,dict) or c.get("operation_id")!=operation_id or c.get("lease_id")!=lease_id:
+  raise TransitionError("exact control operation and Lease identity required")
+ if c.get("state")!="recovery_required" or d.get("state")!="recovery_required":
+  raise TransitionError("control operation must be explicitly marked recovery_required")
+ if t<ts(c["expires_at"]):raise TransitionError("control Lease has not expired")
+ if not isinstance(branch_exists,bool) or not isinstance(open_pr_exists,bool):
+  raise TransitionError("control branch/PR existence must be verified booleans")
+ if not isinstance(open_coordinator_pr_count,int) or isinstance(open_coordinator_pr_count,bool):
+  raise TransitionError("open_coordinator_pr_count must be a verified integer")
+ need_sha(live_main_sha,"live_main_sha")
+ if live_main_sha!=c["base_main_sha"]:
+  raise TransitionError("live main advanced beyond immutable control-operation Base; replay/revalidate before recovery")
+ if not branch_exists or branch_name!=c["branch_name"]:
+  raise TransitionError("control recovery requires the exact recorded branch to exist")
+ need_sha(branch_head_sha,"branch_head_sha")
+ if not isinstance(open_pr_is_draft,bool):
+  raise TransitionError("open_pr_is_draft must be a verified boolean")
+ p=c.get("pull_request")
+ if not isinstance(p,dict):raise TransitionError("control PR record missing")
+ if p.get("state")=="not_created":
+  if not open_pr_exists:
+   if open_coordinator_pr_count!=0 or any(v is not None for v in (open_pr_number,open_pr_head_sha,open_pr_base_sha,ci_run_id,ci_conclusion)) or open_pr_is_draft:
+    raise TransitionError("uncreated control PR must be absent from live inventory")
+   if branch_head_sha!=c.get("branch_head_sha"):
+    raise TransitionError("no-PR recovery cannot silently change the pinned control branch Head")
+   next_state="reserved"
+  else:
+   if not open_pr_is_draft or open_coordinator_pr_count!=1:
+    raise TransitionError("an unrecorded control PR can be adopted only as the sole Draft PR")
+   if not isinstance(open_pr_number,int) or isinstance(open_pr_number,bool) or open_pr_number<1:
+    raise TransitionError("Draft control PR number must be positive")
+   if open_pr_head_sha!=branch_head_sha or open_pr_base_sha!=live_main_sha:
+    raise TransitionError("Draft control PR must match exact live branch Head and current main Base")
+   if any(v is not None for v in (ci_run_id,ci_conclusion)):
+    raise TransitionError("Draft adoption does not reuse an untracked CI result")
+   c["branch_head_sha"]=branch_head_sha
+   p.update({"state":"open","number":open_pr_number,"url":f"https://github.com/{d['repository']}/pull/{open_pr_number}",
+             "branch_name":branch_name,"head_sha":open_pr_head_sha,"base_sha":open_pr_base_sha,
+             "ci_run_id":None,"ci_conclusion":None})
+   ledger(x,c["operation_id"]).update({"pr_number":open_pr_number,"pr_url":p["url"],"pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha})
+   next_state="open"
+ elif p.get("state")=="open":
+  if not open_pr_exists or open_coordinator_pr_count!=1 or p.get("number")!=open_pr_number:
+   raise TransitionError("live control PR inventory must contain exactly the recorded control PR")
+  if (p.get("url")!=f"https://github.com/{d['repository']}/pull/{open_pr_number}" or
+      p.get("branch_name")!=c["branch_name"] or
+      open_pr_base_sha!=live_main_sha):
+   raise TransitionError("live control PR number/branch/Base differs from the exact Pool record or current main")
+  if open_pr_is_draft:
+   if open_pr_head_sha!=branch_head_sha:
+    raise TransitionError("Draft PR Head must equal the observed branch Head")
+   c["branch_head_sha"]=branch_head_sha
+   p.update({"head_sha":open_pr_head_sha,"base_sha":open_pr_base_sha,"ci_run_id":None,"ci_conclusion":None})
+   ledger(x,c["operation_id"]).update({"pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha,"pr_ci_run_id":None,"pr_ci_conclusion":None})
+  else:
+   if branch_head_sha!=c.get("branch_head_sha") or open_pr_head_sha!=p.get("head_sha") or open_pr_base_sha!=p.get("base_sha"):
+    raise TransitionError("ready control PR must match the exact previously pinned Pool branch/PR Head/Base")
+   if not isinstance(ci_run_id,int) or isinstance(ci_run_id,bool) or ci_run_id<1 or ci_conclusion!="success":
+    raise TransitionError("exact control PR Head/Base CI success is required to resume a ready PR")
+   p["ci_run_id"]=ci_run_id;p["ci_conclusion"]="success"
+   ledger(x,c["operation_id"]).update({"pr_ci_run_id":ci_run_id,"pr_ci_conclusion":"success","pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha})
+  next_state="open"
+ else:
+  raise TransitionError("merged/pending control operation cannot be Lease-recovered; complete Post-merge CI/release instead")
+ c["state"]=next_state;c["recovery_state"]="recovered"
+ c["last_heartbeat_at"]=iso(t);c["expires_at"]=iso(t+timedelta(seconds=c["lease_duration_seconds"]))
+ x["state"]="control_operation_held"
+ event(x,"control_operation_lease_recovered",t,operation_id=operation_id,lease_id=lease_id,
+  branch_name=branch_name,branch_head_sha=branch_head_sha,open_pr_exists=open_pr_exists,
+  open_pr_number=open_pr_number,open_pr_head_sha=open_pr_head_sha,open_pr_base_sha=open_pr_base_sha,
+  ci_run_id=ci_run_id,ci_conclusion=ci_conclusion,open_coordinator_pr_count=open_coordinator_pr_count,
+  live_main_sha=live_main_sha,recovered_state=next_state)
+ check(x,t);return x
+
+def record_control_branch_head(d,*,operation_id,branch_name,branch_head_sha,live_main_sha,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
+ if not isinstance(c,dict) or c.get("operation_id")!=operation_id or c.get("state")!="reserved":
+  raise TransitionError("exact reserved control operation required before PR creation")
+ if c.get("pull_request",{}).get("state")!="not_created":raise TransitionError("control branch Head is immutable after PR creation; use the PR replay transition")
+ if branch_name!=c.get("branch_name"):raise TransitionError("control branch name differs from exact reservation")
+ need_sha(branch_head_sha,"branch_head_sha");need_sha(live_main_sha,"live_main_sha")
+ if live_main_sha!=c.get("base_main_sha"):raise TransitionError("control branch must remain based on its immutable main Base before PR creation")
+ previous=c.get("branch_head_sha")
+ c["branch_head_sha"]=branch_head_sha
+ event(x,"control_branch_head_recorded",t,operation_id=operation_id,branch_name=branch_name,
+  previous_branch_head_sha=previous,branch_head_sha=branch_head_sha,live_main_sha=live_main_sha)
+ check(x,t);return x
 
 def record_control_pr(d,*,pr_number,pr_url,head_sha,base_sha,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
@@ -529,7 +738,8 @@ def record_control_pr(d,*,pr_number,pr_url,head_sha,base_sha,now=None):
  if not isinstance(pr_number,int) or isinstance(pr_number,bool) or pr_number<1 or pr_url!=f"https://github.com/{x['repository']}/pull/{pr_number}":raise TransitionError("control PR identity invalid")
  need_sha(head_sha,"head");need_sha(base_sha,"base")
  if base_sha!=c["base_main_sha"]:raise TransitionError("control PR Base differs from reservation")
- p=c["pull_request"];p.update({"state":"open","number":pr_number,"url":pr_url,"head_sha":head_sha,"base_sha":base_sha});c["state"]="open"
+ if head_sha!=c.get("branch_head_sha"):raise TransitionError("control PR Head must equal the exact Pool-recorded branch Head")
+ p=c["pull_request"];p.update({"state":"open","number":pr_number,"url":pr_url,"branch_name":c["branch_name"],"head_sha":head_sha,"base_sha":base_sha});c["state"]="open"
  ledger(x,c["operation_id"]).update({"pr_number":pr_number,"pr_url":pr_url,"pr_head_sha":head_sha,"pr_base_sha":base_sha})
  event(x,"control_plane_pr_opened",t,operation_id=c["operation_id"],pr_number=pr_number,pr_url=pr_url,head_sha=head_sha,base_sha=base_sha)
  check(x,t);return x
@@ -549,16 +759,19 @@ def begin_control_merge(d,*,live_main_sha,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation");ic=x["integration_controller"]
  need_sha(live_main_sha,"live main")
  if not isinstance(c,dict) or c.get("state")!="open" or ic.get("active_merge") is not None:raise TransitionError("open control PR and idle Integration Controller required")
+ if t>=ts(c["expires_at"]):raise TransitionError("control preparation Lease expired; heartbeat/recover before acquiring the merge slot")
  p=c["pull_request"]
  if p.get("ci_conclusion")!="success":raise TransitionError("exact control PR CI must pass")
  if p.get("base_sha")!=live_main_sha or c.get("base_main_sha")!=live_main_sha:raise TransitionError("control PR stale; replay/revalidate")
+ if p.get("head_sha")!=c.get("branch_head_sha"):raise TransitionError("control PR Head differs from the exact Pool-pinned branch Head")
+ c["state"]="merge_in_progress"
  ic["active_merge"]={"merge_operation_id":f"CONTROL-MERGE:{c['operation_id']}","coordinator_id":"CONTROL","task_id":None,"pr_number":p["number"],"expected_head_sha":p["head_sha"],"expected_base_sha":p["base_sha"],"live_main_sha_at_acquisition":live_main_sha,"phase":"merge_in_flight","acquired_at":iso(t),"merge_commit_sha":None}
  event(x,"control_plane_merge_acquired",t,operation_id=c["operation_id"],pr_number=p["number"],head_sha=p["head_sha"],base_sha=p["base_sha"])
  check(x,t);return x
 
 def record_control_merge(d,*,merge_commit_sha,merged_at,now=None):
  x=clone(d);t=ts(now);m=x["integration_controller"].get("active_merge");c=x["global_controller"].get("control_operation")
- if not isinstance(m,dict) or m.get("coordinator_id")!="CONTROL" or m.get("phase")!="merge_in_flight" or not isinstance(c,dict):raise TransitionError("active control merge required")
+ if not isinstance(m,dict) or m.get("coordinator_id")!="CONTROL" or m.get("phase")!="merge_in_flight" or not isinstance(c,dict) or c.get("state")!="merge_in_progress":raise TransitionError("active control merge and merge_in_progress state required")
  need_sha(merge_commit_sha,"merge SHA");mt=ts(merged_at)
  if mt>t:raise TransitionError("merged_at cannot be future")
  c["state"]="merged_pending_post_ci";c["pull_request"].update({"state":"merged_pending_post_ci","merge_commit_sha":merge_commit_sha,"merged_at":iso(mt)})
@@ -576,21 +789,55 @@ def release_control_operation(d,*,post_merge_ci_run_id,post_merge_ci_conclusion,
  x["global_controller"]["control_operation"]=None;x["integration_controller"]["active_merge"]=None;x["integration_controller"]["last_integrated_main_sha"]=verified_main_sha;x["state"]="ready"
  check(x,t);return x
 
-def recover_task_coordinator(d,*,coordinator_id,lease_id,branch_exists,branch_head_sha,open_pr_exists,open_pr_number,open_pr_head_sha,open_pr_base_sha,live_main_sha,ci_run_id,ci_conclusion,now=None):
- x=clone(d);t=ts(now);s=slot(x,coordinator_id);l=s.get("lease")
- if s.get("state") not in {"active","recovery_required"} or not isinstance(l,dict) or l.get("lease_id")!=lease_id:raise TransitionError("exact slot Lease required")
- if t<ts(l["expires_at"]):raise TransitionError("Lease has not expired")
- if not isinstance(branch_exists,bool) or not isinstance(open_pr_exists,bool):raise TransitionError("existence evidence must be verified")
- if branch_exists:need_sha(branch_head_sha,"branch head")
- elif branch_head_sha is not None:raise TransitionError("absent branch cannot have a head")
+def recover_task_coordinator(d,*,coordinator_id,lease_id,observed_task_id,observed_status_blob_sha,observed_source_commit_sha,observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha,branch_exists,branch_name,branch_head_sha,candidate_exists,candidate_sha,candidate_parent_sha,open_pr_exists,open_pr_number,open_pr_head_sha,open_pr_base_sha,live_main_sha,ci_run_id,ci_conclusion,now=None):
+ x=clone(d);t=ts(now);s=slot(x,coordinator_id);l=s.get("lease");a=s.get("assignment")
+ if s.get("state") not in {"active","recovery_required"} or not isinstance(l,dict) or l.get("lease_id")!=lease_id or not isinstance(a,dict):raise TransitionError("exact slot Lease and Task assignment required")
+ if t<ts(l["expires_at"]):raise TransitionError("Task Lease has not expired")
+ if (observed_task_id,observed_status_blob_sha,observed_source_commit_sha)!=(a.get("task_id"),a.get("task_status_blob_sha"),a.get("task_status_source_commit_sha")):
+  raise TransitionError("Task recovery requires exact Task ID, Task Status blob SHA and source Commit SHA")
+ if not isinstance(branch_exists,bool) or not isinstance(open_pr_exists,bool) or not isinstance(candidate_exists,bool):
+  raise TransitionError("branch, Candidate and PR existence must be verified booleans")
+ need_sha(live_main_sha,"live_main_sha")
+ if branch_exists:
+  if not isinstance(branch_name,str) or branch_name!=f"senior-validation/{a['task_id']}/{l['attempt_id']}":
+   raise TransitionError("recovery branch name must match exact Task ID and Lease Attempt")
+  need_sha(branch_head_sha,"branch_head_sha")
+  if not candidate_exists:raise TransitionError("a Coordinator validation branch cannot be resumed without its exact recorded Candidate")
+ elif branch_name is not None or branch_head_sha is not None:
+  raise TransitionError("an absent branch must not report branch name or Head SHA")
+ if candidate_exists:
+  need_sha(candidate_sha,"candidate_sha");need_sha(candidate_parent_sha,"candidate_parent_sha")
+  if candidate_parent_sha!=a["base_main_sha"]:raise TransitionError("recovery Candidate parent differs from immutable Task Base")
+  if (observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha)!=(candidate_sha,candidate_parent_sha):
+   raise TransitionError("recovery Candidate SHA/parent must equal the Candidate record parsed from the exact Task Status blob")
+ elif any(value is not None for value in (candidate_sha,candidate_parent_sha,observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha)):
+  raise TransitionError("absent Candidate must not report Candidate SHA/parent in either Git or Task Status evidence")
  p=s.get("pull_request")
  if open_pr_exists:
-  if not isinstance(p,dict) or p.get("state")!="open" or p.get("number")!=open_pr_number:raise TransitionError("open PR must match Task slot")
-  if (open_pr_head_sha,open_pr_base_sha,branch_head_sha)!=(p.get("head_sha"),p.get("base_sha"),p.get("head_sha")):raise TransitionError("branch and PR identity mismatch")
-  if not isinstance(ci_run_id,int) or ci_run_id<1 or ci_conclusion!="success" or open_pr_base_sha!=live_main_sha:raise TransitionError("exact current-base PR CI success required")
- elif p is not None or not branch_exists:raise TransitionError("recorded PR or branch is missing")
+  if not isinstance(p,dict) or p.get("state")!="open" or p.get("number")!=open_pr_number:
+   raise TransitionError("verified open PR must match this Task slot")
+  if not branch_exists or not candidate_exists or branch_name!=p.get("branch_name"):
+   raise TransitionError("open Task PR requires its exact recorded branch and Candidate")
+  if (open_pr_head_sha,open_pr_base_sha,branch_head_sha)!=(p.get("head_sha"),p.get("base_sha"),p.get("head_sha")):
+   raise TransitionError("verified branch and Task PR Head/Base identity mismatch")
+  if candidate_sha!=p.get("candidate_sha") or candidate_parent_sha!=p.get("candidate_parent_sha"):
+   raise TransitionError("verified Candidate SHA/parent differs from recorded Task PR")
+  if not isinstance(ci_run_id,int) or isinstance(ci_run_id,bool) or ci_run_id<1 or ci_conclusion!="success" or open_pr_base_sha!=live_main_sha:
+   raise TransitionError("exact current-main Task PR Head/Base CI success required")
+ elif p is not None:
+  raise TransitionError("Task Status/Pool records a PR that is absent from live GitHub evidence; reconcile explicitly")
+ elif any(value is not None for value in (open_pr_number,open_pr_head_sha,open_pr_base_sha,ci_run_id,ci_conclusion)):
+  raise TransitionError("absent PR must not report PR identity or CI evidence")
+ if not branch_exists and candidate_exists and candidate_parent_sha!=a["base_main_sha"]:
+  raise TransitionError("unreferenced Candidate recovery must retain exact immutable Task Base")
  l["last_heartbeat_at"]=iso(t);l["expires_at"]=iso(t+timedelta(seconds=l["lease_duration_seconds"]));s["state"]="active"
- event(x,"task_coordinator_lease_recovered",t,coordinator_id=coordinator_id,task_id=s["assignment"]["task_id"],lease_id=lease_id,branch_head_sha=branch_head_sha,open_pr_exists=open_pr_exists,open_pr_number=open_pr_number,ci_run_id=ci_run_id,ci_conclusion=ci_conclusion)
+ event(x,"task_coordinator_lease_recovered",t,coordinator_id=coordinator_id,task_id=a["task_id"],lease_id=lease_id,
+  observed_task_id=observed_task_id,observed_status_blob_sha=observed_status_blob_sha,observed_source_commit_sha=observed_source_commit_sha,
+  observed_task_status_candidate_sha=observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha=observed_task_status_candidate_parent_sha,
+  branch_exists=branch_exists,branch_name=branch_name,branch_head_sha=branch_head_sha,candidate_exists=candidate_exists,
+  candidate_sha=candidate_sha,candidate_parent_sha=candidate_parent_sha,open_pr_exists=open_pr_exists,
+  open_pr_number=open_pr_number,open_pr_head_sha=open_pr_head_sha,open_pr_base_sha=open_pr_base_sha,
+  ci_run_id=ci_run_id,ci_conclusion=ci_conclusion)
  check(x,t);return x
 
 def release_task_coordinator(d,*,coordinator_id,graph_status,acceptance_total,acceptance_passed,main_integration_commit_sha,task_status_blob_sha,now=None):
@@ -604,6 +851,191 @@ def release_task_coordinator(d,*,coordinator_id,graph_status,acceptance_total,ac
  s.update({"state":"idle","assignment":None,"lease":None,"pull_request":None,"adoption_blockers":[]})
  event(x,"task_coordinator_released",t,coordinator_id=coordinator_id,task_id=tid,main_integration_commit_sha=main_integration_commit_sha,task_status_blob_sha=task_status_blob_sha)
  check(x,t);return x
+
+def _extract_task_status_record(text_value):
+ fence=text_value.find("```json")
+ if fence<0:raise ValueError("Task Status is missing its canonical JSON record fence")
+ start=text_value.find("{",fence+len("```json"))
+ if start<0:raise ValueError("Task Status canonical JSON record is missing")
+ value,_=json.JSONDecoder().raw_decode(text_value[start:])
+ if not isinstance(value,dict):raise ValueError("Task Status canonical JSON record must be an object")
+ return value
+
+def _git_value(root,args):
+ result=subprocess.run(["git","-C",str(root),*args],capture_output=True,text=True,encoding="utf-8",errors="replace")
+ if result.returncode!=0:
+  detail=result.stderr.strip() or result.stdout.strip() or "Git command failed"
+  raise ValueError(f"git {' '.join(args)}: {detail}")
+ return result.stdout.strip()
+
+def validate_pool_against_repository(document,repo_root):
+ """Validate occupied Coordinator slots against the checked-out Graph, Registry and pinned Task Status source commits."""
+ errors=[]
+ root=Path(repo_root).resolve()
+ required_paths={
+  "graph":root/"Production/Development/dependency-graph.json",
+  "registry":root/"Production/Development/team-registry.json",
+  "readiness_history":root/"Production/Development/team-readiness-history.md",
+ }
+ for label,file_path in required_paths.items():
+  if not file_path.is_file():
+   errors.append(f"REPOSITORY_CANONICAL_FILE_MISSING: {label}: {file_path}")
+ if errors:return errors
+ try:
+  graph=json.loads(required_paths["graph"].read_text(encoding="utf-8"))
+  registry=json.loads(required_paths["registry"].read_text(encoding="utf-8"))
+  readiness=required_paths["readiness_history"].read_text(encoding="utf-8")
+ except (OSError,UnicodeError,json.JSONDecodeError) as exc:
+  return [f"REPOSITORY_CANONICAL_FILE_INVALID: {exc}"]
+ try:
+  from tools.graph_guard import derive_execution_waves
+  schedule,waves=derive_execution_waves(graph)
+ except (ImportError,ValueError,TypeError,KeyError) as exc:
+  return [f"GRAPH_WAVE_DERIVATION_FAILED: {exc}"]
+ nodes=graph.get("tasks") if isinstance(graph,dict) else None
+ if not isinstance(nodes,list):
+  return ["GRAPH_TASKS_MUST_BE_AN_ARRAY"]
+ graph_by_id={}
+ for index,node in enumerate(nodes):
+  if not isinstance(node,dict) or not isinstance(node.get("id"),str):
+   errors.append(f"GRAPH_TASK_NODE_INVALID: {index}")
+   continue
+  if node["id"] in graph_by_id:
+   errors.append(f"GRAPH_TASK_ID_DUPLICATED: {node['id']}")
+  graph_by_id[node["id"]]=node
+ teams=registry.get("teams") if isinstance(registry,dict) else None
+ if not isinstance(teams,list):
+  errors.append("TEAM_REGISTRY_TEAMS_MUST_BE_AN_ARRAY")
+  teams=[]
+ teams_by_id={team.get("team_id"):team for team in teams if isinstance(team,dict) and isinstance(team.get("team_id"),str)}
+ execution_policy=registry.get("execution_policy",{}) if isinstance(registry,dict) else {}
+ coordinator_policy=registry.get("coordinator_integration",{}) if isinstance(registry,dict) else {}
+ if not isinstance(execution_policy,dict) or execution_policy.get("max_concurrent_tasks",0)<4 or execution_policy.get("require_same_execution_wave") is not True:
+  errors.append("REGISTRY_DOES_NOT_AUTHORIZE_FOUR_TASKS_IN_ONE_GRAPH_WAVE")
+ if not isinstance(coordinator_policy,dict) or coordinator_policy.get("coordinator_instances")!=4 or coordinator_policy.get("max_open_task_validation_prs")!=4 or coordinator_policy.get("max_concurrent_main_merges")!=1:
+  errors.append("REGISTRY_COORDINATOR_CAPACITY_POLICY_MISMATCH")
+ occupied=[slot_item for slot_item in document.get("task_coordinators",[]) if isinstance(slot_item,dict) and slot_item.get("state")!="idle"]
+ occupied_ids={slot_item.get("assignment",{}).get("task_id") for slot_item in occupied if isinstance(slot_item.get("assignment"),dict)}
+ graph_active={task_id for task_id,node in graph_by_id.items() if node.get("status")=="in_progress"}
+ missing=graph_active-occupied_ids
+ if missing:
+  errors.append("GRAPH_ACTIVE_TASKS_WITHOUT_COORDINATOR_SLOTS: "+", ".join(sorted(missing)))
+ for slot_item in occupied:
+  coordinator_id=slot_item.get("coordinator_id")
+  assignment=slot_item.get("assignment")
+  if not isinstance(assignment,dict):
+   errors.append(f"{coordinator_id}: REPOSITORY_ASSIGNMENT_MISSING")
+   continue
+  task_id=assignment.get("task_id")
+  node=graph_by_id.get(task_id)
+  if not isinstance(node,dict):
+   errors.append(f"{coordinator_id}: TASK_NOT_FOUND_IN_CANONICAL_GRAPH: {task_id}")
+   continue
+  if node.get("status") not in {"in_progress","done"}:
+   errors.append(f"{coordinator_id}: GRAPH_TASK_NOT_ACTIVE_OR_COMPLETED: {task_id}: {node.get('status')}")
+  expected_plan=schedule.get(task_id)
+  if not isinstance(expected_plan,dict):
+   errors.append(f"{coordinator_id}: GRAPH_WAVE_NOT_DERIVED: {task_id}")
+   continue
+  for field in ("wave_id",):
+   if assignment.get(field)!=expected_plan.get(field):
+    errors.append(f"{coordinator_id}: {field.upper()}_DIFFERS_FROM_CANONICAL_GRAPH: {task_id}")
+  expected_dependencies=node.get("depends_on",[])
+  if not isinstance(expected_dependencies,list) or any(not isinstance(x,str) for x in expected_dependencies):
+   errors.append(f"{coordinator_id}: GRAPH_DEPENDENCIES_INVALID: {task_id}")
+   expected_dependencies=[]
+  evidence=assignment.get("readiness_evidence",{})
+  evidence_prereqs=evidence.get("prerequisites",[]) if isinstance(evidence,dict) else []
+  evidence_ids=[x.get("task_id") for x in evidence_prereqs if isinstance(x,dict)]
+  if set(evidence_ids)!=set(expected_dependencies) or len(evidence_ids)!=len(expected_dependencies):
+   errors.append(f"{coordinator_id}: ASSIGNMENT_PREREQUISITES_DIFFER_FROM_GRAPH: {task_id}")
+  for dependency_id in expected_dependencies:
+   predecessor=graph_by_id.get(dependency_id)
+   review=next((x for x in evidence_prereqs if isinstance(x,dict) and x.get("task_id")==dependency_id),None)
+   if not isinstance(predecessor,dict) or predecessor.get("status")!="done":
+    errors.append(f"{coordinator_id}: GRAPH_PREREQUISITE_NOT_DONE: {task_id} -> {dependency_id}")
+   if not isinstance(review,dict) or review.get("validation_status")!="validated" or review.get("observed_predecessor_status")!="done":
+    errors.append(f"{coordinator_id}: PREREQUISITE_EVIDENCE_NOT_VALIDATED: {task_id} -> {dependency_id}")
+  team_id=assignment.get("team_id")
+  if team_id not in teams_by_id:
+   errors.append(f"{coordinator_id}: TEAM_NOT_REGISTERED: {team_id}")
+  else:
+   prefixes=teams_by_id[team_id].get("task_id_prefixes",[])
+   if not isinstance(prefixes,list) or not any(isinstance(prefix,str) and task_id.startswith(prefix) for prefix in prefixes):
+    errors.append(f"{coordinator_id}: TASK_ID_NOT_AUTHORIZED_FOR_TEAM: {task_id}")
+  batch_id=assignment.get("batch_id")
+  if not isinstance(batch_id,str) or batch_id not in readiness:
+   errors.append(f"{coordinator_id}: BATCH_MANIFEST_NOT_FOUND: {batch_id}")
+  task_status_path=f"Production/Development/Tasks/{task_id}/task-status.md"
+  source_sha=assignment.get("task_status_source_commit_sha")
+  source_blob=assignment.get("task_status_blob_sha")
+  base_sha=assignment.get("base_main_sha")
+  snapshot_tree=assignment.get("snapshot_tree_sha")
+  for value,label in ((source_sha,"Task Status source Commit"),(source_blob,"Task Status source Blob"),
+                      (base_sha,"immutable Task Base"),(snapshot_tree,"Snapshot Tree")):
+   if not valid_sha(value):
+    errors.append(f"{coordinator_id}: {label} SHA INVALID")
+  if not all(valid_sha(value) for value in (source_sha,source_blob,base_sha,snapshot_tree)):
+   continue
+  try:
+   _git_value(root,["cat-file","-e",f"{source_sha}^{{commit}}"])
+   _git_value(root,["merge-base","--is-ancestor",source_sha,"HEAD"])
+   actual_source_blob=_git_value(root,["rev-parse",f"{source_sha}:{task_status_path}"])
+   if actual_source_blob!=source_blob:
+    errors.append(f"{coordinator_id}: TASK_STATUS_SOURCE_BLOB_MISMATCH: {task_id}")
+   actual_tree=_git_value(root,["rev-parse",f"{base_sha}^{{tree}}"])
+   if actual_tree!=snapshot_tree:
+    errors.append(f"{coordinator_id}: IMMUTABLE_SNAPSHOT_TREE_MISMATCH: {task_id}")
+   _git_value(root,["merge-base","--is-ancestor",base_sha,source_sha])
+   status_source=_git_value(root,["show",f"{source_sha}:{task_status_path}"])
+   heading_task=re.search(r"^- Task ID:\s*(\S+)\s*$",status_source,re.MULTILINE)
+   heading_status=re.search(r"^- Graph status:\s*(\S+)\s*$",status_source,re.MULTILINE)
+   if not heading_task or heading_task.group(1)!=task_id:
+    errors.append(f"{coordinator_id}: TASK_STATUS_IDENTITY_MISMATCH: {task_id}")
+   if not heading_status or heading_status.group(1)!=node.get("status"):
+    errors.append(f"{coordinator_id}: TASK_STATUS_GRAPH_STATE_MISMATCH: {task_id}")
+   task_status_record=_extract_task_status_record(status_source)
+   execution_plan=task_status_record.get("execution_plan")
+   if not isinstance(execution_plan,dict):
+    raise ValueError("canonical Task Status execution_plan missing or invalid")
+   team_execution=execution_plan.get("team_execution")
+   if not isinstance(team_execution,dict):
+    raise ValueError("execution_plan.team_execution missing or invalid")
+   if task_status_record.get("task_id")!=task_id:
+    errors.append(f"{coordinator_id}: TASK_STATUS_CANONICAL_RECORD_ID_MISMATCH: {task_id}")
+   if execution_plan.get("wave_id")!=expected_plan.get("wave_id") or execution_plan.get("topological_order")!=expected_plan.get("topological_order") or execution_plan.get("wave_index")!=expected_plan.get("wave_index"):
+    errors.append(f"{coordinator_id}: TASK_STATUS_EXECUTION_PLAN_DIFFERS_FROM_GRAPH: {task_id}")
+   if execution_plan.get("scheduling_mode")!="controlled_parallel" or execution_plan.get("parallelism_authorized") is not True:
+    errors.append(f"{coordinator_id}: TASK_STATUS_PARALLELISM_NOT_AUTHORIZED: {task_id}")
+   actual_fields={
+    "team_id":team_execution.get("team_id"),
+    "batch_id":team_execution.get("execution_batch_id"),
+    "workspace_id":team_execution.get("workspace_id"),
+    "base_main_sha":team_execution.get("base_main_sha"),
+    "snapshot_commit_sha":team_execution.get("snapshot_commit_sha"),
+    "snapshot_tree_sha":team_execution.get("snapshot_tree_sha"),
+    "claimed_paths":team_execution.get("claimed_paths"),
+    "owned_contract_ids":team_execution.get("owned_contract_ids"),
+    "consumed_contract_ids":team_execution.get("consumed_contract_ids"),
+    "exclusive_resource_claims":team_execution.get("exclusive_resource_claims"),
+   }
+   for key,value in actual_fields.items():
+    if assignment.get(key)!=value:
+     errors.append(f"{coordinator_id}: TASK_STATUS_{key.upper()}_MISMATCH: {task_id}")
+   status_reviews=task_status_record.get("prerequisite_reviews",[])
+   if not isinstance(status_reviews,list):
+    errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITE_REVIEWS_INVALID: {task_id}")
+   else:
+    review_ids=[x.get("task_id") for x in status_reviews if isinstance(x,dict)]
+    if set(review_ids)!=set(expected_dependencies) or len(review_ids)!=len(expected_dependencies):
+     errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITES_DIFFER_FROM_GRAPH: {task_id}")
+    for dependency_id in expected_dependencies:
+     status_review=next((x for x in status_reviews if isinstance(x,dict) and x.get("task_id")==dependency_id),None)
+     if not isinstance(status_review,dict) or status_review.get("validation_status")!="validated" or status_review.get("observed_predecessor_status")!="done":
+      errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITE_NOT_VALIDATED: {task_id} -> {dependency_id}")
+  except (ValueError,KeyError,TypeError,IndexError) as exc:
+   errors.append(f"{coordinator_id}: TASK_STATUS_OR_GIT_EVIDENCE_INVALID: {task_id}: {exc}")
+ return errors
 
 def validate_pr_inventory(d,inventory,live_main_sha):
  e=[]
@@ -664,7 +1096,9 @@ def apply_action(d,a):
  "heartbeat_task":heartbeat_task,"open_task_validation_pr":open_task_validation_pr,"record_task_pr_ci":record_task_pr_ci,
  "refresh_task_pr_after_main_advance":refresh_task_pr_after_main_advance,"queue_task_for_integration":queue_task_for_integration,
  "acquire_integration":acquire_integration,"record_integration_merge":record_integration_merge,"complete_integration":complete_integration,
- "reserve_control_operation":reserve_control_operation,"record_control_pr":record_control_pr,"record_control_ci":record_control_ci,
+ "reserve_control_operation":reserve_control_operation,"record_control_branch_head":record_control_branch_head,
+ "heartbeat_control_operation":heartbeat_control_operation,"recover_control_operation":recover_control_operation,
+ "record_control_pr":record_control_pr,"record_control_ci":record_control_ci,
  "begin_control_merge":begin_control_merge,"record_control_merge":record_control_merge,"release_control_operation":release_control_operation,
  "recover_task_coordinator":recover_task_coordinator,"release_task_coordinator":release_task_coordinator}
  f=funcs.get(name)

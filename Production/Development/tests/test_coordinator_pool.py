@@ -11,17 +11,26 @@ from tools.coordinator_pool import (
     acquire_integration,
     adopt_existing_task,
     admit_task,
+    begin_control_merge,
     complete_integration,
     enqueue_request,
     heartbeat_task,
+    heartbeat_control_operation,
     open_task_validation_pr,
     queue_task_for_integration,
     record_integration_merge,
+    record_control_branch_head,
+    record_control_ci,
+    record_control_merge,
+    record_control_pr,
     record_task_pr_ci,
+    release_control_operation,
     recover_task_coordinator,
+    recover_control_operation,
     refresh_task_pr_after_main_advance,
     reserve_control_operation,
     validate_pool,
+    validate_pool_against_repository,
     validate_pr_inventory,
 )
 from tools.coordinator_guard import validate_lock
@@ -93,7 +102,7 @@ def pool_fixture():
 
 
 def assignment(task_id, *, wave="WAVE-003", path=None, batch="BATCH-20261202-001",
-               base=BASE, contracts=None, resources=None):
+               base=BASE, contracts=None, consumed_contracts=None, contract_dependencies=None, resources=None):
     if path is None:
         path = f"Production/Development/src/{task_id.lower()}/output.py"
     return {
@@ -109,7 +118,7 @@ def assignment(task_id, *, wave="WAVE-003", path=None, batch="BATCH-20261202-001
         "task_status_blob_sha": STATUS_BLOB,
         "claimed_paths": [path],
         "owned_contract_ids": list(contracts or []),
-        "consumed_contract_ids": [],
+        "consumed_contract_ids": list(consumed_contracts or []),
         "exclusive_resource_claims": list(resources or []),
         "readiness_evidence": {
             "owner_authorized": True,
@@ -130,11 +139,12 @@ def assignment(task_id, *, wave="WAVE-003", path=None, batch="BATCH-20261202-001
                 "observed_predecessor_status": "done",
                 "validation_status": "validated",
             }],
+            "contract_dependencies": list(contract_dependencies or []),
         },
     }
 
 
-def admit(d, index, tid, *, wave="WAVE-003", path=None, contracts=None, resources=None):
+def admit(d, index, tid, *, wave="WAVE-003", path=None, contracts=None, consumed_contracts=None, contract_dependencies=None, resources=None):
     req = f"REQ-{tid}"
     d = enqueue_request(
         d, request_id=req, operation_id=f"OP-{tid}", requested_by="owner",
@@ -142,7 +152,7 @@ def admit(d, index, tid, *, wave="WAVE-003", path=None, contracts=None, resource
     )
     return admit_task(
         d, request_id=req, coordinator_id=f"COORD-{index:02d}",
-        assignment=assignment(tid, wave=wave, path=path, contracts=contracts, resources=resources),
+        assignment=assignment(tid, wave=wave, path=path, contracts=contracts, consumed_contracts=consumed_contracts, contract_dependencies=contract_dependencies, resources=resources),
         lease_id=f"LEASE-{index:02d}", attempt_id="attempt-001",
         owner_account="artinrahimi81", now=NOW,
     )
@@ -207,6 +217,37 @@ class CoordinatorPoolTests(unittest.TestCase):
         second["changed_paths"] = second["candidate_changed_paths"] + second["coordinator_changed_paths"]
         errors = validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
         self.assertTrue(any("TASK_PR_CHANGED_PATH_COLLISION" in item for item in errors))
+
+    def test_checked_out_repository_matches_canonical_coordinator_assignments(self):
+        repository_root = ROOT.parents[1]
+        lock_path = repository_root / "Production/Development/coordinator-lock.json"
+        if not lock_path.is_file():
+            self.skipTest("canonical Coordinator Pool lock is not present in this checkout")
+        canonical = json.loads(lock_path.read_text(encoding="utf-8"))
+        self.assertEqual("2.0", canonical.get("schema_version"))
+        self.assertEqual([], validate_pool_against_repository(canonical, repository_root))
+
+    def test_repository_guard_rejects_wave_tampering_against_graph(self):
+        repository_root = ROOT.parents[1]
+        lock_path = repository_root / "Production/Development/coordinator-lock.json"
+        if not lock_path.is_file():
+            self.skipTest("canonical Coordinator Pool lock is not present in this checkout")
+        canonical = json.loads(lock_path.read_text(encoding="utf-8"))
+        task_slot = next(slot for slot in canonical["task_coordinators"] if slot.get("assignment", {}).get("task_id") == "WP-MODEL-001")
+        task_slot["assignment"]["wave_id"] = "WAVE-999"
+        errors = validate_pool_against_repository(canonical, repository_root)
+        self.assertTrue(any("WAVE_ID_DIFFERS_FROM_CANONICAL_GRAPH" in item for item in errors))
+
+    def test_repository_guard_rejects_task_status_blob_tampering(self):
+        repository_root = ROOT.parents[1]
+        lock_path = repository_root / "Production/Development/coordinator-lock.json"
+        if not lock_path.is_file():
+            self.skipTest("canonical Coordinator Pool lock is not present in this checkout")
+        canonical = json.loads(lock_path.read_text(encoding="utf-8"))
+        task_slot = next(slot for slot in canonical["task_coordinators"] if slot.get("assignment", {}).get("task_id") == "WP-IDENTITY-001")
+        task_slot["assignment"]["task_status_blob_sha"] = "0" * 40
+        errors = validate_pool_against_repository(canonical, repository_root)
+        self.assertTrue(any("TASK_STATUS_SOURCE_BLOB_MISMATCH" in item for item in errors))
 
     def test_empty_pool_has_exactly_four_idle_slots(self):
         d = pool_fixture()
@@ -284,6 +325,36 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertEqual("recovery_required", expired["task_coordinators"][1]["state"])
         self.assertEqual("active", expired["task_coordinators"][0]["state"])
         self.assertEqual("active", expired["task_coordinators"][2]["state"])
+
+    def test_an_expired_peer_lease_does_not_block_another_coordinators_heartbeat(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        d = admit(d, 2, "WP-MODEL-001")
+        d["task_coordinators"][1]["lease"]["acquired_at"] = "2026-12-02T09:35:00Z"
+        d["task_coordinators"][1]["lease"]["last_heartbeat_at"] = "2026-12-02T09:35:00Z"
+        d["task_coordinators"][1]["lease"]["expires_at"] = "2026-12-02T10:05:00Z"
+        continued = heartbeat_task(
+            d, coordinator_id="COORD-01", lease_id="COORD-01-LEASE-01",
+            now="2026-12-02T10:10:00Z",
+        )
+        self.assertEqual("active", continued["task_coordinators"][0]["state"])
+        self.assertEqual("active", continued["task_coordinators"][1]["state"])
+        self.assertEqual("2026-12-02T10:05:00Z", continued["task_coordinators"][1]["lease"]["expires_at"])
+        with self.assertRaises(TransitionError):
+            open_task_validation_pr(
+                continued, coordinator_id="COORD-02", pr_number=61,
+                pr_url=f"https://github.com/{REPO}/pull/61",
+                branch_name="senior-validation/WP-MODEL-001/attempt-001",
+                head_sha=HEAD, live_main_sha=BASE, candidate_sha=CANDIDATE,
+                candidate_parent_sha=BASE,
+                changed_paths=["Production/Development/src/wp-model-001/output.py"],
+                attempt_id="attempt-001", now="2026-12-02T10:10:00Z",
+            )
+        resumed = heartbeat_task(
+            continued, coordinator_id="COORD-02", lease_id="COORD-02-LEASE-02",
+            now="2026-12-02T10:10:00Z",
+        )
+        self.assertEqual("recovery_required", resumed["task_coordinators"][1]["state"])
+        self.assertEqual("active", resumed["task_coordinators"][0]["state"])
 
     def test_existing_task_adoption_requires_exact_task_status_provenance(self):
         d = pool_fixture()
@@ -468,23 +539,355 @@ class CoordinatorPoolTests(unittest.TestCase):
         lease = d["task_coordinators"][0]["lease"]
         lease["expires_at"] = "2026-12-02T10:01:00Z"
         d["task_coordinators"][0]["state"] = "recovery_required"
+        common = {
+            "coordinator_id": "COORD-01",
+            "lease_id": lease["lease_id"],
+            "observed_task_id": "WP-APP-001",
+            "observed_status_blob_sha": STATUS_BLOB,
+            "observed_source_commit_sha": BASE,
+            "observed_task_status_candidate_sha": CANDIDATE,
+            "observed_task_status_candidate_parent_sha": BASE,
+            "branch_exists": True,
+            "branch_name": "senior-validation/WP-APP-001/attempt-001",
+            "branch_head_sha": HEAD,
+            "candidate_exists": True,
+            "candidate_sha": CANDIDATE,
+            "candidate_parent_sha": BASE,
+            "open_pr_exists": True,
+            "open_pr_number": 51,
+            "open_pr_head_sha": HEAD,
+            "open_pr_base_sha": BASE,
+            "live_main_sha": BASE,
+            "ci_run_id": 100,
+            "ci_conclusion": "success",
+            "now": "2026-12-02T10:02:00Z",
+        }
+        invalid = dict(common, observed_status_blob_sha="0" * 40)
         with self.assertRaises(TransitionError):
-            recover_task_coordinator(
-                d, coordinator_id="COORD-01", lease_id=lease["lease_id"],
-                branch_exists=True, branch_head_sha=HEAD,
-                open_pr_exists=True, open_pr_number=51, open_pr_head_sha="0" * 40,
-                open_pr_base_sha=BASE, live_main_sha=BASE, ci_run_id=100,
-                ci_conclusion="success", now="2026-12-02T10:02:00Z",
-            )
-        recovered = recover_task_coordinator(
-            d, coordinator_id="COORD-01", lease_id=lease["lease_id"],
-            branch_exists=True, branch_head_sha=HEAD,
-            open_pr_exists=True, open_pr_number=51, open_pr_head_sha=HEAD,
-            open_pr_base_sha=BASE, live_main_sha=BASE, ci_run_id=100,
-            ci_conclusion="success", now="2026-12-02T10:02:00Z",
-        )
+            recover_task_coordinator(d, **invalid)
+        invalid = dict(common, branch_name="senior-validation/WP-APP-001/attempt-999")
+        with self.assertRaises(TransitionError):
+            recover_task_coordinator(d, **invalid)
+        invalid = dict(common, open_pr_head_sha="0" * 40)
+        with self.assertRaises(TransitionError):
+            recover_task_coordinator(d, **invalid)
+        recovered = recover_task_coordinator(d, **common)
         self.assertEqual("active", recovered["task_coordinators"][0]["state"])
         self.assertEqual("active", recovered["task_coordinators"][1]["state"])
+
+    def test_consumed_contract_is_allowed_with_one_verified_done_direct_provider(self):
+        d = pool_fixture()
+        dependency = {
+            "contract_id": "API-v1",
+            "provider_task_id": "WP-INIT-002",
+            "provider_graph_status": "done",
+            "provider_integration_status": "integrated",
+            "provider_contract_owner_verified": True,
+            "direct_graph_prerequisite": True,
+            "validation_status": "validated",
+            "provider_task_status_blob_sha": STATUS_BLOB,
+            "provider_main_integration_commit_sha": MERGE,
+            "evidence_refs": ["Production/Development/Tasks/WP-INIT-002/task-status.md", "Production/Development/team-registry.json"],
+        }
+        consumer = assignment("WP-MODEL-001", path="Production/Development/src/wp-model/model.py",
+                              consumed_contracts=["API-v1"], contract_dependencies=[dependency])
+        request_id = "REQ-WP-MODEL-001"
+        d = enqueue_request(d, request_id=request_id, operation_id="OP-WP-MODEL-001",
+                            requested_by="owner", priority="normal", kind="task",
+                            task_id="WP-MODEL-001", now=NOW)
+        admitted = admit_task(d, request_id=request_id, coordinator_id="COORD-02",
+                              assignment=consumer, lease_id="LEASE-02", attempt_id="attempt-001",
+                              owner_account="artinrahimii", now=NOW)
+        self.assertEqual(["API-v1"], admitted["task_coordinators"][1]["assignment"]["consumed_contract_ids"])
+        second_consumer = assignment("WP-APP-002", path="Production/Development/src/wp-app-002/output.py",
+                                     consumed_contracts=["API-v1"], contract_dependencies=[dependency])
+        second_request = "REQ-WP-APP-002"
+        admitted = enqueue_request(admitted, request_id=second_request, operation_id="OP-WP-APP-002",
+                                   requested_by="owner", priority="normal", kind="task",
+                                   task_id="WP-APP-002", now=NOW)
+        admitted = admit_task(admitted, request_id=second_request, coordinator_id="COORD-03",
+                              assignment=second_consumer, lease_id="LEASE-03", attempt_id="attempt-001",
+                              owner_account="artinrahimii", now=NOW)
+        self.assertEqual(["API-v1"], admitted["task_coordinators"][2]["assignment"]["consumed_contract_ids"])
+        self.assertEqual([], validate_pool(admitted, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00"))))
+
+    def test_task_pr_branch_attempt_must_match_exact_slot_lease(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        with self.assertRaises(TransitionError):
+            open_task_validation_pr(
+                d, coordinator_id="COORD-01", pr_number=53,
+                pr_url=f"https://github.com/{REPO}/pull/53",
+                branch_name="senior-validation/WP-APP-001/attempt-002",
+                head_sha=HEAD, live_main_sha=BASE, candidate_sha=CANDIDATE,
+                candidate_parent_sha=BASE,
+                changed_paths=["Production/Development/src/wp-app-001/output.py"],
+                attempt_id="attempt-001", now=NOW,
+            )
+
+    def test_pool_guard_rejects_malformed_contract_and_path_data_without_crashing(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        bad_contract = copy.deepcopy(d)
+        bad_contract["task_coordinators"][0]["assignment"]["consumed_contract_ids"] = [{"not": "hashable"}]
+        contract_errors = validate_pool(bad_contract, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("consumed_contract_ids must be a string array" in item for item in contract_errors))
+        bad_path = copy.deepcopy(d)
+        bad_path["task_coordinators"][0]["assignment"]["claimed_paths"] = [{"path": "invalid"}]
+        path_errors = validate_pool(bad_path, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("claimed_paths must be a string array" in item for item in path_errors))
+
+    def test_pool_guard_rejects_malformed_global_queue_without_crashing(self):
+        d = pool_fixture()
+        d["global_controller"]["queue"] = [{"state": "queued", "priority": [], "sequence": []}]
+        errors = validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("GLOBAL_QUEUE_REQUEST_ID_INVALID" in item for item in errors))
+        self.assertTrue(any("GLOBAL_QUEUE_OPERATION_ID_INVALID" in item for item in errors))
+        self.assertTrue(any("GLOBAL_QUEUE_PRIORITY_INVALID" in item for item in errors))
+        self.assertTrue(any("GLOBAL_QUEUE_SEQUENCE_INVALID" in item for item in errors))
+
+    def test_control_pr_must_match_previously_pinned_branch_head(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-HEAD", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-HEAD/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-HEAD", branch_name="senior-validation/governance/CHG-HEAD/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        with self.assertRaises(TransitionError):
+            record_control_pr(d, pr_number=62, pr_url=f"https://github.com/{REPO}/pull/62",
+                              head_sha=CANDIDATE, base_sha=BASE, now=NOW)
+        recorded = record_control_pr(
+            d, pr_number=62, pr_url=f"https://github.com/{REPO}/pull/62",
+            head_sha=HEAD, base_sha=BASE, now=NOW,
+        )
+        self.assertEqual(HEAD, recorded["global_controller"]["control_operation"]["branch_head_sha"])
+
+    def test_consumed_contract_without_direct_validated_provider_is_rejected(self):
+        d = pool_fixture()
+        invalid = assignment("WP-MODEL-001", consumed_contracts=["API-v1"])
+        request_id = "REQ-WP-MODEL-001"
+        d = enqueue_request(d, request_id=request_id, operation_id="OP-WP-MODEL-001",
+                            requested_by="owner", priority="normal", kind="task",
+                            task_id="WP-MODEL-001", now=NOW)
+        with self.assertRaises(TransitionError):
+            admit_task(d, request_id=request_id, coordinator_id="COORD-01", assignment=invalid,
+                       lease_id="LEASE-01", attempt_id="attempt-001",
+                       owner_account="artinrahimii", now=NOW)
+
+    def test_control_lease_expiry_requires_explicit_recovery(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-RECOVERY", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-RECOVERY/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
+        d = record_control_branch_head(
+            d, operation_id="GOV-RECOVERY",
+            branch_name=control["branch_name"], branch_head_sha=HEAD,
+            live_main_sha=BASE, now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
+        control["expires_at"] = "2026-12-02T10:01:00Z"
+        expired = heartbeat_control_operation(
+            d, operation_id="GOV-RECOVERY", lease_id=control["lease_id"],
+            now="2026-12-02T10:02:00Z",
+        )
+        self.assertEqual("recovery_required", expired["state"])
+        self.assertEqual("recovery_required", expired["global_controller"]["control_operation"]["state"])
+        self.assertIsNotNone(expired["global_controller"]["control_operation"])
+
+    def test_control_lease_recovery_requires_exact_branch_and_current_main(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-RECOVERY", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-RECOVERY/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
+        d = record_control_branch_head(
+            d, operation_id="GOV-RECOVERY", branch_name=control["branch_name"],
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
+        control["expires_at"] = "2026-12-02T10:01:00Z"
+        expired = heartbeat_control_operation(d, operation_id="GOV-RECOVERY", lease_id=control["lease_id"],
+                                              now="2026-12-02T10:02:00Z")
+        invalid = {
+            "operation_id": "GOV-RECOVERY", "lease_id": control["lease_id"],
+            "branch_exists": True, "branch_name": "senior-validation/governance/CHG-OTHER/attempt-001",
+            "branch_head_sha": HEAD, "open_pr_exists": False, "open_pr_number": None,
+            "open_pr_head_sha": None, "open_pr_base_sha": None, "ci_run_id": None,
+            "ci_conclusion": None, "open_coordinator_pr_count": 0, "live_main_sha": BASE,
+            "now": "2026-12-02T10:03:00Z",
+        }
+        with self.assertRaises(TransitionError):
+            recover_control_operation(expired, **invalid)
+        valid = dict(invalid, branch_name="senior-validation/governance/CHG-RECOVERY/attempt-001")
+        recovered = recover_control_operation(expired, **valid)
+        self.assertEqual("control_operation_held", recovered["state"])
+        self.assertEqual("reserved", recovered["global_controller"]["control_operation"]["state"])
+
+    def test_unrecorded_control_draft_recovery_adopts_only_exact_branch_head_and_base(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-DRAFT", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-DRAFT/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
+        control["expires_at"] = "2026-12-02T10:01:00Z"
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
+        expired = heartbeat_control_operation(
+            d, operation_id="GOV-DRAFT", lease_id=control["lease_id"],
+            now="2026-12-02T10:02:00Z",
+        )
+        common = {
+            "operation_id": "GOV-DRAFT",
+            "lease_id": control["lease_id"],
+            "branch_exists": True,
+            "branch_name": control["branch_name"],
+            "branch_head_sha": HEAD,
+            "open_pr_exists": True,
+            "open_pr_number": 73,
+            "open_pr_head_sha": HEAD,
+            "open_pr_base_sha": BASE,
+            "ci_run_id": None,
+            "ci_conclusion": None,
+            "open_coordinator_pr_count": 1,
+            "live_main_sha": BASE,
+            "open_pr_is_draft": True,
+            "now": "2026-12-02T10:03:00Z",
+        }
+        wrong_head = dict(common, open_pr_head_sha=CANDIDATE)
+        with self.assertRaises(TransitionError):
+            recover_control_operation(expired, **wrong_head)
+        wrong_base = dict(common, open_pr_base_sha=MERGE)
+        with self.assertRaises(TransitionError):
+            recover_control_operation(expired, **wrong_base)
+        recovered = recover_control_operation(expired, **common)
+        control_after = recovered["global_controller"]["control_operation"]
+        self.assertEqual("open", control_after["state"])
+        self.assertEqual(HEAD, control_after["branch_head_sha"])
+        self.assertEqual(HEAD, control_after["pull_request"]["head_sha"])
+        self.assertEqual(73, control_after["pull_request"]["number"])
+        self.assertIsNone(control_after["pull_request"]["ci_run_id"])
+
+    def test_control_lease_recovery_with_open_pr_requires_exact_head_base_and_ci(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-PR", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-PR/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-PR", branch_name="senior-validation/governance/CHG-PR/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        d = record_control_pr(d, pr_number=61, pr_url=f"https://github.com/{REPO}/pull/61",
+                             head_sha=HEAD, base_sha=BASE, now=NOW)
+        control = d["global_controller"]["control_operation"]
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
+        control["expires_at"] = "2026-12-02T10:01:00Z"
+        expired = heartbeat_control_operation(d, operation_id="GOV-PR", lease_id=control["lease_id"],
+                                              now="2026-12-02T10:02:00Z")
+        common = {
+            "operation_id": "GOV-PR", "lease_id": control["lease_id"],
+            "branch_exists": True, "branch_name": control["branch_name"], "branch_head_sha": HEAD,
+            "open_pr_exists": True, "open_pr_number": 61, "open_pr_head_sha": HEAD,
+            "open_pr_base_sha": BASE, "ci_run_id": 111, "ci_conclusion": "success",
+            "open_coordinator_pr_count": 1, "live_main_sha": BASE, "now": "2026-12-02T10:03:00Z",
+        }
+        invalid = dict(common, ci_conclusion="failure")
+        with self.assertRaises(TransitionError):
+            recover_control_operation(expired, **invalid)
+        recovered = recover_control_operation(expired, **common)
+        self.assertEqual("open", recovered["global_controller"]["control_operation"]["state"])
+        self.assertEqual(111, recovered["global_controller"]["control_operation"]["pull_request"]["ci_run_id"])
+
+    def test_control_merge_moves_from_expiring_preparation_lease_to_serialized_merge_state(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-MERGE", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-MERGE/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-MERGE", branch_name="senior-validation/governance/CHG-MERGE/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        d = record_control_pr(d, pr_number=70, pr_url=f"https://github.com/{REPO}/pull/70",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=70, head_sha=HEAD, base_sha=BASE,
+                              run_id=170, conclusion="success", now=NOW)
+        merging = begin_control_merge(d, live_main_sha=BASE, now="2026-12-02T10:01:00Z")
+        control = merging["global_controller"]["control_operation"]
+        self.assertEqual("merge_in_progress", control["state"])
+        with self.assertRaises(TransitionError):
+            heartbeat_control_operation(merging, operation_id="GOV-MERGE",
+                                        lease_id=control["lease_id"], now="2026-12-02T10:02:00Z")
+        completed_merge = record_control_merge(
+            merging, merge_commit_sha=MERGE, merged_at="2026-12-02T10:01:30Z",
+            now="2026-12-02T10:02:00Z",
+        )
+        self.assertEqual("merged_pending_post_ci", completed_merge["global_controller"]["control_operation"]["state"])
+        self.assertEqual("post_merge_ci", completed_merge["integration_controller"]["active_merge"]["phase"])
+
+    def test_control_operation_full_merge_and_post_merge_release_lifecycle(self):
+        d, version = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-FULL", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-FULL/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        self.assertEqual("v 0.1.1", version)
+        d = record_control_branch_head(
+            d, operation_id="GOV-FULL", branch_name="senior-validation/governance/CHG-FULL/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        d = record_control_pr(d, pr_number=72, pr_url=f"https://github.com/{REPO}/pull/72",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=72, head_sha=HEAD, base_sha=BASE,
+                              run_id=172, conclusion="success", now=NOW)
+        d = begin_control_merge(d, live_main_sha=BASE, now="2026-12-02T10:01:00Z")
+        self.assertEqual("merge_in_progress", d["global_controller"]["control_operation"]["state"])
+        d = record_control_merge(d, merge_commit_sha=MERGE,
+                                 merged_at="2026-12-02T10:01:30Z",
+                                 now="2026-12-02T10:02:00Z")
+        self.assertEqual("merged_pending_post_ci", d["global_controller"]["control_operation"]["state"])
+        with self.assertRaises(TransitionError):
+            release_control_operation(
+                d, post_merge_ci_run_id=173, post_merge_ci_conclusion="failure",
+                verified_main_sha=MERGE, open_pr_count=0, now="2026-12-02T10:03:00Z",
+            )
+        completed = release_control_operation(
+            d, post_merge_ci_run_id=174, post_merge_ci_conclusion="success",
+            verified_main_sha=MERGE, open_pr_count=0, now="2026-12-02T10:03:00Z",
+        )
+        self.assertEqual("ready", completed["state"])
+        self.assertIsNone(completed["global_controller"]["control_operation"])
+        self.assertIsNone(completed["integration_controller"]["active_merge"])
+        self.assertEqual("consumed", completed["reservation_ledger"][-1]["state"])
+        self.assertEqual(MERGE, completed["integration_controller"]["last_integrated_main_sha"])
+
+    def test_expired_control_preparation_lease_cannot_acquire_merge_slot(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-EXPIRED", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-EXPIRED/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-EXPIRED", branch_name="senior-validation/governance/CHG-EXPIRED/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        d = record_control_pr(d, pr_number=71, pr_url=f"https://github.com/{REPO}/pull/71",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=71, head_sha=HEAD, base_sha=BASE,
+                              run_id=171, conclusion="success", now=NOW)
+        d["global_controller"]["control_operation"]["expires_at"] = "2026-12-02T10:01:00Z"
+        with self.assertRaises(TransitionError):
+            begin_control_merge(d, live_main_sha=BASE, now="2026-12-02T10:02:00Z")
 
     def test_control_operation_cannot_start_during_main_merge(self):
         d = admit(pool_fixture(), 1, "WP-APP-001")
