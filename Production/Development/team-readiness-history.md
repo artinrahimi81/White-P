@@ -1005,3 +1005,14 @@ This logical Workspace ID is not a local clone, Worktree or filesystem.
 - All three leases are independent, slot-scoped, owned by `senior-engineer` / `artinrahimi81`, 1,800 seconds with 300-second heartbeat interval. The Coordinator Pool records three distinct active Task IDs in one graph-derived Wave; `COORD-04` remains idle.
 - No Task ID, Batch, source baseline, dependency, Workspace, Candidate, Work Log, accepted role history or existing output was deleted or recreated. No task status was changed to done. Product output paths remain empty and Task acceptance criteria remain pending as recorded in each Task Status.
 - This is a Coordinator adoption and readiness audit, not evidence that the next normal specialist work has already completed. Normal specialist activations remain governed by their per-Task Status records and the one-activation rule.
+
+
+## 2026-12-02T19:34:18.952Z — WP-MODEL-001 — ROLE ACTIVATION — project-structure-engineer
+
+- Coordinator control operation: `ROLE-ACTIVATION:WP-MODEL-001:project-structure-engineer:attempt-001`; Coordinator: `COORD-01`; reserved Version: `v 0.1.73`.
+- Exact source Task Status: Commit `dfedbac8c864d5a5e568a22ae73d0829cc4e39d1`, Blob `b74d827269201c8e92b2acd57d7277699ae62abc`; selected role was `queued`, activation count `0`.
+- Role transition proposed by this control PR: `active`, normal activation count `1`, execution mode `same_assistant_sequential_role_scoped_pass`. All other role states, fixed parameter definitions and pending parameter statuses are preserved.
+- The only Task Status write claim added is `Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md`. The Work Log itself remains unchanged until the role begins work after the activation PR is merged and its post-merge validation is recorded.
+- Preserved immutable execution baseline: Batch `BATCH-20261201-002`, Workspace `WP-MODEL-001-ce661d5f-API-SNAPSHOT-001`, Base/Snapshot Commit `ce661d5f3a89cb40870348d7f009624994b311e3`, Snapshot Tree `09989762a18a4603e664514367e92977abb24a0b`.
+- No Team Candidate, candidate commit, candidate tree, Task validation branch/PR, product output or acceptance completion is created by Role Activation. Candidate construction remains separately gated by `.github/workflows/candidate-activation-gate.yml` with exact inputs and a successful real workflow run.
+- Scope: first sequential role-scoped pass; read/review only until the separate Candidate Activation Gate succeeds. The exact changed-path allowlist for this activation PR is this Task Status file and this append-only history file.
