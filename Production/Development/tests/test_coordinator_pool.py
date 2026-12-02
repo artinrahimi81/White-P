@@ -289,6 +289,34 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertEqual("active", expired["task_coordinators"][0]["state"])
         self.assertEqual("active", expired["task_coordinators"][2]["state"])
 
+    def test_an_expired_peer_lease_does_not_block_another_coordinators_heartbeat(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        d = admit(d, 2, "WP-MODEL-001")
+        d["task_coordinators"][1]["lease"]["expires_at"] = "2026-12-02T10:05:00Z"
+        continued = heartbeat_task(
+            d, coordinator_id="COORD-01", lease_id="COORD-01-LEASE-01",
+            now="2026-12-02T10:10:00Z",
+        )
+        self.assertEqual("active", continued["task_coordinators"][0]["state"])
+        self.assertEqual("active", continued["task_coordinators"][1]["state"])
+        self.assertEqual("2026-12-02T10:05:00Z", continued["task_coordinators"][1]["lease"]["expires_at"])
+        with self.assertRaises(TransitionError):
+            open_task_validation_pr(
+                continued, coordinator_id="COORD-02", pr_number=61,
+                pr_url=f"https://github.com/{REPO}/pull/61",
+                branch_name="senior-validation/WP-MODEL-001/attempt-001",
+                head_sha=HEAD, live_main_sha=BASE, candidate_sha=CANDIDATE,
+                candidate_parent_sha=BASE,
+                changed_paths=["Production/Development/src/wp-model-001/output.py"],
+                attempt_id="attempt-001", now="2026-12-02T10:10:00Z",
+            )
+        resumed = heartbeat_task(
+            continued, coordinator_id="COORD-02", lease_id="COORD-02-LEASE-02",
+            now="2026-12-02T10:10:00Z",
+        )
+        self.assertEqual("recovery_required", resumed["task_coordinators"][1]["state"])
+        self.assertEqual("active", resumed["task_coordinators"][0]["state"])
+
     def test_existing_task_adoption_requires_exact_task_status_provenance(self):
         d = pool_fixture()
         a = assignment("WP-IDENTITY-001")
