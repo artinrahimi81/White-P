@@ -268,11 +268,11 @@ def _validate_slots(d,now,e):
    if p.get("state")=="open":openprs.append((cid,tid,p))
  consumed_provider_by_id={}
  for consumer_task_id,contract_id,consumer_assignment in consumed_contracts:
-  readiness=consumer_assignment.get("readiness_evidence")
-  evidence=readiness.get("contract_dependencies",[]) if isinstance(readiness,dict) else []
   if not isinstance(contract_id,str):
    e.append(f"{consumer_task_id}: consumed Contract ID must be text")
    continue
+  readiness=consumer_assignment.get("readiness_evidence")
+  evidence=readiness.get("contract_dependencies",[]) if isinstance(readiness,dict) else []
   if not isinstance(evidence,list):
    e.append(f"{consumer_task_id}: contract_dependencies must be an array")
    continue
