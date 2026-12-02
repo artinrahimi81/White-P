@@ -190,7 +190,7 @@ class TeamExecutionTests(unittest.TestCase):
     "require_disjoint_exclusive_resources":True,
     "shared_paths_serialized":["Production/Development/dependency-graph.json","Production/Development/base-documents","Production/Development/team-readiness-history.md","Production/Development/github-api-snapshot-execution.md"]},
    "coordinator_integration":{"enabled":True,"coordinator_role":"senior-engineer","validation_branch_prefix":"senior-validation/",
-    "target_branch":"main","max_open_pull_requests":1,"merge_method":"squash","require_successful_ci":True,
+    "target_branch":"main","max_open_task_validation_prs":4,"max_open_control_plane_prs":1,"max_concurrent_main_merges":1,"require_unique_task_pr":True,"control_plane_prs_exclusive":True,"merge_method":"squash","require_successful_ci":True,
     "require_current_main_base":True,"delete_validation_branch_after_merge":True,"bootstrap_enabled":True,
     "bootstrap_branch_prefix":"senior-validation/bootstrap/","bootstrap_target_branch":"main","bootstrap_merge_method":"squash",
     "governance_changes_enabled":True,"governance_branch_prefix":"senior-validation/governance/"}}
@@ -389,12 +389,12 @@ class TeamExecutionTests(unittest.TestCase):
   e=[self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py")]
   e[0][1]["execution_plan"]["team_execution"]["branch_created"]=True
   self.assertIn("TEAM_BRANCH_POLICY_VIOLATION",self.validate_entries(e))
- def schema14(self,e,status="validation_pending",ci="pending",pr_state="open"):
+ def schema14(self,e,status="validation_pending",ci="pending",pr_state="open",pr_number=42):
   record=e[1]; record["schema_version"]="1.4"
   te=record["execution_plan"]["team_execution"]; te["integration_status"]=status; te["patch_commit_sha"]="b"*40; te["candidate_role_id"]="execution-engineer"; record["agent_reviews"]=[{"role_id":"execution-engineer","state":"active","normal_activation_count":1,"execution_mode":"same_assistant_sequential_role_scoped_pass"}]
   te["candidate_parent_sha"]=te["base_main_sha"]; te["candidate_tree_sha"]="f"*40
   te["coordinator_validation"]={"created_by_role":"senior-engineer","branch_name":"senior-validation/"+record["task_id"]+"/attempt-001",
-   "base_branch":"main","pull_request_number":42,"pull_request_url":"https://github.com/example/white-p/pull/42",
+   "base_branch":"main","pull_request_number":pr_number,"pull_request_url":f"https://github.com/example/white-p/pull/{pr_number}",
    "pull_request_state":pr_state,"head_sha":"d"*40,"base_sha":"e"*40,"ci_status":ci,"ci_run_id":None,"ci_url":None,
    "merge_commit_sha":None,"merged_at":None}
   if ci in {"passed","failed"}:
@@ -420,10 +420,27 @@ class TeamExecutionTests(unittest.TestCase):
   te=e[1]["execution_plan"]["team_execution"]; cv=te["coordinator_validation"]
   te["main_integration_commit_sha"]="c"*40; cv["merge_commit_sha"]="d"*40; cv["merged_at"]="2026-11-30T10:00:00Z"
   self.assertIn("COORDINATOR_MERGE_SHA_MISMATCH",self.validate_entries([e]))
- def test_only_one_coordinator_validation_pr_may_be_open(self):
-  a=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
-  b=self.schema14(self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/a.py"))
-  self.assertIn("COORDINATOR_OPEN_PR_LIMIT",self.validate_entries([a,b]))
+ def test_four_distinct_coordinator_validation_prs_may_be_open(self):
+  specs=[
+   ("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
+   ("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/a.py"),
+   ("WP-ORDER-001","team-03-platform","Production/Development/src/platform/orders.py"),
+   ("WP-CHAIN-001","team-04-blockchain-financial","Production/Development/src/chain/core.py")]
+  entries=[self.schema14(self.entry(tid,team,path),pr_number=40+i) for i,(tid,team,path) in enumerate(specs)]
+  self.assertNotIn("COORDINATOR_OPEN_PR_LIMIT",{x.code for x in self.validate_entries(entries)})
+ def test_fifth_coordinator_validation_pr_is_rejected(self):
+  specs=[
+   ("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),
+   ("WP-APP-002","team-01-app-ux","Production/Development/src/app/b.py"),
+   ("WP-APP-003","team-01-app-ux","Production/Development/src/app/c.py"),
+   ("WP-APP-004","team-01-app-ux","Production/Development/src/app/d.py"),
+   ("WP-APP-005","team-01-app-ux","Production/Development/src/app/e.py")]
+  entries=[self.schema14(self.entry(tid,team,path),pr_number=50+i) for i,(tid,team,path) in enumerate(specs)]
+  self.assertIn("COORDINATOR_OPEN_PR_LIMIT",{x.code for x in self.validate_entries(entries)})
+ def test_duplicate_open_pr_number_is_rejected(self):
+  a=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"),pr_number=50)
+  b=self.schema14(self.entry("WP-MODEL-001","team-02-ai-compute","Production/Development/src/ai/a.py"),pr_number=50)
+  self.assertIn("COORDINATOR_DUPLICATE_PR_NUMBER",{x.code for x in self.validate_entries([a,b])})
  def test_team_branch_policy_stays_restricted_when_coordinator_pr_is_open(self):
   e=self.schema14(self.entry("WP-APP-001","team-01-app-ux","Production/Development/src/app/a.py"))
   e[1]["execution_plan"]["team_execution"]["branch_created"]=True
