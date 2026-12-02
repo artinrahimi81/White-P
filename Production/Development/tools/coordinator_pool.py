@@ -118,6 +118,8 @@ def assignment_errors(a):
   dependencies=ev.get("contract_dependencies",[])
   if not isinstance(dependencies,list):e.append("contract_dependencies must be an array");dependencies=[]
   consumed=set(assignment["consumed_contract_ids"])
+  if consumed & set(assignment["owned_contract_ids"]):
+   e.append("a Task cannot both own and consume the same Contract ID")
   dependency_ids=[]
   for dependency in dependencies:
    if not isinstance(dependency,dict):
@@ -319,7 +321,7 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
    if not valid_sha(control.get("branch_head_sha")):e.append("CONTROL_OPERATION_BRANCH_HEAD_INVALID")
    if vtuple(control.get("reserved_version")) is None:e.append("CONTROL_OPERATION_VERSION_INVALID")
    if not isinstance(control.get("branch_name"),str) or not (CONTROL_BRANCH.fullmatch(control["branch_name"]) or re.fullmatch(r"senior-validation/recovery/[A-Z0-9-]+/attempt-[0-9]{3}",control["branch_name"])):e.append("CONTROL_OPERATION_BRANCH_INVALID")
-   if control.get("state") not in {"reserved","open","recovery_required","merged_pending_post_ci"}:e.append("CONTROL_OPERATION_STATE_INVALID")
+   if control.get("state") not in {"reserved","open","merge_in_progress","recovery_required","merged_pending_post_ci"}:e.append("CONTROL_OPERATION_STATE_INVALID")
    ac=parse_ts(control.get("acquired_at"));hb=parse_ts(control.get("last_heartbeat_at"));ex=parse_ts(control.get("expires_at"))
    if not ac or not hb or not ex or not ac<=hb<=ex:e.append("CONTROL_OPERATION_TIMESTAMPS_INVALID")
    elif not isinstance(control.get("lease_duration_seconds"),int) or int((ex-hb).total_seconds())!=control.get("lease_duration_seconds"):e.append("CONTROL_OPERATION_DURATION_MISMATCH")
@@ -338,7 +340,7 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
    else:e.append("CONTROL_PR_STATE_INVALID")
   if control.get("state")=="recovery_required":
    if d.get("state")!="recovery_required":e.append("CONTROL_OPERATION_STATE_MISMATCH")
-  elif d.get("state") in {"reserved","open","merged_pending_post_ci"}:
+  elif control.get("state") in {"reserved","open","merge_in_progress","merged_pending_post_ci"}:
    if d.get("state")!="control_operation_held":e.append("CONTROL_OPERATION_STATE_MISMATCH")
   else:e.append("CONTROL_OPERATION_STATE_MISMATCH")
  elif d.get("state") in {"control_operation_held","recovery_required"}:e.append("CONTROL_OPERATION_STATE_MISMATCH")
@@ -706,13 +708,15 @@ def begin_control_merge(d,*,live_main_sha,now=None):
  p=c["pull_request"]
  if p.get("ci_conclusion")!="success":raise TransitionError("exact control PR CI must pass")
  if p.get("base_sha")!=live_main_sha or c.get("base_main_sha")!=live_main_sha:raise TransitionError("control PR stale; replay/revalidate")
+ if p.get("head_sha")!=c.get("branch_head_sha"):raise TransitionError("control PR Head differs from the exact Pool-pinned branch Head")
+ c["state"]="merge_in_progress"
  ic["active_merge"]={"merge_operation_id":f"CONTROL-MERGE:{c['operation_id']}","coordinator_id":"CONTROL","task_id":None,"pr_number":p["number"],"expected_head_sha":p["head_sha"],"expected_base_sha":p["base_sha"],"live_main_sha_at_acquisition":live_main_sha,"phase":"merge_in_flight","acquired_at":iso(t),"merge_commit_sha":None}
  event(x,"control_plane_merge_acquired",t,operation_id=c["operation_id"],pr_number=p["number"],head_sha=p["head_sha"],base_sha=p["base_sha"])
  check(x,t);return x
 
 def record_control_merge(d,*,merge_commit_sha,merged_at,now=None):
  x=clone(d);t=ts(now);m=x["integration_controller"].get("active_merge");c=x["global_controller"].get("control_operation")
- if not isinstance(m,dict) or m.get("coordinator_id")!="CONTROL" or m.get("phase")!="merge_in_flight" or not isinstance(c,dict):raise TransitionError("active control merge required")
+ if not isinstance(m,dict) or m.get("coordinator_id")!="CONTROL" or m.get("phase")!="merge_in_flight" or not isinstance(c,dict) or c.get("state")!="merge_in_progress":raise TransitionError("active control merge and merge_in_progress state required")
  need_sha(merge_commit_sha,"merge SHA");mt=ts(merged_at)
  if mt>t:raise TransitionError("merged_at cannot be future")
  c["state"]="merged_pending_post_ci";c["pull_request"].update({"state":"merged_pending_post_ci","merge_commit_sha":merge_commit_sha,"merged_at":iso(mt)})
@@ -743,6 +747,7 @@ def recover_task_coordinator(d,*,coordinator_id,lease_id,observed_task_id,observ
   if not isinstance(branch_name,str) or branch_name!=f"senior-validation/{a['task_id']}/{l['attempt_id']}":
    raise TransitionError("recovery branch name must match exact Task ID and Lease Attempt")
   need_sha(branch_head_sha,"branch_head_sha")
+  if not candidate_exists:raise TransitionError("a Coordinator validation branch cannot be resumed without its exact recorded Candidate")
  elif branch_name is not None or branch_head_sha is not None:
   raise TransitionError("an absent branch must not report branch name or Head SHA")
  if candidate_exists:
