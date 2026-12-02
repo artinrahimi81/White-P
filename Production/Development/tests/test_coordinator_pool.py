@@ -24,6 +24,7 @@ from tools.coordinator_pool import (
     record_control_merge,
     record_control_pr,
     record_task_pr_ci,
+    release_control_operation,
     recover_task_coordinator,
     recover_control_operation,
     refresh_task_pr_after_main_advance,
