@@ -183,12 +183,13 @@ def release_lease(document,*,lease_id,post_merge_ci_run_id,post_merge_ci_conclus
     doc["active_lease"]=None; doc["state"]="released"
     return _valid(doc,timestamp)
 
-def recover_expired_lease(document,*,lease_id,decision,live_main_sha,branch_head_sha,branch_exists,candidate_exists,candidate_sha,task_status_exists,open_coordinator_pr_count,candidate_disposition,reason,now,observed_lock_ref_sha):
+def recover_expired_lease(document,*,lease_id,decision,live_main_sha,branch_head_sha,branch_exists,candidate_exists,candidate_sha,task_status_exists,open_coordinator_pr_count,candidate_disposition,reason,now,observed_lock_ref_sha,open_pr_number=None,open_pr_head_sha=None,open_pr_base_sha=None,open_pr_ci_run_id=None,open_pr_ci_conclusion=None):
+    """Recover an expired Coordinator lease without losing an existing verified PR."""
     doc=copy.deepcopy(document); timestamp=_time(now); _sha(observed_lock_ref_sha,"observed_lock_ref_sha"); _sha(live_main_sha,"live_main_sha")
     lease=doc.get("active_lease")
     if not isinstance(lease,dict) or lease.get("lease_id")!=lease_id or doc.get("state") not in {"held","recovery_required"}: raise TransitionError("requested active lease missing")
     if timestamp<_time(lease["expires_at"]): raise TransitionError("lease has not expired")
-    if open_coordinator_pr_count!=0: raise TransitionError("recovery requires zero open Coordinator PRs")
+    if not isinstance(open_coordinator_pr_count,int) or isinstance(open_coordinator_pr_count,bool) or open_coordinator_pr_count not in {0,1}: raise TransitionError("recovery requires a verified open Coordinator PR count of zero or one")
     if not isinstance(branch_exists,bool): raise TransitionError("branch_exists must be a verified boolean")
     if not isinstance(candidate_exists,bool): raise TransitionError("candidate_exists must be a verified boolean")
     if not isinstance(task_status_exists,bool): raise TransitionError("task_status_exists must be a verified boolean")
@@ -205,13 +206,40 @@ def recover_expired_lease(document,*,lease_id,decision,live_main_sha,branch_head
     if decision=="resume":
         if not branch_exists: raise TransitionError("resume requires the exact recorded branch to exist")
         if candidate_disposition=="abandoned": raise TransitionError("abandoned candidate cannot be resumed")
+        if open_coordinator_pr_count==1:
+            if not isinstance(open_pr_number,int) or isinstance(open_pr_number,bool) or open_pr_number<1: raise TransitionError("one open PR requires its exact positive PR number")
+            _sha(open_pr_head_sha,"open_pr_head_sha"); _sha(open_pr_base_sha,"open_pr_base_sha")
+            if open_pr_head_sha!=branch_head_sha: raise TransitionError("open PR Head must equal the exact recorded Coordinator branch head")
+            if open_pr_base_sha!=lease.get("base_main_sha") or live_main_sha!=open_pr_base_sha: raise TransitionError("open PR Base, immutable Lease Base and live main must be identical for direct resume")
+            if not isinstance(open_pr_ci_run_id,int) or isinstance(open_pr_ci_run_id,bool) or open_pr_ci_run_id<1 or open_pr_ci_conclusion!="success":
+                raise TransitionError("an existing open PR requires successful CI for its exact Head and Base")
+            if lease.get("pr_state")=="open":
+                if lease.get("pr_number")!=open_pr_number or lease.get("pr_head_sha")!=open_pr_head_sha or lease.get("pr_base_sha")!=open_pr_base_sha:
+                    raise TransitionError("existing open PR identity cannot be replaced during recovery")
+            elif lease.get("pr_state")!="not_open":
+                raise TransitionError("only a not-yet-recorded or matching open PR can be recovered")
+            row=_reservation(doc,lease)
+            pr_url=f"https://github.com/{doc['repository']}/pull/{open_pr_number}"
+            lease.update({"pr_state":"open","pr_number":open_pr_number,"pr_url":pr_url,"pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha})
+            row.update({"pr_number":open_pr_number,"pr_url":pr_url,"pr_head_sha":open_pr_head_sha,"pr_base_sha":open_pr_base_sha,
+                "pr_ci_run_id":open_pr_ci_run_id,"pr_ci_conclusion":"success"})
+        else:
+            if any(x is not None for x in (open_pr_number,open_pr_head_sha,open_pr_base_sha,open_pr_ci_run_id,open_pr_ci_conclusion)):
+                raise TransitionError("PR identity and CI inputs must be absent when no open Coordinator PR exists")
+            if lease.get("pr_state")!="not_open":
+                raise TransitionError("a Lease recording an open or merged PR cannot resume after that PR disappears; explicit reconciliation is required")
         lease["recovery_state"]="recovered"; lease["last_heartbeat_at"]=_iso(timestamp)
         lease["expires_at"]=_iso(timestamp+timedelta(seconds=lease["lease_duration_seconds"])); doc["state"]="held"
         _event(doc,"coordinator_lease_recovered_for_resume",timestamp,lease_id=lease_id,live_main_sha=live_main_sha,
           branch_head_sha=branch_head_sha,branch_exists=True,candidate_exists=candidate_exists,candidate_sha=candidate_sha,
           task_status_exists=task_status_exists,candidate_disposition=candidate_disposition,reason=reason,
-          reserved_version=lease["reserved_version"],observed_lock_ref_sha=observed_lock_ref_sha)
+          reserved_version=lease["reserved_version"],open_coordinator_pr_count=open_coordinator_pr_count,
+          pr_number=open_pr_number,pr_head_sha=open_pr_head_sha,pr_base_sha=open_pr_base_sha,
+          pr_ci_run_id=open_pr_ci_run_id,pr_ci_conclusion=open_pr_ci_conclusion,observed_lock_ref_sha=observed_lock_ref_sha)
     elif decision=="abandon":
+        if open_coordinator_pr_count!=0: raise TransitionError("abandonment is forbidden while any Coordinator PR is open")
+        if any(x is not None for x in (open_pr_number,open_pr_head_sha,open_pr_base_sha,open_pr_ci_run_id,open_pr_ci_conclusion)):
+            raise TransitionError("open PR inputs are forbidden for abandonment")
         if candidate_disposition!="abandoned": raise TransitionError("abandon requires candidate_disposition=abandoned")
         if not branch_exists and (candidate_exists or task_status_exists):
             raise TransitionError("an absent branch cannot be abandoned while a Candidate or Task Status exists")
@@ -231,7 +259,8 @@ def recover_expired_lease(document,*,lease_id,decision,live_main_sha,branch_head
           task_status_exists=task_status_exists,candidate_disposition=candidate_disposition,reason=reason,
           observed_lock_ref_sha=observed_lock_ref_sha)
         doc["active_lease"]=None; doc["state"]="released"
-    else: raise TransitionError("decision must be resume or abandon")
+    else:
+        raise TransitionError("decision must be resume or abandon")
     return _valid(doc,timestamp)
 
 def apply_transition(document,action,payload):
