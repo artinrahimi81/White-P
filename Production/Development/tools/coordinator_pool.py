@@ -182,15 +182,26 @@ def _validate_slots(d,now,e):
    if p.get("candidate_parent_sha")!=a.get("base_main_sha"):e.append(f"{cid}: Candidate parent differs from immutable Task Base")
    if p.get("ci_status") not in {"not_run","pending","passed","failed"}:e.append(f"{cid}: PR CI state invalid")
    if not isinstance(p.get("needs_revalidation"),bool):e.append(f"{cid}: needs_revalidation must be boolean")
-   for field in ("candidate_changed_paths","coordinator_changed_paths","changed_paths","revision_history"):
-    if not isinstance(p.get(field),list):e.append(f"{cid}: PR {field} must be an array")
-   candidate_paths=p.get("candidate_changed_paths",[])
-   coordinator_paths=p.get("coordinator_changed_paths",[])
-   full_paths=p.get("changed_paths",[])
-   if any(not isinstance(path,str) or not path.strip() for path in candidate_paths+coordinator_paths+full_paths):
-    e.append(f"{cid}: PR changed paths must be non-empty strings")
-   if len(full_paths)!=len(set(full_paths)):e.append(f"{cid}: PR changed paths duplicated")
-   if set(full_paths)!=set(candidate_paths+coordinator_paths):e.append(f"{cid}: full PR changed paths differ from Candidate plus Coordinator paths")
+   path_fields=("candidate_changed_paths","coordinator_changed_paths","changed_paths")
+   path_values={}
+   path_types_valid=True
+   for field in path_fields:
+    value=p.get(field)
+    if not isinstance(value,list):
+     e.append(f"{cid}: PR {field} must be an array")
+     value=[];path_types_valid=False
+    elif any(not isinstance(path,str) or not path.strip() for path in value):
+     e.append(f"{cid}: PR {field} must contain only non-empty strings")
+     value=[];path_types_valid=False
+    path_values[field]=value
+   if not isinstance(p.get("revision_history"),list):
+    e.append(f"{cid}: PR revision_history must be an array")
+   candidate_paths=path_values["candidate_changed_paths"]
+   coordinator_paths=path_values["coordinator_changed_paths"]
+   full_paths=path_values["changed_paths"]
+   if path_types_valid:
+    if len(full_paths)!=len(set(full_paths)):e.append(f"{cid}: PR changed paths duplicated")
+    if set(full_paths)!=set(candidate_paths+coordinator_paths):e.append(f"{cid}: full PR changed paths differ from Candidate plus Coordinator paths")
    task_status_path=f"Production/Development/Tasks/{tid}/task-status.md"
    if any(path!=task_status_path for path in coordinator_paths):e.append(f"{cid}: Coordinator may update only its own exact Task Status path")
    for path in candidate_paths:
