@@ -575,6 +575,39 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertEqual(["API-v1"], admitted["task_coordinators"][2]["assignment"]["consumed_contract_ids"])
         self.assertEqual([], validate_pool(admitted, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00"))))
 
+    def test_task_pr_branch_attempt_must_match_exact_slot_lease(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        with self.assertRaises(TransitionError):
+            open_task_validation_pr(
+                d, coordinator_id="COORD-01", pr_number=53,
+                pr_url=f"https://github.com/{REPO}/pull/53",
+                branch_name="senior-validation/WP-APP-001/attempt-002",
+                head_sha=HEAD, live_main_sha=BASE, candidate_sha=CANDIDATE,
+                candidate_parent_sha=BASE,
+                changed_paths=["Production/Development/src/wp-app-001/output.py"],
+                attempt_id="attempt-001", now=NOW,
+            )
+
+    def test_pool_guard_rejects_malformed_contract_and_path_data_without_crashing(self):
+        d = admit(pool_fixture(), 1, "WP-APP-001")
+        bad_contract = copy.deepcopy(d)
+        bad_contract["task_coordinators"][0]["assignment"]["consumed_contract_ids"] = [{"not": "hashable"}]
+        contract_errors = validate_pool(bad_contract, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("consumed_contract_ids must be a string array" in item for item in contract_errors))
+        bad_path = copy.deepcopy(d)
+        bad_path["task_coordinators"][0]["assignment"]["claimed_paths"] = [{"path": "invalid"}]
+        path_errors = validate_pool(bad_path, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("claimed_paths must be a string array" in item for item in path_errors))
+
+    def test_pool_guard_rejects_malformed_global_queue_without_crashing(self):
+        d = pool_fixture()
+        d["global_controller"]["queue"] = [{"state": "queued", "priority": [], "sequence": []}]
+        errors = validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
+        self.assertTrue(any("GLOBAL_QUEUE_REQUEST_ID_INVALID" in item for item in errors))
+        self.assertTrue(any("GLOBAL_QUEUE_OPERATION_ID_INVALID" in item for item in errors))
+        self.assertTrue(any("GLOBAL_QUEUE_PRIORITY_INVALID" in item for item in errors))
+        self.assertTrue(any("GLOBAL_QUEUE_SEQUENCE_INVALID" in item for item in errors))
+
     def test_control_pr_must_match_previously_pinned_branch_head(self):
         d, _ = reserve_control_operation(
             pool_fixture(), operation_id="GOV-HEAD", attempt_id="attempt-001",
