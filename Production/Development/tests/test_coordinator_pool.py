@@ -11,6 +11,7 @@ from tools.coordinator_pool import (
     acquire_integration,
     adopt_existing_task,
     admit_task,
+    begin_control_merge,
     complete_integration,
     enqueue_request,
     heartbeat_task,
@@ -19,6 +20,8 @@ from tools.coordinator_pool import (
     queue_task_for_integration,
     record_integration_merge,
     record_control_branch_head,
+    record_control_ci,
+    record_control_merge,
     record_task_pr_ci,
     recover_task_coordinator,
     recover_control_operation,
@@ -684,6 +687,51 @@ class CoordinatorPoolTests(unittest.TestCase):
         recovered = recover_control_operation(expired, **common)
         self.assertEqual("open", recovered["global_controller"]["control_operation"]["state"])
         self.assertEqual(111, recovered["global_controller"]["control_operation"]["pull_request"]["ci_run_id"])
+
+    def test_control_merge_moves_from_expiring_preparation_lease_to_serialized_merge_state(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-MERGE", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-MERGE/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-MERGE", branch_name="senior-validation/governance/CHG-MERGE/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        d = record_control_pr(d, pr_number=70, pr_url=f"https://github.com/{REPO}/pull/70",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=70, head_sha=HEAD, base_sha=BASE,
+                              run_id=170, conclusion="success", now=NOW)
+        merging = begin_control_merge(d, live_main_sha=BASE, now="2026-12-02T10:01:00Z")
+        control = merging["global_controller"]["control_operation"]
+        self.assertEqual("merge_in_progress", control["state"])
+        with self.assertRaises(TransitionError):
+            heartbeat_control_operation(merging, operation_id="GOV-MERGE",
+                                        lease_id=control["lease_id"], now="2026-12-02T10:02:00Z")
+        completed_merge = record_control_merge(
+            merging, merge_commit_sha=MERGE, merged_at="2026-12-02T10:01:30Z",
+            now="2026-12-02T10:02:00Z",
+        )
+        self.assertEqual("merged_pending_post_ci", completed_merge["global_controller"]["control_operation"]["state"])
+        self.assertEqual("post_merge_ci", completed_merge["integration_controller"]["active_merge"]["phase"])
+
+    def test_expired_control_preparation_lease_cannot_acquire_merge_slot(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-EXPIRED", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-EXPIRED/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        d = record_control_branch_head(
+            d, operation_id="GOV-EXPIRED", branch_name="senior-validation/governance/CHG-EXPIRED/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        d = record_control_pr(d, pr_number=71, pr_url=f"https://github.com/{REPO}/pull/71",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=71, head_sha=HEAD, base_sha=BASE,
+                              run_id=171, conclusion="success", now=NOW)
+        d["global_controller"]["control_operation"]["expires_at"] = "2026-12-02T10:01:00Z"
+        with self.assertRaises(TransitionError):
+            begin_control_merge(d, live_main_sha=BASE, now="2026-12-02T10:02:00Z")
 
     def test_control_operation_cannot_start_during_main_merge(self):
         d = admit(pool_fixture(), 1, "WP-APP-001")
