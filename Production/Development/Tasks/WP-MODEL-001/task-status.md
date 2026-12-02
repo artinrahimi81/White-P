@@ -494,14 +494,7 @@ No WP-MODEL-001 Task execution attempt exists at Bootstrap creation. Coordinator
       "main_target_branch": "main",
       "branch_created": false,
       "branch_name": null,
-      "claimed_paths": [
-        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
-        "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md",
-        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
-        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
-        "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
-        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md"
-      ],
+      "claimed_paths": [],
       "owned_contract_ids": [],
       "consumed_contract_ids": [],
       "exclusive_resource_claims": [],
@@ -524,7 +517,8 @@ No WP-MODEL-001 Task execution attempt exists at Bootstrap creation. Coordinator
         "ci_url": null,
         "merge_commit_sha": null,
         "merged_at": null
-      }
+      },
+      "candidate_role_id": null
     }
   },
   "prerequisite_reviews": [
