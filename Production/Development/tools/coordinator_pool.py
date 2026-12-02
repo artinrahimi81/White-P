@@ -682,7 +682,7 @@ def record_control_pr(d,*,pr_number,pr_url,head_sha,base_sha,now=None):
  need_sha(head_sha,"head");need_sha(base_sha,"base")
  if base_sha!=c["base_main_sha"]:raise TransitionError("control PR Base differs from reservation")
  if head_sha!=c.get("branch_head_sha"):raise TransitionError("control PR Head must equal the exact Pool-recorded branch Head")
- p=c["pull_request"];p.update({"state":"open","number":pr_number,"url":pr_url,"head_sha":head_sha,"base_sha":base_sha});c["state"]="open"
+ p=c["pull_request"];p.update({"state":"open","number":pr_number,"url":pr_url,"branch_name":c["branch_name"],"head_sha":head_sha,"base_sha":base_sha});c["state"]="open"
  ledger(x,c["operation_id"]).update({"pr_number":pr_number,"pr_url":pr_url,"pr_head_sha":head_sha,"pr_base_sha":base_sha})
  event(x,"control_plane_pr_opened",t,operation_id=c["operation_id"],pr_number=pr_number,pr_url=pr_url,head_sha=head_sha,base_sha=base_sha)
  check(x,t);return x
@@ -729,7 +729,7 @@ def release_control_operation(d,*,post_merge_ci_run_id,post_merge_ci_conclusion,
  x["global_controller"]["control_operation"]=None;x["integration_controller"]["active_merge"]=None;x["integration_controller"]["last_integrated_main_sha"]=verified_main_sha;x["state"]="ready"
  check(x,t);return x
 
-def recover_task_coordinator(d,*,coordinator_id,lease_id,observed_task_id,observed_status_blob_sha,observed_source_commit_sha,branch_exists,branch_name,branch_head_sha,candidate_exists,candidate_sha,candidate_parent_sha,open_pr_exists,open_pr_number,open_pr_head_sha,open_pr_base_sha,live_main_sha,ci_run_id,ci_conclusion,now=None):
+def recover_task_coordinator(d,*,coordinator_id,lease_id,observed_task_id,observed_status_blob_sha,observed_source_commit_sha,observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha,branch_exists,branch_name,branch_head_sha,candidate_exists,candidate_sha,candidate_parent_sha,open_pr_exists,open_pr_number,open_pr_head_sha,open_pr_base_sha,live_main_sha,ci_run_id,ci_conclusion,now=None):
  x=clone(d);t=ts(now);s=slot(x,coordinator_id);l=s.get("lease");a=s.get("assignment")
  if s.get("state") not in {"active","recovery_required"} or not isinstance(l,dict) or l.get("lease_id")!=lease_id or not isinstance(a,dict):raise TransitionError("exact slot Lease and Task assignment required")
  if t<ts(l["expires_at"]):raise TransitionError("Task Lease has not expired")
@@ -747,8 +747,10 @@ def recover_task_coordinator(d,*,coordinator_id,lease_id,observed_task_id,observ
  if candidate_exists:
   need_sha(candidate_sha,"candidate_sha");need_sha(candidate_parent_sha,"candidate_parent_sha")
   if candidate_parent_sha!=a["base_main_sha"]:raise TransitionError("recovery Candidate parent differs from immutable Task Base")
- elif candidate_sha is not None or candidate_parent_sha is not None:
-  raise TransitionError("absent Candidate must not report Candidate SHA or parent")
+  if (observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha)!=(candidate_sha,candidate_parent_sha):
+   raise TransitionError("recovery Candidate SHA/parent must equal the Candidate record parsed from the exact Task Status blob")
+ elif any(value is not None for value in (candidate_sha,candidate_parent_sha,observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha)):
+  raise TransitionError("absent Candidate must not report Candidate SHA/parent in either Git or Task Status evidence")
  p=s.get("pull_request")
  if open_pr_exists:
   if not isinstance(p,dict) or p.get("state")!="open" or p.get("number")!=open_pr_number:
@@ -770,6 +772,7 @@ def recover_task_coordinator(d,*,coordinator_id,lease_id,observed_task_id,observ
  l["last_heartbeat_at"]=iso(t);l["expires_at"]=iso(t+timedelta(seconds=l["lease_duration_seconds"]));s["state"]="active"
  event(x,"task_coordinator_lease_recovered",t,coordinator_id=coordinator_id,task_id=a["task_id"],lease_id=lease_id,
   observed_task_id=observed_task_id,observed_status_blob_sha=observed_status_blob_sha,observed_source_commit_sha=observed_source_commit_sha,
+  observed_task_status_candidate_sha=observed_task_status_candidate_sha,observed_task_status_candidate_parent_sha=observed_task_status_candidate_parent_sha,
   branch_exists=branch_exists,branch_name=branch_name,branch_head_sha=branch_head_sha,candidate_exists=candidate_exists,
   candidate_sha=candidate_sha,candidate_parent_sha=candidate_parent_sha,open_pr_exists=open_pr_exists,
   open_pr_number=open_pr_number,open_pr_head_sha=open_pr_head_sha,open_pr_base_sha=open_pr_base_sha,
