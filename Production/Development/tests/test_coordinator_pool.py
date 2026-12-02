@@ -730,6 +730,51 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertEqual("control_operation_held", recovered["state"])
         self.assertEqual("reserved", recovered["global_controller"]["control_operation"]["state"])
 
+    def test_unrecorded_control_draft_recovery_adopts_only_exact_branch_head_and_base(self):
+        d, _ = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-DRAFT", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-DRAFT/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        control = d["global_controller"]["control_operation"]
+        control["expires_at"] = "2026-12-02T10:01:00Z"
+        control["acquired_at"] = "2026-12-02T09:31:00Z"
+        control["last_heartbeat_at"] = "2026-12-02T09:31:00Z"
+        expired = heartbeat_control_operation(
+            d, operation_id="GOV-DRAFT", lease_id=control["lease_id"],
+            now="2026-12-02T10:02:00Z",
+        )
+        common = {
+            "operation_id": "GOV-DRAFT",
+            "lease_id": control["lease_id"],
+            "branch_exists": True,
+            "branch_name": control["branch_name"],
+            "branch_head_sha": HEAD,
+            "open_pr_exists": True,
+            "open_pr_number": 73,
+            "open_pr_head_sha": HEAD,
+            "open_pr_base_sha": BASE,
+            "ci_run_id": None,
+            "ci_conclusion": None,
+            "open_coordinator_pr_count": 1,
+            "live_main_sha": BASE,
+            "open_pr_is_draft": True,
+            "now": "2026-12-02T10:03:00Z",
+        }
+        wrong_head = dict(common, open_pr_head_sha=CANDIDATE)
+        with self.assertRaises(TransitionError):
+            recover_control_operation(expired, **wrong_head)
+        wrong_base = dict(common, open_pr_base_sha=MERGE)
+        with self.assertRaises(TransitionError):
+            recover_control_operation(expired, **wrong_base)
+        recovered = recover_control_operation(expired, **common)
+        control_after = recovered["global_controller"]["control_operation"]
+        self.assertEqual("open", control_after["state"])
+        self.assertEqual(HEAD, control_after["branch_head_sha"])
+        self.assertEqual(HEAD, control_after["pull_request"]["head_sha"])
+        self.assertEqual(73, control_after["pull_request"]["number"])
+        self.assertIsNone(control_after["pull_request"]["ci_run_id"])
+
     def test_control_lease_recovery_with_open_pr_requires_exact_head_base_and_ci(self):
         d, _ = reserve_control_operation(
             pool_fixture(), operation_id="GOV-PR", attempt_id="attempt-001",
