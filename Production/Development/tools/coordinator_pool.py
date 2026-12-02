@@ -257,6 +257,7 @@ def _validate_slots(d,now,e):
     if p.get("ci_status") in {"not_run","pending"}:e.append(f"{cid}: non-passed CI state cannot retain a completed CI result")
    if vtuple(p.get("reserved_version")) is None:e.append(f"{cid}: reserved PR version invalid")
    if p.get("state")=="open":openprs.append((cid,tid,p))
+ consumed_provider_by_id={}
  for consumer_task_id,contract_id,consumer_assignment in consumed_contracts:
   evidence=consumer_assignment.get("readiness_evidence",{}).get("contract_dependencies",[])
   matching=[item for item in evidence if isinstance(item,dict) and item.get("contract_id")==contract_id]
@@ -269,6 +270,10 @@ def _validate_slots(d,now,e):
   recorded_owner=contract_owners.get(contract_id)
   if recorded_owner is not None and recorded_owner!=provider_task_id:
    e.append(f"{consumer_task_id}: Contract {contract_id} provider evidence conflicts with active owner {recorded_owner}")
+  prior_provider=consumed_provider_by_id.get(contract_id)
+  if prior_provider is not None and prior_provider!=provider_task_id:
+   e.append(f"{consumer_task_id}: Contract {contract_id} is attributed to multiple providers")
+  consumed_provider_by_id[contract_id]=provider_task_id
  if len(occupied)>4:e.append("ACTIVE_TASK_COORDINATOR_LIMIT_EXCEEDED")
  if len(waves)>1:e.append("ACTIVE_TASKS_MUST_SHARE_ONE_GRAPH_WAVE")
  if len(openprs)>4:e.append("TASK_VALIDATION_PR_LIMIT_EXCEEDED")
@@ -305,11 +310,12 @@ def validate_pool(d:Any,expected_repository:str|None=None,now:datetime|None=None
  if control is not None:
   if not isinstance(control,dict):e.append("CONTROL_OPERATION_INVALID")
   else:
-   for k in ("operation_id","lease_id","attempt_id","owner_role","owner_account","purpose","base_main_sha","reserved_version","branch_name","state","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds","pull_request"):
+   for k in ("operation_id","lease_id","attempt_id","owner_role","owner_account","purpose","base_main_sha","branch_head_sha","reserved_version","branch_name","state","acquired_at","last_heartbeat_at","expires_at","lease_duration_seconds","heartbeat_interval_seconds","pull_request"):
     if k not in control:e.append(f"CONTROL_OPERATION_FIELD_MISSING: {k}")
    if control.get("owner_role")!="senior-engineer" or not control.get("owner_account"):e.append("CONTROL_OPERATION_OWNER_INVALID")
    if control.get("purpose") not in {"governance","bootstrap","recovery"}:e.append("CONTROL_OPERATION_PURPOSE_INVALID")
    if not valid_sha(control.get("base_main_sha")):e.append("CONTROL_OPERATION_BASE_INVALID")
+   if not valid_sha(control.get("branch_head_sha")):e.append("CONTROL_OPERATION_BRANCH_HEAD_INVALID")
    if vtuple(control.get("reserved_version")) is None:e.append("CONTROL_OPERATION_VERSION_INVALID")
    if not isinstance(control.get("branch_name"),str) or not (CONTROL_BRANCH.fullmatch(control["branch_name"]) or re.fullmatch(r"senior-validation/recovery/[A-Z0-9-]+/attempt-[0-9]{3}",control["branch_name"])):e.append("CONTROL_OPERATION_BRANCH_INVALID")
    if control.get("state") not in {"reserved","open","recovery_required","merged_pending_post_ci"}:e.append("CONTROL_OPERATION_STATE_INVALID")
@@ -420,7 +426,18 @@ def admit_task(d,*,request_id,coordinator_id,assignment,lease_id,attempt_id,owne
   if a.get("wave_id")!=assignment["wave_id"]:raise TransitionError("all active Tasks must share one Graph-derived Wave")
   if a.get("workspace_id")==assignment["workspace_id"]:raise TransitionError("workspace_id must be unique")
   if any(overlap(p,r) for p in a.get("claimed_paths",[]) for r in assignment["claimed_paths"]):raise TransitionError("claimed path collision")
-  if set(a.get("owned_contract_ids",[])+a.get("consumed_contract_ids",[])) & set(assignment["owned_contract_ids"]+assignment["consumed_contract_ids"]):raise TransitionError("contract ownership collision")
+  existing_owned=set(a.get("owned_contract_ids",[]))
+  new_owned=set(assignment.get("owned_contract_ids",[]))
+  existing_consumed=set(a.get("consumed_contract_ids",[]))
+  new_consumed=set(assignment.get("consumed_contract_ids",[]))
+  if existing_owned & new_owned:raise TransitionError("Contract IDs must have one active owner")
+  if existing_owned & new_consumed:raise TransitionError("an active Task cannot provide a Contract that another Task claims is already consumed/integrated")
+  if new_owned & existing_consumed:raise TransitionError("a newly active Contract owner conflicts with an existing consumer's completed-provider evidence")
+  for contract_id in existing_consumed & new_consumed:
+   left=next((x for x in a.get("readiness_evidence",{}).get("contract_dependencies",[]) if x.get("contract_id")==contract_id),None)
+   right=next((x for x in assignment.get("readiness_evidence",{}).get("contract_dependencies",[]) if x.get("contract_id")==contract_id),None)
+   if not left or not right or left.get("provider_task_id")!=right.get("provider_task_id"):
+    raise TransitionError("consumers of the same Contract must cite the same unique integrated provider")
   if set(a.get("exclusive_resource_claims",[])) & set(assignment["exclusive_resource_claims"]):raise TransitionError("exclusive resource collision")
  if not isinstance(lease_duration_seconds,int) or lease_duration_seconds<60 or not isinstance(heartbeat_interval_seconds,int) or not 1<=heartbeat_interval_seconds<lease_duration_seconds:raise TransitionError("invalid Lease duration")
  s.update({"state":"active","assignment":clone(assignment),"adoption_blockers":[],"lease":{
@@ -572,7 +589,7 @@ def reserve_control_operation(d,*,operation_id,attempt_id,purpose,branch_name,li
  v=reserve_version(x,operation_id,None,None,attempt_id,f"{purpose} control operation",branch_name,live_main_sha,t)
  gc["control_operation"]={"operation_id":operation_id,"lease_id":f"CONTROL-{attempt_id}-{operation_id}","attempt_id":attempt_id,
   "owner_role":"senior-engineer","owner_account":owner_account,"purpose":purpose,"base_main_sha":live_main_sha,"reserved_version":v,
-  "branch_name":branch_name,"state":"reserved","acquired_at":iso(t),"last_heartbeat_at":iso(t),"expires_at":iso(t+timedelta(seconds=1800)),
+  "branch_name":branch_name,"branch_head_sha":live_main_sha,"state":"reserved","acquired_at":iso(t),"last_heartbeat_at":iso(t),"expires_at":iso(t+timedelta(seconds=1800)),
   "lease_duration_seconds":1800,"heartbeat_interval_seconds":300,
   "pull_request":{"state":"not_created","number":None,"url":None,"head_sha":None,"base_sha":None,"ci_run_id":None,"ci_conclusion":None,"merge_commit_sha":None}}
  x["state"]="control_operation_held";event(x,"control_operation_reserved",t,operation_id=operation_id,purpose=purpose,branch_name=branch_name,reserved_version=v,base_main_sha=live_main_sha)
@@ -610,6 +627,8 @@ def recover_control_operation(d,*,operation_id,lease_id,branch_exists,branch_nam
  if not branch_exists or branch_name!=c["branch_name"]:
   raise TransitionError("control recovery requires the exact recorded branch to exist")
  need_sha(branch_head_sha,"branch_head_sha")
+ if branch_head_sha!=c.get("branch_head_sha"):
+  raise TransitionError("observed control branch Head differs from the exact Pool-recorded Head")
  p=c.get("pull_request")
  if not isinstance(p,dict):raise TransitionError("control PR record missing")
  if p.get("state")=="not_created":
@@ -642,12 +661,27 @@ def recover_control_operation(d,*,operation_id,lease_id,branch_exists,branch_nam
   live_main_sha=live_main_sha,recovered_state=next_state)
  check(x,t);return x
 
+def record_control_branch_head(d,*,operation_id,branch_name,branch_head_sha,live_main_sha,now=None):
+ x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
+ if not isinstance(c,dict) or c.get("operation_id")!=operation_id or c.get("state")!="reserved":
+  raise TransitionError("exact reserved control operation required before PR creation")
+ if c.get("pull_request",{}).get("state")!="not_created":raise TransitionError("control branch Head is immutable after PR creation; use the PR replay transition")
+ if branch_name!=c.get("branch_name"):raise TransitionError("control branch name differs from exact reservation")
+ need_sha(branch_head_sha,"branch_head_sha");need_sha(live_main_sha,"live_main_sha")
+ if live_main_sha!=c.get("base_main_sha"):raise TransitionError("control branch must remain based on its immutable main Base before PR creation")
+ previous=c.get("branch_head_sha")
+ c["branch_head_sha"]=branch_head_sha
+ event(x,"control_branch_head_recorded",t,operation_id=operation_id,branch_name=branch_name,
+  previous_branch_head_sha=previous,branch_head_sha=branch_head_sha,live_main_sha=live_main_sha)
+ check(x,t);return x
+
 def record_control_pr(d,*,pr_number,pr_url,head_sha,base_sha,now=None):
  x=clone(d);t=ts(now);c=x["global_controller"].get("control_operation")
  if not isinstance(c,dict) or c.get("state")!="reserved":raise TransitionError("reserved control operation required")
  if not isinstance(pr_number,int) or isinstance(pr_number,bool) or pr_number<1 or pr_url!=f"https://github.com/{x['repository']}/pull/{pr_number}":raise TransitionError("control PR identity invalid")
  need_sha(head_sha,"head");need_sha(base_sha,"base")
  if base_sha!=c["base_main_sha"]:raise TransitionError("control PR Base differs from reservation")
+ if head_sha!=c.get("branch_head_sha"):raise TransitionError("control PR Head must equal the exact Pool-recorded branch Head")
  p=c["pull_request"];p.update({"state":"open","number":pr_number,"url":pr_url,"head_sha":head_sha,"base_sha":base_sha});c["state"]="open"
  ledger(x,c["operation_id"]).update({"pr_number":pr_number,"pr_url":pr_url,"pr_head_sha":head_sha,"pr_base_sha":base_sha})
  event(x,"control_plane_pr_opened",t,operation_id=c["operation_id"],pr_number=pr_number,pr_url=pr_url,head_sha=head_sha,base_sha=base_sha)
@@ -813,7 +847,8 @@ def apply_action(d,a):
  "heartbeat_task":heartbeat_task,"open_task_validation_pr":open_task_validation_pr,"record_task_pr_ci":record_task_pr_ci,
  "refresh_task_pr_after_main_advance":refresh_task_pr_after_main_advance,"queue_task_for_integration":queue_task_for_integration,
  "acquire_integration":acquire_integration,"record_integration_merge":record_integration_merge,"complete_integration":complete_integration,
- "reserve_control_operation":reserve_control_operation,"heartbeat_control_operation":heartbeat_control_operation,"recover_control_operation":recover_control_operation,
+ "reserve_control_operation":reserve_control_operation,"record_control_branch_head":record_control_branch_head,
+ "heartbeat_control_operation":heartbeat_control_operation,"recover_control_operation":recover_control_operation,
  "record_control_pr":record_control_pr,"record_control_ci":record_control_ci,
  "begin_control_merge":begin_control_merge,"record_control_merge":record_control_merge,"release_control_operation":release_control_operation,
  "recover_task_coordinator":recover_task_coordinator,"release_task_coordinator":release_task_coordinator}
