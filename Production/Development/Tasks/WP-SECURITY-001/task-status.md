@@ -11,7 +11,7 @@
 - Selected by: senior-engineer
 - Selection reason: Registry assigns WP-SECURITY-001 to team-04-blockchain-financial. WP-INIT-002 is done and the sole direct prerequisite is validated. The complete Graph derives topological order 6 / WAVE-003. WP-MODEL-001 (order 4), WP-IDENTITY-001 (order 5) and WP-SECURITY-001 (order 6) are active in the same WAVE-003 with explicit controlled_parallel authorization; each retains a separate immutable Batch, Base and Snapshot under the global maximum of four.
 - Created at: 2026-12-01T18:17:35.508Z
-- Last updated at: 2026-12-01T21:15:00Z
+- Last updated at: 2026-12-02T13:27:27Z
 - Current normal specialist turn: none; next queued role is idea-alignment-engineer, pending a separate Coordinator activation transition after this handoff is merged and exact-SHA Post-merge CI succeeds.
 - Orchestration state: active
 - Team: team-04-blockchain-financial
@@ -533,22 +533,22 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
       "patch_commit_sha": "33cdebaeff436f7269f61c225c0ce0b38ad872b9",
       "candidate_parent_sha": "671be1b2722c991858196abf54eece0905b1f121",
       "candidate_tree_sha": "a985ecde164cb5e51e0f2a0b7120f1a98ed08555",
-      "main_integration_commit_sha": null,
-      "integration_status": "not_ready",
+      "main_integration_commit_sha": "a9441180d28e1ec37ff063b4d144757b9ea76588",
+      "integration_status": "integrated",
       "coordinator_validation": {
         "created_by_role": "senior-engineer",
-        "branch_name": null,
+        "branch_name": "senior-validation/WP-SECURITY-001/attempt-002",
         "base_branch": "main",
-        "pull_request_number": null,
-        "pull_request_url": null,
-        "pull_request_state": "not_created",
-        "head_sha": null,
-        "base_sha": null,
-        "ci_status": "not_run",
-        "ci_run_id": null,
-        "ci_url": null,
-        "merge_commit_sha": null,
-        "merged_at": null
+        "pull_request_number": 44,
+        "pull_request_url": "https://github.com/artinrahimi81/White-P/pull/44",
+        "pull_request_state": "merged",
+        "head_sha": "b126483ba5381d60199e14119427c159f554a67d",
+        "base_sha": "739743faed8cd2134bc000f9a2d431ece1b68d53",
+        "ci_status": "passed",
+        "ci_run_id": 46745635608,
+        "ci_url": "https://github.com/artinrahimi81/White-P/actions/runs/46745635608",
+        "merge_commit_sha": "a9441180d28e1ec37ff063b4d144757b9ea76588",
+        "merged_at": "2026-12-01T21:09:52Z"
       },
       "candidate_role_id": "project-structure-engineer"
     }
@@ -2475,7 +2475,7 @@ Keep exactly one JSON block between the markers below. It belongs inside this ta
       "rationale": null
     }
   ],
-  "last_updated_at": "2026-12-01T21:02:25.580Z"
+  "last_updated_at": "2026-12-02T13:27:27Z"
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
@@ -2575,3 +2575,14 @@ The live Graph Guard requires each role fixed_parameter_ids array to match the c
 - Evidence: `Production/Development/Tasks/WP-SECURITY-001/project-structure-engineer/work-log.md`, `Production/Development/base-documents/project-mapping-engineer/task-reports.md`, `Production/Development/base-documents/safety-engineer/task-reports.md`, all eleven expected output files and exact Candidate commit URL https://github.com/artinrahimi81/White-P/commit/33cdebaeff436f7269f61c225c0ce0b38ad872b9. Evidence level is static_review_only / observed_in_source. No product build, runtime, wallet, ledger, blockchain, security-effectiveness or Mainnet test was executed.
 - Source SHA correction: Candidate Work Log's prose cites the read-only source Blob as `5253d29bd2f70043719777d633542f8fa0451431`; the actual Blob returned by GitHub at immutable Base `671be1b2722c991858196abf54eece0905b1f121` is `5253d29bd2f70043719777d6335200b498c81ffb`, matching the canonical `source_baseline.source_blob_sha`. Historical text is preserved; the corrected value is authoritative.
 - Task remains `in_progress`; `integration_status=not_ready` until this Coordinator PR is merged; `main_integration_commit_sha=null` pending actual integration. All twelve task acceptance criteria remain pending.
+
+
+## 23. Coordinator integration reconciliation — PR #44
+
+- Reconciliation date (UTC): 2026-12-02T13:27:27Z.
+- The earlier Coordinator record for the Project Structure Engineer Candidate remained `not_ready` after its successful integration. This was a stale integration record, not a failed Candidate or failed specialist review.
+- Exact Task Candidate preserved: `33cdebaeff436f7269f61c225c0ce0b38ad872b9`; its sole Parent/Base remains `671be1b2722c991858196abf54eece0905b1f121`; Candidate Tree remains `a985ecde164cb5e51e0f2a0b7120f1a98ed08555`.
+- Verified Coordinator PR: [#44](https://github.com/artinrahimi81/White-P/pull/44), branch `senior-validation/WP-SECURITY-001/attempt-002`, exact Head `b126483ba5381d60199e14119427c159f554a67d`, Base `739743faed8cd2134bc000f9a2d431ece1b68d53`, merged at `2026-12-01T21:09:52Z`; returned Merge SHA `a9441180d28e1ec37ff063b4d144757b9ea76588`.
+- Exact PR CI: Run [46745635608](https://github.com/artinrahimi81/White-P/actions/runs/46745635608), completed `success` for PR Head `b126483ba5381d60199e14119427c159f554a67d`. Exact-SHA Post-merge Push CI: Run [46745793599](https://github.com/artinrahimi81/White-P/actions/runs/46745793599), completed `success` on Merge SHA `a9441180d28e1ec37ff063b4d144757b9ea76588`.
+- The canonical `execution_plan.team_execution` now records `integration_status=integrated`, the exact Merge SHA, PR branch/number/URL, Head/Base, CI run, and merge time. This is an evidence reconciliation only.
+- No Task Base, Snapshot, Batch, Workspace, dependency, Team assignment, Candidate, Work Log, specialist activation, expected output or acceptance result was reset or deleted. Project Structure Engineer was not rerun. Actual output paths remain empty; all twelve Task acceptance criteria remain pending; Graph status remains `in_progress`.
