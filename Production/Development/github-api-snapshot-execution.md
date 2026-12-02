@@ -73,6 +73,29 @@ This ChatGPT session has no local shell/test runner by default. A command writte
 
 The Senior Engineer must verify PR Head SHA, Base SHA and tested Merge-Ref SHA in the actual workflow run, then inspect the push run for the exact merge SHA. A green run on an old Head does not validate a later Head. Graph/record CI does not prove a product runtime feature works.
 
+## 7A. Candidate Activation Gate execution
+
+The canonical pre-Candidate gate is .github/workflows/candidate-activation-gate.yml. It is a read-only workflow_dispatch workflow that must be selected on main. Dispatch is performed through GitHub Actions' workflow UI or a supported dispatch client; do not claim a run exists merely because the workflow file was added or because the ordinary quality.yml passed.
+
+Supply all five exact inputs:
+- task_id: canonical Task ID.
+- role_id: exact normal specialist role ID.
+- task_status_source_commit_sha: full Commit SHA containing the exact Task Status record.
+- task_status_blob_sha: Git blob SHA of Production/Development/Tasks/<TASK_ID>/task-status.md at that source Commit.
+- immutable_base_sha: exact team_execution.base_main_sha recorded for the Task's immutable API Snapshot.
+
+The workflow checks out the selected main event Commit, fetches the Task Status source Commit, requires it to be an ancestor of the workflow Commit, recomputes and compares the exact Task Status blob SHA, and invokes candidate_guard.py on those exact bytes. The Guard independently verifies the Task ID, Git blob SHA, immutable Base, snapshot Commit and source_baseline.main_commit_sha, as well as a unique active Role record with activation count one and a real execution mode.
+
+The Coordinator must inspect the completed run and preserve its run ID, run attempt, workflow Commit SHA, all five input identities, conclusion and Guard exit code. Only a completed success for the exact requested inputs authorizes construction of that new Candidate. quality.yml runs the unit/regression tests for the Guard and Recovery helper; it is not a substitute for the per-Task dispatch. A manual workflow run is read-only and does not create a Candidate, alter Task Status or authorize a Role activation. If the current GitHub connector cannot dispatch a workflow, use the Actions UI or another explicitly supported dispatch path; never invent a Run ID or treat a skipped run as success.
+
+## 7B. Coordinator Recovery when no branch was created
+
+An expired Lease may be abandoned without a branch only when the exact recorded Coordinator branch is positively confirmed absent, no Coordinator PR is open, no Candidate exists, no Task Status is present on live main, the live main and lock-ref heads have been re-read, and the owner-authorized recovery decision is recorded. In that case call recover_expired_lease with decision=abandon, branch_exists=False, branch_head_sha=None, candidate_exists=False, candidate_sha=None, task_status_exists=False, and candidate_disposition=abandoned. The helper records branch-absence evidence, cancels the existing reservation permanently and releases the Lease. It must not synthesize a branch SHA or recycle the reserved version. decision=resume still requires the exact recorded branch to exist and a valid full branch-head SHA. If a Candidate or Task Status exists while the branch is absent, fail closed. Every recovery transition remains a child Commit of the exact observed lock-ref head and updates the ref only with force=false and expected_sha equal to that head.
+
+## 7C. Coordinator Recovery when the exact PR is still open
+
+An expired Lease may be resumed while one Coordinator PR remains open only when the exact recorded branch and its current head are positively verified, that PR is the only open Coordinator PR, its Head equals the branch head, its Base equals both the Lease's immutable Base and the current live main SHA, and a completed successful CI run is tied to that exact PR Head and Base. Call recover_expired_lease with decision=resume, open_coordinator_pr_count=1 and the exact open_pr_number, open_pr_head_sha, open_pr_base_sha, open_pr_ci_run_id and open_pr_ci_conclusion=success. The helper reconciles the PR identity into the active Lease and its existing reservation, records an append-only recovery event and renews only that Lease. It must not allocate another version, create another branch/PR, replace the PR identity or abandon the reserved operation. If main has advanced, the PR Base differs, the branch Head differs, CI is not successful for the exact Head/Base, or more than one Coordinator PR is open, recovery fails closed and the existing PR must be handled through the explicit replay/revalidation process. Abandonment is forbidden while any Coordinator PR is open. All changes remain child commits of the exact observed lock-ref head and update the ref with force=false and expected_sha equal to that head.
+
 ## 8. Candidate replay and Coordinator integration
 
 A Candidate may be based on an older main because Bootstrap or another Task has since merged. The Senior Engineer must read live main SHA and Candidate parent, compare the Candidate against its exact parent, then apply only the verified delta to the current main Tree using Git Blob/Tree/Commit APIs. Preserve unrelated Coordinator records and earlier merged team files. Re-run available validation through the PR. Create only `senior-validation/<TASK_ID>/attempt-NNN`, open one PR to main, validate exact Head/Base/CI, and Squash merge with `expected_head_sha`.

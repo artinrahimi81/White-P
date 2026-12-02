@@ -52,7 +52,7 @@ jobs:
             echo "- Lock document SHA-256: ${LOCK_FILE_SHA256}"
           } >> "$GITHUB_STEP_SUMMARY"
           python Production/Development/tools/coordinator_guard.py "$RUNNER_TEMP/coordinator-lock.json" --expected-repository "$GITHUB_REPOSITORY"
-      - name: Run graph-guard unit tests
+      - name: Run graph, Candidate Guard and Coordinator unit tests
         run: python -m unittest discover -s Production/Development/tests -v
       - name: Compile validation tools and tests
         run: python -m compileall -q Production/Development/tools Production/Development/tests
