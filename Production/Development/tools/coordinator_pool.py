@@ -625,8 +625,23 @@ def validate_pr_inventory(d,inventory,live_main_sha):
  for n,p in actual.items():
   h=p.get("head") if isinstance(p.get("head"),dict) else {};b=p.get("base") if isinstance(p.get("base"),dict) else {}
   if b.get("ref")!="main":e.append(f"PR #{n} must target main")
-  if n not in expected:e.append(f"UNTRACKED_OPEN_COORDINATOR_PR: #{n}");continue
-  if (h.get("ref"),h.get("sha"),b.get("sha"))!=expected[n][1:]:e.append(f"OPEN_PR_IDENTITY_MISMATCH: #{n}")
+  if n not in expected:
+   if p.get("draft") is True:
+    # A newly-created Draft is an uncommitted hand-off window; it is not reviewable
+    # and is deliberately omitted until its exact identity is CAS-recorded.
+    continue
+   e.append(f"UNTRACKED_OPEN_COORDINATOR_PR: #{n}")
+   continue
+  owner,expected_branch,expected_head,expected_base=expected[n]
+  if (h.get("ref"),h.get("sha"))!=(expected_branch,expected_head):
+   e.append(f"OPEN_PR_IDENTITY_MISMATCH: #{n}")
+  actual_base=b.get("sha")
+  if actual_base!=expected_base:
+   slot_record=next((x for x in d.get("task_coordinators",[]) if x.get("coordinator_id")==owner),None) if owner!="CONTROL" else None
+   expected_pr=slot_record.get("pull_request") if slot_record else (control.get("pull_request") if isinstance(control,dict) else None)
+   stale_ok=owner!="CONTROL" and isinstance(expected_pr,dict) and expected_pr.get("needs_revalidation") is True
+   stale_ok=stale_ok and (actual_base==live_main_sha or actual_base==expected_base)
+   if not stale_ok:e.append(f"OPEN_PR_BASE_IDENTITY_MISMATCH: #{n}")
  for n,ident in expected.items():
   if n not in actual:
    m=d.get("integration_controller",{}).get("active_merge")
