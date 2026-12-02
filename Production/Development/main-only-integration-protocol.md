@@ -26,11 +26,30 @@ The following constraints remain mandatory:
 - Every active Task must explicitly use controlled_parallel, set parallelism_authorized=true and provide non-empty collision/resource evidence. Whenever any additional Task is activated alongside already-active work, including another Task owned by the same Team, the Coordinator must update the scheduling decision of every active Task in one Coordinator control-plane PR, preserving each existing Batch ID, Base SHA, snapshot, workspace, task scope, dependency and historical selection reason. Append the authorization event to readiness history; do not rewrite old history.
 - Resolve Task ownership only through this Registry; Team ownership does not limit the number of active Tasks. Every active Task needs its own unique workspace_id, including when several active Tasks belong to the same Team.
 - Active Tasks must claim disjoint normalized product paths, avoid all serialized/shared paths, have globally unique contract owners and non-overlapping exclusive resources. A shared contract consumer requires its provider as a direct, validated contract_or_interface_dependency prerequisite. An independent Batch does not bypass a dependency.
-- Keep the existing global Coordinator integration lock: at most one open Coordinator PR at a time. Only the Senior Engineer creates Bootstrap, Task-validation and governance branches/PRs targeting main. Team Candidate commits remain unreferenced and have their own Batch Task Base as their sole parent. If main has advanced, replay only the exact verified Candidate delta onto current main, then repeat changed-path, contract, ownership, prerequisite and CI checks before one serialized Squash merge.
+- Use four independent Task Coordinator slots, COORD-01 through COORD-04, each owning exactly one Task at a time. Slot assignment is dynamic and Team-independent. The Global Controller performs only short CAS-protected admission/state transitions; it never holds one project-wide Task Lease for the duration of a Task.
+- Each slot has its own Task Lease, Attempt, heartbeat, recovery state and PR identity. Expiry or a blocker in one slot must not pause or mutate the other three slots. A Task's Base/Snapshot/Batch and Candidate provenance remain immutable.
+- Up to four Task Validation PRs may be open simultaneously, but every PR must belong to a different active Task and one of the four slots. All simultaneously active Tasks and their Task PRs must remain in one graph-derived Wave. Each Task can have only one open/pending integration PR. The four PRs still obey disjoint normalized changed paths, unique contract ownership and non-overlapping exclusive-resource claims.
+- Bootstrap, Governance and Recovery are control-plane operations, not Task slots. A maximum of one control-plane PR may be open, and it is exclusive with all Task Validation PRs. A control-plane operation pauses new Task admissions and Task PR creation, but must not take ownership of or rewrite existing Task snapshots.
+- The Integration Controller is the only writer of main and allows exactly one active merge at a time. It chooses one current-base PR, validates the exact Head/Base and CI, merges with Squash plus expected_head_sha, then verifies Post-merge CI on the exact returned main SHA. Every remaining open Task PR is immediately marked stale, loses merge-ready CI status, and must be replayed against the new main Tree with the exact Candidate delta, unchanged path set and a fresh exact-Head CI run before it can enter the next merge.
+- Only the Senior Engineer role may create Coordinator validation branches/PRs targeting main. Team Candidate commits remain unreferenced and have their own immutable Task Base as their sole parent. Candidate replay never silently rebases or rewrites the Task Snapshot. Shared graph, catalog, registry, tools, tests, workflows, readiness history and base documents remain serialized control-plane paths.
 
 A Batch may not accept new Tasks after one of its members has been integrated; any later work uses a new Batch ID and a new immutable snapshot. A failed or blocked Task blocks only its genuine dependants. Independent Batches continue only while every global concurrency and conflict-control gate remains valid.
 
 If any gate fails, do not start the conflicting Task. Keep it not_started or record the real blocker. Never invent an edge, weaken a dependency or alter an existing active Task's snapshot to increase concurrency.
+
+## Four Task Coordinators, Global Controller and Integration Controller
+
+The lock document on senior-validation/coordinator-lock uses Coordinator Pool Schema 2.0. It has exactly four persistent slot records: COORD-01, COORD-02, COORD-03 and COORD-04. A slot is dynamically assigned to one Task regardless of which registered Team owns that Task; it never owns two Tasks simultaneously. An occupied adoption_required or adoption_blocked slot still consumes capacity, because its Task remains active in the canonical graph. A blocked adoption is not permission to create a replacement Task or overwrite its Task Status.
+
+The Global Controller owns the priority/FIFO admission queue, validates the global four-Task/same-Wave/path/contract/resource/workspace constraints and serializes each lock-document transition with a short compare-and-swap update. The persistent admission_lock must be null between transitions. Do not retain a global lease while a specialist executes, a Candidate is reviewed or a Task PR waits for CI.
+
+Each active slot has its own Task Lease, Attempt, heartbeat and recovery state. The default Lease duration is 30 minutes and the heartbeat interval is 5 minutes. An expired Lease moves only that slot to recovery_required; it never releases itself automatically and never locks another slot. Recovery must verify that slot's exact Task Status source Commit/blob, Task Base/Snapshot, any recorded branch/PR identity and exact CI evidence. If safe evidence is unavailable, keep only that slot blocked and preserve every existing reservation.
+
+A control-plane operation (Bootstrap, Governance or Recovery) has its own exclusive reservation in global_controller.control_operation. It is not a fifth Task Coordinator. It may open at most one control-plane PR and cannot coexist with an open Task Validation PR. A Task PR and a control-plane PR must never be treated as interchangeable.
+
+The Integration Controller records a merge queue and at most one active_merge. Four Task PRs may be open and under independent review/CI at once; only one merge can be in flight. Once one merge moves main, all other open Task PRs become stale until replay and new CI succeed. The integration queue is retained while an item waits for replay, but an item cannot acquire the merge slot while its PR Base differs from live main or its latest CI does not match the exact Head/Base.
+
+A Task Coordinator may update only its own Production/Development/Tasks/<TASK_ID>/task-status.md in its Task PR. Its team Candidate paths must remain inside that Task's claimed_paths. It may not edit another Task Status, the dependency graph or any other shared/serialized control file. Graph-status finalization and other shared control-plane changes use an exclusive control-plane PR after Task Validation PRs are closed. The project still has a single authoritative dependency graph; four slots do not create four subgraphs or four independent sources of truth.
 
 ## GitHub API snapshot team workspaces; coordinator-only validation branches and PRs
 
@@ -58,7 +77,7 @@ At startup, the Senior Engineer must:
 3. Derive readiness and conservative execution waves using the exact algorithm in the checked-in `derive_execution_waves` function. In an API-only session, reproduce that pure algorithm over the fetched graph; do not report that a local function/command was executed. Bootstrap PR CI must independently run Graph Guard on the exact proposed commit.
 4. Evaluate all four teams and every direct prerequisite, contract owner/provider, claimed path, serialized resource, role, structural gate and acceptance criterion. Use Registry as the sole team-ownership source.
 5. For NEW_BATCH, select only eligible tasks. Sequential mode remains default and selects only the invoking team's next eligible Task; controlled parallel mode is allowed only when owner authorization and all recorded collision/resource/contract gates are satisfied. Never create tasks or weaken dependencies to fill capacity.
-6. Create/append the Batch Manifest and readiness record in `Production/Development/team-readiness-history.md`; create selected Task Status record(s) from Schema 1.4; update selected graph nodes to `in_progress`; and prepare a Bootstrap Validation PR using `senior-validation/bootstrap/<BATCH_ID>/attempt-NNN`. It is Senior Engineer-only, targets `main`, uses Squash, obeys the one-open-PR limit and must pass exact PR CI before merge. It records only control-plane Batch/Task initialization, not product completion.
+6. Create/append the Batch Manifest and readiness record in Production/Development/team-readiness-history.md; create selected Task Status record(s) from Schema 1.4; update selected graph nodes to in_progress; and prepare a Bootstrap control-plane PR using senior-validation/bootstrap/<BATCH_ID>/attempt-NNN. It is Senior Engineer-only, targets main, uses Squash, is the sole open control-plane PR and must not coexist with Task Validation PRs. It must pass exact-Head CI before merge. It records only control-plane Batch/Task initialization, not product completion.
 7. After Bootstrap merge, read the actual returned merge SHA and current `main` again. Each Task's `base_main_sha` and immutable API snapshot remain the pre-bootstrap SHA captured in the Manifest; do not silently rebase it. A later Task Candidate must be replayed by the Coordinator onto the then-current `main` before its own validation PR.
 8. For EXISTING_BATCH, resume its recorded Task/Batch only. Never generate a new Batch ID or reserve a second version for an existing attempt.
 
@@ -89,33 +108,35 @@ There is no local shell or local test runner in this execution mode. Do not clai
 
 The Senior Engineer's validation PR triggers GitHub Actions. Only a completed run for the exact latest PR Head (with PR Head SHA, PR Base SHA and tested Merge-Ref SHA checked) counts as PR CI evidence. After merge, independently inspect the push workflow for the exact merge SHA. Required Windows/GPU/network/database/service/runtime checks that the current workflow does not run remain unexecuted and block acceptance when material.
 
-### Coordinator-owned task Validation PR and serialized merge
+### Coordinator-owned Task Validation PRs and serialized main integration
 
-Only the Senior Engineer may create:
-- Task validation: `senior-validation/<TASK_ID>/attempt-NNN`
-- Batch bootstrap: `senior-validation/bootstrap/<BATCH_ID>/attempt-NNN`
-- Explicit owner-authorized governance maintenance: `senior-validation/governance/<CHANGE_ID>/attempt-NNN`
+Only a Task Coordinator running under the Senior Engineer role may create the validation branch for its assigned Task:
+- Task validation: senior-validation/<TASK_ID>/attempt-NNN
+- Bootstrap: senior-validation/bootstrap/<BATCH_ID>/attempt-NNN
+- Governance: senior-validation/governance/<CHANGE_ID>/attempt-NNN
 
-All are Coordinator-owned, target `main`, use Squash and count against the single-open-PR limit. A team cannot create any of them.
+A Task Validation PR contains exactly one Task ID and is owned by exactly one Coordinator slot. Up to four such PRs may be open simultaneously, only for four distinct active Tasks in one shared graph-derived Wave. A Task may never have two open/pending integration PRs. A control-plane PR is exclusive with all Task PRs and has a separate reservation/state record.
 
-For each accepted Task Candidate:
-1. Verify its exact parent, Tree and diff. Re-read live `main` and all open PRs.
-2. If Candidate parent is no longer current `main`, replay only the verified Candidate delta onto the latest main Tree using GitHub Blob/Tree/Commit APIs. Do not reuse a stale Candidate as a branch head. Re-check every changed file and claimed path after replay.
-3. Create the Task validation branch from exact current `main`; construct a new commit on that branch with the replayed patch plus Coordinator-owned Task Status/graph updates, as appropriate.
-4. Open exactly one PR into `main`. Record attempt, branch, PR number/URL, exact Head/Base SHA and CI metadata in Task Status and append the event to readiness history. If PR metadata changes the Head, the new Head must receive a new CI run.
-5. Wait for successful CI on the latest PR Head. Verify PR Head, PR Base and tested Merge-Ref identity.
-6. Immediately before merge, re-read live `main`, PR metadata and open PRs. PR Base must equal live `main`; PR Head must equal the tested Head; checks and Senior acceptance must be complete.
-7. Merge only via Pull Request API with `merge_method=squash` and `expected_head_sha=<exact-tested-PR-head>`.
-8. Re-read refs/heads/main and compare it with the returned merge SHA. Inspect Post-merge CI for that exact SHA. If pending or failing, do not mark Task done.
-9. Delete the temporary branch only when a real delete-ref tool confirms success. Otherwise report `CLEANUP_PENDING` and its exact name. Never claim cleanup succeeded without evidence.
+For each Task Candidate:
+1. Verify the Candidate's exact sole parent, Tree, SHA, complete changed-path set, Role provenance, Task Status source Commit/blob SHA, immutable Task Base/Snapshot, claimed paths and prerequisite/contract/resource evidence.
+2. Re-read live main, all four slot records, the Global Controller queue and the actual GitHub open-PR inventory. The active Task and all existing active Tasks must still be in the same graph-derived Wave; the PR must not exceed the four-Task/four-PR capacity.
+3. If Candidate parent is not current main, replay only the verified Candidate delta onto the latest main Tree. Preserve all unrelated changes, do not rewrite the Task's immutable Snapshot and do not widen the Candidate's changed-path set.
+4. Create only the assigned Task's validation branch from exact current main. The branch commit may contain the replayed Candidate changes plus a Coordinator-owned update to this exact Task's Production/Development/Tasks/<TASK_ID>/task-status.md. It may not change another Task Status, the dependency graph or any other serialized/shared control path. Shared graph status finalization is a separate exclusive control-plane operation after Task Validation PRs are closed.
+5. The PR's Candidate paths must be within that Task's exact claims. The optional Coordinator-owned path is limited to that Task's exact task-status.md. The full changed-path set must not overlap any other open Task PR's changed paths. Verify unique Task ID, Coordinator slot, PR number, branch, Head and Base.
+6. Create the Task PR as a draft, record its exact PR number/URL/Head/Base and reservation in the Coordinator Pool using a short CAS update, then mark the PR ready for review. The live PR inventory check must compare all open GitHub PRs against the pool's recorded number, branch, Head and Base. No untracked or mismatched Coordinator PR is accepted.
+7. Run and inspect CI for the exact latest PR Head and Base, including the tested merge-ref identity. Record the run ID/conclusion against that PR. A green run for an earlier Head or Base is not valid.
+8. Add a successful, current-base PR to the Integration Controller queue. The controller admits only one merge at a time and re-reads live main, PR identity and actual open-PR inventory immediately before merge.
+9. Merge only through the Pull Request API using merge_method=squash and expected_head_sha=<exact-tested-PR-head>. Record the returned merge SHA, then verify the exact main ref and successful Post-merge CI for that SHA before releasing the active merge slot and consuming the version reservation.
+10. After main advances, mark every other open Task PR as requiring revalidation and clear its merge-ready CI evidence. Replay each remaining Candidate delta against current main, preserve the exact Candidate changed-path set, update only its own Task Status, obtain a new PR Head and rerun CI. Do not merge a stale PR.
+11. Delete a temporary branch only if an exposed delete-ref action confirms success. Otherwise record CLEANUP_PENDING and the exact branch name. Never claim cleanup succeeded without evidence.
 
-No direct write to `main`, force update, force push, history rewrite or unverified fast-forward is allowed.
+The Coordinator Pool's CAS ref update must use the exact observed prior lock-ref SHA and a non-forced fast-forward update. A rejected CAS is a stop-and-re-read event; never retry against a stale lock SHA. No direct write to main, force update, force push, history rewrite or unverified fast-forward is allowed.
 
 ## Shared files and agent hand-offs
 
-The serialized paths in `team-registry.json` are coordinator-owned. Team `claimed_paths` must not include graph/catalog/template/registry/protocol, agent prompts, tools, tests, base documents, execution work breakdowns, task workspaces/status control records, source decomposition or GitHub workflows.
+The serialized paths in team-registry.json are Coordinator-owned. Team claimed_paths must not include graph/catalog/template/registry/protocol, agent prompts, tools, tests, base documents, execution work breakdowns, task workspaces/status control records, source decomposition or GitHub workflows. Every Task Coordinator may update only its own exact Task Status file in that Task's validation PR; this does not authorize a Team specialist to edit Task Status or any Coordinator to edit another Task's record.
 
-Specialists append their own work logs and place exact proposed shared-document reports, notes and mapping deltas there. They do not concurrently edit shared `base-documents/**` files. The Senior Engineer reviews and appends accepted updates serially on main. Project Mapping Engineer hands over evidence-backed partition deltas; the coordinator applies them.
+Specialists append their own work logs and place exact proposed shared-document reports, notes and mapping deltas there. They do not concurrently edit shared base-documents/** files. The Senior Engineer reviews and appends accepted updates serially on main. Project Mapping Engineer hands over evidence-backed partition deltas; the coordinator applies them.
 
 ### Project Mapping ownership and final-stage sequencing
 
@@ -145,21 +166,28 @@ The Gate is distinct from Role Activation Gate: Role Activation is a Coordinator
 
 The Graph Guard validates Candidate role provenance and the current claim set. Coordinator validation must verify the same successful exact-input Candidate Activation Gate run before accepting a new Team Candidate; role prompts and a non-empty path declaration are not substitutes for this gate. A replay of an already-created Candidate does not create a new Candidate and must use the existing Candidate replay gate, not rerun or simulate a new activation.
 
-## Coordinator lease, queue, version-reservation and recovery protocol
+## Coordinator Pool, independent Task Leases, queue, version reservation and recovery
 
-The single-open-Coordinator-PR limit remains one. It is an integration-capacity constraint, not a task-execution concurrency constraint. Do not raise it as a shortcut. All coordinator operations are serialized by the CAS ref senior-validation/coordinator-lock, whose lock document is Production/Development/coordinator-lock.json on that dedicated ref (not on main).
+The authoritative lock document on senior-validation/coordinator-lock is Coordinator Pool Schema 2.0 at Production/Development/coordinator-lock.json. It holds exactly four Task Coordinator slots and one separate Global Controller/Integration Controller state. The previous schema 1.0 single-active_lease queue is legacy-only and must fail closed on schema 2.0; it must never mutate the new pool.
 
-The queue contract is:
+The four slots are COORD-01 through COORD-04. Each has one dynamic Task assignment, one independent Task Lease, zero or one Task Validation PR, append-only completion history and an explicit adoption/recovery state. One expired/blocked slot does not release or mutate another slot. An occupied adoption_required or adoption_blocked slot still consumes capacity until its exact Task Status provenance is verified or its existing Task is safely reconciled.
 
-- Every requested operation has a stable unique operation_id, requester, owner role/account, priority (critical, high, normal, low), requested-at timestamp and monotonic FIFO sequence. Ordering is priority first, then ascending sequence within a priority. Active leases are never pre-empted by a newly arriving higher-priority request.
-- A queued operation has no reserved PATCH version yet. On successful lease acquisition, reserve the next unused version exactly once and append a reservation-ledger entry. A retry of the same operation_id and attempt_id reuses the same reservation; it never allocates a second PATCH. A different operation must receive a strictly new version. Reserved or consumed versions are never recycled.
-- Only one operation may hold a lease and only one Coordinator PR may be open. Opening a PR is recorded against the active lease with its exact PR number, URL, Head SHA and Base SHA. The active lease records its branch and immutable operation Base.
-- Lease duration is 30 minutes with a five-minute heartbeat. Heartbeat and every lease/queue/reservation mutation are separate child commits of the exact observed lock-ref head. Move the ref only with a non-forced fast-forward update and expected_sha equal to that exact prior head. If CAS rejects the update, stop, re-fetch the lock ref and reconcile; never blindly retry with a stale expected SHA.
-- Expiry does not release a lease automatically. It transitions to recovery_required. The operation remains reserved and blocks a new lease until the Coordinator verifies live main, zero open Coordinator PRs, branch/PR/Candidate state, the reservation ledger and lock-ref head; then it appends a recovery event and updates the ref using CAS. If the operation cannot be safely resumed, record an explicit cancelled/abandoned disposition and preserve its version forever.
-- A queued operation may be cancelled only by its requester or the project owner before lease acquisition. After acquisition, cancellation is forbidden; finish or perform the explicit recovery procedure. Cancellation leaves an audit event and does not create/recycle a version.
-- Every release records the completed operation, exact PR Head/Base, merge SHA, PR-CI run, Post-merge-CI run, verified live main SHA and open-PR count. Release is allowed only after successful exact-Head PR CI, Squash merge, live-main equality and successful Post-merge CI for that exact SHA.
+The Global Controller:
+- Keeps a priority/FIFO queue with stable unique request and operation IDs, requester/owner, priority, UTC request timestamp and monotonically increasing sequence.
+- Grants admission only when an idle slot exists, capacity remains below four, all active Tasks share one graph-derived Wave and all Task prerequisites, Batch manifests, paths, workspace IDs, contract owners and exclusive resources pass their guards.
+- Uses a short CAS-protected lock-ref update only for each state transition. The persistent admission_lock must be null between transitions; no global Lease is held while a Task is executing or waiting for CI.
+- Reserves a unique monotonically increasing version per Coordinator/control operation. A retry of the same operation/attempt reuses its reservation; cancelled, reserved or consumed versions are never recycled.
+- Treats Bootstrap/Governance/Recovery as one exclusive control-plane operation. It may reserve/open at most one control PR, only when no Task Validation PR is open and no main merge is active. It pauses new admissions and new Task PR creation while active.
 
-The checked-in coordinator_guard.py validates lock shape, CAS/lease policy, timestamps, queue priority/FIFO ordering, operation uniqueness, reservation uniqueness/high-watermark, active-lease ownership and contiguous audit history. The quality workflow fetches the dedicated lock ref and validates the exact fetched lock snapshot on every PR and main run. The workflow summary records the lock-ref SHA and lock-file SHA-256 used by that run.
+Each Task Coordinator has an independent 30-minute Lease and five-minute heartbeat by default. Every Lease has a slot-scoped ID, Task/operation ID, Attempt ID, owner, acquisition, heartbeat and expiry. Expiry is never automatic: only that slot moves to recovery_required. Recovery verifies exact Task Status source Commit/blob, immutable Task Base/Snapshot, any branch and PR identity, actual PR inventory and CI. If evidence is insufficient, keep only that slot blocked and preserve all versions and history.
+
+The Integration Controller has a queue and exactly one active_merge. Up to four Task Validation PRs may be open, but only one merge can be in flight. Before acquiring the merge slot, PR Base must equal live main, exact Head/Base CI must be successful and the PR inventory must match all pool records. After a successful merge and exact-SHA Post-merge CI, every other open Task PR is marked stale and must be replayed/revalidated before the next merge. The merge slot is not released before Post-merge CI succeeds.
+
+Every lock transition is a child Commit of the exact observed lock-ref head. Update senior-validation/coordinator-lock with force=false and expected_sha equal to that head. A rejected CAS requires a fresh read and reconciliation; do not retry stale state.
+
+The Coordinator Guard validates Pool Schema 2.0, four slots, leases, queue order, version reservations, PR uniqueness, Task/slot ownership, shared-Wave/path/contract/resource rules, exclusive control-plane operations, single main merge and contiguous append-only audit history. On pull-request validation events, CI also fetches the complete live open-PR inventory from GitHub and verifies its actual PR number/branch/Head/Base against the lock. The ordinary main push validates the pool schema and the exact main CI workflow without racing a PR-close event.
+
+The executable state-transition library is Production/Development/tools/coordinator_pool.py. The legacy coordinator_queue.py remains only for validating/historically recovering old Schema 1.0 documents; it must refuse Schema 2.0 mutations.
 
 ## Semantic Replay and concurrent metadata reconciliation
 
