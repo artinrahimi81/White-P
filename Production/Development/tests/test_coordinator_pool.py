@@ -28,6 +28,7 @@ from tools.coordinator_pool import (
     refresh_task_pr_after_main_advance,
     reserve_control_operation,
     validate_pool,
+    validate_pool_against_repository,
     validate_pr_inventory,
 )
 from tools.coordinator_guard import validate_lock
@@ -214,6 +215,37 @@ class CoordinatorPoolTests(unittest.TestCase):
         second["changed_paths"] = second["candidate_changed_paths"] + second["coordinator_changed_paths"]
         errors = validate_pool(d, REPO, datetime.fromisoformat(NOW.replace("Z", "+00:00")))
         self.assertTrue(any("TASK_PR_CHANGED_PATH_COLLISION" in item for item in errors))
+
+    def test_checked_out_repository_matches_canonical_coordinator_assignments(self):
+        repository_root = ROOT.parents[1]
+        lock_path = repository_root / "Production/Development/coordinator-lock.json"
+        if not lock_path.is_file():
+            self.skipTest("canonical Coordinator Pool lock is not present in this checkout")
+        canonical = json.loads(lock_path.read_text(encoding="utf-8"))
+        self.assertEqual("2.0", canonical.get("schema_version"))
+        self.assertEqual([], validate_pool_against_repository(canonical, repository_root))
+
+    def test_repository_guard_rejects_wave_tampering_against_graph(self):
+        repository_root = ROOT.parents[1]
+        lock_path = repository_root / "Production/Development/coordinator-lock.json"
+        if not lock_path.is_file():
+            self.skipTest("canonical Coordinator Pool lock is not present in this checkout")
+        canonical = json.loads(lock_path.read_text(encoding="utf-8"))
+        task_slot = next(slot for slot in canonical["task_coordinators"] if slot.get("assignment", {}).get("task_id") == "WP-MODEL-001")
+        task_slot["assignment"]["wave_id"] = "WAVE-999"
+        errors = validate_pool_against_repository(canonical, repository_root)
+        self.assertTrue(any("WAVE_ID_DIFFERS_FROM_CANONICAL_GRAPH" in item for item in errors))
+
+    def test_repository_guard_rejects_task_status_blob_tampering(self):
+        repository_root = ROOT.parents[1]
+        lock_path = repository_root / "Production/Development/coordinator-lock.json"
+        if not lock_path.is_file():
+            self.skipTest("canonical Coordinator Pool lock is not present in this checkout")
+        canonical = json.loads(lock_path.read_text(encoding="utf-8"))
+        task_slot = next(slot for slot in canonical["task_coordinators"] if slot.get("assignment", {}).get("task_id") == "WP-IDENTITY-001")
+        task_slot["assignment"]["task_status_blob_sha"] = "0" * 40
+        errors = validate_pool_against_repository(canonical, repository_root)
+        self.assertTrue(any("TASK_STATUS_SOURCE_BLOB_MISMATCH" in item for item in errors))
 
     def test_empty_pool_has_exactly_four_idle_slots(self):
         d = pool_fixture()
