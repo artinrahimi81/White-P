@@ -8,7 +8,7 @@ Graph status finalization therefore requires a separately controlled, exclusive 
 operation after Task PRs close.
 """
 from __future__ import annotations
-import argparse, copy, json, re, sys
+import argparse, copy, json, re, sys, subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -825,6 +825,186 @@ def release_task_coordinator(d,*,coordinator_id,graph_status,acceptance_total,ac
  s.update({"state":"idle","assignment":None,"lease":None,"pull_request":None,"adoption_blockers":[]})
  event(x,"task_coordinator_released",t,coordinator_id=coordinator_id,task_id=tid,main_integration_commit_sha=main_integration_commit_sha,task_status_blob_sha=task_status_blob_sha)
  check(x,t);return x
+
+def _extract_marked_json_object(text_value, marker):
+ index=text_value.find(marker)
+ if index<0:raise ValueError(f"Task Status is missing {marker}")
+ start=text_value.find("{",index+len(marker))
+ if start<0:raise ValueError(f"Task Status is missing JSON object for {marker}")
+ value,_=json.JSONDecoder().raw_decode(text_value[start:])
+ if not isinstance(value,dict):raise ValueError(f"Task Status {marker} value must be an object")
+ return value
+
+def _git_value(root,args):
+ result=subprocess.run(["git","-C",str(root),*args],capture_output=True,text=True,encoding="utf-8",errors="replace")
+ if result.returncode!=0:
+  detail=result.stderr.strip() or result.stdout.strip() or "Git command failed"
+  raise ValueError(f"git {' '.join(args)}: {detail}")
+ return result.stdout.strip()
+
+def validate_pool_against_repository(document,repo_root):
+ """Validate occupied Coordinator slots against the checked-out Graph, Registry and pinned Task Status source commits."""
+ errors=[]
+ root=Path(repo_root).resolve()
+ required_paths={
+  "graph":root/"Production/Development/dependency-graph.json",
+  "registry":root/"Production/Development/team-registry.json",
+  "readiness_history":root/"Production/Development/team-readiness-history.md",
+ }
+ for label,file_path in required_paths.items():
+  if not file_path.is_file():
+   errors.append(f"REPOSITORY_CANONICAL_FILE_MISSING: {label}: {file_path}")
+ if errors:return errors
+ try:
+  graph=json.loads(required_paths["graph"].read_text(encoding="utf-8"))
+  registry=json.loads(required_paths["registry"].read_text(encoding="utf-8"))
+  readiness=required_paths["readiness_history"].read_text(encoding="utf-8")
+ except (OSError,UnicodeError,json.JSONDecodeError) as exc:
+  return [f"REPOSITORY_CANONICAL_FILE_INVALID: {exc}"]
+ try:
+  from tools.graph_guard import derive_execution_waves
+  schedule,waves=derive_execution_waves(graph)
+ except (ImportError,ValueError,TypeError,KeyError) as exc:
+  return [f"GRAPH_WAVE_DERIVATION_FAILED: {exc}"]
+ nodes=graph.get("tasks") if isinstance(graph,dict) else None
+ if not isinstance(nodes,list):
+  return ["GRAPH_TASKS_MUST_BE_AN_ARRAY"]
+ graph_by_id={}
+ for index,node in enumerate(nodes):
+  if not isinstance(node,dict) or not isinstance(node.get("id"),str):
+   errors.append(f"GRAPH_TASK_NODE_INVALID: {index}")
+   continue
+  if node["id"] in graph_by_id:
+   errors.append(f"GRAPH_TASK_ID_DUPLICATED: {node['id']}")
+  graph_by_id[node["id"]]=node
+ teams=registry.get("teams") if isinstance(registry,dict) else None
+ if not isinstance(teams,list):
+  errors.append("TEAM_REGISTRY_TEAMS_MUST_BE_AN_ARRAY")
+  teams=[]
+ teams_by_id={team.get("team_id"):team for team in teams if isinstance(team,dict) and isinstance(team.get("team_id"),str)}
+ execution_policy=registry.get("execution_policy",{}) if isinstance(registry,dict) else {}
+ coordinator_policy=registry.get("coordinator_integration",{}) if isinstance(registry,dict) else {}
+ if not isinstance(execution_policy,dict) or execution_policy.get("max_concurrent_tasks",0)<4 or execution_policy.get("require_same_execution_wave") is not True:
+  errors.append("REGISTRY_DOES_NOT_AUTHORIZE_FOUR_TASKS_IN_ONE_GRAPH_WAVE")
+ if not isinstance(coordinator_policy,dict) or coordinator_policy.get("coordinator_instances")!=4 or coordinator_policy.get("max_open_task_validation_prs")!=4 or coordinator_policy.get("max_concurrent_main_merges")!=1:
+  errors.append("REGISTRY_COORDINATOR_CAPACITY_POLICY_MISMATCH")
+ occupied=[slot_item for slot_item in document.get("task_coordinators",[]) if isinstance(slot_item,dict) and slot_item.get("state")!="idle"]
+ occupied_ids={slot_item.get("assignment",{}).get("task_id") for slot_item in occupied if isinstance(slot_item.get("assignment"),dict)}
+ graph_active={task_id for task_id,node in graph_by_id.items() if node.get("status")=="in_progress"}
+ missing=graph_active-occupied_ids
+ if missing:
+  errors.append("GRAPH_ACTIVE_TASKS_WITHOUT_COORDINATOR_SLOTS: "+", ".join(sorted(missing)))
+ for slot_item in occupied:
+  coordinator_id=slot_item.get("coordinator_id")
+  assignment=slot_item.get("assignment")
+  if not isinstance(assignment,dict):
+   errors.append(f"{coordinator_id}: REPOSITORY_ASSIGNMENT_MISSING")
+   continue
+  task_id=assignment.get("task_id")
+  node=graph_by_id.get(task_id)
+  if not isinstance(node,dict):
+   errors.append(f"{coordinator_id}: TASK_NOT_FOUND_IN_CANONICAL_GRAPH: {task_id}")
+   continue
+  if node.get("status") not in {"in_progress","done"}:
+   errors.append(f"{coordinator_id}: GRAPH_TASK_NOT_ACTIVE_OR_COMPLETED: {task_id}: {node.get('status')}")
+  expected_plan=schedule.get(task_id)
+  if not isinstance(expected_plan,dict):
+   errors.append(f"{coordinator_id}: GRAPH_WAVE_NOT_DERIVED: {task_id}")
+   continue
+  for field in ("wave_id",):
+   if assignment.get(field)!=expected_plan.get(field):
+    errors.append(f"{coordinator_id}: {field.upper()}_DIFFERS_FROM_CANONICAL_GRAPH: {task_id}")
+  expected_dependencies=node.get("depends_on",[])
+  if not isinstance(expected_dependencies,list) or any(not isinstance(x,str) for x in expected_dependencies):
+   errors.append(f"{coordinator_id}: GRAPH_DEPENDENCIES_INVALID: {task_id}")
+   expected_dependencies=[]
+  evidence=assignment.get("readiness_evidence",{})
+  evidence_prereqs=evidence.get("prerequisites",[]) if isinstance(evidence,dict) else []
+  evidence_ids=[x.get("task_id") for x in evidence_prereqs if isinstance(x,dict)]
+  if set(evidence_ids)!=set(expected_dependencies) or len(evidence_ids)!=len(expected_dependencies):
+   errors.append(f"{coordinator_id}: ASSIGNMENT_PREREQUISITES_DIFFER_FROM_GRAPH: {task_id}")
+  for dependency_id in expected_dependencies:
+   predecessor=graph_by_id.get(dependency_id)
+   review=next((x for x in evidence_prereqs if isinstance(x,dict) and x.get("task_id")==dependency_id),None)
+   if not isinstance(predecessor,dict) or predecessor.get("status")!="done":
+    errors.append(f"{coordinator_id}: GRAPH_PREREQUISITE_NOT_DONE: {task_id} -> {dependency_id}")
+   if not isinstance(review,dict) or review.get("validation_status")!="validated" or review.get("observed_predecessor_status")!="done":
+    errors.append(f"{coordinator_id}: PREREQUISITE_EVIDENCE_NOT_VALIDATED: {task_id} -> {dependency_id}")
+  team_id=assignment.get("team_id")
+  if team_id not in teams_by_id:
+   errors.append(f"{coordinator_id}: TEAM_NOT_REGISTERED: {team_id}")
+  else:
+   prefixes=teams_by_id[team_id].get("task_id_prefixes",[])
+   if not isinstance(prefixes,list) or not any(isinstance(prefix,str) and task_id.startswith(prefix) for prefix in prefixes):
+    errors.append(f"{coordinator_id}: TASK_ID_NOT_AUTHORIZED_FOR_TEAM: {task_id}")
+  batch_id=assignment.get("batch_id")
+  if not isinstance(batch_id,str) or batch_id not in readiness:
+   errors.append(f"{coordinator_id}: BATCH_MANIFEST_NOT_FOUND: {batch_id}")
+  task_status_path=f"Production/Development/Tasks/{task_id}/task-status.md"
+  source_sha=assignment.get("task_status_source_commit_sha")
+  source_blob=assignment.get("task_status_blob_sha")
+  base_sha=assignment.get("base_main_sha")
+  snapshot_tree=assignment.get("snapshot_tree_sha")
+  for value,label in ((source_sha,"Task Status source Commit"),(source_blob,"Task Status source Blob"),
+                      (base_sha,"immutable Task Base"),(snapshot_tree,"Snapshot Tree")):
+   if not valid_sha(value):
+    errors.append(f"{coordinator_id}: {label} SHA INVALID")
+  if not all(valid_sha(value) for value in (source_sha,source_blob,base_sha,snapshot_tree)):
+   continue
+  try:
+   _git_value(root,["cat-file","-e",f"{source_sha}^{{commit}}"])
+   _git_value(root,["merge-base","--is-ancestor",source_sha,"HEAD"])
+   actual_source_blob=_git_value(root,["rev-parse",f"{source_sha}:{task_status_path}"])
+   if actual_source_blob!=source_blob:
+    errors.append(f"{coordinator_id}: TASK_STATUS_SOURCE_BLOB_MISMATCH: {task_id}")
+   actual_tree=_git_value(root,["rev-parse",f"{base_sha}^{{tree}}"])
+   if actual_tree!=snapshot_tree:
+    errors.append(f"{coordinator_id}: IMMUTABLE_SNAPSHOT_TREE_MISMATCH: {task_id}")
+   _git_value(root,["merge-base","--is-ancestor",base_sha,source_sha])
+   status_source=_git_value(root,["show",f"{source_sha}:{task_status_path}"])
+   heading_task=re.search(r"^- Task ID:\s*(\S+)\s*$",status_source,re.MULTILINE)
+   heading_status=re.search(r"^- Graph status:\s*(\S+)\s*$",status_source,re.MULTILINE)
+   if not heading_task or heading_task.group(1)!=task_id:
+    errors.append(f"{coordinator_id}: TASK_STATUS_IDENTITY_MISMATCH: {task_id}")
+   if not heading_status or heading_status.group(1)!=node.get("status"):
+    errors.append(f"{coordinator_id}: TASK_STATUS_GRAPH_STATE_MISMATCH: {task_id}")
+   execution_plan=_extract_marked_json_object(status_source,'"execution_plan"')
+   team_execution=execution_plan.get("team_execution")
+   if not isinstance(team_execution,dict):
+    raise ValueError("execution_plan.team_execution missing or invalid")
+   if execution_plan.get("wave_id")!=expected_plan.get("wave_id") or execution_plan.get("topological_order")!=expected_plan.get("topological_order") or execution_plan.get("wave_index")!=expected_plan.get("wave_index"):
+    errors.append(f"{coordinator_id}: TASK_STATUS_EXECUTION_PLAN_DIFFERS_FROM_GRAPH: {task_id}")
+   if execution_plan.get("scheduling_mode")!="controlled_parallel" or execution_plan.get("parallelism_authorized") is not True:
+    errors.append(f"{coordinator_id}: TASK_STATUS_PARALLELISM_NOT_AUTHORIZED: {task_id}")
+   actual_fields={
+    "team_id":team_execution.get("team_id"),
+    "execution_batch_id":team_execution.get("execution_batch_id"),
+    "workspace_id":team_execution.get("workspace_id"),
+    "base_main_sha":team_execution.get("base_main_sha"),
+    "snapshot_commit_sha":team_execution.get("snapshot_commit_sha"),
+    "snapshot_tree_sha":team_execution.get("snapshot_tree_sha"),
+    "claimed_paths":team_execution.get("claimed_paths"),
+    "owned_contract_ids":team_execution.get("owned_contract_ids"),
+    "consumed_contract_ids":team_execution.get("consumed_contract_ids"),
+    "exclusive_resource_claims":team_execution.get("exclusive_resource_claims"),
+   }
+   for key,value in actual_fields.items():
+    if assignment.get(key)!=value:
+     errors.append(f"{coordinator_id}: TASK_STATUS_{key.upper()}_MISMATCH: {task_id}")
+   status_reviews=execution_plan.get("prerequisite_reviews",[])
+   if not isinstance(status_reviews,list):
+    errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITE_REVIEWS_INVALID: {task_id}")
+   else:
+    review_ids=[x.get("task_id") for x in status_reviews if isinstance(x,dict)]
+    if set(review_ids)!=set(expected_dependencies) or len(review_ids)!=len(expected_dependencies):
+     errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITES_DIFFER_FROM_GRAPH: {task_id}")
+    for dependency_id in expected_dependencies:
+     status_review=next((x for x in status_reviews if isinstance(x,dict) and x.get("task_id")==dependency_id),None)
+     if not isinstance(status_review,dict) or status_review.get("validation_status")!="validated" or status_review.get("observed_predecessor_status")!="done":
+      errors.append(f"{coordinator_id}: TASK_STATUS_PREREQUISITE_NOT_VALIDATED: {task_id} -> {dependency_id}")
+  except (ValueError,KeyError,TypeError,IndexError) as exc:
+   errors.append(f"{coordinator_id}: TASK_STATUS_OR_GIT_EVIDENCE_INVALID: {task_id}: {exc}")
+ return errors
 
 def validate_pr_inventory(d,inventory,live_main_sha):
  e=[]
