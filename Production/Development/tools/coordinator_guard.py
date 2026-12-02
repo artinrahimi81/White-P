@@ -142,10 +142,22 @@ def main(argv=None):
  parser.add_argument("--expected-repository")
  parser.add_argument("--pr-inventory-file",type=Path)
  parser.add_argument("--live-main-sha")
+ parser.add_argument("--repo-root",type=Path)
  args=parser.parse_args(argv)
  try: doc=json.loads(args.lock_file.read_text(encoding="utf-8"))
  except (OSError,UnicodeError,json.JSONDecodeError) as exc: print(f"ERROR COORDINATOR_LOCK_READ: {exc}",file=sys.stderr); return 2
  errors=validate_lock(doc,args.expected_repository)
+ if args.repo_root is not None:
+  if not isinstance(doc,dict) or doc.get("schema_version")!="2.0":
+   errors.append("REPOSITORY_VALIDATION_REQUIRES_COORDINATOR_POOL_SCHEMA_2")
+  else:
+   root=Path(__file__).resolve().parents[1]
+   if str(root) not in sys.path:sys.path.insert(0,str(root))
+   try:
+    from tools.coordinator_pool import validate_pool_against_repository
+    errors.extend(validate_pool_against_repository(doc,args.repo_root))
+   except ImportError as exc:
+    errors.append(f"COORDINATOR_POOL_IMPORT_FAILED: {exc}")
  if args.pr_inventory_file is not None or args.live_main_sha is not None:
   if args.pr_inventory_file is None or args.live_main_sha is None:
    errors.append("PR_INVENTORY_FILE_AND_LIVE_MAIN_SHA_MUST_BE_PROVIDED_TOGETHER")
