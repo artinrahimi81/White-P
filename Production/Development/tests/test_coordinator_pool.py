@@ -14,11 +14,13 @@ from tools.coordinator_pool import (
     complete_integration,
     enqueue_request,
     heartbeat_task,
+    heartbeat_control_operation,
     open_task_validation_pr,
     queue_task_for_integration,
     record_integration_merge,
     record_task_pr_ci,
     recover_task_coordinator,
+    recover_control_operation,
     refresh_task_pr_after_main_advance,
     reserve_control_operation,
     validate_pool,
@@ -504,7 +506,7 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertEqual("active", recovered["task_coordinators"][1]["state"])
 
     def test_consumed_contract_is_allowed_with_one_verified_done_direct_provider(self):
-        d = admit(pool_fixture(), 1, "WP-APP-001", contracts=["API-v1"])
+        d = pool_fixture()
         dependency = {
             "contract_id": "API-v1",
             "provider_task_id": "WP-INIT-002",
