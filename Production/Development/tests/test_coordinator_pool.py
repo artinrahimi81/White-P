@@ -715,6 +715,42 @@ class CoordinatorPoolTests(unittest.TestCase):
         self.assertEqual("merged_pending_post_ci", completed_merge["global_controller"]["control_operation"]["state"])
         self.assertEqual("post_merge_ci", completed_merge["integration_controller"]["active_merge"]["phase"])
 
+    def test_control_operation_full_merge_and_post_merge_release_lifecycle(self):
+        d, version = reserve_control_operation(
+            pool_fixture(), operation_id="GOV-FULL", attempt_id="attempt-001",
+            purpose="governance", branch_name="senior-validation/governance/CHG-FULL/attempt-001",
+            live_main_sha=BASE, owner_account="artinrahimii", now=NOW,
+        )
+        self.assertEqual("v 0.1.1", version)
+        d = record_control_branch_head(
+            d, operation_id="GOV-FULL", branch_name="senior-validation/governance/CHG-FULL/attempt-001",
+            branch_head_sha=HEAD, live_main_sha=BASE, now=NOW,
+        )
+        d = record_control_pr(d, pr_number=72, pr_url=f"https://github.com/{REPO}/pull/72",
+                              head_sha=HEAD, base_sha=BASE, now=NOW)
+        d = record_control_ci(d, pr_number=72, head_sha=HEAD, base_sha=BASE,
+                              run_id=172, conclusion="success", now=NOW)
+        d = begin_control_merge(d, live_main_sha=BASE, now="2026-12-02T10:01:00Z")
+        self.assertEqual("merge_in_progress", d["global_controller"]["control_operation"]["state"])
+        d = record_control_merge(d, merge_commit_sha=MERGE,
+                                 merged_at="2026-12-02T10:01:30Z",
+                                 now="2026-12-02T10:02:00Z")
+        self.assertEqual("merged_pending_post_ci", d["global_controller"]["control_operation"]["state"])
+        with self.assertRaises(TransitionError):
+            release_control_operation(
+                d, post_merge_ci_run_id=173, post_merge_ci_conclusion="failure",
+                verified_main_sha=MERGE, open_pr_count=0, now="2026-12-02T10:03:00Z",
+            )
+        completed = release_control_operation(
+            d, post_merge_ci_run_id=174, post_merge_ci_conclusion="success",
+            verified_main_sha=MERGE, open_pr_count=0, now="2026-12-02T10:03:00Z",
+        )
+        self.assertEqual("ready", completed["state"])
+        self.assertIsNone(completed["global_controller"]["control_operation"])
+        self.assertIsNone(completed["integration_controller"]["active_merge"])
+        self.assertEqual("consumed", completed["reservation_ledger"][-1]["state"])
+        self.assertEqual(MERGE, completed["integration_controller"]["last_integrated_main_sha"])
+
     def test_expired_control_preparation_lease_cannot_acquire_merge_slot(self):
         d, _ = reserve_control_operation(
             pool_fixture(), operation_id="GOV-EXPIRED", attempt_id="attempt-001",
