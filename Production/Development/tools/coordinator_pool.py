@@ -626,14 +626,28 @@ def record_integration_merge(d,*,merge_operation_id,merge_commit_sha,merged_at,n
  event(x,"task_pr_merge_recorded",t,merge_operation_id=merge_operation_id,coordinator_id=m["coordinator_id"],task_id=m["task_id"],pr_number=m["pr_number"],merge_commit_sha=merge_commit_sha,merged_at=iso(mt))
  check(x,t);return x
 
-def complete_integration(d,*,merge_operation_id,post_merge_ci_run_id,post_merge_ci_conclusion,verified_main_sha,now=None):
+def complete_integration(d,*,merge_operation_id,post_merge_ci_run_id,post_merge_ci_conclusion,verified_main_sha,task_status_blob_sha,now=None):
  x=clone(d);t=ts(now);m=x["integration_controller"].get("active_merge")
  if not isinstance(m,dict) or m.get("merge_operation_id")!=merge_operation_id or m.get("phase")!="post_merge_ci":raise TransitionError("merge and Post-merge CI state required")
  if need_sha(verified_main_sha,"main")!=m.get("merge_commit_sha"):raise TransitionError("main must equal exact returned merge SHA")
+ status_blob=need_sha(task_status_blob_sha,"merged Task Status Blob SHA")
  if not isinstance(post_merge_ci_run_id,int) or isinstance(post_merge_ci_run_id,bool) or post_merge_ci_run_id<1 or post_merge_ci_conclusion!="success":raise TransitionError("successful exact-SHA Post-merge CI required")
- s=slot(x,m["coordinator_id"]);p=s["pull_request"];r=ledger(x,p["operation_id"])
- r.update({"state":"consumed","pr_number":p["number"],"pr_url":p["url"],"pr_head_sha":p["head_sha"],"pr_base_sha":p["base_sha"],"pr_ci_run_id":p["ci_run_id"],"pr_ci_conclusion":p["ci_conclusion"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"post_merge_ci_conclusion":"success","verified_main_sha":verified_main_sha,"integrated_at":iso(t)})
- s["history"].append({"task_id":p["task_id"],"pr_number":p["number"],"reserved_version":p["reserved_version"],"candidate_sha":p["candidate_sha"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"integrated_at":iso(t)})
+ s=slot(x,m["coordinator_id"]);p=s["pull_request"];r=ledger(x,p["operation_id"]);a=s.get("assignment")
+ if not isinstance(a,dict) or a.get("task_id")!=p.get("task_id"):raise TransitionError("exact Task assignment required at integration completion")
+ candidate_paths=p.get("candidate_changed_paths")
+ claims=a.get("claimed_paths")
+ if not isinstance(candidate_paths,list) or not isinstance(claims,list) or len(candidate_paths)!=len(set(candidate_paths)) or not set(candidate_paths).issubset(set(claims)):
+  raise TransitionError("integrated Candidate paths must be an exact subset of the Task's current claims")
+ a["claimed_paths"]=[path for path in claims if path not in set(candidate_paths)]
+ a["task_status_source_commit_sha"]=verified_main_sha
+ a["task_status_blob_sha"]=status_blob
+ refs=a.get("readiness_evidence",{}).get("evidence_refs")
+ if not isinstance(refs,list):raise TransitionError("Task readiness evidence references are invalid")
+ status_path=f"Production/Development/Tasks/{p['task_id']}/task-status.md"
+ status_ref=f"{status_path}#{status_blob}"
+ if status_ref not in refs:refs.append(status_ref)
+ r.update({"state":"consumed","pr_number":p["number"],"pr_url":p["url"],"pr_head_sha":p["head_sha"],"pr_base_sha":p["base_sha"],"pr_ci_run_id":p["ci_run_id"],"pr_ci_conclusion":p["ci_conclusion"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"post_merge_ci_conclusion":"success","verified_main_sha":verified_main_sha,"integrated_at":iso(t),"task_status_source_commit_sha":verified_main_sha,"task_status_blob_sha":status_blob,"released_claimed_paths":list(candidate_paths)})
+ s["history"].append({"task_id":p["task_id"],"pr_number":p["number"],"reserved_version":p["reserved_version"],"candidate_sha":p["candidate_sha"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"integrated_at":iso(t),"task_status_blob_sha":status_blob})
  s["pull_request"]=None;ic=x["integration_controller"];ic["queue"]=[z for z in ic["queue"] if z.get("pr_number")!=p["number"]];ic["active_merge"]=None;ic["last_integrated_main_sha"]=verified_main_sha
  stale_prs=[]
  for other in x["task_coordinators"]:
@@ -644,7 +658,7 @@ def complete_integration(d,*,merge_operation_id,post_merge_ci_run_id,post_merge_
    row=ledger(x,other_pr["operation_id"])
    row.update({"pr_ci_run_id":None,"pr_ci_conclusion":None,"revalidation_required_after_main_sha":verified_main_sha})
    stale_prs.append({"coordinator_id":other["coordinator_id"],"task_id":other_pr["task_id"],"pr_number":other_pr["number"],"old_base_sha":other_pr["base_sha"],"new_required_base_sha":verified_main_sha})
- event(x,"task_pr_integration_completed",t,coordinator_id=s["coordinator_id"],task_id=m["task_id"],pr_number=m["pr_number"],merge_commit_sha=verified_main_sha,post_merge_ci_run_id=post_merge_ci_run_id,other_prs_marked_for_revalidation=stale_prs)
+ event(x,"task_pr_integration_completed",t,coordinator_id=s["coordinator_id"],task_id=m["task_id"],pr_number=m["pr_number"],merge_commit_sha=verified_main_sha,post_merge_ci_run_id=post_merge_ci_run_id,task_status_source_commit_sha=verified_main_sha,task_status_blob_sha=status_blob,released_claimed_paths=candidate_paths,other_prs_marked_for_revalidation=stale_prs)
  check(x,t);return x
 
 def reserve_control_operation(d,*,operation_id,attempt_id,purpose,branch_name,live_main_sha,owner_account,now=None):
@@ -996,6 +1010,72 @@ def recover_task_coordinator(d,*,coordinator_id,lease_id,observed_task_id,observ
   ci_run_id=ci_run_id,ci_conclusion=ci_conclusion)
  check(x,t);return x
 
+def reconcile_task_status_provenance(d,*,coordinator_id,task_id,expected_status_source_commit_sha,expected_status_blob_sha,
+                                         observed_status_source_commit_sha,observed_status_blob_sha,observed_task_id,
+                                         observed_graph_status,observed_team_id,observed_batch_id,observed_base_main_sha,
+                                         observed_snapshot_commit_sha,observed_claimed_paths,observed_candidate_sha,
+                                         observed_candidate_parent_sha,observed_integration_status,
+                                         observed_main_integration_commit_sha,observed_pull_request_state,
+                                         source_is_ancestor,blob_verified,candidate_merge_is_ancestor,
+                                         branch_exists,open_pr_exists,live_main_sha,now=None):
+ """Reconcile a stale occupied slot only against exact current-main Task Status bytes and verified Git evidence."""
+ x=clone(d);t=ts(now);need_sha(live_main_sha,"live main SHA")
+ control=x.get("global_controller",{}).get("control_operation")
+ if not isinstance(control,dict) or control.get("purpose")!="recovery" or control.get("state") not in {"reserved","open"}:
+  raise TransitionError("an active Recovery control operation is required")
+ if control.get("base_main_sha")!=live_main_sha or x.get("integration_controller",{}).get("active_merge") is not None:
+  raise TransitionError("Recovery control Base must equal live main and no main merge may be active")
+ if any(isinstance(z.get("pull_request"),dict) and z["pull_request"].get("state")=="open" for z in x["task_coordinators"]):
+  raise TransitionError("provenance reconciliation is exclusive with every open Task PR")
+ s=slot(x,coordinator_id);a=s.get("assignment");lease=live_lease(s,t)
+ if not isinstance(a,dict) or a.get("task_id")!=task_id:raise TransitionError("exact occupied Task assignment required")
+ if s.get("pull_request") is not None:raise TransitionError("Task slot has pending integration metadata")
+ if (a.get("task_status_source_commit_sha"),a.get("task_status_blob_sha"))!=(expected_status_source_commit_sha,expected_status_blob_sha):
+  raise TransitionError("expected stale Task Status provenance differs from immutable slot assignment")
+ for value,label in ((expected_status_source_commit_sha,"expected source Commit"),(expected_status_blob_sha,"expected source Blob"),
+                     (observed_status_source_commit_sha,"observed source Commit"),(observed_status_blob_sha,"observed Task Status Blob")):
+  need_sha(value,label)
+ if observed_status_source_commit_sha!=live_main_sha or source_is_ancestor is not True or blob_verified is not True:
+  raise TransitionError("new Task Status provenance must be exact current main with independently verified ancestry and Blob")
+ if (observed_task_id,observed_graph_status,observed_team_id,observed_batch_id)!=(task_id,"in_progress",a.get("team_id"),a.get("batch_id")):
+  raise TransitionError("Task identity, graph state, Team or Batch changed during provenance reconciliation")
+ if (observed_base_main_sha,observed_snapshot_commit_sha)!=(a.get("base_main_sha"),a.get("snapshot_commit_sha")):
+  raise TransitionError("immutable Task Base/Snapshot must remain unchanged")
+ if not isinstance(observed_claimed_paths,list) or len(observed_claimed_paths)!=len(set(observed_claimed_paths)):
+  raise TransitionError("observed claimed_paths must be a unique string array")
+ if any(not isinstance(path,str) or not path.strip() or any(overlap(path,z) for z in SERIAL_PATHS) for path in observed_claimed_paths):
+  raise TransitionError("observed claimed_paths contain an invalid or Coordinator-serialized path")
+ old_claims=a.get("claimed_paths")
+ if not isinstance(old_claims,list) or not set(observed_claimed_paths).issubset(set(old_claims)):
+  raise TransitionError("provenance reconciliation may remove stale claims but cannot introduce new claims")
+ if branch_exists is not False or open_pr_exists is not False:
+  raise TransitionError("exact current Lease branch and Task PR must both be verified absent")
+ candidate_fields=(observed_candidate_sha,observed_candidate_parent_sha,observed_main_integration_commit_sha)
+ if observed_candidate_sha is None:
+  if any(value is not None for value in candidate_fields) or observed_integration_status!="not_ready" or observed_pull_request_state!="not_created" or candidate_merge_is_ancestor is not False:
+   raise TransitionError("absent Candidate requires explicit not_ready/no-PR evidence")
+ else:
+  need_sha(observed_candidate_sha,"Candidate SHA")
+  need_sha(observed_candidate_parent_sha,"Candidate parent SHA")
+  need_sha(observed_main_integration_commit_sha,"main integration Commit SHA")
+  if observed_candidate_parent_sha!=a.get("base_main_sha") or observed_integration_status!="integrated" or observed_pull_request_state!="merged" or candidate_merge_is_ancestor is not True:
+   raise TransitionError("existing Candidate must be integrated from immutable Base with merged PR and exact main ancestry")
+ task_status_path=f"Production/Development/Tasks/{task_id}/task-status.md"
+ refs=a.get("readiness_evidence",{}).get("evidence_refs")
+ if not isinstance(refs,list):raise TransitionError("Task readiness evidence references are invalid")
+ status_ref=f"{task_status_path}#{observed_status_blob_sha}"
+ if status_ref not in refs:refs.append(status_ref)
+ previous_claims=list(old_claims)
+ a["task_status_source_commit_sha"]=observed_status_source_commit_sha
+ a["task_status_blob_sha"]=observed_status_blob_sha
+ a["claimed_paths"]=list(observed_claimed_paths)
+ event(x,"task_status_provenance_reconciled",t,coordinator_id=coordinator_id,task_id=task_id,
+  previous_task_status_source_commit_sha=expected_status_source_commit_sha,previous_task_status_blob_sha=expected_status_blob_sha,
+  task_status_source_commit_sha=observed_status_source_commit_sha,task_status_blob_sha=observed_status_blob_sha,
+  previous_claimed_paths=previous_claims,claimed_paths=list(observed_claimed_paths),
+  candidate_sha=observed_candidate_sha,main_integration_commit_sha=observed_main_integration_commit_sha)
+ check(x,t);return x
+
 def release_task_coordinator(d,*,coordinator_id,graph_status,acceptance_total,acceptance_passed,main_integration_commit_sha,task_status_blob_sha,now=None):
  x=clone(d);t=ts(now);s=slot(x,coordinator_id)
  if s.get("state")!="active" or not isinstance(s.get("lease"),dict):raise TransitionError("active Task Coordinator required")
@@ -1306,7 +1386,7 @@ def apply_action(d,a):
  "heartbeat_control_operation":heartbeat_control_operation,"recover_control_operation":recover_control_operation,
  "record_control_pr":record_control_pr,"refresh_control_pr_head":refresh_control_pr_head,"record_control_ci":record_control_ci,
  "begin_control_merge":begin_control_merge,"record_control_merge":record_control_merge,"release_control_operation":release_control_operation,
- "recover_task_coordinator":recover_task_coordinator,"release_task_coordinator":release_task_coordinator}
+ "recover_task_coordinator":recover_task_coordinator,"reconcile_task_status_provenance":reconcile_task_status_provenance,"release_task_coordinator":release_task_coordinator}
  f=funcs.get(name)
  if f is None:raise TransitionError(f"unsupported action: {name}")
  r=f(d,**args)

@@ -75,18 +75,26 @@ The Senior Engineer must verify PR Head SHA, Base SHA and tested Merge-Ref SHA i
 
 ## 7A. Candidate Activation Gate execution
 
-The canonical pre-Candidate gate is .github/workflows/candidate-activation-gate.yml. It is a read-only workflow_dispatch workflow that must be selected on main. Dispatch is performed through GitHub Actions' workflow UI or a supported dispatch client; do not claim a run exists merely because the workflow file was added or because the ordinary quality.yml passed.
+The canonical pre-Candidate gate is .github/workflows/candidate-activation-gate.yml. It retains a read-only manual workflow_dispatch interface, but the normal path is automatic: every main push that changes a Task Status, this workflow, candidate_activation_gate.py or candidate_guard.py runs the automatic inventory job. That job scans every canonical Production/Development/Tasks/<TASK_ID>/task-status.md on the exact event Commit and checks each currently active normal specialist role across all registered Teams. No caller needs workflow_dispatch capability to pass the normal gate.
 
-Supply all five exact inputs:
-- task_id: canonical Task ID.
-- role_id: exact normal specialist role ID.
-- task_status_source_commit_sha: full Commit SHA containing the exact Task Status record.
-- task_status_blob_sha: Git blob SHA of Production/Development/Tasks/<TASK_ID>/task-status.md at that source Commit.
-- immutable_base_sha: exact team_execution.base_main_sha recorded for the Task's immutable API Snapshot.
+For each active role, the automatic job pins:
+- task_id: canonical Task ID resolved from both the Task Status record and directory.
+- role_id: the one exact active normal specialist role.
+- task_status_source_commit_sha: exact workflow event Commit SHA.
+- task_status_blob_sha: recomputed Git blob SHA, compared with the same path at that exact event Commit.
+- immutable_base_sha: exact team_execution.base_main_sha from that Task Status.
 
-The workflow checks out the selected main event Commit, fetches the Task Status source Commit, requires it to be an ancestor of the workflow Commit, recomputes and compares the exact Task Status blob SHA, and invokes candidate_guard.py on those exact bytes. The Guard independently verifies the Task ID, Git blob SHA, immutable Base, snapshot Commit and source_baseline.main_commit_sha, as well as a unique active Role record with activation count one and a real execution mode.
+It requires the checked-out HEAD to equal the event Commit, requires the Task Status Blob to match that Commit, and invokes candidate_guard.py on those exact bytes. The existing Guard remains authoritative for Task ID, Blob SHA, immutable Base, snapshot Commit, source_baseline.main_commit_sha, unique active Role record, activation count one and a supported real execution mode. Malformed Task Status, multiple active roles, absent or mismatched Blobs, invalid immutable Base or a Guard failure fail the entire automatic gate closed. If no active specialist role exists, the workflow reports a verified no-op and authorizes no Candidate.
 
-The Coordinator must inspect the completed run and preserve its run ID, run attempt, workflow Commit SHA, all five input identities, conclusion and Guard exit code. Only a completed success for the exact requested inputs authorizes construction of that new Candidate. quality.yml runs the unit/regression tests for the Guard and Recovery helper; it is not a substitute for the per-Task dispatch. A manual workflow run is read-only and does not create a Candidate, alter Task Status or authorize a Role activation. If the current GitHub connector cannot dispatch a workflow, use the Actions UI or another explicitly supported dispatch path; never invent a Run ID or treat a skipped run as success.
+The manual workflow_dispatch remains available for targeted diagnostics and retains all five original exact inputs (task_id, role_id, task_status_source_commit_sha, task_status_blob_sha and immutable_base_sha). It does not activate a Role and cannot bypass the automatic gate. The Coordinator must preserve the successful exact-main run ID, attempt, workflow Commit SHA, Task ID, Role ID, Task Status Blob SHA, immutable Base and Guard exit code before constructing a new Candidate. A manual run or ordinary quality.yml success alone is not sufficient.
+
+
+
+### Task Status provenance after Task integration and Recovery reconciliation
+
+After a Task Validation PR is merged and exact-main Post-merge CI succeeds, call complete_integration with task_status_blob_sha fetched from that exact verified main Commit. The transition records the new Task Status source Commit/blob in only the completed slot, adds its exact Task Status evidence reference and removes only the integrated Candidate paths from the slot's current claims. The Task's immutable Base, Snapshot, Batch and other Task slots remain unchanged.
+
+For an already integrated Task whose historic Coordinator slot still points to an earlier Task Status source/blob, first recover the expired slot with recover_task_coordinator using the exact old Task ID, source Commit/blob and Candidate SHA/parent parsed from those exact old bytes, plus positive evidence that the current Lease-attempt branch and Task PR are absent. Then call reconcile_task_status_provenance inside an exclusive Recovery control operation. It accepts only the exact current-main Task Status Commit/blob, verified ancestry and Blob, unchanged Task ID/graph state/Team/Batch/Base/Snapshot, no branch or open PR, a unique subset of the previous claimed paths, and Candidate/integration evidence consistent with either an absent Candidate or an already merged Candidate whose parent equals the immutable Task Base. It may update only that slot's Status source/blob, evidence reference and claims; it cannot rebase or rewrite a Task Snapshot, change Graph status, invent acceptance or create a Candidate.
 
 ## 7B. Legacy Schema 1.0 Recovery when no branch was created
 
