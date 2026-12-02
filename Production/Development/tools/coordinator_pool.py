@@ -461,7 +461,16 @@ def complete_integration(d,*,merge_operation_id,post_merge_ci_run_id,post_merge_
  r.update({"state":"consumed","pr_number":p["number"],"pr_url":p["url"],"pr_head_sha":p["head_sha"],"pr_base_sha":p["base_sha"],"pr_ci_run_id":p["ci_run_id"],"pr_ci_conclusion":p["ci_conclusion"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"post_merge_ci_conclusion":"success","verified_main_sha":verified_main_sha,"integrated_at":iso(t)})
  s["history"].append({"task_id":p["task_id"],"pr_number":p["number"],"reserved_version":p["reserved_version"],"candidate_sha":p["candidate_sha"],"merge_commit_sha":verified_main_sha,"post_merge_ci_run_id":post_merge_ci_run_id,"integrated_at":iso(t)})
  s["pull_request"]=None;ic=x["integration_controller"];ic["queue"]=[z for z in ic["queue"] if z.get("pr_number")!=p["number"]];ic["active_merge"]=None;ic["last_integrated_main_sha"]=verified_main_sha
- event(x,"task_pr_integration_completed",t,coordinator_id=s["coordinator_id"],task_id=m["task_id"],pr_number=m["pr_number"],merge_commit_sha=verified_main_sha,post_merge_ci_run_id=post_merge_ci_run_id)
+ stale_prs=[]
+ for other in x["task_coordinators"]:
+  other_pr=other.get("pull_request")
+  if isinstance(other_pr,dict) and other_pr.get("state")=="open" and other_pr.get("base_sha")!=verified_main_sha:
+   other_pr["revision_history"].append({"head_sha":other_pr["head_sha"],"base_sha":other_pr["base_sha"],"ci_run_id":other_pr.get("ci_run_id"),"ci_conclusion":other_pr.get("ci_conclusion"),"superseded_at":iso(t),"reason":"main advanced after another Task PR merge"})
+   other_pr.update({"ci_status":"pending","ci_run_id":None,"ci_url":None,"ci_conclusion":None,"needs_revalidation":True})
+   row=ledger(x,other_pr["operation_id"])
+   row.update({"pr_ci_run_id":None,"pr_ci_conclusion":None,"revalidation_required_after_main_sha":verified_main_sha})
+   stale_prs.append({"coordinator_id":other["coordinator_id"],"task_id":other_pr["task_id"],"pr_number":other_pr["number"],"old_base_sha":other_pr["base_sha"],"new_required_base_sha":verified_main_sha})
+ event(x,"task_pr_integration_completed",t,coordinator_id=s["coordinator_id"],task_id=m["task_id"],pr_number=m["pr_number"],merge_commit_sha=verified_main_sha,post_merge_ci_run_id=post_merge_ci_run_id,other_prs_marked_for_revalidation=stale_prs)
  check(x,t);return x
 
 def reserve_control_operation(d,*,operation_id,attempt_id,purpose,branch_name,live_main_sha,owner_account,now=None):
