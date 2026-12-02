@@ -75,7 +75,7 @@ The Senior Engineer must verify PR Head SHA, Base SHA and tested Merge-Ref SHA i
 
 ## 7A. Candidate Activation Gate execution
 
-The canonical pre-Candidate gate is .github/workflows/candidate-activation-gate.yml. It retains a read-only manual workflow_dispatch interface, but the normal path is automatic: every main push that changes a Task Status, this workflow, candidate_activation_gate.py or candidate_guard.py runs the automatic inventory job. That job scans every canonical Production/Development/Tasks/<TASK_ID>/task-status.md on the exact event Commit and checks each currently active normal specialist role across all registered Teams. No caller needs workflow_dispatch capability to pass the normal gate.
+The canonical pre-Candidate gate is .github/workflows/candidate-activation-gate.yml. It retains a read-only manual workflow_dispatch interface, but the normal path is automatic: every push to main, regardless of changed paths, runs the automatic inventory job. That job scans every canonical Production/Development/Tasks/<TASK_ID>/task-status.md on the exact event Commit and checks each currently active normal specialist role across all registered Teams. No caller needs workflow_dispatch capability to pass the normal gate.
 
 For each active role, the automatic job pins:
 - task_id: canonical Task ID resolved from both the Task Status record and directory.
