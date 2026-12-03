@@ -368,7 +368,7 @@ The live Senior Engineer fixed register contains 81 checks across ten canonical 
 
 - Role: Idea Alignment Engineer
 - State: active
-- Normal activation_count: 1
+- Normal activation count: 1
 - Execution mode: same_assistant_sequential_role_scoped_pass
 - Start / end / result: 2026-12-03T15:57:14Z / pending / Coordinator activation transition staged; substantive Idea Alignment review has not started.
 - Assigned scope and deliverables: Preserve source intent, distinct trust domains, exclusions and open decisions; identify unsupported assumptions without approving controls or technology.
