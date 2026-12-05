@@ -47,8 +47,8 @@ def validate_manifest(
     if manifest.get("schema_version") != "1.0":
         errors.append("schema_version must be 1.0")
     status = manifest.get("status")
-    if status not in {"pending_decision", "configured"}:
-        errors.append("status must be pending_decision or configured")
+    if status not in {"pending_decision", "approved_target_pending", "configured"}:
+        errors.append("status must be pending_decision, approved_target_pending or configured")
     if manifest.get("decision_task_id") != "WP-ARCH-020":
         errors.append("decision_task_id must be WP-ARCH-020")
     approval = manifest.get("approval")
@@ -90,7 +90,7 @@ def validate_manifest(
         return errors
 
     if approval.get("approved") is not True:
-        errors.append("configured manifest requires approval.approved=true")
+        errors.append(f"{status} manifest requires approval.approved=true")
     approved_by = approval.get("approved_by")
     decision_record = approval.get("decision_record")
     if not isinstance(approved_by, str) or not approved_by.strip():
@@ -107,8 +107,8 @@ def validate_manifest(
     target, target_problem = safe_repo_path(root, manifest.get("product_target"))
     if target_problem:
         errors.append(f"product_target: {target_problem}")
-    elif target is None or not target.is_file():
-        errors.append("product_target must reference an existing project/solution file")
+    elif target is None or (status == "configured" and not target.is_file()):
+        errors.append("configured product_target must reference an existing project/solution file")
 
     roots = manifest.get("product_source_roots")
     if not isinstance(roots, list) or not roots:
@@ -119,8 +119,8 @@ def validate_manifest(
             path, problem = safe_repo_path(root, raw)
             if problem:
                 errors.append(f"product_source_roots[{index}]: {problem}")
-            elif path is None or not path.is_dir():
-                errors.append(f"product_source_roots[{index}] must be an existing directory")
+            elif path is None or (status == "configured" and not path.is_dir()):
+                errors.append(f"configured product_source_roots[{index}] must be an existing directory")
 
     for name in COMMAND_NAMES:
         if not is_argv(commands.get(name)):
@@ -143,6 +143,10 @@ def validate_manifest(
             errors.append(f"installer_commands.{name} is required when installer_path is configured")
         elif value is not None and not is_argv(value):
             errors.append(f"installer_commands.{name} must be null or a non-empty argv array")
+    if status == "approved_target_pending":
+        if require_configured:
+            errors.append("approved Windows product target is awaiting creation by WP-APP-020")
+        return errors
     return errors
 
 

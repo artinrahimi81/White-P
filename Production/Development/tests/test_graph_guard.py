@@ -733,7 +733,7 @@ class Schema14ImplementationContractTests(unittest.TestCase):
      "code_output_ids":["OUT-001"],"test_output_ids":["OUT-002"],
      "build_command":["dotnet","build","src/WhiteP.App/WhiteP.App.csproj","--configuration","Release"],
      "test_command":["dotnet","test","tests/WhiteP.App.Tests/WhiteP.App.Tests.csproj","--configuration","Release"],
-     "runtime_command":["dotnet","run","--project","src/WhiteP.App/WhiteP.App.csproj","--","--smoke-test"],
+     "runtime_command":["{executable_path}","--smoke-test"],
      "product_build_gate_id":"GATE-001","test_gate_ids":["GATE-002"],"runtime_gate_id":"GATE-003"
     },
     "outputs":[

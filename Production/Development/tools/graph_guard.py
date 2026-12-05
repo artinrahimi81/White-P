@@ -775,14 +775,24 @@ def validate_schema_14_record(task,record,root,out,expected_task_type):
   try: manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
   except (OSError,UnicodeError,json.JSONDecodeError) as exc:
    out.append(Finding("ERROR","INVALID_WINDOWS_PRODUCT_BUILD_MANIFEST",f"{ctx}: cannot read product build manifest: {exc}.")); manifest={}
- if manifest.get("schema_version")!="1.0" or manifest.get("status") not in {"pending_decision","configured"}:
-  out.append(Finding("ERROR","INVALID_WINDOWS_PRODUCT_BUILD_MANIFEST",f"{ctx}: manifest must use schema 1.0 and pending_decision/configured status."))
+ if manifest.get("schema_version")!="1.0" or manifest.get("status") not in {"pending_decision","approved_target_pending","configured"}:
+  out.append(Finding("ERROR","INVALID_WINDOWS_PRODUCT_BUILD_MANIFEST",f"{ctx}: manifest must use schema 1.0 and pending_decision/approved_target_pending/configured status."))
  if not isinstance(manifest.get("approval"),dict) or not isinstance(manifest["approval"].get("approved"),bool):
   out.append(Finding("ERROR","INVALID_PRODUCT_TECHNOLOGY_APPROVAL",f"{ctx}: manifest approval.approved must be boolean."))
  if task.get("status") in {"in_progress","done"}:
   approval=manifest.get("approval") if isinstance(manifest.get("approval"),dict) else {}
-  if manifest.get("status")!="configured" or approval.get("approved") is not True:
-   out.append(Finding("ERROR","PRODUCT_BUILD_NOT_READY",f"{ctx}: implementation cannot enter active execution until Windows product technology/build decision is approved and manifest configured."))
+  bootstrap_foundation=(tid=="WP-APP-020" and task.get("status")=="in_progress"
+                       and contract.get("product_target_created_by_task") is True
+                       and manifest.get("status")=="approved_target_pending"
+                       and approval.get("approved") is True)
+  product_build_ready=(manifest.get("status")=="configured" and approval.get("approved") is True)
+  if not product_build_ready and not bootstrap_foundation:
+   out.append(Finding("ERROR","PRODUCT_BUILD_NOT_READY",f"{ctx}: only WP-APP-020 may start from an owner-approved approved_target_pending manifest; all other implementations require a configured product target."))
+  if bootstrap_foundation:
+   decision_record=approval.get("decision_record")
+   decision_path,decision_problem=safe_repo_file(root,decision_record)
+   if decision_problem or decision_path is None or not decision_path.is_file():
+    out.append(Finding("ERROR","MISSING_PRODUCT_TECHNOLOGY_DECISION_EVIDENCE",f"{ctx}: bootstrap start requires the approved WP-ARCH-020 decision record to exist."))
   if manifest.get("decision_task_id")!="WP-ARCH-020":
    out.append(Finding("ERROR","PRODUCT_BUILD_DECISION_TASK_MISMATCH",f"{ctx}: manifest decision_task_id must be WP-ARCH-020."))
   if manifest.get("product_target")!=target:
@@ -803,8 +813,8 @@ def validate_schema_14_record(task,record,root,out,expected_task_type):
    out.append(Finding("ERROR","IMPLEMENTATION_RUNTIME_COMMAND_MANIFEST_MISMATCH",f"{ctx}: runtime command differs from the approved smoke-test command."))
  if task.get("status")=="done":
   approval=manifest.get("approval") if isinstance(manifest.get("approval"),dict) else {}
-  if manifest.get("decision_task_id")!="WP-ARCH-020" or approval.get("approved") is not True:
-   out.append(Finding("ERROR","PRODUCT_TECHNOLOGY_NOT_APPROVED",f"{ctx}: completed implementation needs the approved WP-ARCH-020 decision."))
+  if manifest.get("status")!="configured" or manifest.get("decision_task_id")!="WP-ARCH-020" or approval.get("approved") is not True:
+   out.append(Finding("ERROR","PRODUCT_TECHNOLOGY_NOT_APPROVED",f"{ctx}: completed implementation needs a configured product target and approved WP-ARCH-020 decision."))
   decision_record=approval.get("decision_record")
   if not isinstance(decision_record,str) or not decision_record.strip():
    out.append(Finding("ERROR","MISSING_PRODUCT_TECHNOLOGY_DECISION_EVIDENCE",f"{ctx}: manifest approval needs a decision_record path."))

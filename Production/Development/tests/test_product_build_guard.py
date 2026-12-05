@@ -74,6 +74,52 @@ class ProductBuildManifestTests(unittest.TestCase):
             root = Path(temp)
             self.assertEqual(validate_manifest(root, self.pending_manifest(), require_configured=False), [])
 
+
+    def approved_target_pending_manifest(self, root):
+        decision = root / "Production" / "Development" / "Tasks" / "WP-ARCH-020" / "task-status.md"
+        decision.parent.mkdir(parents=True)
+        decision.write_text("Owner-approved technology decision", encoding="utf-8")
+        return {
+            "schema_version": "1.0",
+            "status": "approved_target_pending",
+            "decision_task_id": "WP-ARCH-020",
+            "approval": {
+                "approved": True,
+                "approved_by": "project_owner",
+                "decision_record": "Production/Development/Tasks/WP-ARCH-020/task-status.md",
+            },
+            "technology": "Owner-approved Windows desktop technology",
+            "runner_image": "windows-latest",
+            "product_target": "src/WhiteP.App/WhiteP.App.csproj",
+            "product_source_roots": ["src/WhiteP.App"],
+            "toolchain_setup_commands": [],
+            "commands": {
+                "restore": ["dotnet", "restore", "src/WhiteP.App/WhiteP.App.csproj"],
+                "build": ["dotnet", "build", "src/WhiteP.App/WhiteP.App.csproj", "--configuration", "Release"],
+                "test": ["dotnet", "test", "tests/WhiteP.App.Tests/WhiteP.App.Tests.csproj", "--configuration", "Release"],
+                "publish": ["dotnet", "publish", "src/WhiteP.App/WhiteP.App.csproj", "--output", "artifacts/windows-product/publish"],
+                "smoke_test": ["{executable_path}", "--smoke-test"],
+            },
+            "artifacts": {
+                "executable_path": "artifacts/windows-product/publish/WhiteP.App.exe",
+                "installer_path": None,
+            },
+            "installer_commands": {"install": None, "installed_smoke_test": None, "uninstall": None},
+        }
+
+    def test_approved_target_pending_manifest_allows_schema_check_before_target_exists(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = self.approved_target_pending_manifest(root)
+            self.assertEqual(validate_manifest(root, manifest, require_configured=False), [])
+
+    def test_approved_target_pending_manifest_cannot_run_product_build(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = self.approved_target_pending_manifest(root)
+            errors = validate_manifest(root, manifest, require_configured=True)
+            self.assertTrue(any("awaiting creation by WP-APP-020" in item for item in errors))
+
     def test_pending_decision_manifest_cannot_build(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

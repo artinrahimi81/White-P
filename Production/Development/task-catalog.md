@@ -2673,10 +2673,10 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Parent work package:** WP-APP-002.
 - **Source:** §§2,3.
 - **Objective:** Create the first real, buildable and launchable Windows application using only the technology approved by WP-ARCH-020.
-- **In scope:** Create the approved solution/project structure, executable application entry point and minimal real desktop host; add the product test project and real startup smoke-test path; connect the approved application bootstrap; make the target participate in the independent Windows product workflow.
+- **In scope:** This is the only implementation task permitted to start from an owner-approved `approved_target_pending` manifest after WP-ARCH-020, with `product_target_created_by_task=true`. Create the target and product source-root directories at the exact planned paths, add the executable application entry point, minimal real desktop host and test project, then change the manifest to `configured` only after those paths exist; connect the approved application bootstrap and run the Windows product workflow.
 - **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
 - **Required output:** Real Windows application solution/project target, executable startup source, initial test project and successful Windows product build/publish/smoke test.
-- **Acceptance checks:** Clean-checkout restore/build/test/publish succeeds on Windows; the configured executable exists and the real desktop process starts; source is consumed by the approved target; exact commit and Actions run are recorded.
+- **Acceptance checks:** Clean-checkout restore/build/test/publish succeeds on Windows after the manifest becomes `configured`; the published executable exists and the real desktop process starts; source is consumed by the approved target; exact commit and Windows Actions run are recorded before completion.
 - **Verification evidence:** Actual project/source/test files, Windows Actions run on the task SHA, executable artifact and runtime launch evidence.
 - **Direct prerequisites:** WP-APP-001, WP-ARCH-020, WP-INIT-003.
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)

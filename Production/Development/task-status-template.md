@@ -1669,7 +1669,7 @@ Production/Development/windows-product-build.json is the single canonical Window
 
 An implementation Task may be prepared as not_started while the manifest is pending. It cannot enter in_progress or done until the manifest is configured and the owner-approved decision is recorded. A configured manifest must specify the approved technology, product target, product source roots, exact restore/build/test/publish/smoke-test argv arrays and executable artifact path. The manifest's approval must reference the accepted WP-ARCH-020 decision record. The Graph Guard compares each implementation Task's target and command arrays with this manifest.
 
-The independent Windows workflow executes only on a Windows runner and only when product source/project files change (or when manually dispatched). It restores, builds, tests, publishes, checks the executable, runs the configured smoke test, performs installer checks when an installer is configured, and uploads inspectable artifacts. The task-graph quality workflow does not substitute for this product workflow.
+The independent Windows workflow executes only on a Windows runner and only when product source/project files change (or when manually dispatched). It restores, builds, tests, publishes, checks the executable, runs the configured published-executable smoke test, and uploads inspectable artifacts. When an installer is configured, the manifest must define install, installed_smoke_test and uninstall argv arrays; the runner executes all three in that order. The task-graph quality workflow does not substitute for this product workflow.
 
 ### Evidence and no-rewrite acceptance
 
