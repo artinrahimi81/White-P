@@ -36,7 +36,7 @@
 
 ### WP-CHAIN-010 — Peer identity handshake, protocol version and admission
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
@@ -50,7 +50,7 @@
 
 ### WP-CHAIN-011 — Gossip, synchronization, rate limits and partition recovery
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
@@ -66,7 +66,7 @@
 
 ### WP-CHAIN-012 — Transaction canonical format, signature and nonce validation
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
@@ -80,7 +80,7 @@
 
 ### WP-CHAIN-013 — Mempool policy, replay/double-spend and resource bounds
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
@@ -126,7 +126,7 @@
 
 ### WP-CHAIN-016 — Versioned RPC command/query contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
@@ -140,7 +140,7 @@
 
 ### WP-CHAIN-017 — Block/transaction explorer data dictionary and privacy filtering
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
@@ -216,7 +216,7 @@
 
 ### WP-WALLET-010 — Wallet creation/import and address-network binding
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
 - **Source:** §16.2.
@@ -230,7 +230,7 @@
 
 ### WP-WALLET-011 — Backup verification and restore activation workflow
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
 - **Source:** §16.2.
@@ -276,7 +276,7 @@
 
 ### WP-WALLET-014 — Transaction payload construction and field validation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
 - **Source:** §16.3.
@@ -290,7 +290,7 @@
 
 ### WP-WALLET-015 — Signing boundary, user confirmation and anti-substitution checks
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
 - **Source:** §16.3.
@@ -306,7 +306,7 @@
 
 ### WP-WALLET-016 — Send/receive lifecycle and confirmation semantics
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
@@ -320,7 +320,7 @@
 
 ### WP-WALLET-017 — Transaction history categories, details and reconciliation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
@@ -396,7 +396,7 @@
 
 ### WP-VALIDATOR-008 — Eight-stage validator registration workflow
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
 - **Source:** §18.2.
@@ -410,7 +410,7 @@
 
 ### WP-VALIDATOR-009 — Consensus-key binding, activation queue and retry safety
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
 - **Source:** §18.2.
@@ -426,7 +426,7 @@
 
 ### WP-VALIDATOR-010 — Stake lock, unbonding and withdrawal eligibility
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
@@ -440,7 +440,7 @@
 
 ### WP-VALIDATOR-011 — Slashing/penalty authority, evidence and appeal boundary
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
@@ -486,7 +486,7 @@
 
 ### WP-VERIFY-NODES-008 — Verifier enrollment identity and role separation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
@@ -500,7 +500,7 @@
 
 ### WP-VERIFY-NODES-009 — Verifier eligibility, stake and activation policy gate
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
@@ -576,7 +576,7 @@
 
 ### WP-VERIFY-NODES-014 — Committee eligibility snapshot and 100-member set selection
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
@@ -590,7 +590,7 @@
 
 ### WP-VERIFY-NODES-015 — Disjoint second committee, assignment record and evidence persistence
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
@@ -606,7 +606,7 @@
 
 ### WP-VERIFY-NODES-016 — Capacity shortage and Pending Verification state
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
@@ -620,7 +620,7 @@
 
 ### WP-VERIFY-NODES-017 — Absence, replacement and committee continuity rules
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
@@ -666,7 +666,7 @@
 
 ### WP-PROTOCOL-REWARDS-007 — Genesis/protocol start and block-height time anchor
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
@@ -680,7 +680,7 @@
 
 ### WP-PROTOCOL-REWARDS-008 — Completed protocol-year boundary calculation and reorg behavior
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
@@ -756,7 +756,7 @@
 
 ### WP-PROTOCOL-REWARDS-013 — Reward accrual identity and chain event binding
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.
@@ -770,7 +770,7 @@
 
 ### WP-PROTOCOL-REWARDS-014 — Claim, replay prevention and cross-ledger reconciliation
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.

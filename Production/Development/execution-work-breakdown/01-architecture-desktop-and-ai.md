@@ -520,7 +520,7 @@
 
 ### WP-MODEL-009 — Approved origin and immutable revision policy
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
 - **Source:** §§2,4.1.
@@ -534,7 +534,7 @@
 
 ### WP-MODEL-010 — Acquisition adapter behavior and failure handling
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
 - **Source:** §§2,4.1.
@@ -550,7 +550,7 @@
 
 ### WP-MODEL-011 — Streaming artifact digest and signature verification
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
 - **Source:** §§4.1,5.
@@ -564,7 +564,7 @@
 
 ### WP-MODEL-012 — Manifest consistency, interrupted downloads and quarantine
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
 - **Source:** §§4.1,5.
@@ -640,7 +640,7 @@
 
 ### WP-AI-LOCAL-007 — Windows hardware capability probes
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
 - **Source:** §5.1.
@@ -654,7 +654,7 @@
 
 ### WP-AI-LOCAL-008 — Normalized hardware snapshot and provenance
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
 - **Source:** §5.1.
@@ -700,7 +700,7 @@
 
 ### WP-AI-LOCAL-011 — Model transfer progress, resume and cancellation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
@@ -714,7 +714,7 @@
 
 ### WP-AI-LOCAL-012 — Verified installation and atomic cache activation
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
@@ -728,7 +728,7 @@
 
 ### WP-AI-LOCAL-013 — Cache quota, cleanup and retention behavior
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
@@ -744,7 +744,7 @@
 
 ### WP-AI-LOCAL-014 — Inference runtime adapter contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
 - **Source:** §5.3.
@@ -758,7 +758,7 @@
 
 ### WP-AI-LOCAL-015 — Model load/unload and memory reservation lifecycle
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
 - **Source:** §5.3.
@@ -772,7 +772,7 @@
 
 ### WP-AI-LOCAL-016 — Runtime isolation and failure containment
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
 - **Source:** §5.3.
@@ -788,7 +788,7 @@
 
 ### WP-AI-LOCAL-017 — Session identity, context window and message ordering
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
@@ -802,7 +802,7 @@
 
 ### WP-AI-LOCAL-018 — Cancellation, retry and response presentation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
@@ -848,7 +848,7 @@
 
 ### WP-AI-TASK-008 — Parameter field type, bounds and required validation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
 - **Source:** §6.1.
@@ -862,7 +862,7 @@
 
 ### WP-AI-TASK-009 — Choice options, labels and keyword uniqueness
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
 - **Source:** §6.1.
@@ -878,7 +878,7 @@
 
 ### WP-AI-TASK-010 — Prompt template grammar and keyword tokenization
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
 - **Source:** §6.2.
@@ -892,7 +892,7 @@
 
 ### WP-AI-TASK-011 — Reference integrity and published prompt snapshot
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
 - **Source:** §6.2.
@@ -968,7 +968,7 @@
 
 ### WP-AI-HISTORY-007 — Ownership-scoped history persistence and indexing
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.
@@ -982,7 +982,7 @@
 
 ### WP-AI-HISTORY-008 — Stable pagination, filters and retention hooks
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.

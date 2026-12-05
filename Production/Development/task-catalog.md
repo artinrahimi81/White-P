@@ -2280,6 +2280,15 @@ Each decision needs owner, alternatives, evidence, impact, state and approval da
 - Existing task IDs, historical execution results, statuses and evidence are preserved. The three-field graph node contract remains exactly id, depends_on and status.
 - WP-ARCH-020 is an explicit owner-decision gate. No framework is preselected. Windows application implementation tasks cannot enter in_progress until the approved technology, real target and product build manifest are recorded.
 
+
+## Legacy task-type audit — 109 tasks
+
+- Reviewed all 109 pre-existing leaf tasks previously marked `implementation` across the four execution work breakdowns. Their current required outputs are definitions, contracts, schemas, policies, architecture/state-machine models or testing artifacts; none states a source-code output for the Windows product.
+- Reclassified only the `Type` field, using each task's existing objective and required output. Distribution: `data-contract` 39, `specification` 9, `security` 20, `architecture` 10, `testing` 20, `economics` 11.
+- Preserved every task ID, title, objective, scope, required output, acceptance check, prerequisite, graph status and dependency. No task was deleted, merged, renumbered, marked done or rewritten.
+- The six new product implementation tasks WP-APP-020 through WP-APP-025 remain `implementation`; WP-APP-026 remains `integration`. WP-ARCH-020 remains `architecture-decision`.
+- The `implementation` type is now reserved for tasks with a real source-code and test contract enforced by Task Status schema 1.4 and Graph Guard. A software-related specification is not an implementation task merely because its subject concerns software.
+
 ## Parent-to-execution-child roll-up register
 
 | Existing granular parent | New execution-level child IDs | Count |
@@ -2953,7 +2962,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-009 — Approved origin and immutable revision policy
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
 - **Source:** §§2,4.1.
@@ -2968,7 +2977,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-010 — Acquisition adapter behavior and failure handling
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-003
 - **Source:** §§2,4.1.
@@ -2983,7 +2992,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-011 — Streaming artifact digest and signature verification
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
 - **Source:** §§4.1,5.
@@ -2998,7 +3007,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MODEL-012 — Manifest consistency, interrupted downloads and quarantine
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MODEL-004
 - **Source:** §§4.1,5.
@@ -3073,7 +3082,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-007 — Windows hardware capability probes
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
 - **Source:** §5.1.
@@ -3088,7 +3097,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-008 — Normalized hardware snapshot and provenance
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-002
 - **Source:** §5.1.
@@ -3133,7 +3142,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-011 — Model transfer progress, resume and cancellation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
@@ -3148,7 +3157,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-012 — Verified installation and atomic cache activation
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
@@ -3163,7 +3172,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-013 — Cache quota, cleanup and retention behavior
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-004
 - **Source:** §§4.1,5.3.
@@ -3178,7 +3187,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-014 — Inference runtime adapter contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
 - **Source:** §5.3.
@@ -3193,7 +3202,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-015 — Model load/unload and memory reservation lifecycle
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
 - **Source:** §5.3.
@@ -3208,7 +3217,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-016 — Runtime isolation and failure containment
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-005
 - **Source:** §5.3.
@@ -3223,7 +3232,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-017 — Session identity, context window and message ordering
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
@@ -3238,7 +3247,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-LOCAL-018 — Cancellation, retry and response presentation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-LOCAL-006
 - **Source:** §§5,6.
@@ -3283,7 +3292,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-008 — Parameter field type, bounds and required validation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
 - **Source:** §6.1.
@@ -3298,7 +3307,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-009 — Choice options, labels and keyword uniqueness
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-003
 - **Source:** §6.1.
@@ -3313,7 +3322,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-010 — Prompt template grammar and keyword tokenization
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
 - **Source:** §6.2.
@@ -3328,7 +3337,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-TASK-011 — Reference integrity and published prompt snapshot
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-TASK-004
 - **Source:** §6.2.
@@ -3403,7 +3412,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-HISTORY-007 — Ownership-scoped history persistence and indexing
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.
@@ -3418,7 +3427,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-AI-HISTORY-008 — Stable pagination, filters and retention hooks
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-AI-HISTORY-003
 - **Source:** §§7,21,23.
@@ -3493,7 +3502,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-008 — Balance projection formulas and consistency snapshots
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
@@ -3508,7 +3517,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-009 — Balance authorization, freshness and stale-state handling
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
@@ -3553,7 +3562,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-012 — Withdrawal eligibility and pre-signing confirmation
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
 - **Source:** §§8,15,16.
@@ -3568,7 +3577,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REWARD-013 — Withdrawal execution, idempotency and chain reconciliation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
 - **Source:** §§8,15,16.
@@ -3673,7 +3682,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-CREATE-013 — Network creation validation and transactional initialization
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
 - **Source:** §9.4.
@@ -3688,7 +3697,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-CREATE-014 — First-node registration and creation recovery
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
 - **Source:** §9.4.
@@ -3733,7 +3742,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-006 — Invitation issuance, scope and expiry contract
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
 - **Source:** §10.1.
@@ -3748,7 +3757,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-007 — Network discovery and invitation redemption
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
 - **Source:** §10.1.
@@ -3763,7 +3772,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-008 — Candidate node identity and runtime preflight
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
@@ -3778,7 +3787,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-009 — Bandwidth, resource fit and stage suitability report
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
@@ -3823,7 +3832,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-012 — Admission decision, node registration and activation transitions
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
@@ -3838,7 +3847,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-JOIN-013 — Voluntary exit, pause and outstanding-work handoff
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
@@ -3853,7 +3862,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-008 — Node heartbeat payload and telemetry provenance
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
@@ -3868,7 +3877,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-009 — Telemetry freshness, aggregation and privacy filters
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
@@ -3883,7 +3892,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-010 — Connection state transition model and evidence rules
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
 - **Source:** §11.4.
@@ -3898,7 +3907,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-011 — Assignment safety under degraded connection states
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
 - **Source:** §11.4.
@@ -3943,7 +3952,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-014 — Primary stage coverage calculation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
@@ -3958,7 +3967,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-015 — Backup coverage, redundancy and gap reporting
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
@@ -3973,7 +3982,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-016 — Checkpoint identity, integrity and resume eligibility
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
 - **Source:** §11.5,29.
@@ -3988,7 +3997,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-NET-OPS-017 — Failover orchestration, replay and partial-output consistency
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
 - **Source:** §11.5,29.
@@ -4063,7 +4072,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-009 — Search normalization, categories and filter semantics
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
 - **Source:** §12.1.
@@ -4078,7 +4087,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-010 — Stable pagination, limits and index freshness behavior
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
 - **Source:** §12.1.
@@ -4123,7 +4132,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-013 — Availability source, freshness and stale state contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
 - **Source:** §12.
@@ -4138,7 +4147,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-MARKET-014 — Ranking fields, ordering and non-guarantee disclosure
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
 - **Source:** §12.
@@ -4243,7 +4252,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-014 — Payment request construction and order binding
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-004
 - **Source:** §12.2,§15,§16.
@@ -4258,7 +4267,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-015 — Transaction observation, finality and reorganization handling
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-004
 - **Source:** §12.2,§15,§16.
@@ -4273,7 +4282,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-016 — External payment evidence submission and validation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-005
 - **Source:** §12.3.
@@ -4288,7 +4297,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-017 — Authorized review, reconciliation and decision audit
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-005
 - **Source:** §12.3.
@@ -4303,7 +4312,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-018 — Order lifecycle states and guarded transition table
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
 - **Source:** §12.4,§13.
@@ -4318,7 +4327,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-019 — Payment gate and exactly-once execution dispatch
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
 - **Source:** §12.4,§13.
@@ -4333,7 +4342,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-020 — Execution progress, timeout and terminal outcome handling
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
 - **Source:** §12.4,§13.
@@ -4348,7 +4357,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-021 — Cancellation eligibility by order and payment phase
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-007
 - **Source:** §12.4,§31.2.
@@ -4363,7 +4372,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-ORDER-022 — Refund/reversal calculation, execution and chain limitation handling
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-007
 - **Source:** §12.4,§31.2.
@@ -4438,7 +4447,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-008 — Upload session and authorization binding
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-002
 - **Source:** §21.1.
@@ -4453,7 +4462,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-009 — Multipart resume, file manifest and delivery finalization
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-002
 - **Source:** §21.1.
@@ -4498,7 +4507,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-012 — SHA-256 digest and immutable file manifest
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-004
 - **Source:** §21.1–21.2.
@@ -4513,7 +4522,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-013 — Malware scanning state and release gate
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-004
 - **Source:** §21.1–21.2.
@@ -4528,7 +4537,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-014 — Private object-store boundary and encryption/key ownership
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-005
 - **Source:** §21.2,§28.4.
@@ -4543,7 +4552,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-DELIVERY-015 — Retention, deletion, backup and lifecycle policy
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-005
 - **Source:** §21.2,§28.4.
@@ -4618,7 +4627,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-FEEDBACK-005 — Feedback authorization, one-response and signature contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-FEEDBACK-002
 - **Source:** §§13,22,23.6.
@@ -4633,7 +4642,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-FEEDBACK-006 — Feedback capture, persistence and audit integration
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-FEEDBACK-002
 - **Source:** §§13,22,23.6.
@@ -4768,7 +4777,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-011 — Role/resource/action authorization matrix
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-004
 - **Source:** §§9,10,15–19,21,28.
@@ -4783,7 +4792,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-012 — Server-side enforcement, step-up and denial audit
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-004
 - **Source:** §§9,10,15–19,21,28.
@@ -4798,7 +4807,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-013 — Enrollment, credential rotation and suspension state model
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-005
 - **Source:** §§10,18,19,28.
@@ -4813,7 +4822,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-IDENTITY-014 — Revocation propagation and historical signature verification
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-005
 - **Source:** §§10,18,19,28.
@@ -4888,7 +4897,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-009 — Popularity eligibility, range and validation gate
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-003
 - **Source:** §§20.1–20.5,23.
@@ -4903,7 +4912,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-010 — Order-time snapshot, concurrency and historical immutability
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-003
 - **Source:** §§20.1–20.5,23.
@@ -4918,7 +4927,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-011 — Reputation allocation ledger entry schema
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-004
 - **Source:** §§20.3–20.6,23.
@@ -4933,7 +4942,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-REPUTATION-012 — Allocation posting, remainder and reconciliation workflow
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-004
 - **Source:** §§20.3–20.6,23.
@@ -5038,7 +5047,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-009 — Canonical serialization and deterministic encoding
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-003
 - **Source:** §§21,23,24.
@@ -5053,7 +5062,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-010 — Record versioning, SHA-256 and mutation invalidation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-003
 - **Source:** §§21,23,24.
@@ -5098,7 +5107,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-013 — Signature envelope, signer role and signed-object binding
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-005
 - **Source:** §§23.7–23.10,24.
@@ -5113,7 +5122,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-RECORD-014 — Signature verification, key history and algorithm decision gate
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-005
 - **Source:** §§23.7–23.10,24.
@@ -5218,7 +5227,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE1-010 — Vote envelope and signer eligibility validation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE1-004
 - **Source:** §24.2.
@@ -5233,7 +5242,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE1-011 — One-vote invariant, duplicates and revocation edge cases
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE1-004
 - **Source:** §24.2.
@@ -5368,7 +5377,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE2-012 — Frozen settlement guard and authorized transition conditions
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE2-005
 - **Source:** §25.2,§31.3,31.6.
@@ -5383,7 +5392,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-STAGE2-013 — Re-review creation and new-committee handoff decision
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE2-005
 - **Source:** §25.2,§31.3,31.6.
@@ -5398,7 +5407,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-007 — Final eligibility predicate and required evidence
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-002
 - **Source:** §26.
@@ -5413,7 +5422,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-008 — Authoritative guard enforcement and race-condition prevention
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-002
 - **Source:** §26.
@@ -5458,7 +5467,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-011 — Payout command identity, journal and exactly-once semantics
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-004
 - **Source:** §26.
@@ -5473,7 +5482,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-012 — Partial failure, unknown result and reconciliation recovery
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-004
 - **Source:** §26.
@@ -5488,7 +5497,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-013 — Escrow state and release-order specification
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-005
 - **Source:** §§12,13,25,26.
@@ -5503,7 +5512,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-SETTLEMENT-FINAL-014 — Partial payout recovery and asset-conservation validation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-005
 - **Source:** §§12,13,25,26.
@@ -5578,7 +5587,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-010 — Peer identity handshake, protocol version and admission
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
@@ -5593,7 +5602,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-011 — Gossip, synchronization, rate limits and partition recovery
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-003
 - **Source:** §§14.2,15.1.
@@ -5608,7 +5617,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-012 — Transaction canonical format, signature and nonce validation
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
@@ -5623,7 +5632,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-013 — Mempool policy, replay/double-spend and resource bounds
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-004
 - **Source:** §15.1,§28.5.
@@ -5668,7 +5677,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-016 — Versioned RPC command/query contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
@@ -5683,7 +5692,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-CHAIN-017 — Block/transaction explorer data dictionary and privacy filtering
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-CHAIN-006
 - **Source:** §15.1,15.4,16,23.
@@ -5758,7 +5767,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-010 — Wallet creation/import and address-network binding
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
 - **Source:** §16.2.
@@ -5773,7 +5782,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-011 — Backup verification and restore activation workflow
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-003
 - **Source:** §16.2.
@@ -5818,7 +5827,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-014 — Transaction payload construction and field validation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
 - **Source:** §16.3.
@@ -5833,7 +5842,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-015 — Signing boundary, user confirmation and anti-substitution checks
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-005
 - **Source:** §16.3.
@@ -5848,7 +5857,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-016 — Send/receive lifecycle and confirmation semantics
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
@@ -5863,7 +5872,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-WALLET-017 — Transaction history categories, details and reconciliation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-WALLET-006
 - **Source:** §§16.3–16.5.
@@ -5938,7 +5947,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-008 — Eight-stage validator registration workflow
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
 - **Source:** §18.2.
@@ -5953,7 +5962,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-009 — Consensus-key binding, activation queue and retry safety
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-003
 - **Source:** §18.2.
@@ -5968,7 +5977,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-010 — Stake lock, unbonding and withdrawal eligibility
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
@@ -5983,7 +5992,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VALIDATOR-011 — Slashing/penalty authority, evidence and appeal boundary
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VALIDATOR-004
 - **Source:** §18.2–18.5.
@@ -6028,7 +6037,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-008 — Verifier enrollment identity and role separation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
@@ -6043,7 +6052,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-009 — Verifier eligibility, stake and activation policy gate
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-002
 - **Source:** §19.1–19.2.
@@ -6118,7 +6127,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-014 — Committee eligibility snapshot and 100-member set selection
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
@@ -6133,7 +6142,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-015 — Disjoint second committee, assignment record and evidence persistence
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-005
 - **Source:** §19.3,§24,§25.
@@ -6148,7 +6157,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-016 — Capacity shortage and Pending Verification state
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
@@ -6163,7 +6172,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-VERIFY-NODES-017 — Absence, replacement and committee continuity rules
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-NODES-006
 - **Source:** §19.3,§25,§31.6.
@@ -6208,7 +6217,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-007 — Genesis/protocol start and block-height time anchor
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
@@ -6223,7 +6232,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-008 — Completed protocol-year boundary calculation and reorg behavior
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-002
 - **Source:** §27.3.
@@ -6298,7 +6307,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-013 — Reward accrual identity and chain event binding
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.
@@ -6313,7 +6322,7 @@ Each detailed task contract is stored in its listed part file. The summary below
 
 ### WP-PROTOCOL-REWARDS-014 — Claim, replay prevention and cross-ledger reconciliation
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-PROTOCOL-REWARDS-005
 - **Source:** §§8,15,18,19,27.

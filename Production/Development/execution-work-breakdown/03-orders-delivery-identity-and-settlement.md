@@ -66,7 +66,7 @@
 
 ### WP-ORDER-014 — Payment request construction and order binding
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-004
 - **Source:** §12.2,§15,§16.
@@ -80,7 +80,7 @@
 
 ### WP-ORDER-015 — Transaction observation, finality and reorganization handling
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-004
 - **Source:** §12.2,§15,§16.
@@ -96,7 +96,7 @@
 
 ### WP-ORDER-016 — External payment evidence submission and validation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-005
 - **Source:** §12.3.
@@ -110,7 +110,7 @@
 
 ### WP-ORDER-017 — Authorized review, reconciliation and decision audit
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-005
 - **Source:** §12.3.
@@ -126,7 +126,7 @@
 
 ### WP-ORDER-018 — Order lifecycle states and guarded transition table
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
 - **Source:** §12.4,§13.
@@ -140,7 +140,7 @@
 
 ### WP-ORDER-019 — Payment gate and exactly-once execution dispatch
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
 - **Source:** §12.4,§13.
@@ -154,7 +154,7 @@
 
 ### WP-ORDER-020 — Execution progress, timeout and terminal outcome handling
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-006
 - **Source:** §12.4,§13.
@@ -170,7 +170,7 @@
 
 ### WP-ORDER-021 — Cancellation eligibility by order and payment phase
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-007
 - **Source:** §12.4,§31.2.
@@ -184,7 +184,7 @@
 
 ### WP-ORDER-022 — Refund/reversal calculation, execution and chain limitation handling
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-ORDER-007
 - **Source:** §12.4,§31.2.
@@ -260,7 +260,7 @@
 
 ### WP-DELIVERY-008 — Upload session and authorization binding
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-002
 - **Source:** §21.1.
@@ -274,7 +274,7 @@
 
 ### WP-DELIVERY-009 — Multipart resume, file manifest and delivery finalization
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-002
 - **Source:** §21.1.
@@ -320,7 +320,7 @@
 
 ### WP-DELIVERY-012 — SHA-256 digest and immutable file manifest
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-004
 - **Source:** §21.1–21.2.
@@ -334,7 +334,7 @@
 
 ### WP-DELIVERY-013 — Malware scanning state and release gate
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-004
 - **Source:** §21.1–21.2.
@@ -350,7 +350,7 @@
 
 ### WP-DELIVERY-014 — Private object-store boundary and encryption/key ownership
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-005
 - **Source:** §21.2,§28.4.
@@ -364,7 +364,7 @@
 
 ### WP-DELIVERY-015 — Retention, deletion, backup and lifecycle policy
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-DELIVERY-005
 - **Source:** §21.2,§28.4.
@@ -440,7 +440,7 @@
 
 ### WP-FEEDBACK-005 — Feedback authorization, one-response and signature contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-FEEDBACK-002
 - **Source:** §§13,22,23.6.
@@ -454,7 +454,7 @@
 
 ### WP-FEEDBACK-006 — Feedback capture, persistence and audit integration
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-FEEDBACK-002
 - **Source:** §§13,22,23.6.
@@ -590,7 +590,7 @@
 
 ### WP-IDENTITY-011 — Role/resource/action authorization matrix
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-004
 - **Source:** §§9,10,15–19,21,28.
@@ -604,7 +604,7 @@
 
 ### WP-IDENTITY-012 — Server-side enforcement, step-up and denial audit
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-004
 - **Source:** §§9,10,15–19,21,28.
@@ -620,7 +620,7 @@
 
 ### WP-IDENTITY-013 — Enrollment, credential rotation and suspension state model
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-005
 - **Source:** §§10,18,19,28.
@@ -634,7 +634,7 @@
 
 ### WP-IDENTITY-014 — Revocation propagation and historical signature verification
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-IDENTITY-005
 - **Source:** §§10,18,19,28.
@@ -710,7 +710,7 @@
 
 ### WP-REPUTATION-009 — Popularity eligibility, range and validation gate
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-003
 - **Source:** §§20.1–20.5,23.
@@ -724,7 +724,7 @@
 
 ### WP-REPUTATION-010 — Order-time snapshot, concurrency and historical immutability
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-003
 - **Source:** §§20.1–20.5,23.
@@ -740,7 +740,7 @@
 
 ### WP-REPUTATION-011 — Reputation allocation ledger entry schema
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-004
 - **Source:** §§20.3–20.6,23.
@@ -754,7 +754,7 @@
 
 ### WP-REPUTATION-012 — Allocation posting, remainder and reconciliation workflow
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REPUTATION-004
 - **Source:** §§20.3–20.6,23.
@@ -860,7 +860,7 @@
 
 ### WP-SETTLEMENT-RECORD-009 — Canonical serialization and deterministic encoding
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-003
 - **Source:** §§21,23,24.
@@ -874,7 +874,7 @@
 
 ### WP-SETTLEMENT-RECORD-010 — Record versioning, SHA-256 and mutation invalidation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-003
 - **Source:** §§21,23,24.
@@ -920,7 +920,7 @@
 
 ### WP-SETTLEMENT-RECORD-013 — Signature envelope, signer role and signed-object binding
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-005
 - **Source:** §§23.7–23.10,24.
@@ -934,7 +934,7 @@
 
 ### WP-SETTLEMENT-RECORD-014 — Signature verification, key history and algorithm decision gate
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-RECORD-005
 - **Source:** §§23.7–23.10,24.
@@ -1040,7 +1040,7 @@
 
 ### WP-VERIFY-STAGE1-010 — Vote envelope and signer eligibility validation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE1-004
 - **Source:** §24.2.
@@ -1054,7 +1054,7 @@
 
 ### WP-VERIFY-STAGE1-011 — One-vote invariant, duplicates and revocation edge cases
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE1-004
 - **Source:** §24.2.
@@ -1190,7 +1190,7 @@
 
 ### WP-VERIFY-STAGE2-012 — Frozen settlement guard and authorized transition conditions
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE2-005
 - **Source:** §25.2,§31.3,31.6.
@@ -1204,7 +1204,7 @@
 
 ### WP-VERIFY-STAGE2-013 — Re-review creation and new-committee handoff decision
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-VERIFY-STAGE2-005
 - **Source:** §25.2,§31.3,31.6.
@@ -1220,7 +1220,7 @@
 
 ### WP-SETTLEMENT-FINAL-007 — Final eligibility predicate and required evidence
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-002
 - **Source:** §26.
@@ -1234,7 +1234,7 @@
 
 ### WP-SETTLEMENT-FINAL-008 — Authoritative guard enforcement and race-condition prevention
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-002
 - **Source:** §26.
@@ -1280,7 +1280,7 @@
 
 ### WP-SETTLEMENT-FINAL-011 — Payout command identity, journal and exactly-once semantics
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-004
 - **Source:** §26.
@@ -1294,7 +1294,7 @@
 
 ### WP-SETTLEMENT-FINAL-012 — Partial failure, unknown result and reconciliation recovery
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-004
 - **Source:** §26.
@@ -1310,7 +1310,7 @@
 
 ### WP-SETTLEMENT-FINAL-013 — Escrow state and release-order specification
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-005
 - **Source:** §§12,13,25,26.
@@ -1324,7 +1324,7 @@
 
 ### WP-SETTLEMENT-FINAL-014 — Partial payout recovery and asset-conservation validation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-SETTLEMENT-FINAL-005
 - **Source:** §§12,13,25,26.

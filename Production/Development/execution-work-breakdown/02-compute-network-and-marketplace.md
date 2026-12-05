@@ -36,7 +36,7 @@
 
 ### WP-REWARD-008 — Balance projection formulas and consistency snapshots
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
@@ -50,7 +50,7 @@
 
 ### WP-REWARD-009 — Balance authorization, freshness and stale-state handling
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-003
 - **Source:** §§8,16,20,23.
@@ -96,7 +96,7 @@
 
 ### WP-REWARD-012 — Withdrawal eligibility and pre-signing confirmation
 
-- **Type:** implementation.
+- **Type:** economics.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
 - **Source:** §§8,15,16.
@@ -110,7 +110,7 @@
 
 ### WP-REWARD-013 — Withdrawal execution, idempotency and chain reconciliation
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-REWARD-005
 - **Source:** §§8,15,16.
@@ -216,7 +216,7 @@
 
 ### WP-NET-CREATE-013 — Network creation validation and transactional initialization
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
 - **Source:** §9.4.
@@ -230,7 +230,7 @@
 
 ### WP-NET-CREATE-014 — First-node registration and creation recovery
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-CREATE-005
 - **Source:** §9.4.
@@ -276,7 +276,7 @@
 
 ### WP-NET-JOIN-006 — Invitation issuance, scope and expiry contract
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
 - **Source:** §10.1.
@@ -290,7 +290,7 @@
 
 ### WP-NET-JOIN-007 — Network discovery and invitation redemption
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-002
 - **Source:** §10.1.
@@ -306,7 +306,7 @@
 
 ### WP-NET-JOIN-008 — Candidate node identity and runtime preflight
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
@@ -320,7 +320,7 @@
 
 ### WP-NET-JOIN-009 — Bandwidth, resource fit and stage suitability report
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-003
 - **Source:** §10.2–10.4.
@@ -366,7 +366,7 @@
 
 ### WP-NET-JOIN-012 — Admission decision, node registration and activation transitions
 
-- **Type:** implementation.
+- **Type:** security.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
@@ -380,7 +380,7 @@
 
 ### WP-NET-JOIN-013 — Voluntary exit, pause and outstanding-work handoff
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-JOIN-005
 - **Source:** §10.6–10.7.
@@ -396,7 +396,7 @@
 
 ### WP-NET-OPS-008 — Node heartbeat payload and telemetry provenance
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
@@ -410,7 +410,7 @@
 
 ### WP-NET-OPS-009 — Telemetry freshness, aggregation and privacy filters
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-002
 - **Source:** §§11.3–11.5.
@@ -426,7 +426,7 @@
 
 ### WP-NET-OPS-010 — Connection state transition model and evidence rules
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
 - **Source:** §11.4.
@@ -440,7 +440,7 @@
 
 ### WP-NET-OPS-011 — Assignment safety under degraded connection states
 
-- **Type:** implementation.
+- **Type:** testing.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-003
 - **Source:** §11.4.
@@ -486,7 +486,7 @@
 
 ### WP-NET-OPS-014 — Primary stage coverage calculation
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
@@ -500,7 +500,7 @@
 
 ### WP-NET-OPS-015 — Backup coverage, redundancy and gap reporting
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-005
 - **Source:** §11.3,11.5.
@@ -516,7 +516,7 @@
 
 ### WP-NET-OPS-016 — Checkpoint identity, integrity and resume eligibility
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
 - **Source:** §11.5,29.
@@ -530,7 +530,7 @@
 
 ### WP-NET-OPS-017 — Failover orchestration, replay and partial-output consistency
 
-- **Type:** implementation.
+- **Type:** architecture.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-NET-OPS-006
 - **Source:** §11.5,29.
@@ -606,7 +606,7 @@
 
 ### WP-MARKET-009 — Search normalization, categories and filter semantics
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
 - **Source:** §12.1.
@@ -620,7 +620,7 @@
 
 ### WP-MARKET-010 — Stable pagination, limits and index freshness behavior
 
-- **Type:** implementation.
+- **Type:** specification.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-003
 - **Source:** §12.1.
@@ -666,7 +666,7 @@
 
 ### WP-MARKET-013 — Availability source, freshness and stale state contract
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
 - **Source:** §12.
@@ -680,7 +680,7 @@
 
 ### WP-MARKET-014 — Ranking fields, ordering and non-guarantee disclosure
 
-- **Type:** implementation.
+- **Type:** data-contract.
 - **Primary owner:** execution-engineer
 - **Parent work package:** WP-MARKET-005
 - **Source:** §12.
