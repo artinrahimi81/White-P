@@ -2267,10 +2267,18 @@ Each decision needs owner, alternatives, evidence, impact, state and approval da
 
 | File | Scope | Parent packages | New tasks |
 |---|---|---:|---:|
-| [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md) | Architecture, Windows desktop, model catalogue, local AI, Defined Tasks and history | 28 | 61 |
+| [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md) | Architecture, Windows desktop, model catalogue, local AI, Defined Tasks and history | 28 | 69 |
 | [02-compute-network-and-marketplace.md](execution-work-breakdown/02-compute-network-and-marketplace.md) | Rewards, compute-network creation/join/operations and marketplace | 24 | 48 |
 | [03-orders-delivery-identity-and-settlement.md](execution-work-breakdown/03-orders-delivery-identity-and-settlement.md) | Orders, payments, delivery, feedback, identity, Reputation, verification stages and settlement | 45 | 91 |
 | [04-blockchain-security-and-readiness.md](execution-work-breakdown/04-blockchain-security-and-readiness.md) | Blockchain, wallet, validators, verification nodes, protocol rewards, security and mainnet readiness | 40 | 80 |
+
+
+## Current Windows application workstream extension
+
+- This commit adds eight execution leaves: WP-ARCH-020 and WP-APP-020 through WP-APP-026. They are all initially not_started; this is task decomposition and enforcement infrastructure, not a claim that the Windows application already exists.
+- The first execution-breakdown file now contains 69 leaves (previous baseline 61); the execution-leaf inventory is 288 (previous baseline 280), and the main graph contains 455 task nodes (previous baseline 447).
+- Existing task IDs, historical execution results, statuses and evidence are preserved. The three-field graph node contract remains exactly id, depends_on and status.
+- WP-ARCH-020 is an explicit owner-decision gate. No framework is preselected. Windows application implementation tasks cannot enter in_progress until the approved technology, real target and product build manifest are recorded.
 
 ## Parent-to-execution-child roll-up register
 
@@ -2288,17 +2296,17 @@ Each decision needs owner, alternatives, evidence, impact, state and approval da
 | WP-AI-TASK-003 | WP-AI-TASK-008, WP-AI-TASK-009 | 2 |
 | WP-AI-TASK-004 | WP-AI-TASK-010, WP-AI-TASK-011 | 2 |
 | WP-AI-TASK-005 | WP-AI-TASK-012, WP-AI-TASK-013 | 2 |
-| WP-APP-002 | WP-APP-008, WP-APP-009 | 2 |
-| WP-APP-003 | WP-APP-010, WP-APP-011 | 2 |
-| WP-APP-004 | WP-APP-012, WP-APP-013 | 2 |
-| WP-APP-005 | WP-APP-014, WP-APP-015 | 2 |
-| WP-APP-006 | WP-APP-016, WP-APP-017 | 2 |
-| WP-APP-007 | WP-APP-018, WP-APP-019 | 2 |
+| WP-APP-002 | WP-APP-008, WP-APP-009, WP-APP-020, WP-APP-021 | 4 |
+| WP-APP-003 | WP-APP-010, WP-APP-011, WP-APP-022 | 3 |
+| WP-APP-004 | WP-APP-012, WP-APP-013, WP-APP-023 | 3 |
+| WP-APP-005 | WP-APP-014, WP-APP-015, WP-APP-024 | 3 |
+| WP-APP-006 | WP-APP-016, WP-APP-017, WP-APP-025 | 3 |
+| WP-APP-007 | WP-APP-018, WP-APP-019, WP-APP-026 | 3 |
 | WP-ARCH-002 | WP-ARCH-007, WP-ARCH-008 | 2 |
 | WP-ARCH-003 | WP-ARCH-009, WP-ARCH-010 | 2 |
 | WP-ARCH-004 | WP-ARCH-011, WP-ARCH-012, WP-ARCH-013, WP-ARCH-014 | 4 |
 | WP-ARCH-005 | WP-ARCH-015, WP-ARCH-016, WP-ARCH-017 | 3 |
-| WP-ARCH-006 | WP-ARCH-018, WP-ARCH-019 | 2 |
+| WP-ARCH-006 | WP-ARCH-018, WP-ARCH-019, WP-ARCH-020 | 3 |
 | WP-CHAIN-002 | WP-CHAIN-008, WP-CHAIN-009 | 2 |
 | WP-CHAIN-003 | WP-CHAIN-010, WP-CHAIN-011 | 2 |
 | WP-CHAIN-004 | WP-CHAIN-012, WP-CHAIN-013 | 2 |
@@ -2613,6 +2621,21 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Direct prerequisites:** WP-ARCH-001, WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
+### WP-ARCH-020 — Windows application technology and product-build decision
+
+- **Type:** architecture-decision.
+- **Primary owner:** feasibility-engineer.
+- **Parent work package:** WP-ARCH-006.
+- **Source:** §§2,3,29,32..
+- **Objective:** Select and obtain explicit owner approval for the Windows desktop application technology, project structure and reproducible product-build strategy.
+- **In scope:** Compare supported Windows desktop technologies against the product requirements, licensing, accessibility, runtime integration, maintainability, packaging and CI; identify the real project target/source roots; define exact restore/build/test/publish/smoke-test commands and optional installer checks; configure the canonical build manifest only after approval.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Owner-approved Windows technology ADR and configured Production/Development/windows-product-build.json manifest.
+- **Acceptance checks:** Alternatives and trade-offs are evidence-backed; project owner approval is explicit; manifest references a real project target/source roots and executable commands; no framework is selected by imitation; a build is not claimed before a real Windows Actions run.
+- **Verification evidence:** Decision record, project-owner approval, manifest validation, source/target inspection and a real Windows workflow run when the target exists.
+- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003.
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
 ### WP-APP-008 — Window lifecycle and shell constraints
 
 - **Type:** design.
@@ -2641,6 +2664,36 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Acceptance checks:** All shell regions have deterministic resize behavior; content and controls remain usable at tested desktop scale factors.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
+### WP-APP-020 — Windows application foundation
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Parent work package:** WP-APP-002.
+- **Source:** §§2,3.
+- **Objective:** Create the first real, buildable and launchable Windows application using only the technology approved by WP-ARCH-020.
+- **In scope:** Create the approved solution/project structure, executable application entry point and minimal real desktop host; add the product test project and real startup smoke-test path; connect the approved application bootstrap; make the target participate in the independent Windows product workflow.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Real Windows application solution/project target, executable startup source, initial test project and successful Windows product build/publish/smoke test.
+- **Acceptance checks:** Clean-checkout restore/build/test/publish succeeds on Windows; the configured executable exists and the real desktop process starts; source is consumed by the approved target; exact commit and Actions run are recorded.
+- **Verification evidence:** Actual project/source/test files, Windows Actions run on the task SHA, executable artifact and runtime launch evidence.
+- **Direct prerequisites:** WP-APP-001, WP-ARCH-020, WP-INIT-003.
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
+### WP-APP-021 — Main Window and application shell
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Parent work package:** WP-APP-002.
+- **Source:** §§2,3.1..
+- **Objective:** Implement the real main window and reusable application shell from the approved lifecycle and resize specifications.
+- **In scope:** Implement the desktop window, sidebar, top bar, content host, lifecycle, resize/reflow, high-DPI behavior and accessible focus; connect real commands and route entry points.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Main-window/shell source, UI tests and runtime acceptance evidence.
+- **Acceptance checks:** The actual application launches; shell regions resize and reflow per WP-APP-008/009; controls work by keyboard and pointer; no screenshot/mock substitutes for interactive UI; product build and UI/runtime tests pass.
+- **Verification evidence:** Changed application source, tests, Windows product build, UI/runtime results and observable window evidence.
+- **Direct prerequisites:** WP-APP-008, WP-APP-009, WP-APP-020, WP-APP-001, WP-INIT-003.
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-APP-010 — Navigation destination registry
@@ -2673,6 +2726,21 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
+### WP-APP-022 — Navigation and page routing
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Parent work package:** WP-APP-003.
+- **Source:** §§2,3.
+- **Objective:** Implement working navigation and route transitions for the approved Windows destinations.
+- **In scope:** Implement stable route identities, navigation state, page activation, breadcrumb/history behavior, access rules and real page-host integration using the approved destination registry.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Navigation/routing source, route/state tests and runtime acceptance evidence.
+- **Acceptance checks:** Every approved destination resolves to its intended page; selected state, breadcrumbs and history remain consistent; unavailable routes produce explicit safe states; keyboard operation and build/test gates pass.
+- **Verification evidence:** Routing/page-host code, test source and exact-commit Windows build/runtime evidence.
+- **Direct prerequisites:** WP-APP-010, WP-APP-011, WP-APP-020, WP-APP-001, WP-INIT-003.
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
 ### WP-APP-012 — Shared component contracts and interaction APIs
 
 - **Type:** design.
@@ -2701,6 +2769,21 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Acceptance checks:** Every required state has consistent meaning and accessible feedback; error is not confused with pending or empty.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
+### WP-APP-023 — Shared UI components
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Parent work package:** WP-APP-004.
+- **Source:** §§2,3.
+- **Objective:** Build the reusable Windows UI components and semantic states defined by the accepted component contracts.
+- **In scope:** Implement shared controls, fields, selectors, cards, navigation items, dialogs, status indicators, empty/loading/error states, layout primitives and accessible interaction APIs.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Reusable UI component source and automated component/accessibility tests.
+- **Acceptance checks:** Components are consumed by the real shell/pages; keyboard, focus, disabled, busy, error and selected states work; tests run in CI; no parallel duplicate component library is introduced.
+- **Verification evidence:** Component source and consumer references, tests, Windows build and applicable UI/runtime evidence.
+- **Direct prerequisites:** WP-APP-012, WP-APP-013, WP-APP-020, WP-APP-001, WP-INIT-003.
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-APP-014 — Dashboard metric source and freshness contracts
@@ -2733,6 +2816,21 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
+### WP-APP-024 — Dashboard implementation
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Parent work package:** WP-APP-005.
+- **Source:** §§2,3.
+- **Objective:** Implement the real dashboard and connect it to approved application data sources and navigation actions.
+- **In scope:** Implement metric cards, freshness indicators, activity/status summaries, loading/empty/error states and actions; bind to real service/application interfaces and authoritative state.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Dashboard page/binding source, data/query tests, UI tests and runtime evidence.
+- **Acceptance checks:** Displayed values come from approved sources or explicitly empty/unavailable states; freshness is truthful; dashboard actions navigate correctly; tests and product build pass.
+- **Verification evidence:** Dashboard code, source adapter/binding path, tests, Windows build and UI/runtime acceptance evidence.
+- **Direct prerequisites:** WP-APP-014, WP-APP-015, WP-APP-022, WP-APP-023, WP-APP-001, WP-INIT-003.
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
 ### WP-APP-016 — Settings categories and preference schema
 
 - **Type:** ux.
@@ -2763,6 +2861,21 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
+### WP-APP-025 — Settings implementation
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer.
+- **Parent work package:** WP-APP-006.
+- **Source:** §§2,3.
+- **Objective:** Implement real settings pages and persist approved preferences across application restarts.
+- **In scope:** Implement typed preference controls, validation, save/reset flows and persistence through the approved storage service; apply persisted values to relevant services; confirm sensitive changes.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Settings UI and persistence source, automated tests and restart-persistence evidence.
+- **Acceptance checks:** Changes persist in the approved storage layer and survive restart; reset/failure states are visible; sensitive settings follow their approved trust boundary; tests and Windows build pass.
+- **Verification evidence:** Settings/persistence source, automated tests, Windows build and runtime restart-test evidence.
+- **Direct prerequisites:** WP-APP-016, WP-APP-017, WP-APP-023, WP-APP-020, WP-APP-001, WP-INIT-003.
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
 ### WP-APP-018 — Keyboard and focus behavior specification
 
 - **Type:** design.
@@ -2791,6 +2904,21 @@ Each detailed task contract is stored in its listed part file. The summary below
 - **Acceptance checks:** No required control or information is lost under tested scaling; contrast/readability checks have explicit pass/fail evidence.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003
+- **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
+
+### WP-APP-026 — UI integration, accessibility and product acceptance
+
+- **Type:** integration.
+- **Primary owner:** qa-testing-engineer.
+- **Parent work package:** WP-APP-007.
+- **Source:** §§2,3.
+- **Objective:** Verify the integrated shell, navigation, shared components, dashboard and settings as one usable Windows product surface.
+- **In scope:** Exercise real pages and controls; verify keyboard/focus order, contrast, typography, high-DPI, resizing, loading/empty/error states, route transitions, settings persistence and startup; report defects to owning tasks and retest.
+- **Out of scope:** Unapproved technology/policy decisions; work assigned to sibling tasks; mock-only or placeholder behavior; unrelated refactoring; edits to the read-only product source.
+- **Required output:** Automated UI/integration tests, Windows runtime acceptance results and an evidence-backed UI integration decision.
+- **Acceptance checks:** The application launches; scoped routes render and operate; dashboard/settings use real approved integrations; accessibility criteria pass or have an accepted residual finding; clean Windows build and runtime tests pass on the integrated commit.
+- **Verification evidence:** UI/integration tests, Windows workflow run/artifacts, exact SHA and reproducible manual acceptance evidence for non-automatable checks.
+- **Direct prerequisites:** WP-APP-018, WP-APP-019, WP-APP-021, WP-APP-022, WP-APP-023, WP-APP-024, WP-APP-025, WP-APP-001, WP-INIT-003.
 - **Detailed contract:** [01-architecture-desktop-and-ai.md](execution-work-breakdown/01-architecture-desktop-and-ai.md)
 
 ### WP-MODEL-007 — Model identity, version and provenance schema

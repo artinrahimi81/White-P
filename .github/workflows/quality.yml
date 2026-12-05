@@ -25,6 +25,8 @@ jobs:
         run: python -m unittest discover -s Production/Development/tests -v
       - name: Compile validation tools and tests
         run: python -m compileall -q Production/Development/tools Production/Development/tests
+      - name: Validate Windows product build manifest structure
+        run: python Production/Development/tools/product_build_guard.py --stage schema
       - name: Validate dependency graph structure
         run: python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves
       - name: Validate graph, decomposition, deferred queue and task execution integrity

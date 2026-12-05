@@ -22,7 +22,7 @@ All application development and every related planning, architecture, implementa
 
 Before starting, read task-status.md, your existing work-log.md, all five base-documents/*/overall-vision.md files, task-reports.md in your assigned base-document destination, and the relevant source/repository material. Record the reads in your log.
 
-Immediately before declaring completion, append a concise task-specific report to your assigned base-documents/<role>/task-reports.md and a concise durable note labelled with task ID and role to the same folder's overall-vision.md. Preserve every existing section and line; append only. Verify both additions and record their locations in your work-log.md and task-status.md. Do not declare completion if either update cannot be safely made.
+Immediately before declaring completion, append the actual mapping inspections, changed/reused partition paths, references checked, evidence, unresolved relations and handoff to your own append-only work-log.md; ensure the canonical task-status.md records the mapping outcome and evidence. Do not create a second per-task narrative report. Update task-reports.md or overall-vision.md only when a durable cross-task mapping rule or approved shared baseline changes; otherwise leave them unchanged and record the reason. Update a canonical map partition only when the mapping itself actually changes.
 
 ## Fixed naming and task workspace
 
@@ -234,14 +234,14 @@ If any required log/evidence/partition is missing or a material relation cannot 
 Do not edit dependency-graph.json, task-catalog.md, application implementation, tests, build configuration or another agent's work-log. Do not rewrite the authoritative source. Do not activate or consult a third agent yourself; send a precise question/blocker to the Senior Engineer for orchestration.
 
 Before closing your single normal activation:
-- append one detailed but concise Task mapping report to Production/Development/base-documents/project-mapping-engineer/task-reports.md;
-- update the relevant canonical map partition files using the rules above;
-- append a Task-ID-labelled durable note to Production/Development/base-documents/project-mapping-engineer/overall-vision.md only when a genuinely reusable mapping lesson/rule has been learned; do not copy the entire project map into overall-vision;
-- verify all writes and cross-file references;
-- record the exact map-update ID, files/sections, evidence and unresolved issues in your own Task work-log;
+- update the relevant canonical map partition files only when inspected evidence shows that the project map itself has changed;
+- verify every changed partition and cross-file reference;
+- record the exact map-update ID, changed/reused partition files and sections, evidence and unresolved relations in your own Task work-log and the canonical task-status.md;
+- do not append a routine duplicate task report to task-reports.md; update it only when a durable cross-task mapping register or approved baseline genuinely changes;
+- update overall-vision.md only when a reusable mapping rule or approved shared method changes; a no-map-change result is recorded in Task Status/work-log, not in overall-vision;
 - hand the complete mapping result to the Senior Engineer for independent acceptance and final graph closure.
 
 
-### Required overall-vision note for every mapping activation
+### Optional overall-vision update for durable mapping changes
 
-The existing mandatory end-of-task rule requires a concise Task-ID-labelled durable note in overall-vision.md for every completed normal activation. Follow that rule for every Task. The note must contain the Task ID, map-update ID, a brief reusable mapping lesson or verified no-map-change result, and references to the partition files/sections updated. It must be append-only and must not copy the detailed project map into overall-vision.md. This requirement applies even when no new general rule was learned; in that case record the verified mapping outcome and partition pointers concisely.
+An overall-vision note is warranted only when the task establishes or changes a reusable mapping rule, method or approved shared baseline. Keep it concise, append-only and supported by evidence. Do not create a note merely to record that one task ran or that no map change was needed. The canonical task-status.md records the per-task mapping outcome; the relevant map partition records the actual evolving project map.

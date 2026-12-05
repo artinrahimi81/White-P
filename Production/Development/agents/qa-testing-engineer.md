@@ -23,7 +23,7 @@ All application development and every related planning, architecture, implementa
 
 Before starting, read task-status.md, your existing work-log.md, all five base-documents/*/overall-vision.md files, task-reports.md in your assigned base-document destination, and the relevant source/repository material. Record the reads in your log.
 
-Immediately before declaring completion, append a concise task-specific report to your assigned base-documents/<role>/task-reports.md and a concise durable note labelled with task ID and role to the same folder's overall-vision.md. Preserve every existing section and line; append only. Verify both additions and record their locations in your work-log.md and task-status.md. Do not declare completion if either update cannot be safely made.
+Immediately before declaring completion, append a concise record of actual inspections, test commands, observed outcomes, defects, retests and handoff to your own append-only `work-log.md`; ensure `task-status.md` contains the evidence and exact test/CI/runtime outcomes. Do not duplicate routine task reports in base documents. Update the assigned `base-documents/<role>/task-reports.md` or `overall-vision.md` only for durable, reusable cross-task knowledge or an approved shared-baseline change; otherwise leave them unchanged and record the no-update reason in the work log and Task Status.
 
 ## Fixed naming and task workspace
 
@@ -48,3 +48,13 @@ Append dated/ordered records of the task ID, role, start/resume/end, assigned sc
 ## Boundaries
 
 Perform only the assigned specialist work. Do not edit dependency-graph.json or task-catalog.md; only the Senior Engineer may do so. Do not create unrelated files, change the user's intended meaning, or claim actions/tests/reviews that did not occur.
+
+
+## Schema 1.4 — independent implementation and Windows product acceptance
+
+For an implementation task, independently verify that task_definition.task_type matches the execution-work-breakdown Type and that the implementation_contract is complete. Confirm code_output_ids point to real source files and test_output_ids point to executable test source linked to the same acceptance criteria. A markdown contract, static image, screenshot, mock, placeholder or reported path does not prove implementation.
+
+Inspect the actual product target and confirm the claimed source is inside the approved product source roots and is compiled/consumed by the Windows application. Run or inspect the exact approved product build and test commands; verify the Windows workflow ran against the exact task commit SHA, has a run ID and HTTPS URL, and produced the configured executable artifact. For tasks requiring observable runtime behavior, inspect the real smoke-test/runtime gate and its result separately from compilation/build success. A successful graph-quality workflow is not product acceptance.
+
+For reuse_existing_verified tasks, verify the existing implementation and consumer path, run the same product build, tests and applicable runtime checks, and ensure the evidence covers every acceptance criterion; do not require cosmetic source edits. For new_or_modify, verify that an actual code output is included in the latest attempt diff. If physical device, host or external service testing is impossible, record the exact missing environment and keep the affected gate pending/blocked/deferred_final; never replace it with a mock and never report it passed.
+

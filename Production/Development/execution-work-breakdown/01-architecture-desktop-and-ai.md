@@ -194,6 +194,20 @@
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
+### WP-ARCH-020 — Windows application technology and product-build decision
+
+- **Type:** architecture-decision.
+- **Primary owner:** feasibility-engineer
+- **Parent work package:** WP-ARCH-006
+- **Source:** §§2,3,29,32.
+- **Objective:** Select and obtain explicit owner approval for the Windows desktop application technology, project structure and reproducible product-build strategy.
+- **In scope:** Compare viable Windows desktop UI/runtime options against the approved Windows-first product requirements, deployment constraints, licensing, accessibility, maintainability, hardware/runtime integration, packaging and CI feasibility; inspect repository state; run a bounded technical spike only when needed to compare a material uncertainty; define the exact solution/project target, source roots, toolchain setup commands, restore/build/test/publish/smoke-test commands, executable artifact path and optional installer checks; record trade-offs, rejected alternatives, risks and migration impact; configure Production/Development/windows-product-build.json only after the project owner approves the decision.
+- **Out of scope:** Silently choosing WPF/.NET or another framework because it appears in a reference repository; building application features; claiming a product exists before source/build evidence exists; approving licensing, distribution or runtime assumptions without evidence; editing the read-only product source.
+- **Required output:** Owner-approved Windows application technology ADR plus a configured, validated windows-product-build.json manifest with exact project target, product source roots, Windows runner/toolchain requirements, executable build/test/publish/smoke-test commands and artifact paths.
+- **Acceptance checks:** Alternatives and decision criteria are evidence-backed; selected technology satisfies the approved Windows-first requirements; project owner approval is explicit and recorded in the task's canonical decision evidence; manifest points to a real target and real source roots; commands are executable and reproducible; the decision does not claim that a product build succeeded until a real Windows Actions run proves it.
+- **Verification evidence:** Decision record, owner approval, manifest validation, source/project target inspection, and a real Windows product workflow run once a product target exists. A proposed framework, plan or unapproved manifest is not an accepted decision.
+- **Direct prerequisites:** WP-ARCH-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+
 ## WP-APP-002 — Window shell, regions and resize behavior
 
 ### WP-APP-008 — Window lifecycle and shell constraints
@@ -223,6 +237,34 @@
 - **Acceptance checks:** All shell regions have deterministic resize behavior; content and controls remain usable at tested desktop scale factors.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+
+### WP-APP-020 — Windows application foundation
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer
+- **Parent work package:** WP-APP-002
+- **Source:** §§2,3.
+- **Objective:** Establish the first real, buildable and launchable Windows application using only the technology and product target approved by WP-ARCH-020.
+- **In scope:** Create the approved Windows solution/project structure and application entry point; implement the minimal real desktop host/window startup path; connect the approved shared application bootstrap and dependency composition required for launch; add the product test project and a real process/window smoke-test path; configure the approved target to participate in the independent Windows product workflow; keep build commands and project paths synchronized with the approved manifest.
+- **Out of scope:** Choosing or changing the UI framework; implementing the complete navigation, dashboard, settings or AI features assigned to later tasks; mock-only or console-only substitutes for the Windows application; installer or release claims not verified by the product workflow; unrelated refactoring.
+- **Required output:** Real Windows application solution/project target, executable application entry point, initial Windows host source, executable startup tests and a successful Windows product build/publish/smoke-test run.
+- **Acceptance checks:** The approved product target exists and includes the changed source; clean-checkout restore/build/test/publish succeeds on Windows; the expected Windows executable is present; the actual application starts through its configured smoke-test command; no placeholder or mock is treated as the application; exact commit SHA and workflow run evidence are recorded.
+- **Verification evidence:** Actual source/project/test files, product build artifact, Windows GitHub Actions run on the task commit, executable path and runtime smoke-test result.
+- **Direct prerequisites:** WP-APP-001, WP-ARCH-020, WP-INIT-003.
+
+### WP-APP-021 — Main Window and application shell
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer
+- **Parent work package:** WP-APP-002
+- **Source:** §§2,3.1.
+- **Objective:** Implement the real Windows main window and reusable application shell from the approved lifecycle and resize specifications.
+- **In scope:** Implement the actual desktop window, persistent shell regions, sidebar, top bar, content host, window lifecycle, resize/reflow, high-DPI behavior and accessible focus handling; wire real commands and navigation entry points without placeholder controls.
+- **Out of scope:** Redesigning approved shell specifications; implementing dashboard/settings business logic; substituting screenshots or static mockups for interactive UI; choosing a new application framework.
+- **Required output:** Real main-window/shell source code, automated UI or component tests and runtime acceptance evidence.
+- **Acceptance checks:** Main window launches in the approved application; shell regions resize and reflow according to WP-APP-008/009; controls are interactive and keyboard operable; no mock screen is presented as the product; product build and applicable UI/runtime tests pass on the exact commit.
+- **Verification evidence:** Changed application source, test source, Windows product build run, UI/runtime test evidence and recorded screenshot or equivalent observable window evidence where supported by the selected framework.
+- **Direct prerequisites:** WP-APP-008, WP-APP-009, WP-APP-020, WP-APP-001, WP-INIT-003.
 
 ## WP-APP-003 — Navigation map, route identity and page access
 
@@ -254,6 +296,20 @@
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
+### WP-APP-022 — Navigation and page routing
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer
+- **Parent work package:** WP-APP-003
+- **Source:** §§2,3.
+- **Objective:** Implement working navigation and route transitions for the approved Windows application's destinations.
+- **In scope:** Implement route identities, navigation state, selected/active state, page activation, breadcrumb/history behavior, access rules, back/forward behavior where specified and real page-host integration; preserve the approved destination registry.
+- **Out of scope:** Changing the approved navigation taxonomy; implementing feature content assigned to dashboard/settings or other domains; dead links, decorative-only navigation or route mocks.
+- **Required output:** Navigation and routing source code, route/state tests and observable runtime acceptance evidence.
+- **Acceptance checks:** Every approved destination resolves to its intended page/host; selection, breadcrumbs and history are consistent; invalid or unavailable routes produce an explicit safe state; keyboard navigation works; build, test and applicable runtime gates pass.
+- **Verification evidence:** Actual routing/page-host source, executable test source, test results and exact-commit Windows build/runtime CI evidence.
+- **Direct prerequisites:** WP-APP-010, WP-APP-011, WP-APP-020, WP-APP-001, WP-INIT-003.
+
 ## WP-APP-004 — Shared component catalogue and semantic states
 
 ### WP-APP-012 — Shared component contracts and interaction APIs
@@ -283,6 +339,20 @@
 - **Acceptance checks:** Every required state has consistent meaning and accessible feedback; error is not confused with pending or empty.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+
+### WP-APP-023 — Shared UI components
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer
+- **Parent work package:** WP-APP-004
+- **Source:** §§2,3.
+- **Objective:** Build the real reusable Windows UI components and semantic states defined by the approved component contracts.
+- **In scope:** Implement shared buttons, fields, selectors, cards, navigation items, dialogs, status indicators, empty/loading/error states, layout primitives, typography and theme tokens; expose accessible interaction APIs for consuming pages.
+- **Out of scope:** Producing a design-only catalogue; one-off controls that bypass shared patterns; simulated behavior or decorative controls without functional actions; changing approved visual tokens without review.
+- **Required output:** Reusable UI component source, automated component/accessibility tests and integration-ready interfaces.
+- **Acceptance checks:** Components are used by the real application shell/pages; keyboard, focus, disabled, busy, error and selected states behave as specified; component tests run in CI; no duplicated parallel component library is introduced.
+- **Verification evidence:** Actual component source and consumer references, test source/results, product build and applicable UI/runtime evidence on the exact commit.
+- **Direct prerequisites:** WP-APP-012, WP-APP-013, WP-APP-020, WP-APP-001, WP-INIT-003.
 
 ## WP-APP-005 — Dashboard metrics, freshness and navigation actions
 
@@ -314,6 +384,20 @@
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
+### WP-APP-024 — Dashboard implementation
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer
+- **Parent work package:** WP-APP-005
+- **Source:** §§2,3.
+- **Objective:** Implement the real dashboard and connect it to approved application data sources and navigation actions.
+- **In scope:** Implement dashboard layout, metric cards, freshness indicators, activity/status summaries, loading/empty/error states and actions; bind to real service/application interfaces and their authoritative state; test refresh and unavailable-source behavior.
+- **Out of scope:** Invented metrics or fabricated activity; hard-coded demo data as product output; changing data ownership or metric semantics defined by the accepted contract; implementing unrelated domain services.
+- **Required output:** Dashboard page/view and binding source, data/query integration tests, UI tests and observable runtime evidence.
+- **Acceptance checks:** Displayed values come from the approved source or an explicitly empty/unavailable state; freshness is truthful; dashboard actions navigate to their intended routes; error and loading states are functional; tests and product build pass on the exact commit.
+- **Verification evidence:** Dashboard code, source adapter/binding path, tests, Windows product build run and UI/runtime acceptance evidence.
+- **Direct prerequisites:** WP-APP-014, WP-APP-015, WP-APP-022, WP-APP-023, WP-APP-001, WP-INIT-003.
+
 ## WP-APP-006 — Settings information architecture and preference persistence
 
 ### WP-APP-016 — Settings categories and preference schema
@@ -344,6 +428,20 @@
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
 
+### WP-APP-025 — Settings implementation
+
+- **Type:** implementation.
+- **Primary owner:** execution-engineer
+- **Parent work package:** WP-APP-006
+- **Source:** §§2,3.
+- **Objective:** Implement the real settings pages and persist approved user preferences safely across application restarts.
+- **In scope:** Implement settings categories, typed preference controls, validation, save/reset flows, persistence through the approved storage service, sensitive-change confirmation and clear success/error feedback; ensure values are loaded and applied by the relevant application services.
+- **Out of scope:** Keeping settings only in transient UI memory; silently persisting secrets or credentials; inventing preference semantics; using mock storage as the product path; changing approved security/privacy rules.
+- **Required output:** Settings UI and persistence source, validation/persistence tests, UI tests and restart-persistence acceptance evidence.
+- **Acceptance checks:** Changes are validated and saved to the approved persistence layer; saved preferences survive an application restart; reset and failure states are observable; sensitive settings follow their approved trust boundary; tests and Windows product build pass on the exact commit.
+- **Verification evidence:** Actual settings and persistence source files, automated tests, Windows product build CI and runtime restart test evidence.
+- **Direct prerequisites:** WP-APP-016, WP-APP-017, WP-APP-023, WP-APP-020, WP-APP-001, WP-INIT-003.
+
 ## WP-APP-007 — Accessibility, keyboard, contrast and Windows scaling acceptance
 
 ### WP-APP-018 — Keyboard and focus behavior specification
@@ -373,6 +471,20 @@
 - **Acceptance checks:** No required control or information is lost under tested scaling; contrast/readability checks have explicit pass/fail evidence.
 - **Verification evidence:** A reviewable contract/artifact and traceable source references; where implementation is later authorized, reproducible tests and observed results are required. A plan is not implementation evidence.
 - **Direct prerequisites:** WP-APP-001, WP-INIT-003. The parent ID is a grouping/roll-up relation, not a prerequisite for its own decomposed children.
+
+### WP-APP-026 — UI integration, accessibility and product acceptance
+
+- **Type:** integration.
+- **Primary owner:** qa-testing-engineer
+- **Parent work package:** WP-APP-007
+- **Source:** §§2,3.
+- **Objective:** Verify the integrated Windows application shell, navigation, shared components, dashboard and settings as one usable product surface.
+- **In scope:** Integrate and exercise the real pages and shared controls; verify keyboard/focus order, contrast, typography, high-DPI scaling, resize, loading/empty/error states, route transitions, settings persistence and startup; report defects against the owning implementation tasks and rerun affected regression checks after corrections.
+- **Out of scope:** Treating static mockups or isolated component tests as full product acceptance; approving unimplemented pages; replacing unresolved product behavior with screenshots; changing product technology.
+- **Required output:** Automated UI/integration test coverage, Windows runtime acceptance results, defect/retest record and an evidence-backed UI integration decision.
+- **Acceptance checks:** The real application launches; all scoped routes render and operate; dashboard and settings use real approved integrations; keyboard/focus/accessibility checks pass or have an explicitly accepted residual finding; clean Windows product build and runtime gates pass on the exact integrated commit.
+- **Verification evidence:** UI/integration test source and results, Windows workflow run and artifacts, exact commit SHA, reproducible manual acceptance evidence for checks that cannot be automated, and links to any reopened owner tasks.
+- **Direct prerequisites:** WP-APP-018, WP-APP-019, WP-APP-021, WP-APP-022, WP-APP-023, WP-APP-024, WP-APP-025, WP-APP-001, WP-INIT-003.
 
 ## WP-MODEL-002 — Canonical model metadata schema
 

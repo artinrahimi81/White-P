@@ -225,15 +225,9 @@ It must:
 - Preserve all existing paths and content unless an explicit task authorization permits a migration, rename or deletion. Do not edit `dependency-graph.json` or `task-catalog.md`; those remain exclusively owned by the Senior Engineer.
 - Return an exact path plan and actual result, distinguishing paths inspected, existing paths reused, new paths created, files changed (if any), and paths not created with reasons. Record relevant link/import/config/reference checks and their observed results.
 
-Before declaring its assignment complete, the Project Structure Engineer must append its task-specific report to:
+Before declaring its assignment complete, the Project Structure Engineer must append a concise, task-specific chronology and structural result to its own append-only `work-log.md`, and ensure the canonical `task-status.md` records the actual paths, structural decisions, evidence and handoff result.
 
-`Production/Development/base-documents/project-structure-engineer/task-reports.md`
-
-The report must include the task ID, brief/scope, paths inspected, paths reused, paths created or changed, structural decisions and rationale, naming/version/distribution decisions where relevant, reference checks, evidence, blockers and unresolved issues. It must also append the required concise task-ID-labelled durable note to:
-
-`Production/Development/base-documents/project-structure-engineer/overall-vision.md`
-
-Both files are append-only: preserve all existing content and earlier reports/notes. The engineer must verify both additions and record their locations in its task work-log and the task's `task-status.md`. An incomplete or unverified report/vision update means the gate has not passed.
+Update `base-documents/project-structure-engineer/task-reports.md` or `overall-vision.md` only when the task discovers or changes durable, reusable structural knowledge, a shared convention, a cross-task boundary or an approved project-wide decision. Do not copy routine task progress, path inventories or the full Task Status into those baseline files. If no durable cross-task update is warranted, make no base-document edit and record that decision and reason in the work log. Keep any justified baseline update concise, append-only and independently verifiable.
 
 ### Senior Engineer's gate acceptance
 
@@ -242,11 +236,11 @@ The Senior Engineer must independently inspect the resulting repository state an
 1. The Project Structure Engineer received the complete Structural Handoff Brief before substantive construction began.
 2. The exact required paths have been established, and existing paths are reused where appropriate.
 3. New paths are necessary, convention-compliant, inside the authorized project boundary and free of known duplicates or ownership ambiguity.
-4. The report exists in the exact `project-structure-engineer/task-reports.md` file and the task-specific durable note exists in the matching `overall-vision.md`.
-5. The engineer's work-log and `task-status.md` identify the actual paths and evidence; proposed paths are not misreported as created paths.
+4. The structural assessment, actual paths, decisions and evidence are recorded in the engineer's work-log and the canonical `task-status.md`; no routine duplicate baseline report is required.
+5. Any base-document change is justified by durable cross-task value, appended only when needed and linked from the work-log and `task-status.md`; proposed paths are not misreported as created paths.
 6. Any blockers, unapproved public-release content, sensitive-data concerns or unresolved structural decisions are either resolved within authority or explicitly block further work.
 
-Record the gate state, handoff brief/reference, Project Structure Engineer activation and completion, report/note locations, approved output paths, evidence and Senior Engineer's acceptance decision in `task-status.md`. Only after the gate is accepted may the next specialist begin. All subsequent specialists must use the approved paths and must not create competing locations.
+Record the gate state, handoff brief/reference, Project Structure Engineer activation and completion, actual/approved output paths, evidence, any justified base-document updates (or the explicit no-update reason) and the Senior Engineer's acceptance decision in `task-status.md`. Only after the gate is accepted may the next specialist begin. All subsequent specialists must use the approved paths and must not create competing locations.
 
 ### New graph nodes and task-catalog entries
 
@@ -278,7 +272,7 @@ Agents must consult each other when another specialty's answer is needed. Record
 
 ## Overall vision and end-of-task reports
 
-Every role, including you, must read all five overall-vision.md files before starting and read task-reports.md in its assigned destination. Immediately before declaring its work complete, each role must append a concise report with task ID, role, result, outputs, evidence, tests/checks, risks and open issues to the assigned task-reports.md, then append a concise durable task-ID-labelled note to the same overall-vision.md. Append only; do not alter any existing text or section. Verify both writes and record their locations in the role work-log and task-status. An agent that cannot make safe append-only updates is blocked, not completed.
+Every role, including you, must read all five `overall-vision.md` files before starting and read `task-reports.md` in its assigned destination. The selected task's `task-status.md` is the canonical record of scope, outputs, acceptance, evidence, tests, attempts and final result; each role's `work-log.md` is the append-only chronology of that role's actual work and handoff. Do not repeat the same task report in multiple files. Append to a base-document `task-reports.md` or `overall-vision.md` only when the task establishes durable, reusable cross-task information or changes an approved shared baseline. A routine task completion, test result or path list belongs in Task Status/work logs and does not justify a base-document update. If no durable baseline change exists, make no such edit and record the reason in the role work-log and Task Status.
 
 ## Hand-off and final acceptance
 
@@ -338,9 +332,21 @@ Never change a historical status automatically because a task appears in a new r
 
 ### Canonical record and derived reporting
 
-New task-status records use schema version `1.3` and include `source_baseline`, `execution_plan`, `requirement_change_register` and `affected_task_reconciliation`. All detailed information stays in the selected task's single task-status.md JSON block and its Markdown review tables. Do not create a second metadata sidecar or manually maintained duplicate counter file.
+New task-status records use schema version `1.4` and include `source_baseline`, `execution_plan`, `requirement_change_register`, `affected_task_reconciliation` and the task's exact `task_type`. For an implementation task, its `implementation_contract` is mandatory. All detailed information stays in the selected task's single task-status.md JSON block and its Markdown review tables. Do not create a second metadata sidecar or manually maintained duplicate counter file.
 
-Existing schema 1.0 and 1.1 records remain immutable historical snapshots. Do not backfill fields or pretend a baseline/change review happened in the past. The graph guard supports schemas 1.0, 1.1, 1.2 and 1.3; it uses the original SE-01…SE-07 baseline for schema 1.0, the schema 1.1 contract for schema 1.1, and the full current task-contract, parameter-audit and execution-ledger contract for new schema 1.3 records.
+Existing schema 1.0 through 1.3 records remain immutable historical snapshots. Do not backfill fields or pretend a baseline/change review happened in the past. The graph guard supports schemas 1.0, 1.1, 1.2, 1.3 and 1.4; schema 1.4 additionally matches task_type to the execution breakdown and rejects implementation completion without real code/test outputs, configured product-build gates and exact-commit build evidence.
+
+
+
+### Task-type fidelity and implementation contract — schema 1.4
+
+For every newly selected task, copy the canonical Type into task_definition.task_type. For execution leaves, use the exact Type from the execution-work-breakdown. For baseline/roll-up tasks, use the Catalog Type; normalize `Domain baseline / specification gate` to `domain-baseline`. Use `planning` for WP-INIT-001 and `decomposition` for WP-INIT-002/WP-INIT-003. The Graph Guard independently reads the Catalog and WBS type and rejects any mismatch. Never infer task type from an ID prefix or treat a contract/specification/design/UX/security/operations task as implementation merely because it relates to software.
+
+For task_type=implementation, create a complete task_definition.implementation_contract from task-status-template.md before execution. It must name the real approved product target, exact code-output IDs, test-output IDs, build/test commands as argv arrays, required product_build and unit/integration CI gates, and a runtime gate/command whenever observable executable behavior changes. At least one output_type=code and one output_type=test are mandatory; each links to its acceptance criteria. Markdown, diagrams, contracts, screenshots and reports never substitute for code or test source.
+
+Use the canonical Production/Development/windows-product-build.json manifest. The implementation task cannot move to in_progress until WP-ARCH-020's technology decision is explicitly approved and the manifest names the real project target, product source roots and reproducible Windows commands. Do not select WPF/.NET or another framework by assumption. A task may use reuse_existing_verified instead of changing files only when existing code and test source are identified, inspected and exercised through the same product build/runtime gates; no file churn is required. A task using new_or_modify must list at least one actual code path in the latest attempt changed_files.
+
+A product-build gate passes only with a real Windows GitHub Actions run against the exact task commit SHA, recorded run ID/URL and required artifacts. Build success does not prove complete feature behavior; runtime acceptance remains distinct. Never mark implementation done on a graph-only CI run, another SHA's build, local-only evidence, mocks or a task report.
 
 ### Required order before any role activation
 

@@ -3,7 +3,7 @@ import hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from tools.graph_guard import FIXED_PARAMETER_IDS,ROLE_IDS,STATUS_END,STATUS_START,derive_execution_waves,extract_status_record,fixed_ids_from_prompt,fixed_parameter_definitions_from_prompt,valid_task_parameter_id,validate_deferred_final_queue,validate_graph,validate_parameter_registry,validate_repository_planning_contract
+from tools.graph_guard import FIXED_PARAMETER_IDS,ROLE_IDS,STATUS_END,STATUS_START,derive_execution_waves,extract_status_record,fixed_ids_from_prompt,fixed_parameter_definitions_from_prompt,valid_task_parameter_id,validate_deferred_final_queue,validate_graph,validate_parameter_registry,validate_repository_planning_contract,validate_schema_14_record,task_types_from_breakdown
 
 def node(tid,deps=None,status="not_started"): return {"id":tid,"depends_on":deps or [],"status":status}
 def graph_fixture(): return {"tasks":[node("WP-INIT-001"),node("WP-INIT-002",["WP-INIT-001"])]}
@@ -713,3 +713,120 @@ class DeferredFinalQueueTests(unittest.TestCase):
    self.assertIn("DEFERRED_QUEUE_PREREQUISITE_ORDER",{x.code for x in findings})
 
 if __name__=="__main__": unittest.main(verbosity=2)
+
+
+
+class Schema14ImplementationContractTests(unittest.TestCase):
+ def make_record(self):
+  return {
+   "schema_version":"1.4","task_id":"WP-APP-020","graph_status":"not_started",
+   "execution_history":[],
+   "task_definition":{
+    "task_type":"implementation",
+    "implementation_contract":{
+     "implementation_mode":"new_or_modify",
+     "product_target":"src/WhiteP.App/WhiteP.App.csproj",
+     "product_target_created_by_task":True,
+     "product_build_manifest_path":"Production/Development/windows-product-build.json",
+     "code_required":True,"test_required":True,"product_build_required":True,
+     "runtime_acceptance_required":True,
+     "code_output_ids":["OUT-001"],"test_output_ids":["OUT-002"],
+     "build_command":["dotnet","build","src/WhiteP.App/WhiteP.App.csproj","--configuration","Release"],
+     "test_command":["dotnet","test","tests/WhiteP.App.Tests/WhiteP.App.Tests.csproj","--configuration","Release"],
+     "runtime_command":["dotnet","run","--project","src/WhiteP.App/WhiteP.App.csproj","--","--smoke-test"],
+     "product_build_gate_id":"GATE-001","test_gate_ids":["GATE-002"],"runtime_gate_id":"GATE-003"
+    },
+    "outputs":[
+     {"output_id":"OUT-001","output_type":"code","expected_path":"src/WhiteP.App/App.xaml.cs","status":"pending","actual_paths":[],"evidence":[]},
+     {"output_id":"OUT-002","output_type":"test","expected_path":"tests/WhiteP.App.Tests/AppSmokeTests.cs","status":"pending","actual_paths":[],"evidence":[]}
+    ],
+    "required_verification_gates":[
+     {"gate_id":"GATE-001","kind":"product_build","description":"Build and publish the Windows executable.","ci_required":True},
+     {"gate_id":"GATE-002","kind":"unit","description":"Run the product test suite.","ci_required":True},
+     {"gate_id":"GATE-003","kind":"runtime","description":"Launch the executable smoke test on Windows.","ci_required":True}
+    ]
+   }
+  }
+ def write_pending_manifest(self,root):
+  path=root/"Production/Development/windows-product-build.json"
+  path.parent.mkdir(parents=True,exist_ok=True)
+  path.write_text(json.dumps({"schema_version":"1.0","status":"pending_decision","decision_task_id":"WP-ARCH-020","approval":{"approved":False,"approved_by":None,"decision_record":None}}),encoding="utf-8")
+ def test_pending_implementation_contract_is_valid_before_task_start(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); self.write_pending_manifest(root); record=self.make_record()
+   findings=validate_schema_14_record(node("WP-APP-020"),record,root,[],"implementation")
+   codes={x.code for x in findings}
+   self.assertNotIn("MISSING_IMPLEMENTATION_CONTRACT",codes)
+   self.assertNotIn("MISSING_PRODUCT_TARGET",codes)
+   self.assertNotIn("TASK_TYPE_BREAKDOWN_MISMATCH",codes)
+ def test_task_type_must_match_breakdown(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); self.write_pending_manifest(root); record=self.make_record()
+   findings=validate_schema_14_record(node("WP-APP-020"),record,root,[],"architecture")
+   self.assertIn("TASK_TYPE_BREAKDOWN_MISMATCH",{x.code for x in findings})
+ def test_implementation_must_reference_code_and_test_outputs(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); self.write_pending_manifest(root); record=self.make_record()
+   record["task_definition"]["outputs"]=[{"output_id":"OUT-001","output_type":"document","expected_path":"docs/contract.md","status":"pending","actual_paths":[],"evidence":[]}]
+   findings=validate_schema_14_record(node("WP-APP-020"),record,root,[],"implementation")
+   codes={x.code for x in findings}
+   self.assertIn("IMPLEMENTATION_OUTPUT_TYPE_MISMATCH",codes)
+   self.assertIn("IMPLEMENTATION_OUTPUT_NOT_SOURCE_CODE",codes)
+   self.assertIn("UNKNOWN_IMPLEMENTATION_OUTPUT",codes)
+ def test_implementation_requires_ci_product_build_and_runtime_gates(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); self.write_pending_manifest(root); record=self.make_record()
+   record["task_definition"]["required_verification_gates"][0]["ci_required"]=False
+   record["task_definition"]["required_verification_gates"][2]["kind"]="manual_acceptance"
+   findings=validate_schema_14_record(node("WP-APP-020"),record,root,[],"implementation")
+   codes={x.code for x in findings}
+   self.assertIn("MISSING_CI_PRODUCT_BUILD_GATE",codes)
+   self.assertIn("MISSING_CI_RUNTIME_GATE",codes)
+ def test_test_output_must_be_executable_test_source(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); self.write_pending_manifest(root); record=self.make_record()
+   record["task_definition"]["outputs"][1]["expected_path"]="src/WhiteP.App/Feature.cs"
+   findings=validate_schema_14_record(node("WP-APP-020"),record,root,[],"implementation")
+   self.assertIn("TEST_OUTPUT_NOT_TEST_SOURCE",{x.code for x in findings})
+ def test_active_implementation_is_blocked_until_product_decision(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); self.write_pending_manifest(root); record=self.make_record()
+   findings=validate_schema_14_record(node("WP-APP-020",status="in_progress"),record,root,[],"implementation")
+   self.assertIn("PRODUCT_BUILD_NOT_READY",{x.code for x in findings})
+
+
+class CanonicalTaskTypeResolutionTests(unittest.TestCase):
+ def test_catalog_parent_and_execution_leaf_types_are_resolved(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td)
+   development=root/"Production"/"Development"
+   catalog=development/"task-catalog.md"
+   catalog.parent.mkdir(parents=True)
+   catalog.write_text("""## WP-ARCH-001 — Product architecture baseline
+- **Type:** Domain baseline / specification gate.
+
+## WP-APP-001 — Windows UI baseline
+- **Type:** Domain baseline / specification gate.
+
+## Execution-level work breakdown tasks
+
+### WP-APP-002 — Shell design
+- **Type:** design.
+
+### WP-APP-020 — App foundation
+- **Type:** implementation.
+""",encoding="utf-8")
+   breakdown=development/"execution-work-breakdown"
+   breakdown.mkdir(parents=True)
+   (breakdown/"01.md").write_text("""## WP-APP-002 — Shell design
+### WP-APP-020 — App foundation
+- **Type:** implementation.
+""",encoding="utf-8")
+   resolved=task_types_from_breakdown(root)
+   self.assertEqual(resolved["WP-ARCH-001"],"domain-baseline")
+   self.assertEqual(resolved["WP-APP-001"],"domain-baseline")
+   self.assertEqual(resolved["WP-APP-002"],"design")
+   self.assertEqual(resolved["WP-APP-020"],"implementation")
+   self.assertEqual(resolved["WP-INIT-001"],"planning")
+   self.assertEqual(resolved["WP-INIT-002"],"decomposition")
+   self.assertEqual(resolved["WP-INIT-003"],"decomposition")

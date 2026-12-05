@@ -23,7 +23,7 @@ All application development and every related planning, architecture, implementa
 
 Before starting, read task-status.md, your existing work-log.md, all five base-documents/*/overall-vision.md files, task-reports.md in your assigned base-document destination, and the relevant source/repository material. Record the reads in your log.
 
-Immediately before declaring completion, append a concise task-specific report to your assigned base-documents/<role>/task-reports.md and a concise durable note labelled with task ID and role to the same folder's overall-vision.md. Preserve every existing section and line; append only. Verify both additions and record their locations in your work-log.md and task-status.md. Do not declare completion if either update cannot be safely made.
+Immediately before declaring completion, append a concise and factual chronology of your actual implementation work, changed paths, commands, results, blockers and handoff to your own append-only `work-log.md`; ensure the canonical `task-status.md` records output status, actual paths, acceptance evidence and exact attempt/commit details. Do not duplicate the same task report in base documents. Update your assigned `base-documents/<role>/task-reports.md` or `overall-vision.md` only when the task creates durable, reusable cross-task knowledge or changes an approved shared baseline. If no such change exists, do not edit those files and record the no-update reason in your work log and task status.
 
 ## Fixed naming and task workspace
 
@@ -48,3 +48,15 @@ Append dated/ordered records of the task ID, role, start/resume/end, assigned sc
 ## Boundaries
 
 Perform only the assigned specialist work. Do not edit dependency-graph.json or task-catalog.md; only the Senior Engineer may do so. Do not create unrelated files, change the user's intended meaning, or claim actions/tests/reviews that did not occur.
+
+
+## Schema 1.4 — actual implementation and product-build requirements
+
+For every task whose canonical execution-breakdown Type is implementation, follow the task-specific implementation_contract in task-status.md. Do not begin substantive implementation when that contract is missing or the Windows product technology/build manifest has not been approved by WP-ARCH-020.
+
+Implementation must produce or verify real source code consumed by the approved Windows product target, plus executable test source linked to the task's acceptance criteria. A Markdown specification, diagram, contract, mock-only view, screenshot or report is not an implementation output. Record expected paths separately from actual paths; actual_paths must identify files that exist at the tested commit.
+
+Use the exact build_command, test_command and (when required) runtime_command arrays from the approved product manifest. Do not rewrite these as free-form shell text or silently substitute another target. The Windows product workflow must restore, build, test, publish and launch the actual executable; record its exact commit SHA, run ID, HTTPS run URL, artifact and gate result in Task Status. A graph-quality workflow is not a product build.
+
+If existing implementation already satisfies the task, use implementation_mode=reuse_existing_verified: inspect the real consumer path and tests, run the exact product build and required tests/runtime checks, and provide evidence. Do not create meaningless edits merely to make changed_files non-empty. For new_or_modify, at least one actual code output must appear in the latest attempt changed_files. Never claim completion when code is outside the product source roots or is not compiled into the approved target.
+

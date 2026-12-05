@@ -1,0 +1,62 @@
+name: White-P Windows product build and acceptance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'app/**'
+      - 'windows-app/**'
+      - 'tests/**'
+      - '**/*.sln'
+      - '**/*.csproj'
+      - '**/*.props'
+      - '**/*.targets'
+      - '**/*.xaml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'app/**'
+      - 'windows-app/**'
+      - 'tests/**'
+      - '**/*.sln'
+      - '**/*.csproj'
+      - '**/*.props'
+      - '**/*.targets'
+      - '**/*.xaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-product:
+    name: Windows product restore, build, test, publish and runtime acceptance
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact source commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python for the manifest runner
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+
+      - name: Validate manifest schema without assuming a framework
+        run: python Production/Development/tools/product_build_guard.py --stage schema
+
+      - name: Require owner-approved Windows product decision
+        run: python Production/Development/tools/product_build_guard.py --stage validate
+
+      - name: Restore, build, test, publish and launch the actual product
+        run: python Production/Development/tools/product_build_guard.py --stage build
+
+      - name: Upload Windows product, installer and exact-run evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: white-p-windows-product-${{ github.run_id }}
+          path: artifacts/windows-product/
+          if-no-files-found: warn
+          retention-days: 30

@@ -372,9 +372,9 @@ Append one row for every attempt, including failures, partial work, blocked work
 
 The execution summary must exactly match the history: attempt_count, failed_attempt_count, tests_passed and tests_failed. A task may be done only with a succeeded attempt and at least one passing, recorded verification.
 
-For schema 1.3, required_verification_gates is mandatory. Each gate has a unique GATE-NNN ID, a kind (static_analysis, unit, integration, security, product_build, runtime, manual_acceptance or documentation), a concrete description and a ci_required boolean. Every attempt test record must name its gate_id and matching kind. A done task must pass every required gate in its latest successful attempt. When ci_required is true, record environment=CI, a run ID and an HTTPS workflow URL; a local result cannot substitute for a required CI gate.
+For schema 1.3 and later, required_verification_gates is mandatory. Each gate has a unique GATE-NNN ID, a kind (static_analysis, unit, integration, security, product_build, runtime, manual_acceptance or documentation), a concrete description and a ci_required boolean. Every attempt test record must name its gate_id and matching kind. A done task must pass every required gate in its latest successful attempt. When ci_required is true, record environment=CI, a run ID and an HTTPS workflow URL; a local result cannot substitute for a required CI gate.
 
-Each schema 1.3 attempt also carries previous_attempt_hash and attempt_hash. The first attempt uses a null previous hash; each later attempt points to the prior attempt hash. attempt_hash is SHA-256 over canonical UTF-8 JSON of the complete attempt object excluding only attempt_hash, using sorted keys and compact separators. Append attempts; never edit or remove an earlier attempt. The Git commit remains the external history anchor; the hash chain detects accidental or unreviewed edits within the current ledger.
+Each schema 1.3 and later attempt also carries previous_attempt_hash and attempt_hash. The first attempt uses a null previous hash; each later attempt points to the prior attempt hash. attempt_hash is SHA-256 over canonical UTF-8 JSON of the complete attempt object excluding only attempt_hash, using sorted keys and compact separators. Append attempts; never edit or remove an earlier attempt. The Git commit remains the external history anchor; the hash chain detects accidental or unreviewed edits within the current ledger.
 
 ## 13. Contract revalidation and external deferral
 
@@ -407,7 +407,7 @@ The ten role entries below are mandatory. Update each entry's state, activation 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
-  "schema_version": "1.3",
+  "schema_version": "1.4",
   "task_id": "<TASK_ID>",
   "graph_status": "<not_started|in_progress|done|blocked|deferred_final>",
   "source_baseline": {
@@ -571,6 +571,8 @@ The ten role entries below are mandatory. Update each entry's state, activation 
   "blocked_reason": null,
   "deferral": null,
   "task_definition": {
+    "task_type": "<EXACT_TYPE_FROM_EXECUTION_WORK_BREAKDOWN>",
+    "implementation_contract": null,
     "title": "<TASK_TITLE>",
     "section": "<SOURCE_SECTION_OR_WORKSTREAM>",
     "source_task_id": null,
@@ -1558,7 +1560,7 @@ The machine-readable field contracts are:
 - `requirement_change_register[]`: `change_id`, `recorded_at`, `source_version_before`, `source_version_after`, `changed_requirement_ids[]`, `change_summary`, `reason`, `evidence[]`, `affected_task_ids[]`, `recorded_by`, `status`.
 - `affected_task_reconciliation[]`: `change_id`, `task_id`, `baseline_status`, `current_status`, `impact_classification`, `decision`, `review_status`, `revalidation_status`, `status_changed`, `status_transition`, `task_status_path_exists`, `update_task_ids[]`, `evidence[]`, `reviewed_by`, `reviewed_at`.
 
-Schema 1.0 records remain immutable historical snapshots. New task-status documents use schema 1.2; never backfill historical facts that were not captured at the time.
+Schema 1.0 through 1.3 records remain immutable historical snapshots. New task-status documents use schema 1.4; never backfill historical facts that were not captured at the time.
 
 
 ## 19. Complete task contract — project-equivalent fields outside the graph
@@ -1595,3 +1597,90 @@ Every attempt, including implementation, local verification, CI, device testing,
 - redacted device/host information, model revision/hash and pre/post-upgrade snapshot where relevant.
 
 The execution summary is derived from attempt history: attempt counts, last attempt ID/result, changed files, related commits, passed/failed test commands, blocker and reopening reason. Do not manually change counters. A task cannot be done while its latest attempt is not succeeded, an applicable required check remains pending/skipped without an accepted scope reason, an output is missing, evidence is absent or material contract revalidation is unresolved.
+
+
+
+## 22. Schema 1.4 — task-type fidelity and implementation contract
+
+Schema 1.4 is the required format for every newly created Task Status record. Historical schema 1.0–1.3 records remain readable and immutable; their original facts are not backfilled and their historical completion is not silently rewritten. The three-field dependency graph remains unchanged.
+
+### Task type is authoritative in the execution work breakdown
+
+Set task_definition.task_type to the exact Type declared for this leaf in its canonical execution-work-breakdown file. The Graph Guard independently reads that Type and rejects missing or mismatched task types. Do not infer the type from a task ID prefix or rewrite a specification, design, data-contract, architecture, security, operations, testing, integration or release task as an implementation task merely because it may affect software.
+
+Allowed task types are:
+architecture, design, ux, data-contract, implementation, governance, specification, security, benchmark, operations, testing, architecture-decision, economics, integration, domain-baseline, planning, decomposition.
+
+For execution leaves, preserve the exact declared WBS Type. For baseline/roll-up tasks use the Catalog Type; normalize `Domain baseline / specification gate` to `domain-baseline`. The two initialization tasks use `planning` (`WP-INIT-001`) and `decomposition` (`WP-INIT-002`); `WP-INIT-003` uses `decomposition`.
+
+For every non-implementation type, implementation_contract must be null. Its outputs and gates remain appropriate to its declared type; do not create code obligations for work that is genuinely architectural, contractual, operational, security or testing-only.
+
+### Mandatory implementation_contract for implementation tasks
+
+Every implementation task must include a non-null implementation_contract object. At minimum it contains:
+
+- implementation_mode: new_or_modify when source code must be added/changed; reuse_existing_verified when the capability already exists and the task proves it without unnecessary rewriting.
+- product_target: exact repository-relative path to the application project/build target that consumes the implementation (for example a project file, solution or equivalent approved target).
+- product_target_created_by_task: true only when creating that target is part of this task; the target must exist before the task can be marked done.
+- product_build_manifest_path: exactly Production/Development/windows-product-build.json.
+- code_required, test_required and product_build_required: all true.
+- runtime_acceptance_required: true when this task changes observable executable behavior; otherwise false with a reason in the task scope/acceptance.
+- code_output_ids: one or more output IDs whose output_type is code.
+- test_output_ids: one or more output IDs whose output_type is test.
+- build_command and test_command: exact argv arrays (program and arguments separated; do not store shell command strings).
+- runtime_command: exact argv array when runtime_acceptance_required is true; null or [] otherwise.
+- product_build_gate_id: ID of a required CI verification gate of kind product_build.
+- test_gate_ids: one or more required CI verification gate IDs of kind unit or integration.
+- runtime_gate_id: required CI runtime gate ID when runtime_acceptance_required is true; null otherwise.
+
+The code output expected_path must identify a source-code file using a supported source extension. The test output expected_path must identify executable test source, normally under tests/ or test/ or with a test/spec filename and a source-code extension. Each output must link to the acceptance criteria it satisfies. Expected paths are plans only; actual_paths must contain only inspected, existing repository files. A completed implementation requires verified code and test outputs, evidence for both, and corresponding passing gates in its latest successful attempt.
+
+
+### Implementation contract JSON example
+
+For a task whose WBS Type is implementation, replace implementation_contract=null with an object like this. IDs and paths are task-specific and must be real values from the selected task. Commands are argv arrays, not shell strings.
+
+```json
+{
+  "implementation_mode": "new_or_modify",
+  "product_target": "src/ApprovedProduct/ApprovedProduct.csproj",
+  "product_target_created_by_task": false,
+  "product_build_manifest_path": "Production/Development/windows-product-build.json",
+  "code_required": true,
+  "test_required": true,
+  "product_build_required": true,
+  "runtime_acceptance_required": true,
+  "code_output_ids": ["OUT-001"],
+  "test_output_ids": ["OUT-002"],
+  "build_command": ["dotnet", "build", "src/ApprovedProduct/ApprovedProduct.csproj", "--configuration", "Release"],
+  "test_command": ["dotnet", "test", "tests/ApprovedProduct.Tests/ApprovedProduct.Tests.csproj", "--configuration", "Release"],
+  "runtime_command": ["{executable_path}", "--smoke-test"],
+  "product_build_gate_id": "GATE-001",
+  "test_gate_ids": ["GATE-002"],
+  "runtime_gate_id": "GATE-003"
+}
+```
+
+The example shows one possible approved .NET target only to illustrate the data shape; it does not select .NET for WHITE-P. The actual target and exact commands must match the owner-approved manifest. Include output entries OUT-001/OUT-002 with output_type=code/test, expected paths, linked acceptance criterion IDs, actual paths and evidence. For a non-runtime implementation, set runtime_acceptance_required=false and runtime_command/runtime_gate_id to null, with a scope/acceptance reason. For existing verified code, use implementation_mode=reuse_existing_verified and do not invent a source change.
+
+### Product target and build manifest
+
+Production/Development/windows-product-build.json is the single canonical Windows product build configuration. It starts as pending_decision because the repository does not yet contain an approved Windows UI technology/project target. Do not assume WPF, WinUI, Avalonia, Electron, .NET or any other framework. The architecture decision task WP-ARCH-020 is responsible for evaluating the supported alternatives and obtaining the project owner's explicit approval.
+
+An implementation Task may be prepared as not_started while the manifest is pending. It cannot enter in_progress or done until the manifest is configured and the owner-approved decision is recorded. A configured manifest must specify the approved technology, product target, product source roots, exact restore/build/test/publish/smoke-test argv arrays and executable artifact path. The manifest's approval must reference the accepted WP-ARCH-020 decision record. The Graph Guard compares each implementation Task's target and command arrays with this manifest.
+
+The independent Windows workflow executes only on a Windows runner and only when product source/project files change (or when manually dispatched). It restores, builds, tests, publishes, checks the executable, runs the configured smoke test, performs installer checks when an installer is configured, and uploads inspectable artifacts. The task-graph quality workflow does not substitute for this product workflow.
+
+### Evidence and no-rewrite acceptance
+
+A task using new_or_modify must show at least one of its actual code output paths in the latest attempt's changed_files. A task using reuse_existing_verified may leave source unchanged, but must identify existing actual code and test files, inspect them, run the exact current product tests/build, link evidence to acceptance, and pass the same required product-build and applicable runtime gates. Do not force file churn or duplicate documentation to satisfy an implementation task.
+
+A CI-required gate is passed only by a real GitHub Actions run against the exact task commit SHA, with environment=CI, a run ID and HTTPS run URL. A local test result, another commit's successful run, a README statement, an expected path, a mock or a task work-log claim is not a substitute. Keep build and runtime acceptance distinct: a successful build proves packaging/compilation only, not complete product behavior.
+
+### Canonical information ownership
+
+- Task Catalog and execution-work-breakdown: stable task intent, task type, boundaries, expected outcomes and acceptance.
+- dependency-graph.json: exactly id, depends_on and status for each node; no schema, output, role, path, command, wave or evidence fields.
+- Each selected Task's task-status.md: task-specific inputs, outputs, implementation contract, exact commands, gates, attempts, commit IDs, results and evidence.
+- Each selected Task role's work-log.md: concise, append-only chronology of that role's actual actions and hand-offs. Do not duplicate the complete Task Status contract or rewrite specifications.
+- Base documents: durable reusable cross-task knowledge only; do not create repeated per-task narrative documents when the canonical Task Status and work log already hold the information.

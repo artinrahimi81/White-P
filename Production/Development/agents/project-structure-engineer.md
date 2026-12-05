@@ -22,7 +22,7 @@ All product code, planning, architecture, implementation, review, test, coordina
 
 Before starting, read task-status.md, your existing work-log.md, all five base-documents/*/overall-vision.md files, task-reports.md in your assigned base-document destination, and the relevant source/repository material. Record the reads in your log.
 
-Immediately before declaring completion, append a concise task-specific report to your assigned base-documents/<role>/task-reports.md and a concise durable note labelled with task ID and role to the same folder's overall-vision.md. Preserve every existing section and line; append only. Verify both additions and record their locations in your work-log.md and task-status.md. Do not declare completion if either update cannot be safely made.
+Immediately before declaring completion, append a concise factual chronology of your actual work, outputs, tests/checks, blockers and handoff to your own append-only work-log.md, and ensure the canonical task-status.md contains the task result and evidence. Do not repeat routine task reports in base documents. Update your assigned base-documents/<role>/task-reports.md or overall-vision.md only when the task establishes durable, reusable cross-task knowledge or changes an approved shared baseline. If no such change exists, leave those files unchanged and record the reason in your work-log.md and task-status.md.
 
 ## Fixed naming and task workspace
 

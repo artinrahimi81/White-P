@@ -39,7 +39,9 @@ FIXED_PARAMETER_IDS={
  "project-mapping-engineer":[f"PM-{i:02d}" for i in range(1,8)],
 }
 LEGACY_FIXED_PARAMETER_IDS={**FIXED_PARAMETER_IDS,"senior-engineer":[f"SE-{i:02d}" for i in range(1,8)]}
-SUPPORTED_SCHEMA_VERSIONS={"1.0","1.1","1.2","1.3"}
+SUPPORTED_SCHEMA_VERSIONS={"1.0","1.1","1.2","1.3","1.4"}
+TASK_TYPES={"architecture","design","ux","data-contract","implementation","governance","specification","security","benchmark","operations","testing","architecture-decision","economics","integration","domain-baseline","planning","decomposition"}
+WINDOWS_PRODUCT_BUILD_MANIFEST=Path("Production")/"Development"/"windows-product-build.json"
 VERIFICATION_GATE_KINDS={"static_analysis","unit","integration","security","product_build","runtime","manual_acceptance","documentation"}
 SCHEDULING_MODES={"sequential_default","controlled_parallel"}
 CHANGE_REGISTER_STATES={"identified","impact_mapped","reconciliation_in_progress","accepted","rejected"}
@@ -47,7 +49,7 @@ IMPACT_CLASSIFICATIONS={"direct","transitive","contract","behavioral","documenta
 RECONCILIATION_DECISIONS={"unchanged","re_review_required","superseded","split","merged","not_affected","reopened","blocked"}
 RECONCILIATION_REVIEW_STATES={"pending","reviewed"}
 
-CODE_SUFFIXES={".py",".cs",".kt",".java",".js",".ts",".tsx",".jsx",".cpp",".c",".h",".hpp",".go",".rs",".swift",".sql"}
+CODE_SUFFIXES={".py",".cs",".kt",".java",".js",".ts",".tsx",".jsx",".cpp",".c",".h",".hpp",".xaml",".axaml",".razor",".vue",".svelte",".qml",".go",".rs",".swift",".sql"}
 PLACEHOLDER_PATTERNS=(
  (re.compile(r"\bTODO\b"),"TODO marker"),
  (re.compile(r"\bNotImplementedException\b"),"NotImplementedException"),
@@ -661,11 +663,174 @@ def validate_schema_13_record(task,by_id,record,markdown,root,out):
     out.append(Finding("ERROR","DONE_WITHOUT_REQUIRED_VERIFICATION_GATE",f"{ctx}: latest attempt has no passing result for required gate {gid!r}."))
  return out
 
-def validate_record(task,by_id,record,markdown,root,out,plan_by_id):
+def validate_schema_14_record(task,record,root,out,expected_task_type):
+ """Enforce task-type fidelity and real code/test/product-build contracts for schema 1.4."""
+ tid=task["id"]; ctx=f"{tid} schema 1.4"
+ definition=record.get("task_definition") if isinstance(record.get("task_definition"),dict) else {}
+ task_type=definition.get("task_type")
+ if task_type not in TASK_TYPES:
+  out.append(Finding("ERROR","INVALID_TASK_TYPE",f"{ctx}: task_definition.task_type must be one of {sorted(TASK_TYPES)}."))
+ if expected_task_type is None:
+  out.append(Finding("ERROR","MISSING_BREAKDOWN_TASK_TYPE",f"{ctx}: no canonical Type was found in the execution breakdown."))
+ elif task_type!=expected_task_type:
+  out.append(Finding("ERROR","TASK_TYPE_BREAKDOWN_MISMATCH",f"{ctx}: task type {task_type!r} differs from execution-breakdown Type {expected_task_type!r}."))
+ contract=definition.get("implementation_contract")
+ if task_type!="implementation":
+  if contract is not None:
+   out.append(Finding("ERROR","UNEXPECTED_IMPLEMENTATION_CONTRACT",f"{ctx}: only implementation tasks may carry implementation_contract."))
+  return out
+ if not isinstance(contract,dict):
+  out.append(Finding("ERROR","MISSING_IMPLEMENTATION_CONTRACT",f"{ctx}: implementation tasks require task_definition.implementation_contract."))
+  return out
+ required_fields=("implementation_mode","product_target","product_target_created_by_task","product_build_manifest_path",
+                  "code_required","test_required","product_build_required","runtime_acceptance_required",
+                  "code_output_ids","test_output_ids","build_command","test_command","product_build_gate_id","test_gate_ids")
+ for field in required_fields:
+  if field not in contract:
+   out.append(Finding("ERROR","INCOMPLETE_IMPLEMENTATION_CONTRACT",f"{ctx}: implementation_contract.{field} is required."))
+ if contract.get("implementation_mode") not in {"new_or_modify","reuse_existing_verified"}:
+  out.append(Finding("ERROR","INVALID_IMPLEMENTATION_MODE",f"{ctx}: implementation_mode must be new_or_modify or reuse_existing_verified."))
+ for flag in ("code_required","test_required","product_build_required"):
+  if contract.get(flag) is not True:
+   out.append(Finding("ERROR","IMPLEMENTATION_REQUIREMENT_DISABLED",f"{ctx}: {flag} must be true."))
+ if not isinstance(contract.get("runtime_acceptance_required"),bool):
+  out.append(Finding("ERROR","INVALID_RUNTIME_ACCEPTANCE_POLICY",f"{ctx}: runtime_acceptance_required must be boolean."))
+ target=contract.get("product_target")
+ target_path,target_problem=safe_repo_file(root,target)
+ if target_problem:
+  out.append(Finding("ERROR","INVALID_PRODUCT_TARGET_PATH",f"{ctx}: {target!r}: {target_problem}."))
+ elif target_path is not None and not target_path.is_file():
+  if contract.get("product_target_created_by_task") is not True or task.get("status")=="done":
+   out.append(Finding("ERROR","MISSING_PRODUCT_TARGET",f"{ctx}: product target does not exist: {target!r}."))
+ if not isinstance(contract.get("product_target_created_by_task"),bool):
+  out.append(Finding("ERROR","INVALID_PRODUCT_TARGET_CREATION_POLICY",f"{ctx}: product_target_created_by_task must be boolean."))
+ if contract.get("product_build_manifest_path")!=WINDOWS_PRODUCT_BUILD_MANIFEST.as_posix():
+  out.append(Finding("ERROR","INVALID_PRODUCT_BUILD_MANIFEST_PATH",f"{ctx}: use {WINDOWS_PRODUCT_BUILD_MANIFEST.as_posix()} as the canonical manifest path."))
+ for field in ("build_command","test_command"):
+  value=contract.get(field)
+  if not isinstance(value,list) or not value or any(not isinstance(x,str) or not x.strip() for x in value):
+   out.append(Finding("ERROR","INVALID_IMPLEMENTATION_COMMAND",f"{ctx}: {field} must be a non-empty argv string array."))
+ if contract.get("runtime_acceptance_required") is True:
+  value=contract.get("runtime_command")
+  if not isinstance(value,list) or not value or any(not isinstance(x,str) or not x.strip() for x in value):
+   out.append(Finding("ERROR","MISSING_RUNTIME_COMMAND",f"{ctx}: runtime acceptance requires a non-empty runtime_command argv array."))
+ elif contract.get("runtime_command") not in (None,[]):
+  out.append(Finding("ERROR","UNEXPECTED_RUNTIME_COMMAND",f"{ctx}: runtime_command must be empty when runtime acceptance is not required."))
+
+ outputs=definition.get("outputs") if isinstance(definition.get("outputs"),list) else []
+ output_by_id={item.get("output_id"):item for item in outputs if isinstance(item,dict)}
+ code_ids=contract.get("code_output_ids"); test_ids=contract.get("test_output_ids")
+ for field,values,expected_type in (("code_output_ids",code_ids,"code"),("test_output_ids",test_ids,"test")):
+  if not isinstance(values,list) or not values or any(not isinstance(x,str) for x in values) or len(values)!=len(set(values)):
+   out.append(Finding("ERROR","INVALID_IMPLEMENTATION_OUTPUT_IDS",f"{ctx}: {field} must be a non-empty unique ID array.")); continue
+  for oid in values:
+   item=output_by_id.get(oid)
+   if item is None:
+    out.append(Finding("ERROR","UNKNOWN_IMPLEMENTATION_OUTPUT",f"{ctx}: {field} references unknown output {oid!r}.")); continue
+   if item.get("output_type")!=expected_type:
+    out.append(Finding("ERROR","IMPLEMENTATION_OUTPUT_TYPE_MISMATCH",f"{ctx}: {oid!r} must have output_type={expected_type!r}."))
+   expected=item.get("expected_path")
+   if isinstance(expected,str):
+    path=PurePosixPath(expected)
+    if path.suffix.lower() not in CODE_SUFFIXES:
+     out.append(Finding("ERROR","IMPLEMENTATION_OUTPUT_NOT_SOURCE_CODE",f"{ctx}: {oid!r} expected_path must identify a source-code/test-source file."))
+    if expected_type=="test":
+     parts={part.lower() for part in path.parts}; stem=path.stem.lower()
+     if not ({"test","tests"}&parts or stem.endswith(("test","tests","spec"))):
+      out.append(Finding("ERROR","TEST_OUTPUT_NOT_TEST_SOURCE",f"{ctx}: {oid!r} path must be under test/tests or have a test/spec filename."))
+   if task.get("status")=="done":
+    if item.get("status")!="verified" or not item.get("actual_paths") or not item.get("evidence"):
+     out.append(Finding("ERROR","DONE_WITH_UNVERIFIED_IMPLEMENTATION_OUTPUT",f"{ctx}: {oid!r} must be verified with actual paths and evidence before done."))
+    for raw in item.get("actual_paths",[]) if isinstance(item.get("actual_paths"),list) else []:
+     path=PurePosixPath(raw) if isinstance(raw,str) else PurePosixPath(".")
+     if path.suffix.lower() not in CODE_SUFFIXES:
+      out.append(Finding("ERROR","IMPLEMENTATION_ACTUAL_OUTPUT_NOT_CODE",f"{ctx}: {oid!r} actual path {raw!r} is not source code/test source."))
+
+ gates=definition.get("required_verification_gates") if isinstance(definition.get("required_verification_gates"),list) else []
+ gate_by_id={gate.get("gate_id"):gate for gate in gates if isinstance(gate,dict)}
+ build_gate=gate_by_id.get(contract.get("product_build_gate_id"))
+ if not isinstance(build_gate,dict) or build_gate.get("kind")!="product_build" or build_gate.get("ci_required") is not True:
+  out.append(Finding("ERROR","MISSING_CI_PRODUCT_BUILD_GATE",f"{ctx}: product_build_gate_id must reference a CI-required product_build gate."))
+ test_gate_ids=contract.get("test_gate_ids")
+ if not isinstance(test_gate_ids,list) or not test_gate_ids:
+  out.append(Finding("ERROR","MISSING_IMPLEMENTATION_TEST_GATES",f"{ctx}: test_gate_ids must name at least one CI-required unit/integration gate."))
+ else:
+  for gid in test_gate_ids:
+   gate=gate_by_id.get(gid)
+   if not isinstance(gate,dict) or gate.get("kind") not in {"unit","integration"} or gate.get("ci_required") is not True:
+    out.append(Finding("ERROR","INVALID_IMPLEMENTATION_TEST_GATE",f"{ctx}: {gid!r} must reference a CI-required unit or integration gate."))
+ runtime_gate_id=contract.get("runtime_gate_id")
+ if contract.get("runtime_acceptance_required") is True:
+  gate=gate_by_id.get(runtime_gate_id)
+  if not isinstance(gate,dict) or gate.get("kind")!="runtime" or gate.get("ci_required") is not True:
+   out.append(Finding("ERROR","MISSING_CI_RUNTIME_GATE",f"{ctx}: runtime_gate_id must reference a CI-required runtime gate."))
+ elif runtime_gate_id is not None:
+  out.append(Finding("ERROR","UNEXPECTED_RUNTIME_GATE",f"{ctx}: runtime_gate_id must be null when runtime acceptance is not required."))
+
+ manifest_path=root/WINDOWS_PRODUCT_BUILD_MANIFEST
+ if not manifest_path.is_file():
+  out.append(Finding("ERROR","MISSING_WINDOWS_PRODUCT_BUILD_MANIFEST",f"{ctx}: required manifest {WINDOWS_PRODUCT_BUILD_MANIFEST.as_posix()} is missing."))
+  manifest={}
+ else:
+  try: manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+  except (OSError,UnicodeError,json.JSONDecodeError) as exc:
+   out.append(Finding("ERROR","INVALID_WINDOWS_PRODUCT_BUILD_MANIFEST",f"{ctx}: cannot read product build manifest: {exc}.")); manifest={}
+ if manifest.get("schema_version")!="1.0" or manifest.get("status") not in {"pending_decision","configured"}:
+  out.append(Finding("ERROR","INVALID_WINDOWS_PRODUCT_BUILD_MANIFEST",f"{ctx}: manifest must use schema 1.0 and pending_decision/configured status."))
+ if not isinstance(manifest.get("approval"),dict) or not isinstance(manifest["approval"].get("approved"),bool):
+  out.append(Finding("ERROR","INVALID_PRODUCT_TECHNOLOGY_APPROVAL",f"{ctx}: manifest approval.approved must be boolean."))
+ if task.get("status") in {"in_progress","done"}:
+  approval=manifest.get("approval") if isinstance(manifest.get("approval"),dict) else {}
+  if manifest.get("status")!="configured" or approval.get("approved") is not True:
+   out.append(Finding("ERROR","PRODUCT_BUILD_NOT_READY",f"{ctx}: implementation cannot enter active execution until Windows product technology/build decision is approved and manifest configured."))
+  if manifest.get("decision_task_id")!="WP-ARCH-020":
+   out.append(Finding("ERROR","PRODUCT_BUILD_DECISION_TASK_MISMATCH",f"{ctx}: manifest decision_task_id must be WP-ARCH-020."))
+  if manifest.get("product_target")!=target:
+   out.append(Finding("ERROR","PRODUCT_TARGET_MANIFEST_MISMATCH",f"{ctx}: task target differs from the approved product manifest."))
+  source_roots=manifest.get("product_source_roots")
+  if not isinstance(source_roots,list) or not source_roots or any(not isinstance(x,str) or not x.strip() for x in source_roots):
+   out.append(Finding("ERROR","MISSING_PRODUCT_SOURCE_ROOTS",f"{ctx}: configured manifest needs product_source_roots."))
+  else:
+   for oid in code_ids if isinstance(code_ids,list) else []:
+    item=output_by_id.get(oid,{})
+    for raw in item.get("actual_paths",[]) if isinstance(item.get("actual_paths"),list) else []:
+     if not any(raw==base or raw.startswith(base.rstrip("/")+"/") for base in source_roots):
+      out.append(Finding("ERROR","CODE_OUTPUT_OUTSIDE_PRODUCT_SOURCE_ROOT",f"{ctx}: {raw!r} is not within a configured product_source_root."))
+  commands=manifest.get("commands") if isinstance(manifest.get("commands"),dict) else {}
+  if contract.get("build_command")!=commands.get("build") or contract.get("test_command")!=commands.get("test"):
+   out.append(Finding("ERROR","IMPLEMENTATION_COMMAND_MANIFEST_MISMATCH",f"{ctx}: recorded build/test commands differ from the approved product manifest."))
+  if contract.get("runtime_acceptance_required") is True and contract.get("runtime_command")!=commands.get("smoke_test"):
+   out.append(Finding("ERROR","IMPLEMENTATION_RUNTIME_COMMAND_MANIFEST_MISMATCH",f"{ctx}: runtime command differs from the approved smoke-test command."))
+ if task.get("status")=="done":
+  approval=manifest.get("approval") if isinstance(manifest.get("approval"),dict) else {}
+  if manifest.get("decision_task_id")!="WP-ARCH-020" or approval.get("approved") is not True:
+   out.append(Finding("ERROR","PRODUCT_TECHNOLOGY_NOT_APPROVED",f"{ctx}: completed implementation needs the approved WP-ARCH-020 decision."))
+  decision_record=approval.get("decision_record")
+  if not isinstance(decision_record,str) or not decision_record.strip():
+   out.append(Finding("ERROR","MISSING_PRODUCT_TECHNOLOGY_DECISION_EVIDENCE",f"{ctx}: manifest approval needs a decision_record path."))
+  else:
+   p,problem=safe_repo_file(root,decision_record)
+   if problem or p is None or not p.is_file():
+    out.append(Finding("ERROR","MISSING_PRODUCT_TECHNOLOGY_DECISION_EVIDENCE",f"{ctx}: decision record must be an existing safe repository file."))
+  if manifest.get("product_target")!=target:
+   out.append(Finding("ERROR","PRODUCT_TARGET_MANIFEST_MISMATCH",f"{ctx}: task target differs from the approved product manifest."))
+  history=record.get("execution_history") if isinstance(record.get("execution_history"),list) else []
+  latest=history[-1] if history and isinstance(history[-1],dict) else {}
+  commit=latest.get("commit_sha")
+  if not isinstance(commit,str) or re.fullmatch(r"[0-9a-f]{40}",commit) is None:
+   out.append(Finding("ERROR","IMPLEMENTATION_ATTEMPT_WITHOUT_COMMIT_SHA",f"{ctx}: done implementation needs a full SHA on its latest attempt."))
+  changed=set(latest.get("changed_files",[])) if isinstance(latest.get("changed_files"),list) else set()
+  actual_code={raw for oid in code_ids if isinstance(code_ids,list) for raw in (output_by_id.get(oid,{}).get("actual_paths",[]) if isinstance(output_by_id.get(oid,{}).get("actual_paths"),list) else [])}
+  if contract.get("implementation_mode")=="new_or_modify" and not (changed & actual_code):
+   out.append(Finding("ERROR","IMPLEMENTATION_CODE_NOT_IN_ATTEMPT_DIFF",f"{ctx}: latest attempt must record at least one code output in changed_files."))
+ return out
+
+
+def validate_record(task,by_id,record,markdown,root,out,plan_by_id,expected_task_type=None):
  tid=task["id"]; ctx=f"{tid} task-status"
  schema_version=record.get("schema_version")
  if schema_version not in SUPPORTED_SCHEMA_VERSIONS: out.append(Finding("ERROR","STATUS_SCHEMA_VERSION",f"{ctx}: schema_version must be one of {sorted(SUPPORTED_SCHEMA_VERSIONS)}."))
- if schema_version in {"1.1","1.2","1.3"}: validate_schema_11_record(task,by_id,record,plan_by_id,root,out,ctx)
+ if schema_version in {"1.1","1.2","1.3","1.4"}: validate_schema_11_record(task,by_id,record,plan_by_id,root,out,ctx)
  if record.get("task_id")!=tid: out.append(Finding("ERROR","STATUS_TASK_ID_MISMATCH",f"{ctx}: record task_id differs from graph."))
  if record.get("graph_status")!=task.get("status"): out.append(Finding("ERROR","STATUS_GRAPH_STATE_MISMATCH",f"{ctx}: record graph_status differs from graph."))
 
@@ -698,7 +863,7 @@ def validate_record(task,by_id,record,markdown,root,out,plan_by_id):
    if review is None or parent is None: continue
    cls=review.get("classification"); state=review.get("validation_status")
    if state=="disputed": out.append(Finding("ERROR","DISPUTED_PREREQUISITE",f"{ctx}: disputed prerequisite {pred} must be resolved."))
-   if schema_version=="1.2" and state!="validated":
+   if schema_version in {"1.2","1.4"} and state!="validated":
     out.append(Finding("ERROR","UNVALIDATED_PREREQUISITE_BEFORE_START",f"{ctx}: schema 1.2 requires edge {pred} to be validated before in_progress/done."))
    elif cls=="sequencing_only" and state=="validated": pass
    elif parent.get("status")!="done": out.append(Finding("ERROR","PREREQUISITE_NOT_DONE",f"{ctx}: prerequisite {pred} is {parent.get('status')!r}, not done."))
@@ -854,10 +1019,12 @@ def validate_record(task,by_id,record,markdown,root,out,plan_by_id):
  if code_outputs and task["status"]=="done" and not any(isinstance(x,str) and (x.startswith("tests/") or x.startswith("test/")) for x in evidence):
   out.append(Finding("ERROR","DONE_WITHOUT_TEST_SOURCE_EVIDENCE",f"{ctx}: code outputs require test source evidence under tests/ or test/."))
 
- if schema_version in {"1.2","1.3"}:
+ if schema_version in {"1.2","1.3","1.4"}:
   validate_schema_12_record(task,by_id,record,markdown,root,out)
- if schema_version=="1.3":
+ if schema_version in {"1.3","1.4"}:
   validate_schema_13_record(task,by_id,record,markdown,root,out)
+ if schema_version=="1.4":
+  validate_schema_14_record(task,record,root,out,expected_task_type)
 
 
 
@@ -871,6 +1038,48 @@ BREAKDOWN_ROOT=Path("Production")/"Development"/"execution-work-breakdown"
 def markdown_h2_section(markdown:str,title:str):
  match=re.search(rf"(?ms)^##[ \t]+{re.escape(title)}[ \t]*\n(.*?)(?=^##[ \t]+|\Z)",markdown)
  return match.group(1) if match else None
+
+def task_types_from_breakdown(root:Path)->dict[str,str]:
+ """Read canonical task types from Task Catalog and execution-breakdown files."""
+ result={}
+ catalog=root/TASK_CATALOG_PATH
+ if catalog.is_file():
+  try: lines=catalog.read_text(encoding="utf-8").splitlines()
+  except (OSError,UnicodeError): lines=[]
+  for index,line in enumerate(lines):
+   heading=re.match(r"^(#{2,3})\s+(WP-[A-Z0-9-]+)\s+—\s+.+$",line.strip())
+   if not heading: continue
+   level=len(heading.group(1)); tid=heading.group(2); body=[]
+   for following in lines[index+1:]:
+    next_heading=re.match(r"^(#{1,3})\s+",following.strip())
+    if next_heading and len(next_heading.group(1))<=level: break
+    body.append(following)
+   declared=re.findall(r"(?m)^\s*-\s+\*\*Type:\*\*\s*([^\n]+)$","\n".join(body))
+   if len(declared)==1:
+    raw=declared[0].strip().rstrip(".").lower()
+    task_type="domain-baseline" if raw=="domain baseline / specification gate" else raw
+    if task_type in TASK_TYPES: result[tid]=task_type
+ if not result.get("WP-INIT-001"): result["WP-INIT-001"]="planning"
+ if not result.get("WP-INIT-002"): result["WP-INIT-002"]="decomposition"
+ if not result.get("WP-INIT-003"): result["WP-INIT-003"]="decomposition"
+ folder=root/BREAKDOWN_ROOT
+ if folder.is_dir():
+  for path in sorted(folder.glob("*.md")):
+   try: lines=path.read_text(encoding="utf-8").splitlines()
+   except (OSError,UnicodeError): continue
+   for index,line in enumerate(lines):
+    match=re.match(r"^###\s+(WP-[A-Z0-9-]+)\s+—\s+.+$",line.strip())
+    if not match: continue
+    body=[]
+    for following in lines[index+1:]:
+     if following.strip().startswith(("### WP-","## WP-")): break
+     body.append(following)
+    declared=re.findall(r"(?m)^\s*-\s+\*\*Type:\*\*\s*([^\n]+)$","\n".join(body))
+    if len(declared)==1:
+     task_type=declared[0].strip().rstrip(".").lower()
+     if task_type in TASK_TYPES: result[match.group(1)]=task_type
+ return result
+
 
 def validate_repository_planning_contract(root:Path,graph_by_id:dict[str,Any],out:list[Finding])->dict[str,str]:
  """Validate cross-file identity, decomposition, roll-up and dependency contracts."""
@@ -1142,6 +1351,7 @@ def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
   resolved_root=repo_root.resolve()
   validate_deferred_final_queue(resolved_root,by_id,out)
   catalog_titles=validate_repository_planning_contract(resolved_root,by_id,out)
+  task_types_by_id=task_types_from_breakdown(resolved_root)
   out.extend(validate_parameter_registry(resolved_root))
   for tid,node in by_id.items():
    status_path=resolved_root/"Production"/"Development"/"Tasks"/tid/"task-status.md"
@@ -1149,13 +1359,13 @@ def validate_graph(graph:Any,repo_root:Path|None=None)->list[Finding]:
     if not status_path.is_file(): out.append(Finding("ERROR","MISSING_TASK_STATUS",f"{tid}: task-status.md is required.")); continue
     try: markdown=status_path.read_text(encoding="utf-8"); record=extract_status_record(markdown)
     except (OSError,UnicodeError,ValueError,json.JSONDecodeError) as exc: out.append(Finding("ERROR","TASK_STATUS_READ",f"{tid}: {exc}.")); continue
-    if record.get("schema_version") in {"1.2","1.3"}:
+    if record.get("schema_version") in {"1.2","1.3","1.4"}:
      definition=record.get("task_definition")
      actual_title=definition.get("title") if isinstance(definition,dict) else None
      expected_title=catalog_titles.get(tid)
      if expected_title is not None and actual_title!=expected_title:
       out.append(Finding("ERROR","TASK_TITLE_CATALOG_MISMATCH",f"{tid}: schema 1.2 task_definition.title differs from catalog title."))
-    validate_record(node,by_id,record,markdown,resolved_root,out,plan_by_id)
+    validate_record(node,by_id,record,markdown,resolved_root,out,plan_by_id,task_types_by_id.get(tid))
  return out
 
 def main(argv=None):

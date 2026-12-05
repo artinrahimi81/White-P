@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "status": "pending_decision",
+  "decision_task_id": "WP-ARCH-020",
+  "approval": {
+    "approved": false,
+    "approved_by": null,
+    "decision_record": null
+  },
+  "technology": null,
+  "runner_image": "windows-latest",
+  "product_target": null,
+  "product_source_roots": [],
+  "toolchain_setup_commands": [],
+  "commands": {
+    "restore": null,
+    "build": null,
+    "test": null,
+    "publish": null,
+    "smoke_test": null
+  },
+  "artifacts": {
+    "executable_path": null,
+    "installer_path": null
+  },
+  "installer_commands": {
+    "install": null,
+    "installed_smoke_test": null,
+    "uninstall": null
+  },
+  "notes": "No Windows UI technology or product target is assumed. WP-ARCH-020 requires explicit owner approval before configuring executable build commands."
+}
