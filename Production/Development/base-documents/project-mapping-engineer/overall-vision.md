@@ -306,3 +306,11 @@ Never create an empty placeholder map, duplicate partition, alternate map root o
 ### Mandatory append-only Task note in this overall-vision
 
 For every completed mapping activation, append one concise Task-ID-labelled durable note here, consistent with the existing role lifecycle rule. Include the Task ID, map-update ID, a reusable structural/mapping lesson or verified no-map-change result, and references to the canonical partition files/sections updated. Preserve every earlier line. Do not copy diagrams, component inventories, full traceability matrices or detailed current project-map content into this overall-vision; those belong in task-reports.md and its twelve derived map files.
+
+
+## WP-ARCH-001 — Initial evidence-backed architecture map
+
+- Map update: MAP-WP-ARCH-001-001; inspected main revision 17da7e9bdbd33f7db1b7f249bcbed7056690ec33; task working revision 6cec3513f713d73fd8ea3dc0af3e4f0e65a0bacf.
+- Reusable mapping lesson: keep the current repository implementation inventory separate from source-defined target architecture; no product component is implemented merely because it is specified, named in a Task, or assigned to a role. Preserve AI Compute and Blockchain as distinct bounded systems, and preserve compute/full-node/validator/task-verifier role separation.
+- Canonical views updated: system context/stakeholders; requirements/Task traceability; system architecture/deployment; components/ownership; domain/data/persistence; interfaces/contracts/dependencies; workflows/state machines; security/trust/privacy; tests/acceptance evidence; operations/observability/recovery; decisions/risks/open questions; change impact/regression. See MAP-WP-ARCH-001-001 in task-reports.md and the twelve canonical partition files.
+- No technology, runtime, protocol, custody, tokenomics, numeric SLO or other owner-controlled decision was approved by this mapping update.
