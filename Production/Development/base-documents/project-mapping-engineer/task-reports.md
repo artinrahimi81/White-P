@@ -117,3 +117,10 @@ The root index is append-only. Each partition owns its detailed map content and 
 - **Open decisions:** Windows framework/target (WP-ARCH-020), model runtime and per-version licences, compute registry/coordination/recovery, peer contracts, blockchain consensus/finality, wallet custody/key lifecycle, economic/payment/FX policy, verifier selection/independence and numeric service targets remain open.
 - **Evidence limitations:** no executable product, Windows Build, runtime test or security-control effectiveness is evidenced. Baseline quality run 47547552966 passed on prior main SHA 17da7e9bdbd33f7db1b7f249bcbed7056690ec33; exact artifact-commit Graph Guard/CI and Senior Engineer acceptance remain pending.
 - **Map state:** initial map revision 1; no prior detailed partition revision existed. This entry is the append-only root index for MAP-WP-ARCH-001-001.
+
+
+### MAP-WP-ARCH-001-001 — artifact revision/source-reference evidence
+
+- Twelve canonical map partitions and root index were authored in artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2 on the work branch; main baseline remains 17da7e9bdbd33f7db1b7f249bcbed7056690ec33.
+- Each partition now includes exact main-source section/line references and the source, catalog and graph blob SHAs. The append-only Project Mapping work log records all ten history inspections and the role activation outcome.
+- GATE-002 documentation review passed. Exact artifact-commit repository quality/Graph Guard (GATE-001) and Senior Engineer manual acceptance (GATE-003) remain pending; Task stays in_progress.

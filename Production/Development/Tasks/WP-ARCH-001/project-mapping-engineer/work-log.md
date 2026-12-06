@@ -88,3 +88,12 @@ Stable map IDs were allocated by partition: MAP-SYS, MAP-REQ, MAP-ARCH, MAP-COMP
 ### Handoff
 
 Mapping activation outcome: the twelve high-level map views have substantive source-backed content, all ten logs are reviewed, and current/target state distinctions and direct/transitive Task impacts are recorded. The task remains in_progress until GATE-001 (exact-commit repository quality/Graph Guard) and GATE-003 (Senior Engineer manual acceptance) pass. No assertion of full task completion or product implementation is made.
+
+
+## Source-reference and audit addendum — MAP-WP-ARCH-001-001
+
+- Artifact commit: 5615f20a12547d571cffb73c56b5e949aece60f2; current main baseline: 17da7e9bdbd33f7db1b7f249bcbed7056690ec33; task working revision at mapping activation: 6cec3513f713d73fd8ea3dc0af3e4f0e65a0bacf.
+- All twelve partition documents now append an exact source-reference section containing source section/line ranges, source blob SHA, catalog blob SHA, graph blob SHA, map update ID and artifact revision.
+- A prior line in the original mapping hand-off summary contained the malformed phrase “supporting sections §§3–13,15–13? plus §§18–31”. That phrase was a typographical error. The intended supporting source ranges are §§3–13, §§15–16 and §§18–31, as applicable; the original historical line is retained and this addendum corrects its evidentiary status.
+- No runtime contract, schema, product code or technology decision was invented. The map outputs are documentation artefacts only.
+- Gate state: GATE-002 documentation review passed; GATE-001 and GATE-003 pending.

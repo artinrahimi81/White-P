@@ -86,7 +86,7 @@ No expected path is an actual output. Actual paths will be recorded only after t
 
 ## 5. Agent execution order
 
-The full order was decided before the first normal specialist activation. Project Structure Engineer completed first and its structural gate was accepted. Project Mapping Engineer remains the final normal specialist activation, after substantive work and verification readiness.
+The full order was decided before the first normal specialist activation. Project Structure Engineer completed first and its structural gate was accepted. Project Mapping Engineer has now completed the final normal specialist activation after preceding role reviews and ten-work-log inspection. Senior Engineer manual acceptance and exact-commit CI remain pending.
 
 | Order | Fixed role ID | Assigned scope and responsibility | Task-specific parameters | Prompt path | Work-log path | Base-document destination | State |
 |---:|---|---|---|---|---|---|---|
@@ -96,13 +96,13 @@ The full order was decided before the first normal specialist activation. Projec
 | 4 | safety-engineer | Map assets, actor privileges, trust boundaries, data sensitivity and residual risks; do not claim controls are effective. | SAF-T01 | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
 | 5 | qa-testing-engineer | Map every architecture acceptance condition to source/document/Graph Guard evidence and identify test limitations. | QA-T01 | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
 | 6 | senior-engineer | Continuous orchestration and final acceptance; no separate normal specialist turn is scheduled. | Fixed parameters only | Production/Development/agents/senior-engineer.md | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | not_applicable |
-| 7 | project-mapping-engineer | Final normal specialist: inspect all ten work logs and produce the twelve approved map partitions plus MAP-WP-ARCH-001-001 root-index entry. | PM-T01 | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | queued |
+| 7 | project-mapping-engineer | Final normal specialist: inspect all ten work logs and produce the twelve approved map partitions plus MAP-WP-ARCH-001-001 root-index entry. | PM-T01 | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
 
 The other three roles are explicitly not applicable for this Task for the reasons in Section 6. Senior Engineer orchestration remains active throughout; its separate technical acceptance review is scheduled before the final Project Mapping Engineer activation.
 
 ## 6. Agent lifecycle and parameter registers
 
-States: not_scheduled, queued, active, completed, not_applicable, blocked. Normal activation count is 0 or 1. Project Structure Engineer, Idea Alignment, Feasibility, Safety and QA are completed; Senior Engineer specialist work is not_applicable while orchestration remains active; Project Mapping Engineer is the final normal specialist activation.
+States: not_scheduled, queued, active, completed, not_applicable, blocked. Normal activation count is 0 or 1. Project Structure Engineer, Idea Alignment, Feasibility, Safety, QA and Project Mapping completed their scheduled normal activations; Senior Engineer specialist work is not_applicable while orchestration and manual acceptance remain active.
 
 ### senior-engineer
 
@@ -351,8 +351,8 @@ States: not_scheduled, queued, active, completed, not_applicable, blocked. Norma
 
 ### project-mapping-engineer
 
-- Specialist state: queued
-- Normal activation count: 0
+- Specialist state: completed
+- Normal activation count: 1
 - Base-document destination: Production/Development/base-documents/project-mapping-engineer
 - Work log: Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md
 - Activation order and scope are recorded in Section 5.
@@ -361,19 +361,19 @@ States: not_scheduled, queued, active, completed, not_applicable, blocked. Norma
 
 | Parameter ID | Exact canonical check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| PM-01 | Identify all relevant current and planned components. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | pending |
-| PM-02 | Inspect and state actual current status from real files, code or behavior. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | pending |
-| PM-03 | Trace inputs, outputs, owners and consumers. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | pending |
-| PM-04 | Map component links, contracts, data flows and control flows. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | pending |
-| PM-05 | Reference actual repository paths, source sections and evidence. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | pending |
-| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | pending |
-| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | pending |
+| PM-01 | Identify all relevant current and planned components. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | passed |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | passed |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | passed |
+| PM-04 | Map component links, contracts, data flows and control flows. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | passed |
+| PM-05 | Reference actual repository paths, source sections and evidence. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | passed |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | passed |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | passed |
 
 **Group 2 — task-specific parameters**
 
 | Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| PM-T01 | Perform the final post-verification mapping update across the twelve exact approved partitions; inspect all ten WP-ARCH-001 role work logs; preserve stable IDs and append-only history; distinguish current evidence from target state and leave detailed child-task work to its assigned Tasks. | The twelve partitions contain only source-backed high-level domain baseline content, and the append-only root index records MAP-WP-ARCH-001-001 with all ten work-log inspections. | All twelve actual map files, task-reports.md and project-mapping-engineer/work-log.md. | pending |
+| PM-T01 | Perform the final post-verification mapping update across the twelve exact approved partitions; inspect all ten WP-ARCH-001 role work logs; preserve stable IDs and append-only history; distinguish current evidence from target state and leave detailed child-task work to its assigned Tasks. | The twelve partitions contain only source-backed high-level domain baseline content, and the append-only root index records MAP-WP-ARCH-001-001 with all ten work-log inspections. | All twelve actual map files, task-reports.md and project-mapping-engineer/work-log.md. | passed |
 
 
 ## 7. Consultation register
@@ -386,28 +386,28 @@ No consultations have been opened. Any necessary consultation must be bounded, a
 |---|---|---|---|---|---|
 | Senior Engineer | Project Structure Engineer | Complete Structural Handoff Brief, exact twelve canonical map paths, task-control paths, ownership and classification constraints | This Task Status Sections 2 and 4; canonical mapping overall-vision | accepted | Mandatory first gate completed |
 | Project Structure Engineer | Next selected role | Approved/retained paths, path ownership, duplicate/conflict findings and structural gate result | project-structure-engineer/work-log.md | accepted by Senior Engineer | Structural Gate passed; idea-alignment-engineer may begin |
-| QA / domain reviewers | Senior Engineer | Acceptance coverage and scope/risk review | Individual role work logs | pending | Close review before PM activation |
-| Senior Engineer | Project Mapping Engineer | Final verified Task ID hand-off, all ten logs, actual outputs and exact quality evidence | All ten WP-ARCH-001 role work logs | pending | Final mapping stage |
+| QA / domain reviewers | Senior Engineer | Acceptance coverage and scope/risk review | Individual role work logs | received | QA/domain reviews completed before final PM activation |
+| Senior Engineer | Project Mapping Engineer | Final verified Task ID hand-off, all ten logs, approved paths and mapping evidence | All ten WP-ARCH-001 role work logs; canonical mapping overall-vision | accepted | Final mapping activation completed |
 
-- Changed files and exact paths in the current QA/coordinator-scope commit: Production/Development/Tasks/WP-ARCH-001/task-status.md; Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md.
-- Actual domain-map outputs created/updated: none. This commit updates only the selected Task control record, the Project Structure Engineer work log and the one selected graph status.
-- Checks executed in prior stages: structural tree/path review and three source-based specialist assessments passed. QA mapped every acceptance criterion to an inspectable source/output/guard check and recorded unrun product/runtime tests as not applicable. Full output-content verification, full Graph Guard on this branch and PR CI remain pending.
+- Changed files and exact paths in mapping artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2: Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md; Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md; Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md; Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md; Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md; Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md; Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md; Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md; Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md; Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md; Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md; Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md; Production/Development/base-documents/project-mapping-engineer/task-reports.md; Production/Development/base-documents/project-mapping-engineer/overall-vision.md; Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md. This follow-up commit records the real paths/evidence and exact source references.
+- Actual domain-map outputs created/updated: all twelve canonical Project Mapping partition documents, append-only root index entry MAP-WP-ARCH-001-001, concise overall-vision Task note and final Project Mapping Engineer work-log entry. All twelve real paths were verified in the branch tree at 5615f20a12547d571cffb73c56b5e949aece60f2.
+- Checks executed: twelve partition outputs exist and contain substantive source-backed content; source line ranges and blob SHAs are now appended; all ten role histories were fetched/read in full; exact canonical paths and root index are verified; current/target states are separated; GATE-002 documentation review passed. GATE-001 repository quality/Graph Guard and GATE-003 Senior Engineer manual acceptance remain pending.
 - Open decisions requiring owner approval: Windows technology and product target (WP-ARCH-020), plus other source-defined policy decisions enumerated in Section 2.
 
 ## 9. Final acceptance and graph decision
 
-- All selected agents completed: no
-- Every required Group 1 fixed parameter reviewed: no
-- Every applicable Group 2 task-specific parameter reviewed: no
-- Required consultations resolved or explicitly accepted as open: not applicable (none opened)
-- Actual deliverables exist: no
-- Acceptance criteria passed with inspectable evidence: no
-- Independent QA required and completed: no; QA role-scoped review is by the same assistant and will not be represented as independent agent execution.
-- Safety risks requiring owner approval: unresolved source decisions remain open; no architecture choice is made.
-- Remaining blockers/open decisions: mandatory Project Structure Engineer gate is pending; final outputs and CI not yet produced.
-- Senior Engineer's structural-gate decision: ACCEPTED. The first mandatory gate is complete; begin the task's substantive domain-baseline work. Keep Task in_progress until all twelve evidence-backed outputs, all role reviews, QA/Graph Guard and final mapping acceptance pass.
-- Current graph status: in_progress
-- Graph update evidence: none; the graph node remains unchanged in this scaffold commit.
+- All scheduled specialist activations completed: yes (Project Structure, Idea Alignment, Feasibility, Safety, QA and final Project Mapping); Senior Engineer specialist work is not_applicable while orchestration remains active.
+- Every required Group 1 fixed parameter reviewed: yes; applicable checks passed and not-applicable roles carry scope-specific reasons.
+- Every applicable Group 2 task-specific parameter reviewed: yes.
+- Required consultations: none opened.
+- Actual deliverables exist: yes; twelve substantive mapping partitions, root index and overall-vision note are present on the work branch.
+- Acceptance criteria passed with inspectable evidence: not yet; acceptance remains pending until GATE-001 and GATE-003 pass.
+- Independent QA: no independent agent execution is claimed; QA was a same-assistant sequential role-scoped review.
+- Safety risks requiring owner approval: unresolved product decisions remain open; this map did not change architecture or approve them.
+- Remaining gates: GATE-001 exact artifact-commit repository quality/Graph Guard and GATE-003 Senior Engineer manual acceptance.
+- Senior Engineer's structural-gate decision: ACCEPTED; final Project Mapping hand-off received. Manual integration/acceptance is now pending.
+- Current graph status: in_progress on the work branch; main remains unchanged.
+- Graph transition evidence: WP-ARCH-001 was moved to in_progress in commit c55170dc49407a164cfdc72841001c9120279736; no further graph status transition is made here.
 
 ## 10. Append-only change record
 
@@ -418,6 +418,7 @@ No consultations have been opened. Any necessary consultation must be bounded, a
 | 2026-12-06T04:18:03Z | idea-alignment-engineer / feasibility-engineer / safety-engineer | Sections 5, 6, 8 and canonical parameter register | Completed three sequential source-based reviews; recorded product-alignment, feasibility and safety findings without selecting open decisions | Each role's append-only WP-ARCH-001 work log and cited authoritative source/vision files; same-assistant role-scoped execution |
 | 2026-12-06T04:19:43Z | qa-testing-engineer / senior-engineer | Sections 5, 6, 8 and canonical role register | Completed QA acceptance/evidence mapping; documented N/A test layers; retained Senior Engineer as continuous coordinator without a separate specialist activation | QA work log; senior orchestration note; canonical acceptance table; prior quality-run evidence |
 | 2026-12-06T04:19:43Z | senior-engineer | Section 10 / timestamp evidence addendum | Clarified that the structural-preflight hand-entered times are not authoritative; GitHub commit metadata is the timestamp source | GitHub commit c55170dc49407a164cfdc72841001c9120279736: 2026-12-06T04:16:27Z |
+| 2026-12-06T09:37:21.057Z | project-mapping-engineer | Sections 5, 6, 8, 9, 10, 12, 14 and 21; canonical machine record | Completed the single final mapping activation; verified twelve real outputs; recorded all ten work-log inspections, map update MAP-WP-ARCH-001-001 and partial attempt ATT-WP-ARCH-001-001 | Mapping artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2; twelve exact partition files; append-only mapping work log and root index; GATE-002 passed; GATE-001/003 pending |
 
 ## 11. Dependency-edge review register
 
@@ -429,7 +430,11 @@ No graph edge is added, removed or reclassified by this Task at initialization.
 
 ## 12. Task-level execution attempt ledger
 
-The mandatory Project Structure Engineer structural-preflight activity has completed and the gate is accepted. Substantive domain-baseline work is now authorized and will be captured in the first append-only execution attempt when the task is completed. Every attempt must carry a valid SHA-256 chain; no placeholder commit SHA will be used.
+Mapping attempt ATT-WP-ARCH-001-001 is recorded as partial with a valid SHA-256 hash chain. Artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2 contains the twelve canonical map partitions, root index, overall-vision note and Project Mapping Engineer work-log entry. GATE-002 documentation review passed; GATE-001 exact-commit repository quality/Graph Guard and GATE-003 Senior Engineer manual acceptance remain pending. The Task is not closed.
+
+| Attempt ID | Started (UTC) | Ended (UTC) | Result | Artifact commit SHA | Changed files | Gate outcome | Follow-up |
+|---|---|---|---|---|---|---|---|
+| ATT-WP-ARCH-001-001 | 2026-12-06T09:31:44Z | 2026-12-06T09:37:21.057Z | partial | 5615f20a12547d571cffb73c56b5e949aece60f2 | 12 map partitions, root index, overall-vision note, PM work log | GATE-002 passed; GATE-001 and GATE-003 pending | Run exact-commit quality/Graph Guard and Senior Engineer acceptance |
 
 ## 13. Contract revalidation and external deferral
 
@@ -437,7 +442,7 @@ The mandatory Project Structure Engineer structural-preflight activity has compl
 - Triggering contract/interface changes: none
 - Affected direct/transitive Task IDs: none; this Task creates the initial baseline only and does not modify existing product contracts.
 - Review/test evidence: pending.
-- Blocked status: not applicable; Task remains not_started during the mandatory structural preflight.
+- Blocked status: not applicable; Task remains in_progress while GATE-001 and GATE-003 are pending.
 - Final-stage deferral: not applicable.
 
 ## 14. Canonical machine-readable task-status record
@@ -494,8 +499,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "Sections §§1, 2, 14, 17, 29 and 32 are represented with exact source links and stable map identifiers.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-002",
@@ -503,8 +532,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "The Windows-first application, local/distributed AI compute, management boundary and separate-but-related blockchain network are explicit.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-003",
@@ -512,8 +565,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "All source-defined major actors, node roles and subsystems have distinct purposes and ownership boundaries.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-004",
@@ -521,8 +598,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "The high-level domain/data ownership boundaries and major authoritative records are identified; unknown schemas remain open.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-005",
@@ -530,8 +631,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "Material cross-domain interactions have producer, consumer, accountable owner, revision and compatibility status; unapproved runtime schemas/protocols remain open.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-006",
@@ -539,8 +664,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "High-level lifecycle/state transitions and source-defined failure/recovery constraints are mapped without pre-empting detailed child-task state machines.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-007",
@@ -548,8 +697,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "Sensitive assets, actors, trust boundaries and documented risks are identified; proposed controls are not claimed effective.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-008",
@@ -557,8 +730,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "Source-defined quality/risk attributes and measurable evidence needs are mapped without inventing numeric targets or selecting technology.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-009",
@@ -566,8 +763,32 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "All decisions explicitly unresolved in the source or requiring owner approval remain visibly unresolved with evidence needs.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     },
     {
       "id": "ACC-010",
@@ -575,21 +796,169 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "expected_result": "All twelve approved partitions contain substantive source-backed content, all ten role logs are inspected, and current/target states are distinguished.",
       "verification_method": "Inspect the named canonical map partition(s), source section references, role work logs and repository-level Graph Guard/quality CI evidence.",
       "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "Substantive source-backed mapping content and all ten work-log inspections are recorded. Full acceptance remains pending GATE-001 exact-commit quality/Graph Guard and GATE-003 Senior Engineer manual acceptance."
     }
   ],
-  "actual_output_paths": [],
-  "evidence": [],
-  "execution_history": [],
+  "actual_output_paths": [
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+  ],
+  "evidence": [
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+    "Production/task-decomposition/main-document.md",
+    "Production/Development/task-catalog.md",
+    "Production/Development/dependency-graph.json",
+    "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md"
+  ],
+  "execution_history": [
+    {
+      "attempt_id": "ATT-WP-ARCH-001-001",
+      "previous_attempt_hash": null,
+      "started_at": "2026-12-06T09:31:44Z",
+      "ended_at": "2026-12-06T09:37:21.057Z",
+      "result": "partial",
+      "summary": "Created twelve substantive source-backed architecture map partitions, appended the root MAP-WP-ARCH-001-001 entry and overall-vision Task note, added exact source references, and completed the single Project Mapping Engineer activation after inspecting all ten role work logs. GATE-001 exact-commit repository quality/Graph Guard and GATE-003 Senior Engineer manual acceptance remain pending; Task stays in_progress.",
+      "commit_sha": "5615f20a12547d571cffb73c56b5e949aece60f2",
+      "commit_sha_reason": "This GitHub commit created the twelve actual mapping partitions, append-only root index entry, overall-vision note and Project Mapping Engineer work-log entry.",
+      "related_commits": [],
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "name": "Documentation content, path and source traceability review",
+          "command": "Manual review against Project Mapping Engineer prompt §§2–9, all ten WP-ARCH-001 work logs, source sections, canonical paths and source blob references",
+          "environment": "GitHub branch tree at artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2",
+          "result": "passed",
+          "note": "All twelve outputs exist and contain substantive content; source line ranges and blob SHAs are appended; all ten role histories were read in full. This is the documentation gate only."
+        },
+        {
+          "gate_id": "GATE-001",
+          "name": "Repository quality workflow and Graph Guard on exact artifact commit",
+          "command": "GitHub Actions quality workflow; unit tests; compileall; Product Build Guard schema; graph-only validation; graph_guard.py --repo-root . --show-waves",
+          "environment": "GitHub Actions on exact artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2",
+          "result": "pending",
+          "note": "Not yet run for this artifact commit; must pass before Task closure."
+        },
+        {
+          "gate_id": "GATE-003",
+          "name": "Senior Engineer manual acceptance",
+          "command": "Review all twelve outputs, ten role histories, acceptance criteria, ownership boundaries, open owner decisions and exact-commit CI evidence",
+          "environment": "GitHub branch at final review revision",
+          "result": "pending",
+          "note": "Coordinator acceptance has not yet been recorded."
+        }
+      ],
+      "device_and_host_details_redacted": "Not applicable: documentation-only mapping work; no product device or host execution occurred. Repository work was performed through GitHub APIs.",
+      "model_revision_and_sha256": "Not applicable: no model was downloaded or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "follow_up": "Run and inspect GATE-001 on the exact artifact commit; then complete Senior Engineer GATE-003 manual acceptance. Keep WP-ARCH-001 in_progress until both pass.",
+      "failure_details": "No failed mapping operation or product test is recorded. Repository CI and Senior Engineer manual acceptance remain pending.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "attempt_hash": "bb6f20f68d068a9797b530e323144a467a066c68b18b3663b63a14dfbbd67b37"
+    }
+  ],
   "execution_summary": {
-    "attempt_count": 0,
+    "attempt_count": 1,
     "failed_attempt_count": 0,
-    "last_attempt_id": null,
-    "last_attempt_result": null,
-    "changed_files": [],
-    "related_commits": [],
-    "tests_passed": [],
+    "last_attempt_id": "ATT-WP-ARCH-001-001",
+    "last_attempt_result": "partial",
+    "changed_files": [
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+      "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+    ],
+    "related_commits": [
+      "5615f20a12547d571cffb73c56b5e949aece60f2"
+    ],
+    "tests_passed": [
+      "Manual review against Project Mapping Engineer prompt §§2–9, all ten WP-ARCH-001 work logs, source sections, canonical paths and source blob references"
+    ],
     "tests_failed": [],
     "blocked_reason": null,
     "reopened_reason": null
@@ -746,9 +1115,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
       "fixed_parameter_ids": [
@@ -871,9 +1240,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "ACC-001",
           "ACC-002"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -885,9 +1260,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "ACC-001",
           "ACC-010"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -899,9 +1280,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "ACC-002",
           "ACC-003"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -913,9 +1300,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "ACC-003",
           "ACC-004"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -926,9 +1319,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
         "acceptance_criteria_ids": [
           "ACC-004"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -939,9 +1338,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
         "acceptance_criteria_ids": [
           "ACC-005"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -952,9 +1357,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
         "acceptance_criteria_ids": [
           "ACC-006"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -965,9 +1376,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
         "acceptance_criteria_ids": [
           "ACC-007"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -980,9 +1397,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "ACC-009",
           "ACC-010"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -994,9 +1417,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "ACC-006",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1008,9 +1437,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "ACC-008",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1021,9 +1456,15 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
         "acceptance_criteria_ids": [
           "ACC-010"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+          "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+        ],
         "not_applicable_reason": null
       }
     ],
@@ -2117,9 +2558,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Identify all relevant current and planned components.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2128,9 +2584,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Inspect and state actual current status from real files, code or behavior.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2139,9 +2610,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Trace inputs, outputs, owners and consumers.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2150,9 +2636,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Map component links, contracts, data flows and control flows.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2161,9 +2662,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Reference actual repository paths, source sections and evidence.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2172,9 +2688,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2183,9 +2714,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2194,9 +2740,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Perform the final post-verification mapping update across the twelve exact approved partitions; inspect all ten WP-ARCH-001 role work logs; preserve stable IDs and append-only history; distinguish current evidence from target state and leave detailed child-task work to its assigned Tasks.",
       "expected_result": "The twelve partitions contain only source-backed high-level domain baseline content, and the append-only root index records MAP-WP-ARCH-001-001 with all ten work-log inspections.",
       "evidence_required": "All twelve actual map files, task-reports.md and project-mapping-engineer/work-log.md.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "rationale": "Completed in the single final mapping activation; see Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md and MAP-WP-ARCH-001-001."
     }
   ]
 }
@@ -2257,8 +2818,9 @@ No approved source requirement or shared contract has been changed. No CHG recor
 
 - Source baseline is pinned to commit 17da7e9bdbd33f7db1b7f249bcbed7056690ec33; all paths are repository-relative POSIX.
 - Quality workflow on the baseline: run 47547552966, success, exact head SHA 17da7e9bdbd33f7db1b7f249bcbed7056690ec33, https://github.com/artinrahimi81/White-P/actions/runs/47547552966.
-- Task-specific quality run: pending.
-- Hash-chain attempts: none yet; first attempt will use previous_attempt_hash=null.
+- Task-specific quality run: pending; GATE-001 has not yet been run on the exact artifact commit.
+- Hash-chain attempts: 1; ATT-WP-ARCH-001-001, artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2, result partial, previous_attempt_hash=null, attempt_hash bb6f20f68d068a9797b530e323144a467a066c68b18b3663b63a14dfbbd67b37.
+- GATE-002 documentation review passed. GATE-001 and GATE-003 remain pending.
 
 ## 22. Schema 1.4 — task-type fidelity and implementation contract
 

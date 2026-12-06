@@ -64,3 +64,13 @@ The source distinguishes the owner/control plane from model execution, but does 
 - **Catalog blob:** 34a8805d87fc47ec4d872f7002f62a33f236413c
 - **Mapping method:** source-to-task-to-capability/component-to-interface/data/workflow-to-acceptance/evidence traceability; current observed repository state is separated from source-defined target state.
 - **Confidence rule:** no source requirement, plan, prompt or work-log statement is treated as proof of implemented behavior.
+
+
+## Source references and evidence — main 17da7e9bdbd33f7db1b7f249bcbed7056690ec33
+
+- Production/task-decomposition/main-document.md §14, lines 642–683; §29, lines 1704–1725.
+- Operational source constraints: §5, lines 253–289; §§9–11, lines 424–563; §13, lines 618–641; §§15, 18–19, lines 684–1035; §§21, 28, lines 1143–1202 and 1642–1703; §31, lines 1745–1817.
+- Product source blob SHA: 5253d29bd2f70043719777d6335200b498c81ffb.
+- Task catalog blob SHA: 34a8805d87fc47ec4d872f7002f62a33f236413c.
+- Dependency graph blob SHA: 2a976a99d0f3d7ff369ac6690d012530f57bed09.
+- Map update: MAP-WP-ARCH-001-001; Task working revision at mapping activation: 5615f20a12547d571cffb73c56b5e949aece60f2; artifact commit: 5615f20a12547d571cffb73c56b5e949aece60f2.

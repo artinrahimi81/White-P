@@ -89,3 +89,13 @@ WP-MODEL-001, WP-AI-LOCAL-001, WP-AI-TASK-001, WP-AI-HISTORY-001, WP-ORDER-001, 
 - **Catalog blob:** 34a8805d87fc47ec4d872f7002f62a33f236413c
 - **Mapping method:** source-to-task-to-capability/component-to-interface/data/workflow-to-acceptance/evidence traceability; current observed repository state is separated from source-defined target state.
 - **Confidence rule:** no source requirement, plan, prompt or work-log statement is treated as proof of implemented behavior.
+
+
+## Source references and evidence — main 17da7e9bdbd33f7db1b7f249bcbed7056690ec33
+
+- Production/task-decomposition/main-document.md §§1–2, lines 54–93; §14, lines 642–683; §17, lines 871–913; §32, lines 1818–1853.
+- Supporting domain records: §§6–8, lines 290–423; §§12–13, lines 564–641; §§15–16, lines 684–870; §§18–27, lines 914–1641; §28, lines 1642–1703.
+- Product source blob SHA: 5253d29bd2f70043719777d6335200b498c81ffb.
+- Task catalog blob SHA: 34a8805d87fc47ec4d872f7002f62a33f236413c.
+- Dependency graph blob SHA: 2a976a99d0f3d7ff369ac6690d012530f57bed09.
+- Map update: MAP-WP-ARCH-001-001; Task working revision at mapping activation: 5615f20a12547d571cffb73c56b5e949aece60f2; artifact commit: 5615f20a12547d571cffb73c56b5e949aece60f2.
