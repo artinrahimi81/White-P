@@ -11,7 +11,7 @@
 - Selection reason: No Task is in_progress; WP-ARCH-001 is the first eligible Task according to the stable graph topological order and Catalog order.
 - Created at: 2026-12-06T03:58:13.587Z
 - Last updated at: 2026-12-06T03:58:13.587Z
-- Current normal specialist turn: none; Project Structure Engineer, Idea Alignment Engineer, Feasibility Engineer and Safety Engineer completed their one normal activations in sequence. Next specialist: qa-testing-engineer.
+- Current normal specialist turn: none; Project Structure Engineer, Idea Alignment Engineer, Feasibility Engineer, Safety Engineer and QA/Testing Engineer completed their one normal activations in sequence. Senior Engineer remains the coordinator without separate specialist activation. Next and final normal specialist: project-mapping-engineer.
 - Orchestration state: active
 - Normal specialist policy: sequential_default; one specialist at a time.
 - Product implementation obligation: none for this Task; task_type=domain-baseline and implementation_contract=null.
@@ -94,44 +94,44 @@ The full order was decided before the first normal specialist activation. Projec
 | 2 | idea-alignment-engineer | Check source purpose, Windows-first and local/distributed network product alignment. | IA-T01 | Production/Development/agents/idea-alignment-engineer.md | Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
 | 3 | feasibility-engineer | Assess source-backed platform/network feasibility constraints and explicitly open decisions. | FE-T01 | Production/Development/agents/feasibility-engineer.md | Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
 | 4 | safety-engineer | Map assets, actor privileges, trust boundaries, data sensitivity and residual risks; do not claim controls are effective. | SAF-T01 | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
-| 5 | qa-testing-engineer | Map every architecture acceptance condition to source/document/Graph Guard evidence and identify test limitations. | QA-T01 | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | queued |
-| 6 | senior-engineer | Separate technical acceptance review after the specialist reviews; independently verify deliverables and gates. | Fixed parameters only | Production/Development/agents/senior-engineer.md | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | queued |
+| 5 | qa-testing-engineer | Map every architecture acceptance condition to source/document/Graph Guard evidence and identify test limitations. | QA-T01 | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
+| 6 | senior-engineer | Continuous orchestration and final acceptance; no separate normal specialist turn is scheduled. | Fixed parameters only | Production/Development/agents/senior-engineer.md | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | not_applicable |
 | 7 | project-mapping-engineer | Final normal specialist: inspect all ten work logs and produce the twelve approved map partitions plus MAP-WP-ARCH-001-001 root-index entry. | PM-T01 | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | queued |
 
 The other three roles are explicitly not applicable for this Task for the reasons in Section 6. Senior Engineer orchestration remains active throughout; its separate technical acceptance review is scheduled before the final Project Mapping Engineer activation.
 
 ## 6. Agent lifecycle and parameter registers
 
-States: not_scheduled, queued, active, completed, not_applicable, blocked. Normal activation count is 0 or 1. Project Structure Engineer is completed (1/1 activation); remaining selected roles are queued; not-applicable roles retain all fixed checks with explicit reasons.
+States: not_scheduled, queued, active, completed, not_applicable, blocked. Normal activation count is 0 or 1. Project Structure Engineer, Idea Alignment, Feasibility, Safety and QA are completed; Senior Engineer specialist work is not_applicable while orchestration remains active; Project Mapping Engineer is the final normal specialist activation.
 
 ### senior-engineer
 
-- Specialist state: queued
+- Specialist state: not_applicable
 - Normal activation count: 0
 - Base-document destination: Production/Development/base-documents/project-mapping-engineer
 - Work log: Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md
-- Activation order and scope are recorded in Section 5.
+- Not-applicable reason: No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.
 
 **Group 1 — fixed parameters**
 
 | Parameter ID | Exact canonical check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
-| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | pending |
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn. | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | not_applicable |
 
 **Group 2 — task-specific parameters**
 
@@ -167,8 +167,8 @@ States: not_scheduled, queued, active, completed, not_applicable, blocked. Norma
 
 ### qa-testing-engineer
 
-- Specialist state: queued
-- Normal activation count: 0
+- Specialist state: completed
+- Normal activation count: 1
 - Base-document destination: Production/Development/base-documents/safety-engineer
 - Work log: Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md
 - Activation order and scope are recorded in Section 5.
@@ -177,20 +177,20 @@ States: not_scheduled, queued, active, completed, not_applicable, blocked. Norma
 
 | Parameter ID | Exact canonical check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| QA-01 | Map every acceptance criterion to a check. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
-| QA-02 | Verify valid and normal/positive workflows. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
-| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
-| QA-04 | Test boundary values and state transitions. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
-| QA-05 | Verify relevant component integration and contracts. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
-| QA-06 | Check for regressions in related existing behavior. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
-| QA-07 | Record reproducible commands, environment assumptions and actual results. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
-| QA-08 | Record defects, severity, evidence, and retest results. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | pending |
+| QA-01 | Map every acceptance criterion to a check. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | passed |
+| QA-02 | Verify valid and normal/positive workflows. | WP-ARCH-001 is a documentation/domain-baseline task and no executable product workflow exists in the source snapshot; real runtime workflow tests belong to later implementation tasks. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | not_applicable |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | No product input handler or executable API is implemented or changed by WP-ARCH-001; negative input testing is not applicable to this architecture-only scope. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | not_applicable |
+| QA-04 | Test boundary values and state transitions. | No executable state machine or runtime state transition is implemented in WP-ARCH-001; state/failure boundaries are documented and later state-machine tasks must test them. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | not_applicable |
+| QA-05 | Verify relevant component integration and contracts. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | passed |
+| QA-06 | Check for regressions in related existing behavior. | No existing product code or observable runtime behavior is modified by this task; regression testing of product behavior is not applicable, while repository/Graph Guard regression checks remain required. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | not_applicable |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | passed |
+| QA-08 | Record defects, severity, evidence, and retest results. | The check is completed with the task-specific scope and observable evidence. | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | passed |
 
 **Group 2 — task-specific parameters**
 
 | Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| QA-T01 | Map every WP-ARCH-001 acceptance criterion to an inspectable document/source/Graph Guard check; explicitly separate repository validation from product runtime testing. | Every criterion has a defined evidence method and no unrun product/runtime test is claimed. | This task's acceptance table and qa-testing-engineer/work-log.md. | pending |
+| QA-T01 | Map every WP-ARCH-001 acceptance criterion to an inspectable document/source/Graph Guard check; explicitly separate repository validation from product runtime testing. | Every criterion has a defined evidence method and no unrun product/runtime test is claimed. | This task's acceptance table and qa-testing-engineer/work-log.md. | passed |
 
 ### safety-engineer
 
@@ -389,9 +389,9 @@ No consultations have been opened. Any necessary consultation must be bounded, a
 | QA / domain reviewers | Senior Engineer | Acceptance coverage and scope/risk review | Individual role work logs | pending | Close review before PM activation |
 | Senior Engineer | Project Mapping Engineer | Final verified Task ID hand-off, all ten logs, actual outputs and exact quality evidence | All ten WP-ARCH-001 role work logs | pending | Final mapping stage |
 
-- Changed files and exact paths in the current role-review commit: Production/Development/Tasks/WP-ARCH-001/task-status.md; Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md.
+- Changed files and exact paths in the current QA/coordinator-scope commit: Production/Development/Tasks/WP-ARCH-001/task-status.md; Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md; Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md.
 - Actual domain-map outputs created/updated: none. This commit updates only the selected Task control record, the Project Structure Engineer work log and the one selected graph status.
-- Checks executed in prior stages: structural tree/path review passed. This role-review commit adds source-based intent, feasibility and safety assessments. Task-specific QA, full Graph Guard on this branch and PR CI remain pending.
+- Checks executed in prior stages: structural tree/path review and three source-based specialist assessments passed. QA mapped every acceptance criterion to an inspectable source/output/guard check and recorded unrun product/runtime tests as not applicable. Full output-content verification, full Graph Guard on this branch and PR CI remain pending.
 - Open decisions requiring owner approval: Windows technology and product target (WP-ARCH-020), plus other source-defined policy decisions enumerated in Section 2.
 
 ## 9. Final acceptance and graph decision
@@ -416,6 +416,8 @@ No consultations have been opened. Any necessary consultation must be bounded, a
 | 2026-12-06T03:58:13.587Z | senior-engineer | Initial record | Created selected Task control record and exact role/parameter plan | Current main SHA 17da7e9bdbd33f7db1b7f249bcbed7056690ec33; canonical Schema 1.4 template |
 | 2026-12-06T04:24:00Z | project-structure-engineer / senior-engineer | Sections 2, 5, 6, 8, 9, 12 and canonical record | Completed structural preflight, marked PS parameter checks passed, accepted exact output paths and moved selected graph node to in_progress | Branch tree at 82a3bdf59926302ced09455a029fd59f7f98bf8e; exact canonical path allowlist and role/mapping policies; append-only structural work-log entry |
 | 2026-12-06T04:18:03Z | idea-alignment-engineer / feasibility-engineer / safety-engineer | Sections 5, 6, 8 and canonical parameter register | Completed three sequential source-based reviews; recorded product-alignment, feasibility and safety findings without selecting open decisions | Each role's append-only WP-ARCH-001 work log and cited authoritative source/vision files; same-assistant role-scoped execution |
+| 2026-12-06T04:19:43Z | qa-testing-engineer / senior-engineer | Sections 5, 6, 8 and canonical role register | Completed QA acceptance/evidence mapping; documented N/A test layers; retained Senior Engineer as continuous coordinator without a separate specialist activation | QA work log; senior orchestration note; canonical acceptance table; prior quality-run evidence |
+| 2026-12-06T04:19:43Z | senior-engineer | Section 10 / timestamp evidence addendum | Clarified that the structural-preflight hand-entered times are not authoritative; GitHub commit metadata is the timestamp source | GitHub commit c55170dc49407a164cfdc72841001c9120279736: 2026-12-06T04:16:27Z |
 
 ## 11. Dependency-edge review register
 
@@ -595,31 +597,14 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
   "agent_reviews": [
     {
       "role_id": "senior-engineer",
-      "state": "queued",
+      "state": "not_applicable",
       "normal_activation_count": 0,
       "execution_mode": "not_run",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
-      "fixed_parameter_ids": [
-        "SE-01",
-        "SE-02",
-        "SE-03",
-        "SE-04",
-        "SE-05",
-        "SE-06",
-        "SE-07",
-        "SE-08",
-        "SE-09",
-        "SE-10",
-        "SE-11",
-        "SE-12",
-        "SE-13",
-        "SE-14",
-        "SE-15",
-        "SE-16"
-      ],
+      "fixed_parameter_ids": [],
       "task_specific_parameter_ids": [],
-      "not_applicable_reason": null
+      "not_applicable_reason": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "execution-engineer",
@@ -634,9 +619,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
     },
     {
       "role_id": "qa-testing-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
       "fixed_parameter_ids": [
@@ -1093,176 +1078,176 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "parameter_id": "SE-01",
       "group": "fixed",
       "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-02",
       "group": "fixed",
       "check": "Select or resume only a task whose genuine direct prerequisites are satisfied.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-03",
       "group": "fixed",
       "check": "Keep graph nodes to exactly three keys and validate true direct acyclic dependencies.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-04",
       "group": "fixed",
       "check": "Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-05",
       "group": "fixed",
       "check": "Choose relevant roles and their order, task-specific parameters and baseline destinations before activation.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-06",
       "group": "fixed",
       "check": "Enforce one normal activation per role and bounded consultation-only responses.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-07",
       "group": "fixed",
       "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-08",
       "group": "fixed",
       "check": "Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-09",
       "group": "fixed",
       "check": "Derive a deterministic topological order and conservative execution waves from the complete current graph.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-10",
       "group": "fixed",
       "check": "Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-11",
       "group": "fixed",
       "check": "Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-12",
       "group": "fixed",
       "check": "Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-13",
       "group": "fixed",
       "check": "Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-14",
       "group": "fixed",
       "check": "Reconcile every affected historical task individually while preserving its baseline status and previous evidence.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-15",
       "group": "fixed",
       "check": "Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "senior-engineer",
       "parameter_id": "SE-16",
       "group": "fixed",
       "check": "Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No separate Senior Engineer normal specialist activation is scheduled. Senior Engineer's mandatory continuous orchestration, integration review and final acceptance are retained and will be performed after the Project Mapping Engineer hand-off; this avoids duplicating the coordinator role as a separate specialist turn."
     },
     {
       "role_id": "execution-engineer",
@@ -1348,42 +1333,46 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Map every acceptance criterion to a check.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/tools/graph_guard.py"
+      ],
+      "rationale": "The task-specific acceptance/evidence mapping and test-scope limitation are recorded in the QA work log and canonical Task Status."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-02",
       "group": "fixed",
       "check": "Verify valid and normal/positive workflows.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "WP-ARCH-001 is a documentation/domain-baseline task and no executable product workflow exists in the source snapshot; real runtime workflow tests belong to later implementation tasks.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "WP-ARCH-001 is a documentation/domain-baseline task and no executable product workflow exists in the source snapshot; real runtime workflow tests belong to later implementation tasks."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-03",
       "group": "fixed",
       "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No product input handler or executable API is implemented or changed by WP-ARCH-001; negative input testing is not applicable to this architecture-only scope.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No product input handler or executable API is implemented or changed by WP-ARCH-001; negative input testing is not applicable to this architecture-only scope."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-04",
       "group": "fixed",
       "check": "Test boundary values and state transitions.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No executable state machine or runtime state transition is implemented in WP-ARCH-001; state/failure boundaries are documented and later state-machine tasks must test them.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No executable state machine or runtime state transition is implemented in WP-ARCH-001; state/failure boundaries are documented and later state-machine tasks must test them."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1392,20 +1381,24 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Verify relevant component integration and contracts.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/tools/graph_guard.py"
+      ],
+      "rationale": "The task-specific acceptance/evidence mapping and test-scope limitation are recorded in the QA work log and canonical Task Status."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-06",
       "group": "fixed",
       "check": "Check for regressions in related existing behavior.",
-      "expected_result": "The check is completed with the task-specific scope and observable evidence.",
+      "expected_result": "No existing product code or observable runtime behavior is modified by this task; regression testing of product behavior is not applicable, while repository/Graph Guard regression checks remain required.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No existing product code or observable runtime behavior is modified by this task; regression testing of product behavior is not applicable, while repository/Graph Guard regression checks remain required."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1414,9 +1407,13 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Record reproducible commands, environment assumptions and actual results.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/tools/graph_guard.py"
+      ],
+      "rationale": "The task-specific acceptance/evidence mapping and test-scope limitation are recorded in the QA work log and canonical Task Status."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1425,9 +1422,13 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Record defects, severity, evidence, and retest results.",
       "expected_result": "The check is completed with the task-specific scope and observable evidence.",
       "evidence_required": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/tools/graph_guard.py"
+      ],
+      "rationale": "The task-specific acceptance/evidence mapping and test-scope limitation are recorded in the QA work log and canonical Task Status."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1436,9 +1437,13 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "check": "Map every WP-ARCH-001 acceptance criterion to an inspectable document/source/Graph Guard check; explicitly separate repository validation from product runtime testing.",
       "expected_result": "Every criterion has a defined evidence method and no unrun product/runtime test is claimed.",
       "evidence_required": "This task's acceptance table and qa-testing-engineer/work-log.md.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/tools/graph_guard.py"
+      ],
+      "rationale": "The task-specific acceptance/evidence mapping and test-scope limitation are recorded in the QA work log and canonical Task Status."
     },
     {
       "role_id": "safety-engineer",

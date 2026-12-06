@@ -76,3 +76,10 @@ The Project Mapping Engineer overall-vision explicitly allowlists exactly twelve
 
 **Structural result: PASS.** All exact output locations are valid, uniquely owned and consistent with the approved exception. Existing paths are reused; the twelve substantive partition files remain uncreated until their content is ready. No shared structural baseline update is required. Senior Engineer inspected the result and accepted the mandatory gate at 2026-12-06T04:24:00Z. The next scheduled specialist is idea-alignment-engineer.
 
+
+
+## Timestamp provenance correction — append-only addendum
+
+- The earlier structural-preflight paragraph included hand-entered start/end times. Those times were not derived from GitHub execution metadata and must not be used as authoritative execution timestamps.
+- GitHub's commit object for the structural-preflight change, c55170dc49407a164cfdc72841001c9120279736, records 2026-12-06T04:16:27Z. This GitHub commit timestamp is the authoritative timestamp available for that recorded change.
+- The original text is retained for history; this addendum corrects its evidentiary status without rewriting the prior entry.
