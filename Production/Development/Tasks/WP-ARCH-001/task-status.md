@@ -90,15 +90,15 @@ The full order was decided before the first normal specialist activation. Projec
 
 | Order | Fixed role ID | Assigned scope and responsibility | Task-specific parameters | Prompt path | Work-log path | Base-document destination | State |
 |---:|---|---|---|---|---|---|---|
-| 1 | project-structure-engineer | First specialist: validate the fixed Task workspace and all twelve exact mapping partition paths; approve structure before substantive outputs. | PS-T01 | Production/Development/agents/project-structure-engineer.md | Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
-| 2 | idea-alignment-engineer | Check source purpose, Windows-first and local/distributed network product alignment. | IA-T01 | Production/Development/agents/idea-alignment-engineer.md | Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
-| 3 | feasibility-engineer | Assess source-backed platform/network feasibility constraints and explicitly open decisions. | FE-T01 | Production/Development/agents/feasibility-engineer.md | Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
-| 4 | safety-engineer | Map assets, actor privileges, trust boundaries, data sensitivity and residual risks; do not claim controls are effective. | SAF-T01 | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
-| 5 | qa-testing-engineer | Map every architecture acceptance condition to source/document/Graph Guard evidence and identify test limitations. | QA-T01 | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
+| 1 | project-structure-engineer | First specialist: validate the fixed Task workspace and all twelve exact mapping partition paths; approve structure before substantive outputs. | Group 2 register | Production/Development/agents/project-structure-engineer.md | Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
+| 2 | idea-alignment-engineer | Check source purpose, Windows-first and local/distributed network product alignment. | Group 2 register | Production/Development/agents/idea-alignment-engineer.md | Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
+| 3 | feasibility-engineer | Assess source-backed platform/network feasibility constraints and explicitly open decisions. | Group 2 register | Production/Development/agents/feasibility-engineer.md | Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer | completed |
+| 4 | safety-engineer | Map assets, actor privileges, trust boundaries, data sensitivity and residual risks; do not claim controls are effective. | Group 2 register | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
+| 5 | qa-testing-engineer | Map every architecture acceptance condition to source/document/Graph Guard evidence and identify test limitations. | Group 2 register | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer | completed |
 | 6 | senior-engineer | Continuous orchestration and final acceptance; no separate normal specialist turn is scheduled. | Fixed parameters only | Production/Development/agents/senior-engineer.md | Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | not_applicable |
-| 7 | project-mapping-engineer | Final normal specialist: inspect all ten work logs and produce the twelve approved map partitions plus MAP-WP-ARCH-001-001 root-index entry. | PM-T01 | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
+| 7 | project-mapping-engineer | Final normal specialist: inspect all ten work logs and produce the twelve approved map partitions plus MAP-WP-ARCH-001-001 root-index entry. | Group 2 register | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer | completed |
 
-The other three roles are explicitly not applicable for this Task for the reasons in Section 6. Senior Engineer orchestration remains active throughout; its separate technical acceptance review is scheduled before the final Project Mapping Engineer activation.
+The other three roles are explicitly not applicable for this Task for the reasons in Section 6. Senior Engineer orchestration remains active throughout; final manual acceptance follows the completed Project Mapping hand-off.
 
 ## 6. Agent lifecycle and parameter registers
 
@@ -388,10 +388,11 @@ No consultations have been opened. Any necessary consultation must be bounded, a
 | Project Structure Engineer | Next selected role | Approved/retained paths, path ownership, duplicate/conflict findings and structural gate result | project-structure-engineer/work-log.md | accepted by Senior Engineer | Structural Gate passed; idea-alignment-engineer may begin |
 | QA / domain reviewers | Senior Engineer | Acceptance coverage and scope/risk review | Individual role work logs | received | QA/domain reviews completed before final PM activation |
 | Senior Engineer | Project Mapping Engineer | Final verified Task ID hand-off, all ten logs, approved paths and mapping evidence | All ten WP-ARCH-001 role work logs; canonical mapping overall-vision | accepted | Final mapping activation completed |
+| Senior Engineer | Quality workflow / Graph Guard | Exact-commit CI failure and corrective Task Status change | workflow run 47634132388; Senior Engineer work log; corrected parameter/gate records | pending | Rerun GATE-001 on repair commit |
 
 - Changed files and exact paths in mapping artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2: Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md; Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md; Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md; Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md; Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md; Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md; Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md; Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md; Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md; Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md; Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md; Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md; Production/Development/base-documents/project-mapping-engineer/task-reports.md; Production/Development/base-documents/project-mapping-engineer/overall-vision.md; Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md. This follow-up commit records the real paths/evidence and exact source references.
 - Actual domain-map outputs created/updated: all twelve canonical Project Mapping partition documents, append-only root index entry MAP-WP-ARCH-001-001, concise overall-vision Task note and final Project Mapping Engineer work-log entry. All twelve real paths were verified in the branch tree at 5615f20a12547d571cffb73c56b5e949aece60f2.
-- Checks executed: twelve partition outputs exist and contain substantive source-backed content; source line ranges and blob SHAs are now appended; all ten role histories were fetched/read in full; exact canonical paths and root index are verified; current/target states are separated; GATE-002 documentation review passed. GATE-001 repository quality/Graph Guard and GATE-003 Senior Engineer manual acceptance remain pending.
+- Checks executed: twelve partition outputs exist and contain substantive source-backed content; source line ranges and blob SHAs are appended; all ten role histories were read in full; exact canonical paths and root index are verified; GATE-002 documentation review passed. The first GATE-001 attempt (run 47634132388) passed 71 unit tests, compileall, Product Build Guard schema and graph-only validation, but failed repository-level Graph Guard with 16 Task Status errors. Their root causes are corrected in this repair commit; exact-head GATE-001 rerun and GATE-003 remain pending.
 - Open decisions requiring owner approval: Windows technology and product target (WP-ARCH-020), plus other source-defined policy decisions enumerated in Section 2.
 
 ## 9. Final acceptance and graph decision
@@ -404,7 +405,7 @@ No consultations have been opened. Any necessary consultation must be bounded, a
 - Acceptance criteria passed with inspectable evidence: not yet; acceptance remains pending until GATE-001 and GATE-003 pass.
 - Independent QA: no independent agent execution is claimed; QA was a same-assistant sequential role-scoped review.
 - Safety risks requiring owner approval: unresolved product decisions remain open; this map did not change architecture or approve them.
-- Remaining gates: GATE-001 exact artifact-commit repository quality/Graph Guard and GATE-003 Senior Engineer manual acceptance.
+- First GATE-001 attempt failed on run 47634132388 with 16 Task Status errors after all preceding workflow steps passed. The root causes are corrected in the repair commit; exact-head GATE-001 rerun and GATE-003 Senior Engineer manual acceptance remain pending.
 - Senior Engineer's structural-gate decision: ACCEPTED; final Project Mapping hand-off received. Manual integration/acceptance is now pending.
 - Current graph status: in_progress on the work branch; main remains unchanged.
 - Graph transition evidence: WP-ARCH-001 was moved to in_progress in commit c55170dc49407a164cfdc72841001c9120279736; no further graph status transition is made here.
@@ -419,6 +420,7 @@ No consultations have been opened. Any necessary consultation must be bounded, a
 | 2026-12-06T04:19:43Z | qa-testing-engineer / senior-engineer | Sections 5, 6, 8 and canonical role register | Completed QA acceptance/evidence mapping; documented N/A test layers; retained Senior Engineer as continuous coordinator without a separate specialist activation | QA work log; senior orchestration note; canonical acceptance table; prior quality-run evidence |
 | 2026-12-06T04:19:43Z | senior-engineer | Section 10 / timestamp evidence addendum | Clarified that the structural-preflight hand-entered times are not authoritative; GitHub commit metadata is the timestamp source | GitHub commit c55170dc49407a164cfdc72841001c9120279736: 2026-12-06T04:16:27Z |
 | 2026-12-06T09:37:21.057Z | project-mapping-engineer | Sections 5, 6, 8, 9, 10, 12, 14 and 21; canonical machine record | Completed the single final mapping activation; verified twelve real outputs; recorded all ten work-log inspections, map update MAP-WP-ARCH-001-001 and partial attempt ATT-WP-ARCH-001-001 | Mapping artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2; twelve exact partition files; append-only mapping work log and root index; GATE-002 passed; GATE-001/003 pending |
+| 2026-12-06T09:43:54.411Z | senior-engineer | Group-2 parameter register, IA evidence references, attempt ledger and verification test metadata | Recorded failed CI run 47634132388 and corrected duplicate task-specific ID appearances, seven invalid IA evidence paths and three missing gate.kind values; appended linked repair attempts | Exact workflow diagnostics from run 47634132388; Senior Engineer work log; original ATT-001 hash retained in correction metadata |
 
 ## 11. Dependency-edge review register
 
@@ -430,11 +432,13 @@ No graph edge is added, removed or reclassified by this Task at initialization.
 
 ## 12. Task-level execution attempt ledger
 
-Mapping attempt ATT-WP-ARCH-001-001 is recorded as partial with a valid SHA-256 hash chain. Artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2 contains the twelve canonical map partitions, root index, overall-vision note and Project Mapping Engineer work-log entry. GATE-002 documentation review passed; GATE-001 exact-commit repository quality/Graph Guard and GATE-003 Senior Engineer manual acceptance remain pending. The Task is not closed.
+Three linked attempts are recorded: ATT-WP-ARCH-001-001 (partial map creation), ATT-WP-ARCH-001-002 (failed first exact-commit CI/Graph Guard run) and ATT-WP-ARCH-001-003 (Task Status correction; rerun pending). Their SHA-256 chain and the initial attempt's original hash correction are preserved in the canonical JSON record. The Task is not closed.
 
 | Attempt ID | Started (UTC) | Ended (UTC) | Result | Artifact commit SHA | Changed files | Gate outcome | Follow-up |
 |---|---|---|---|---|---|---|---|
 | ATT-WP-ARCH-001-001 | 2026-12-06T09:31:44Z | 2026-12-06T09:37:21.057Z | partial | 5615f20a12547d571cffb73c56b5e949aece60f2 | 12 map partitions, root index, overall-vision note, PM work log | GATE-002 passed; GATE-001 and GATE-003 pending | Run exact-commit quality/Graph Guard and Senior Engineer acceptance |
+| ATT-WP-ARCH-001-002 | 2026-12-06T09:37:47Z | 2026-12-06T09:37:59Z | failed | 6b0fba464e1f36b606ec937faf0653a8781c7a94 | none | GATE-001 failed; 71 unit tests and preceding checks passed | Correct three Graph Guard root causes and rerun |
+| ATT-WP-ARCH-001-003 | 2026-12-06T09:37:59Z | 2026-12-06T09:43:54.411Z | partial | SHA recorded after commit creation | task-status.md; senior-engineer/work-log.md | GATE-001 rerun pending; GATE-003 pending | Inspect exact-head rerun, then manual acceptance |
 
 ## 13. Contract revalidation and external deferral
 
@@ -901,7 +905,8 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "command": "Manual review against Project Mapping Engineer prompt §§2–9, all ten WP-ARCH-001 work logs, source sections, canonical paths and source blob references",
           "environment": "GitHub branch tree at artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2",
           "result": "passed",
-          "note": "All twelve outputs exist and contain substantive content; source line ranges and blob SHAs are appended; all ten role histories were read in full. This is the documentation gate only."
+          "note": "All twelve outputs exist and contain substantive content; source line ranges and blob SHAs are appended; all ten role histories were read in full. This is the documentation gate only.",
+          "kind": "documentation"
         },
         {
           "gate_id": "GATE-001",
@@ -909,7 +914,8 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "command": "GitHub Actions quality workflow; unit tests; compileall; Product Build Guard schema; graph-only validation; graph_guard.py --repo-root . --show-waves",
           "environment": "GitHub Actions on exact artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2",
           "result": "pending",
-          "note": "Not yet run for this artifact commit; must pass before Task closure."
+          "note": "Not yet run for this artifact commit; must pass before Task closure.",
+          "kind": "static_analysis"
         },
         {
           "gate_id": "GATE-003",
@@ -917,7 +923,8 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
           "command": "Review all twelve outputs, ten role histories, acceptance criteria, ownership boundaries, open owner decisions and exact-commit CI evidence",
           "environment": "GitHub branch at final review revision",
           "result": "pending",
-          "note": "Coordinator acceptance has not yet been recorded."
+          "note": "Coordinator acceptance has not yet been recorded.",
+          "kind": "manual_acceptance"
         }
       ],
       "device_and_host_details_redacted": "Not applicable: documentation-only mapping work; no product device or host execution occurred. Repository work was performed through GitHub APIs.",
@@ -928,13 +935,95 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "blocked_reason": null,
       "reopened_reason": null,
       "contract_changes": [],
-      "attempt_hash": "bb6f20f68d068a9797b530e323144a467a066c68b18b3663b63a14dfbbd67b37"
+      "attempt_hash": "1f688d7d9eb1f6a412379fba7c93ae9d8db286ecb76a1a5b02924ccc254822ea",
+      "original_attempt_hash": "bb6f20f68d068a9797b530e323144a467a066c68b18b3663b63a14dfbbd67b37",
+      "record_correction_reason": "Transparent schema correction after workflow 47634132388 identified missing gate.kind metadata. All original attempt fields/results are preserved; the missing kind values were added and the original attempt hash is retained in original_attempt_hash."
+    },
+    {
+      "attempt_id": "ATT-WP-ARCH-001-002",
+      "previous_attempt_hash": "1f688d7d9eb1f6a412379fba7c93ae9d8db286ecb76a1a5b02924ccc254822ea",
+      "started_at": "2026-12-06T09:37:47Z",
+      "ended_at": "2026-12-06T09:37:59Z",
+      "result": "failed",
+      "summary": "The initial PR Quality workflow on exact commit 6b0fba464e1f36b606ec937faf0653a8781c7a94 passed unit tests, compileall, Product Build Guard schema validation and graph-only validation, but repository-level Graph Guard reported 16 Task Status errors.",
+      "commit_sha": "6b0fba464e1f36b606ec937faf0653a8781c7a94",
+      "commit_sha_reason": "Exact branch commit tested by pull_request workflow run 47634132388.",
+      "related_commits": [],
+      "changed_files": [],
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "static_analysis",
+          "name": "Repository quality workflow / Graph Guard",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47634132388,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47634132388",
+          "note": "71 unit tests passed; compileall, manifest schema and graph-only validation passed (455 tasks/1,126 edges, zero errors/warnings); repository-level Graph Guard failed with 16 Task Status errors."
+        }
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository validation only; no product host/device was run.",
+      "model_revision_and_sha256": "Not applicable: no model was downloaded or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "follow_up": "Remove duplicate Group-2 IDs from the execution-order table, correct non-existent IA evidence paths, add exact gate.kind to the test records, and rerun the quality workflow.",
+      "failure_details": "TASK_PARAMETER_MARKDOWN_MISMATCH for QA-T01, SAF-T01, PS-T01, FE-T01, IA-T01, PM-T01; MISSING_EVIDENCE_FILE for IA-01..IA-06/IA-T01 at a nonexistent idea-alignment overall-vision path; TEST_VERIFICATION_GATE_KIND_MISMATCH for GATE-001/002/003.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "attempt_hash": "1e7828a26958c6768faef37828267be5e222f55eec87612ab959e206e8f8f7e8"
+    },
+    {
+      "attempt_id": "ATT-WP-ARCH-001-003",
+      "previous_attempt_hash": "1e7828a26958c6768faef37828267be5e222f55eec87612ab959e206e8f8f7e8",
+      "started_at": "2026-12-06T09:37:59Z",
+      "ended_at": "2026-12-06T09:43:54.411Z",
+      "result": "partial",
+      "summary": "Repair Task Status after exact-commit Graph Guard failure: remove duplicate occurrences of the six task-specific parameter IDs from the execution-order table while retaining the exact check rows in each role parameter register; replace the nonexistent idea-alignment overall-vision evidence path with the existing Project Mapping overall-vision; add the required kind value to the three verification-gate test entries. GATE-001 rerun and Senior Engineer GATE-003 remain pending.",
+      "commit_sha": null,
+      "commit_sha_reason": "This repair attempt's Task Status and Senior Engineer log are part of the commit being created; its own commit SHA cannot be embedded without a self-reference. The resulting SHA will be available from the GitHub hand-off.",
+      "related_commits": [
+        "6b0fba464e1f36b606ec937faf0653a8781c7a94"
+      ],
+      "changed_files": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "static_analysis",
+          "name": "Repository quality workflow / Graph Guard repair verification",
+          "command": "Rerun the repository quality workflow on the repair commit",
+          "environment": "CI",
+          "result": "pending",
+          "note": "Pending exact-head rerun after the corrective Task Status change is committed."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "manual_acceptance",
+          "name": "Senior Engineer manual acceptance",
+          "command": "Review all WP-ARCH-001 outputs, role history, status record and the rerun CI evidence",
+          "environment": "GitHub branch review",
+          "result": "pending",
+          "note": "Must pass before graph status can move to done."
+        }
+      ],
+      "device_and_host_details_redacted": "Not applicable: Task Status/record repair only; no product host/device was run.",
+      "model_revision_and_sha256": "Not applicable: no model was downloaded or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "follow_up": "Push the repair commit to the existing PR branch and inspect exact-head GATE-001. Only after it passes, complete and record Senior Engineer GATE-003.",
+      "failure_details": "The preceding CI failure is preserved in ATT-WP-ARCH-001-002. This attempt addresses the three identified root causes without changing Graph Guard requirements or weakening any acceptance criterion.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "attempt_hash": "33d7512af7afafe9a05e7a00a0a69a1d141edb186fa083ca7ad7db2a7857bf51"
     }
   ],
   "execution_summary": {
-    "attempt_count": 1,
-    "failed_attempt_count": 0,
-    "last_attempt_id": "ATT-WP-ARCH-001-001",
+    "attempt_count": 3,
+    "failed_attempt_count": 1,
+    "last_attempt_id": "ATT-WP-ARCH-001-003",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -951,15 +1040,20 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
       "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
-      "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+      "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+      "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md"
     ],
     "related_commits": [
-      "5615f20a12547d571cffb73c56b5e949aece60f2"
+      "5615f20a12547d571cffb73c56b5e949aece60f2",
+      "6b0fba464e1f36b606ec937faf0653a8781c7a94"
     ],
     "tests_passed": [
       "Manual review against Project Mapping Engineer prompt §§2–9, all ten WP-ARCH-001 work logs, source sections, canonical paths and source blob references"
     ],
-    "tests_failed": [],
+    "tests_failed": [
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },
@@ -2457,9 +2551,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "evidence": [
         "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
         "Production/task-decomposition/main-document.md",
-        "Production/Development/base-documents/idea-alignment-engineer/overall-vision.md"
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
       ],
-      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements."
+      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements. Evidence path corrected to the actual assigned Project Mapping Engineer baseline; the five canonical base-document destinations contain no idea-alignment-engineer overall-vision file."
     },
     {
       "role_id": "idea-alignment-engineer",
@@ -2472,9 +2566,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "evidence": [
         "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
         "Production/task-decomposition/main-document.md",
-        "Production/Development/base-documents/idea-alignment-engineer/overall-vision.md"
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
       ],
-      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements."
+      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements. Evidence path corrected to the actual assigned Project Mapping Engineer baseline; the five canonical base-document destinations contain no idea-alignment-engineer overall-vision file."
     },
     {
       "role_id": "idea-alignment-engineer",
@@ -2487,9 +2581,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "evidence": [
         "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
         "Production/task-decomposition/main-document.md",
-        "Production/Development/base-documents/idea-alignment-engineer/overall-vision.md"
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
       ],
-      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements."
+      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements. Evidence path corrected to the actual assigned Project Mapping Engineer baseline; the five canonical base-document destinations contain no idea-alignment-engineer overall-vision file."
     },
     {
       "role_id": "idea-alignment-engineer",
@@ -2502,9 +2596,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "evidence": [
         "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
         "Production/task-decomposition/main-document.md",
-        "Production/Development/base-documents/idea-alignment-engineer/overall-vision.md"
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
       ],
-      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements."
+      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements. Evidence path corrected to the actual assigned Project Mapping Engineer baseline; the five canonical base-document destinations contain no idea-alignment-engineer overall-vision file."
     },
     {
       "role_id": "idea-alignment-engineer",
@@ -2517,9 +2611,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "evidence": [
         "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
         "Production/task-decomposition/main-document.md",
-        "Production/Development/base-documents/idea-alignment-engineer/overall-vision.md"
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
       ],
-      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements."
+      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements. Evidence path corrected to the actual assigned Project Mapping Engineer baseline; the five canonical base-document destinations contain no idea-alignment-engineer overall-vision file."
     },
     {
       "role_id": "idea-alignment-engineer",
@@ -2532,9 +2626,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "evidence": [
         "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
         "Production/task-decomposition/main-document.md",
-        "Production/Development/base-documents/idea-alignment-engineer/overall-vision.md"
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
       ],
-      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements."
+      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements. Evidence path corrected to the actual assigned Project Mapping Engineer baseline; the five canonical base-document destinations contain no idea-alignment-engineer overall-vision file."
     },
     {
       "role_id": "idea-alignment-engineer",
@@ -2547,9 +2641,9 @@ Exactly one JSON record is stored between the canonical markers. It mirrors the 
       "evidence": [
         "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
         "Production/task-decomposition/main-document.md",
-        "Production/Development/base-documents/idea-alignment-engineer/overall-vision.md"
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
       ],
-      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements."
+      "rationale": "The assigned source-based assessment is recorded in this role's append-only work log and mapped to the cited authoritative source/vision; implementation and approval claims remain separated from requirements. Evidence path corrected to the actual assigned Project Mapping Engineer baseline; the five canonical base-document destinations contain no idea-alignment-engineer overall-vision file."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2819,7 +2913,7 @@ No approved source requirement or shared contract has been changed. No CHG recor
 - Source baseline is pinned to commit 17da7e9bdbd33f7db1b7f249bcbed7056690ec33; all paths are repository-relative POSIX.
 - Quality workflow on the baseline: run 47547552966, success, exact head SHA 17da7e9bdbd33f7db1b7f249bcbed7056690ec33, https://github.com/artinrahimi81/White-P/actions/runs/47547552966.
 - Task-specific quality run: pending; GATE-001 has not yet been run on the exact artifact commit.
-- Hash-chain attempts: 1; ATT-WP-ARCH-001-001, artifact commit 5615f20a12547d571cffb73c56b5e949aece60f2, result partial, previous_attempt_hash=null, attempt_hash bb6f20f68d068a9797b530e323144a467a066c68b18b3663b63a14dfbbd67b37.
+- Hash-chain attempts: 3; ATT-WP-ARCH-001-001 corrected for required gate-kind metadata with its original hash retained as an audit field; ATT-WP-ARCH-001-002 records failed CI run 47634132388; ATT-WP-ARCH-001-003 records repairs and pending rerun. Latest attempt hash 33d7512af7afafe9a05e7a00a0a69a1d141edb186fa083ca7ad7db2a7857bf51.
 - GATE-002 documentation review passed. GATE-001 and GATE-003 remain pending.
 
 ## 22. Schema 1.4 — task-type fidelity and implementation contract
