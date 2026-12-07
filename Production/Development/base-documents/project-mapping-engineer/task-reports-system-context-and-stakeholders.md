@@ -1,0 +1,120 @@
+# System Context and Stakeholders — WP-ARCH-001
+
+**Record state:** First independently reviewable slice of the WP-ARCH-001 architecture baseline. This is a source-traceable target-architecture map, not an owner-approved technology decision and not evidence that planned components have been implemented.
+
+**Repository baseline:** artinrahimi81/White-P, main, commit 17da7e9bdbd33f7db1b7f249bcbed7056690ec33 (v 0.1.20).
+
+**Authoritative source:** Production/task-decomposition/main-document.md, §§1, 2, 14, 17, 29 and 32. The source remains read-only.
+
+## 1. System of interest
+
+WHITE-P is specified as a Windows-first desktop application for using AI models locally and coordinating AI computation across multiple computers. Its wider ecosystem includes service/task workflows, identity and network management, verification, rewards, a separate blockchain network and a wallet. The initial user interface language is English.
+
+The architecture preserves three distinct responsibility domains:
+
+1. **AI Compute Network** — executes model workloads, assigns model stages to compute nodes, schedules work, discovers nodes, transfers intermediate results and handles compute-node failures.
+2. **Management and ownership layer** — handles identity, membership/configuration, coordination metadata, task/prompt definitions, records and reward-related coordination. Its physical deployment topology is not established by this document.
+3. **Blockchain Network** — maintains its own peer-to-peer ledger, transactions, consensus, validators, native-coin accounting, wallet-facing operations and governance.
+
+These domains may exchange authenticated events or settlement references under later-defined contracts; they are not one infrastructure and do not share one responsibility model.
+
+## 2. External actors and stakeholders
+
+| Actor / stakeholder | Source-defined responsibility | Boundary / current status |
+|---|---|---|
+| End user / desktop operator | Installs and operates the Windows application; runs local work or joins a network | Human principal; product UI/runtime is not present in the inspected repository snapshot |
+| Model user / task requester | Selects a permitted model or defines/requests an AI service or task | Owns task intent and inputs; authorization, billing and privacy details require dedicated contracts |
+| Compute provider / node operator | Offers computer resources and operates compute nodes | Provides compute capacity; this role alone does not grant blockchain validator authority |
+| Compute node | Executes an assigned model stage and exchanges intermediate output | AI execution role; distinct from blockchain full node, validator and task verifier |
+| Network owner / coordinator | Manages network configuration and coordination responsibilities | Logical management role; authority delegation and high-availability topology remain open |
+| Model publisher / source registry | Supplies model artifacts, versions, metadata and licence terms | External provenance/licensing boundary; review is version-specific |
+| Blockchain full-node operator | Receives and validates blocks/transactions and maintains ledger state | Ledger participation does not imply consensus-validator selection |
+| Blockchain validator | Participates in the separately selected blockchain consensus process | Identity, eligibility, stake and protocol duties must be distinct from compute participation |
+| AI Task Verification Node | Reviews order/delivery/reputation/reward evidence and signs a verification result | Business/task verification is distinct from model execution and blockchain consensus |
+| Customer / service provider | Participates in service, order, delivery, feedback and settlement workflows | Commercial workflow roles; permissions and dispute rules need dedicated contracts |
+| External network / infrastructure operator | Provides operating-system, network transport and connectivity outside WHITE-P | Availability, latency and failure behavior are external dependencies |
+| Private object-storage operator, where used | Stores delivered files or private artifacts under a separate control boundary | Storage topology, key management, retention and access policy are unresolved |
+
+A single physical computer may host multiple roles, but the roles remain logically separate. Identity, credentials, permissions, eligibility, stake/collateral, reward and penalty treatment must not be merged merely because the same machine hosts them.
+
+## 3. Logical context and trust boundaries
+
+### 3.1 Windows desktop client
+
+The client is the user's primary Windows-first interaction point. It is intended to expose local AI use, network creation/joining, task/service workflows and blockchain/wallet views. The UI framework, runtime stack, packaging target and installer are not selected here.
+
+### 3.2 Local AI execution
+
+In local mode, a model is obtained from an allowed source, its version and integrity are checked, applicable licence conditions are evaluated, and inference is performed on the user's own machine. Model sourcing, runtime compatibility, hardware admission and licence enforcement require dedicated contracts and tasks.
+
+### 3.3 Distributed AI computation
+
+The source specifies **Pipeline Parallelism**: a model is split into sequential stages/blocks, each assigned stage runs on a different node, and intermediate outputs move to the next stage. This is not Tensor Parallelism, which divides computation within a layer. Stage placement, model partition format, intermediate-data protection, scheduling, retry and node-failure recovery remain explicit architecture/implementation concerns.
+
+### 3.4 Management and ownership
+
+Management responsibilities include identity and membership, node configuration, network coordination metadata, task/prompt definitions, records and reward-related coordination. They are logically distinct from model inference and blockchain consensus. Source §29 identifies the availability/recovery implications of a single-owner control point; final topology and delegation remain open.
+
+### 3.5 Blockchain and settlement
+
+The blockchain subsystem owns ledger state, transaction validation, consensus and validator operation. A task-verification result or settlement record may be an input to a blockchain-facing transaction, but it is not itself blockchain consensus. The source's order/settlement workflow and native-coin accounting must not be represented as implemented until relevant contracts and runtime evidence exist.
+
+### 3.6 External model and file boundaries
+
+Model repositories and publishers are external trust boundaries. Model weights, code, terms and redistribution/commercial-use rights need version-specific review. Private files and intermediate model activations/results require separate confidentiality, access, integrity, retention and recovery decisions; public ledger data must not be assumed to contain private payloads.
+
+## 4. Non-negotiable architecture distinctions
+
+- Local inference and distributed inference are separate operating modes of the AI workload path.
+- Distributed model execution uses Pipeline Parallelism; it must not be described or implemented as Tensor Parallelism.
+- AI Compute Network, management/ownership responsibilities and Blockchain Network have separate responsibilities and contracts.
+- Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node are separate logical roles.
+- Model-output verification, order/delivery/reputation verification and blockchain consensus are distinct operations.
+- Model availability, integrity and licence eligibility are separate checks.
+- A proposed component or flow is target architecture until real source code, tests and runtime evidence demonstrate implementation.
+- No UI framework, model runtime, consensus algorithm, custody scheme, economic rule, privacy policy or legal conclusion is approved by this context map.
+
+## 5. Current repository state versus target state
+
+| Area | Observed at the captured main commit | Target described by the source |
+|---|---|---|
+| Product source / executable | The tracked tree contains process documentation, Python validation tools/tests, workflow definitions and a Windows build manifest; no desktop application source project or executable target was found | A real Windows application with a buildable source target and operational capabilities |
+| Windows technology | windows-product-build.json is pending_decision; approval is false; technology, product target, source roots and build/test/publish/smoke commands are null | A technology and target selected only through WP-ARCH-020 and explicit owner approval |
+| Local model runtime | No product runtime or local inference implementation is evidenced in this snapshot | Versioned model acquisition, integrity/licence checks, compatibility and local inference |
+| Distributed compute | No operational compute-node or pipeline runtime is evidenced in this snapshot | Multi-node Pipeline Parallelism with scheduling, transfer and recovery |
+| Blockchain / wallet | No product chain or wallet implementation is evidenced in this snapshot | Separate blockchain infrastructure, transaction/consensus, wallet and settlement workflows |
+| UI / workflows | No application pages, navigation shell or executable UI are present in the inspected tree | Integrated English Windows UI and source-defined user journeys |
+
+The statements above describe the inspected tracked repository snapshot. They do not make claims about untracked files or machines outside that snapshot.
+
+## 6. Source-to-architecture traceability
+
+| Source | Requirement represented here | Follow-on architecture / execution areas |
+|---|---|---|
+| §1 | Product purpose, local/distributed operation and Pipeline Parallelism | WP-ARCH-001 and compute architecture children |
+| §2 | Windows-first scope, English UI, model sourcing and licence constraints | WP-ARCH-001, WP-ARCH-020 and model catalogue/runtime work |
+| §14 | Separate AI Compute Network and Blockchain Network; component responsibilities | WP-ARCH-001 and architecture domain children |
+| §17 | Distinct full-node, validator and AI task-verifier roles | WP-ARCH-001 and blockchain/verification/security children |
+| §29 | Latency, heterogeneous hardware, node failures, control-plane risks, private storage and benchmarking | Quality/failure contracts and relevant compute, operations and security tasks |
+| §32 | Wider ecosystem, service/order flows, rewards and auditable settlement record | Architecture, marketplace, blockchain, reputation and settlement children |
+
+The catalog identifies WP-ARCH-002 through WP-ARCH-006 as the next architecture work packages. Their detailed deliverables remain separately owned; this context partition does not take over their implementation or detailed subsystem design.
+
+## 7. Open boundaries carried forward
+
+- Windows UI framework, language/toolchain, product target, packaging and build commands (WP-ARCH-020; owner approval required).
+- Model runtime, supported model formats, version/provenance policy, redistribution permissions and hardware compatibility thresholds.
+- Pipeline partition representation, node discovery/coordination topology, scheduling policy, intermediate-data protection and recovery semantics.
+- Network identity, authority delegation, control-plane availability and owner recovery.
+- Blockchain protocol, consensus/finality, validator selection, native-coin issuance, staking, fees, governance and custody.
+- AI task verification committee design, Sybil/collusion controls, evidence format and dispute handling.
+- Payment/escrow/refund rules, reputation precision, settlement and external FX dependencies.
+- Storage provider/topology, encryption/key ownership, retention, privacy and jurisdictional/legal obligations.
+
+Each item remains open until its designated task produces evidence and any required owner decision is recorded. No open decision is converted into an approval by appearing in this architecture map.
+
+## 8. Acceptance boundary for this partition
+
+This first slice is acceptable as a system-context and stakeholder map when its source traceability, current-versus-target distinction, infrastructure boundaries, role separation and unresolved-decision treatment are preserved. It does not complete WP-ARCH-001 by itself. Component ownership, domain/data contracts, interfaces, state/workflow maps, quality/failure analysis and the consolidated open-decision register remain outstanding.
+
+**Evidence paths:** Production/task-decomposition/main-document.md; Production/Development/task-catalog.md; Production/Development/dependency-graph.json; Production/Development/windows-product-build.json.
