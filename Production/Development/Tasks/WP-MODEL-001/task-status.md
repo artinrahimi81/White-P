@@ -18,7 +18,7 @@
 - Title: Model catalogue, provenance and licence compliance
 - Objective: Establish a source-traceable, versioned domain contract for model metadata, provenance, artifact integrity, licence evidence and deployment eligibility.
 - Task type: `domain-baseline` (Catalog Type: Domain baseline / specification gate).
-- Current normal specialist turn: `project-structure-engineer` queued; normal activation count 0.
+- Current normal specialist turn: `project-structure-engineer` active; normal activation count 1.
 - Orchestration state: `active`.
 
 ## 2. Source interpretation and boundaries
@@ -57,7 +57,7 @@ Expected outputs:
 | Order | Role | Assignment | Required output | Base-document destination | State |
 |---:|---|---|---|---|---|
 | 0 | senior-engineer | Mandatory coordination, task selection, prerequisite checks, scope and final independent acceptance; no separate normal specialist turn. | Task Status / coordinator work log | project-mapping-engineer | active coordinator |
-| 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | queued |
+| 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | active |
 | 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | queued |
 | 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | queued |
 | 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | queued (final stage only) |
@@ -123,7 +123,7 @@ Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`,
 | QA-08 | Record defects, severity, evidence, and retest results. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
 
 ### safety-engineer
-- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- State: `active`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/safety-engineer`.
 - Assignment: Selected because the task defines model source trust, artifact authenticity/integrity and failure/quarantine boundaries; the role will identify task-relevant threats and residual risks without approving cryptography or claiming implemented controls.
@@ -642,17 +642,46 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "follow_up": "Activate Project Structure Engineer once for the assigned structural hand-off; verify the selected workspace and canonical paths before activating Feasibility Engineer.",
       "previous_attempt_hash": "acdec7ece4840c3389eb221a5f4649b74deefe5ea1a8e5d574df94ffcb86f5d7",
       "attempt_hash": "a2926a047fd0d1074cf85fda386927fd819f9d33a76cc2dc45bf5c376b13172e"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-006",
+      "started_at": "2026-12-07T20:10:30.000Z",
+      "ended_at": "2026-12-07T20:10:31.000Z",
+      "result": "partial",
+      "summary": "Started the single normal Project Structure Engineer activation for WP-MODEL-001 after the exact-main repository quality gate passed. Re-read the current Task Status, this role's existing Work Log, the Senior Engineer fixed parameter registry, assigned project-structure task-reports.md and all five canonical overall-vision.md files. Verified the selected task workspace root contains exactly task-status.md and the ten fixed role directories; each role directory contains exactly one work-log.md. The project-structure, feasibility, safety and Project Mapping output destinations already exist under their authorized base-document owners. No new path, child workspace, duplicate file, rename, move or deletion was introduced. Structural checks are in progress; this is one same-assistant sequential role-scoped pass, not an independent agent execution.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This entry marks the role activation checkpoint; the activation and its Work Log update are recorded in the next direct-main commit.",
+      "related_commits": [
+        "22cb5d559a7724f3f57bc5c2411b29008b762d72",
+        "1f1c13be501b2c7e9cc279334f94391aa43b8895"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository path/workspace validation only; no Windows product device or runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade/runtime changed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Finish remaining path ownership/reference checks, update PS-01..PS-07 and PS-T01..PS-T03 with evidence, append the structural hand-off to this role's Work Log, and hand the accepted task to Feasibility Engineer.",
+      "previous_attempt_hash": "a2926a047fd0d1074cf85fda386927fd819f9d33a76cc2dc45bf5c376b13172e",
+      "attempt_hash": "85a886e1b13c2fd0f48f638a6621a81793c34bbcffd5680f473cadbedccbaea5"
     }
   ],
   "execution_summary": {
-    "attempt_count": 5,
+    "attempt_count": 6,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-005",
+    "last_attempt_id": "WP-MODEL-001-STEP-006",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-MODEL-001/task-status.md",
-      "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+      "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+      "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md"
     ],
     "related_commits": [
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
@@ -660,7 +689,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "d9c0401c44d39bad051240ed81faff01ab7d8dea",
       "e1261a1753f377d8230b8579ec70ad1c5459b232",
       "a8313fbb168e1f164e3d022afeae957d954064b2",
-      "e2d95b8c872e9356c5807359b36bc82054446593"
+      "e2d95b8c872e9356c5807359b36bc82054446593",
+      "22cb5d559a7724f3f57bc5c2411b29008b762d72"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -669,7 +699,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": "Resumed after exact-main repository quality run 47907617930 passed on 2026-12-07."
+    "reopened_reason": null
   },
   "agent_reviews": [
     {
@@ -724,12 +754,20 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
       "task_specific_parameter_ids": [
         "PS-T01",
         "PS-T02",

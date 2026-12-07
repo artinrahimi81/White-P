@@ -8,3 +8,14 @@
 - Assigned scope: inspect the selected task workspace, ten fixed work-log paths, existing baseline destinations, naming, references and preservation boundaries; return the first structural hand-off before Feasibility authoring.
 - Assigned baseline destination: Production/Development/base-documents/project-structure-engineer/.
 - Next action: begin the single normal activation after Task Status marks this role active and confirms the Structural Handoff Brief.
+
+
+## 2026-12-07 — Normal activation 1 started
+
+- Task: WP-MODEL-001 — Model catalogue, provenance and licence compliance.
+- Normal activation count: 1 of 1. Execution mode: same-assistant sequential role-scoped pass; this is not an independent agent execution.
+- Assigned scope: verify the exact selected workspace, canonical ten role logs, report destinations/ownership, references and Production/Development path boundary before Feasibility authoring.
+- Files reviewed before activation: current Task Status; this existing Work Log; Senior Engineer prompt and the canonical Project Structure fixed parameter registry; all five canonical overall-vision.md files; assigned project-structure-engineer/task-reports.md; relevant read-only source sections and the task-specific execution breakdown.
+- Initial path inspection: the WP-MODEL-001 root contains exactly task-status.md and the ten fixed role directories; each role directory contains exactly one work-log.md. No future child workspace or additional path was found.
+- The full structural review remains in progress. PS-01..PS-07 and PS-T01..PS-T03 will be marked only after evidence for each check is recorded.
+- Next: complete path ownership, baseline destination and reference checks; append final hand-off and completion evidence; leave shared base documents unchanged unless durable new cross-task knowledge is proven.
