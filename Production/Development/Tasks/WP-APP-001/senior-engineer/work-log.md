@@ -97,3 +97,11 @@
 - Verified all workflow steps succeeded: repository unit tests (74), compileall, Windows Product Build Manifest schema, standalone graph validation and repository-root Task Status/decomposition/work-log validation.
 - Confirmed the canonical Task Status file has exactly one START marker and one END marker; the extra 143-character suffix is gone. STEP-009 retains the previous failure; STEP-010 records the successful correction verification and extends the hash chain.
 - Senior Engineer restores WP-APP-001 to done; all seven design acceptance criteria and final Project Mapping hand-back remain accepted. No Windows application/runtime is claimed.
+
+
+## 2026-12-07 — Attempt hash correction (STEP-010 validation)
+
+- Exact failed workflow: run **47906764220** on SHA `e1261a1753f377d8230b8579ec70ad1c5459b232`: https://github.com/artinrahimi81/White-P/actions/runs/47906764220.
+- Root cause: the standalone SHA-256 helper used to generate STEP-010 omitted the standard round constant `0x34b0bcb5`; the Graph Guard independently recomputed the canonical JSON hash and rejected the stored value. The original eight attempt hashes and STEP-009 hash were independently rechecked and matched.
+- Correct STEP-010 hash: `1da8cfc3fa729f0bab206cbd7e6439a73616bc392144b1a0d87f895fc8e1b903`. The repaired implementation was checked against the standard SHA-256 `abc` vector before use. STEP-011 appends the failed run and hash-chain evidence.
+- WP-APP-001 is temporarily in_progress until the corrected record passes exact-main CI. No design output, acceptance criterion or Project Mapping content was changed.

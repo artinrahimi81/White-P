@@ -29,3 +29,11 @@
 - The duplicate WP-APP-001 Task Status END marker was removed without altering Graph Guard, test logic, schema, product requirements or acceptance thresholds. All 74 tests and all repository quality steps passed.
 - WP-MODEL-001-STEP-002 records the exact successful run and resumes the task from its existing canonical workspace. First normal specialist remains Project Structure Engineer; no role has yet been activated and no domain deliverable is claimed in this checkpoint.
 - Next: activate Project Structure Engineer, complete its structural inspection/hand-off and then activate Feasibility Engineer for the first substantive model-domain output.
+
+
+## 2026-12-07 — Attempt hash correction and shared CI hold
+
+- Exact failed workflow: run **47906764220** on SHA `e1261a1753f377d8230b8579ec70ad1c5459b232`: https://github.com/artinrahimi81/White-P/actions/runs/47906764220.
+- Root cause: the same SHA-256 helper omitted standard round constant `0x34b0bcb5`, so Graph Guard rejected WP-MODEL-001-STEP-002. STEP-001 hash and chain link were independently verified and remain unchanged.
+- Correct STEP-002 hash: `83287542d28436f558b6b40c73b7dde116be847f1aa57a607df6bcffd25f3842`. The corrected helper passed the standard SHA-256 `abc` vector. STEP-003 records the failed run, and the task is temporarily blocked until the exact-main CI gate is green.
+- No specialist was activated and no model-domain deliverable is claimed during this integrity correction. Resume the existing workspace after CI succeeds; Project Structure Engineer remains first.

@@ -1,8 +1,8 @@
 # Task Status — WP-APP-001: Windows desktop shell, navigation and dashboard
 
 - Schema: 1.4
-- Graph status: `done`
-- Execution phase: `completed`
+- Graph status: `in_progress`
+- Execution phase: `final_review`
 - Selected by: `senior-engineer`
 - Selection reason: First ready task by Catalog and stable topological order; both direct hard prerequisites are done.
 - Source baseline: `30d6f0617fb3e8c7f1196c3ae147de9950704ce7`
@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `5 / WAVE-004`
 - Scheduling: `sequential_default`; no parallel execution authorized.
-- Current task result: WP-APP-001 is accepted and closed as a domain-baseline/design task. The duplicate canonical record-end suffix was removed in correction commit d9c0401c44d39bad051240ed81faff01ab7d8dea; exact-main quality run 47906363702 succeeded. STEP-009 retains the previous CI failure and its root cause; STEP-010 records the successful correction verification. No Windows application source, executable, Build, Publish or Runtime is claimed.
+- Current task result: STEP-010 had an invalid stored hash due to a missing SHA-256 round constant in the helper used to create it. The original task attempts and STEP-009 remain valid; STEP-011 records exact CI run 47906764220 and reopens the task while the two affected hashes are corrected and repository CI is rerun.
 - Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
 
 ## 1. Task scope and source interpretation
@@ -280,7 +280,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
 {
   "schema_version": "1.4",
   "task_id": "WP-APP-001",
-  "graph_status": "done",
+  "graph_status": "in_progress",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -1088,14 +1088,54 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "contract_changes": [],
       "follow_up": "WP-APP-001 is restored to done after exact-main correction verification. Resume WP-MODEL-001 from its existing committed workspace and begin the Project Structure Engineer normal activation.",
       "previous_attempt_hash": "7bf4052c224ea3435a2a776ec10ed865d4c212f583d4a3b4ffa07b67ad66b1d0",
-      "attempt_hash": "73674c960dfa0fc92357f65a7f23cd0133126d02953eae2ed6e5bb405fe005fc"
+      "attempt_hash": "1da8cfc3fa729f0bab206cbd7e6439a73616bc392144b1a0d87f895fc8e1b903"
+    },
+    {
+      "attempt_id": "WP-APP-001-STEP-011",
+      "started_at": "2026-12-07T20:02:56.000Z",
+      "ended_at": "2026-12-07T20:03:04.500Z",
+      "result": "partial",
+      "summary": "The status synchronization commit e1261a1753f377d8230b8579ec70ad1c5459b232 failed repository-root Graph Guard because the newly appended STEP-010 attempt hash did not match its canonical JSON. The mismatch is due to a missing SHA-256 round constant in the helper that generated STEP-010; the original eight attempts and STEP-009 hash remain valid. The affected hash is recomputed with the verified standard implementation, this failure is preserved, and WP-APP-001 is temporarily reopened pending exact-main revalidation.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records the failed exact-main repository quality run; corrected canonical hashes and the status repair are committed in the subsequent direct-main checkpoint.",
+      "related_commits": [
+        "e1261a1753f377d8230b8579ec70ad1c5459b232",
+        "d9c0401c44d39bad051240ed81faff01ab7d8dea"
+      ],
+      "device_and_host_details_redacted": "Not applicable: exact repository Task Status/Graph Guard validation only; no model or Windows runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade/runtime change occurred.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47906764220,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47906764220",
+          "note": "Run 47906764220 on exact SHA e1261a1753f377d8230b8579ec70ad1c5459b232 passed unit tests, compileall, manifest schema and standalone graph validation; repository-root Graph Guard reported only ATTEMPT_HASH_MISMATCH for WP-APP-001-STEP-010 and WP-MODEL-001-STEP-002.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "Graph Guard rejected the last attempt_hash because a SHA-256 helper used to generate the record omitted the standard constant 0x34b0bcb5. The standard 'abc' vector now passes and the previous record hashes are recomputed with the corrected implementation.",
+      "blocked_reason": null,
+      "reopened_reason": "Reopened for correction of the two invalid attempt hashes and exact-main repository revalidation; prior acceptance outputs remain unchanged.",
+      "contract_changes": [],
+      "follow_up": "Correct the affected attempt hash values with standard SHA-256, append this failure to execution_history using the corrected hash chain, then rerun the exact-main repository quality gate.",
+      "previous_attempt_hash": "73674c960dfa0fc92357f65a7f23cd0133126d02953eae2ed6e5bb405fe005fc",
+      "attempt_hash": "6ebd57ef01905b42e7e6b1c4e4cbb578495e536ff6f6866c70647d9539a6c70c"
     }
   ],
   "execution_summary": {
-    "attempt_count": 10,
+    "attempt_count": 11,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-APP-001-STEP-010",
-    "last_attempt_result": "succeeded",
+    "last_attempt_id": "WP-APP-001-STEP-011",
+    "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-APP-001/task-status.md",
@@ -1128,7 +1168,8 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "703923e2583fcc849c76dad51cca19be55c28935",
       "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
-      "d9c0401c44d39bad051240ed81faff01ab7d8dea"
+      "d9c0401c44d39bad051240ed81faff01ab7d8dea",
+      "e1261a1753f377d8230b8579ec70ad1c5459b232"
     ],
     "tests_passed": [
       "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines.",
@@ -1142,7 +1183,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": null
+    "reopened_reason": "Reopened for correction of the two invalid attempt hashes and exact-main repository revalidation; prior acceptance outputs remain unchanged."
   },
   "agent_reviews": [
     {
