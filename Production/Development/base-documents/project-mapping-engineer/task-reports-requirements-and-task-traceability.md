@@ -1,0 +1,76 @@
+# Requirements and Task Traceability — WP-ARCH-001
+
+- **Mapping ID:** MAP-WP-ARCH-001-001 (final index entry is added after Senior Engineer hand-back).
+- **Task:** WP-ARCH-001 — Product architecture boundaries and shared contracts.
+- **Evidence baseline:** main commit 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc; product source blob 5253d29bd2f70043719777d6335200b498c81ffb; Task Catalog and dependency graph read from the same main snapshot.
+- **Scope:** source-to-requirement-to-task-to-map-output traceability. The product source remains read-only.
+- **Status boundary:** this partition describes source-defined requirements and planned architecture. It does not claim that Windows UI, local inference, distributed compute, blockchain, wallet, marketplace, storage or settlement features have been implemented.
+
+## 1. Traceability method
+
+The authoritative product source is Production/task-decomposition/main-document.md, Sections 1–32. The Task Catalog supplies task identities, scope, ownership and intended outputs; dependency-graph.json supplies the only authoritative direct prerequisite edges and task statuses. The eight WP-ARCH-001 outputs supply the architecture-map evidence. These sources are cross-referenced, not copied or redefined.
+
+A source requirement mapped to a task does not itself create a dependency edge. Parent/child package groupings are not executable prerequisites unless the graph explicitly records the edge. A proposed capability, source requirement or target component is not classified as implemented without a real product code path and executable evidence.
+
+## 2. Source requirement to architecture output and task mapping
+
+| Map ID | Authoritative source scope | Requirement / concern preserved | WP-ARCH-001 evidence | Existing task ownership / downstream work |
+|---|---|---|---|---|
+| REQ-01 | §1 | Product purpose; local and distributed AI; Pipeline Parallelism as the distributed model | OUT-001, OUT-002, OUT-006 | WP-ARCH-002–006; WP-NET-CREATE-001; WP-AI-LOCAL-001 |
+| REQ-02 | §§2–3 | Windows-first desktop scope, English UI, application shell and user-facing areas | OUT-001, OUT-002, OUT-003 | WP-APP-001; WP-ARCH-020; WP-APP-020 and subsequent app tasks after approval |
+| REQ-03 | §§4–5 | Model catalogue, provenance, exact version, licence, hardware assessment and local inference | OUT-003, OUT-004, OUT-005, OUT-006, OUT-007 | WP-MODEL-001 family; WP-AI-LOCAL-001; WP-SECURITY-004 |
+| REQ-04 | §6 | Defined Task, up to 100 input parameters, unique Keywords up to 32 characters, four-choice inputs and prompt-variable handling | OUT-003, OUT-004, OUT-005, OUT-007 | WP-AI-TASK-001 family; WP-SECURITY-005 |
+| REQ-05 | §§7–8 | Task/order history, reward categories and Reputation concepts | OUT-003, OUT-004, OUT-006, OUT-008 | WP-ORDER-001; WP-REWARD-001; WP-REPUTATION-001 |
+| REQ-06 | §§9–11 | Network Owner, create/join flows, admission, node identity, resource contribution, stage coverage and recovery | OUT-002, OUT-003, OUT-005, OUT-006, OUT-007 | WP-NET-CREATE-001; WP-NET-JOIN-001; WP-NET-OPS-001; WP-IDENTITY-001 |
+| REQ-07 | §§12–13 | Explore, accepted payment routes, order queue admission, execution, delivery and customer feedback | OUT-003, OUT-004, OUT-005, OUT-006, OUT-007 | WP-MARKET-001; WP-ORDER-001; WP-DELIVERY-001; WP-FEEDBACK-001 |
+| REQ-08 | §§14–17 | Separate AI Compute Network, management plane and Blockchain Network; distinct full-node, validator and task-verifier roles | OUT-001, OUT-002, OUT-003, OUT-005, OUT-007 | WP-ARCH-002–006; WP-IDENTITY-001; WP-CHAIN-001; WP-VALIDATOR-001; WP-VERIFY-NODES-001 |
+| REQ-09 | §§18–19 | Blockchain Validator lifecycle and two-stage task-verification committee workflow | OUT-003, OUT-005, OUT-006, OUT-007, OUT-008 | WP-VALIDATOR-001; WP-VERIFY-NODES-001; WP-IDENTITY-006 |
+| REQ-10 | §§20–22 | Reputation inputs, feedback semantics and private delivery/download boundary | OUT-004, OUT-005, OUT-006, OUT-007 | WP-REPUTATION-001; WP-FEEDBACK-001; WP-DELIVERY-001; WP-SECURITY-007 |
+| REQ-11 | §§23–26 | Project Settlement Record, versioned evidence, committee results, final settlement and no-double-payment invariant | OUT-004, OUT-005, OUT-006, OUT-007, OUT-008 | WP-SETTLEMENT-RECORD-001; WP-VERIFY-NODES-001; WP-SETTLEMENT-FINAL-001; WP-ORDER-001 |
+| REQ-12 | §§27–28 | Blockchain rewards, wallet/key security, node safety, private data and trust boundaries | OUT-003, OUT-004, OUT-005, OUT-007, OUT-008 | WP-CHAIN-001; WP-WALLET-001; WP-IDENTITY-001; WP-SECURITY-001 |
+| REQ-13 | §§29–31 | Latency, heterogeneous hardware, compute/control-plane failure, privacy and open decisions | OUT-002, OUT-006, OUT-007, OUT-008; OPS-01–OPS-08; IMPACT-01–IMPACT-06 | WP-ARCH-006; WP-NET-OPS-001; WP-SECURITY-001; WP-MAINNET-READINESS-001 |
+| REQ-14 | §32 | Wider ecosystem and order-linked settlement integration | OUT-001–OUT-008; IMPACT-07 | WP-ARCH-001; WP-SETTLEMENT-RECORD-001; WP-SETTLEMENT-FINAL-001 |
+| REQ-15 | Catalog WP-ARCH-001 entry | Domain architecture baseline must precede its five architecture work packages | OUT-001–OUT-008 and the twelve-partition index | WP-ARCH-002, WP-ARCH-003, WP-ARCH-004, WP-ARCH-005, WP-ARCH-006 |
+| REQ-16 | Catalog WP-ARCH-002–006 and task breakdown | Architecture package children retain their documented ownership and graph-defined direct prerequisites | OUT-003, OUT-005, OUT-006, OUT-008 | WP-ARCH-007–020; see the parent/child matrix below. Graph edges remain the executable-order authority. |
+
+## 3. Architecture work-package traceability
+
+| Parent package | Catalogued child work packages | Concern connected to this baseline |
+|---|---|---|
+| WP-ARCH-002 — System context, actors and operating modes | WP-ARCH-007 actor catalogue; WP-ARCH-008 operating-mode capability matrix | REQ-01, REQ-02, REQ-08 |
+| WP-ARCH-003 — Subsystem and responsibility decomposition | WP-ARCH-009 subsystem boundary catalogue; WP-ARCH-010 responsibility/shared-service matrix | REQ-03, REQ-06, REQ-08 |
+| WP-ARCH-004 — End-to-end data and control-flow models | WP-ARCH-011 local inference/Defined Task; WP-ARCH-012 compute-network formation/recovery; WP-ARCH-013 marketplace/order/payment; WP-ARCH-014 delivery/feedback/settlement | REQ-03–REQ-07, REQ-09–REQ-11 |
+| WP-ARCH-005 — Cross-domain interface and event contracts | WP-ARCH-015 request/response/error conventions; WP-ARCH-016 event envelope/compatibility; WP-ARCH-017 idempotency/correlation | REQ-04, REQ-07–REQ-12 |
+| WP-ARCH-006 — Quality attributes, failure model and decision records | WP-ARCH-018 quality register; WP-ARCH-019 failure catalogue/ADR docket; WP-ARCH-020 Windows technology/product-build decision | REQ-02, REQ-03, REQ-06, REQ-09–REQ-13 |
+
+The Catalog also identifies feature-domain baselines that directly depend on WP-ARCH-001 in the graph: WP-APP-001, WP-MODEL-001, WP-NET-CREATE-001, WP-IDENTITY-001, WP-CHAIN-001 and WP-SECURITY-001. The direct dependency list is read from the graph; this map does not add, remove or reinterpret edges.
+
+## 4. Acceptance criteria to map evidence
+
+| Acceptance | Canonical evidence | Verification boundary |
+|---|---|---|
+| ACC-001 — purpose, Windows-first scope and local/distributed modes | OUT-001 | Source mapping only; no application implementation claim |
+| ACC-002 — AI Compute, management and blockchain boundaries | OUT-001 and OUT-002 | Logical responsibility separation; no selected physical topology |
+| ACC-003 — components, actors, owners and consumers | OUT-003 | Logical owners only; no invented code owners |
+| ACC-004 — domain/data/persistence boundaries | OUT-004 | Conceptual data map; no database or migration implementation |
+| ACC-005 — interfaces, dependencies, state/failure contracts | OUT-005 and OUT-006 | Logical contracts; no unapproved wire/API protocol |
+| ACC-006 — quality, security/privacy and failure cases | OUT-006 and OUT-007 | Source requirements and risks mapped; no security certification or deployed controls |
+| ACC-007 — decisions and source-to-task traceability | OUT-008, this partition, the twelve-partition index and Senior Engineer hand-back | Pending until the completed index entry and independent Senior review are recorded |
+
+The source-to-task links above are a traceability index, not a new task schedule. Each downstream task remains responsible for its own detailed design, implementation, tests and acceptance.
+
+## 5. Current-state and decision safeguards
+
+- The Windows build manifest is still pending_decision; owner approval is false; technology, product target and source roots are unset; build, test, publish and smoke-test commands are null.
+- The repository quality workflow validates planning records, Python tools/tests and manifest/graph integrity. It is not a Windows product build or runtime test.
+- All unspecified technology, runtime, hosting, identity, consensus, custody, economic, legal and retention choices remain open in OUT-008 and their assigned tasks.
+- The read-only product source and graph dependency edges were not modified to manufacture traceability.
+- A task grouping in the Catalog is not a graph prerequisite unless the graph explicitly contains that edge.
+
+## 6. Limitations and hand-off
+
+This file provides evidence-backed traceability across the 32-section source, the WP-ARCH-001 architecture outputs, the Catalog task identities and acceptance criteria. It does not prove that downstream work is implemented, that every source requirement has a finished executable test, or that any pending owner decision is approved.
+
+**Related canonical partitions:** system context; system architecture/deployment; components/ownership; domain/data/persistence; interfaces/contracts/dependencies; workflows/state machines; security/trust/privacy; tests/acceptance evidence; operations/observability/recovery; decisions/risks/open questions; change impact/regression.
+
+**Next authority:** the Senior Engineer retains graph/status ownership, acceptance and final closure authority.

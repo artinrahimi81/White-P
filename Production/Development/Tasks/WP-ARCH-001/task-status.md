@@ -37,10 +37,10 @@
 | ACC-003 | Complete subsystem, actor and logical ownership map | All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md |
 | ACC-004 | Domain model, data ownership and persistence boundaries | Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md |
 | ACC-005 | Cross-domain interfaces, dependencies, state and failure contracts | Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md |
-| ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | pending | Pending |
+| ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md; task-reports-workflows-and-state-machines.md |
 | ACC-007 | Open decisions and source-to-task traceability | Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks. | pending | Pending |
 
-The first context/stakeholder partition is created. Remaining partitions are intentionally pending and are not represented as completed outputs.
+All eight task-deliverable outputs OUT-001 through OUT-008 remain verified. The twelve canonical Project Mapping partition concerns now have substantive or existing evidence-backed content; final ACC-007 acceptance remains pending until the activation index entry and independent Senior Engineer hand-back are recorded.
 
 ## 5. Agent execution order
 
@@ -55,10 +55,11 @@ Agent states: not_scheduled, queued, active, completed, not_applicable, blocked.
 
 ### senior-engineer
 
-- State: not_scheduled
+- State: not_applicable
 - Normal activation_count: 0
 - Execution mode: not_run
 - Work log: Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md
+- Not-applicable reason: No separate Senior Engineer technical-specialist turn is required for this domain-baseline task; mandatory orchestration remains active and is recorded in the Senior Engineer coordinator Work Log.
 - Base-document destination: Production/Development/base-documents/project-mapping-engineer
 
 **Group 1 — canonical fixed parameters**
@@ -365,6 +366,10 @@ No consultation is required for the first system-context slice. No specialist re
 - Manual documentation gate: passed for the first partition only.
 - Latest verified repository Graph Guard before STEP-004: run 47846019171 on commit 03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5 passed (71 tests; 455 tasks/1126 edges; 0 errors/0 warnings). A new run is required for the STEP-004 commit.
 
+- Attempt STEP-015: resumed the same Project Mapping activation (normal_activation_count 1), inspected all ten work logs and completed evidence-backed content for the twelve canonical map partitions. The root index and independent Senior Engineer hand-back remain pending.
+- Workspace provisioning CI: run 47881943308 succeeded on df876259e592685d957f6d53cc610307a821cdc8. Graph Guard correction CI: run 47882317590 succeeded on 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc; 74 tests passed and repository-wide Graph Guard reported 455 tasks / 1,126 edges / 0 errors / 0 warnings.
+- The resumed checkpoint's exact-commit CI remains pending; no task closure is claimed.
+
 ## 13. Contract revalidation and external deferral
 - Existing shared-contract revalidation: not_required; this task creates the initial domain baseline and does not modify a previously approved contract.
 - Open technology/economic/security/legal decisions remain open; no external deferral status is assigned.
@@ -375,7 +380,7 @@ No consultation is required for the first system-context slice. No specialist re
 {
   "schema_version": "1.4",
   "task_id": "WP-ARCH-001",
-  "graph_status": "blocked",
+  "graph_status": "in_progress",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "not_versioned",
@@ -1267,12 +1272,83 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Resume WP-ARCH-001 only after the eight authentic work logs are supplied/restored from a verifiable source or the project owner formally changes the governing mapping requirement. Then inspect all ten logs, complete the four missing canonical partition dispositions without placeholders, append the completed mapping entry to task-reports.md and revalidate ACC-007. No other not_started task is currently ready because the graph's direct prerequisites remain incomplete.",
       "previous_attempt_hash": "42a154d4afa6056c4231ae81af3a902c82f7d22d8463bb0bcac1710130f1290a",
       "attempt_hash": "c2dca1f855136b255ef04decf2338591802148c80d4cc0d971fd1dbd0bc0a919"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-015",
+      "started_at": "2026-12-07T17:54:56.537Z",
+      "ended_at": "2026-12-07T17:54:58.537Z",
+      "result": "partial",
+      "summary": "Resumed the existing Project Mapping activation after all ten role logs were provisioned and inspected. Completed substantive evidence-backed content for all twelve canonical mapping partitions, mapped source requirements to Catalog tasks and acceptance evidence, and recorded operational/recovery and change-impact/regression boundaries. Final map index entry and independent Senior Engineer review remain open; the resumed checkpoint requires its own CI result.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt is included in the commit that records it; its published commit SHA will be cross-referenced by the next append-only attempt after external verification.",
+      "related_commits": [
+        "d245fdf97038d68ffc0ae7738a4f01a77826aa4d",
+        "df876259e592685d957f6d53cc610307a821cdc8",
+        "8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc"
+      ],
+      "device_and_host_details_redacted": "Not applicable: GitHub repository-only documentation and static validation; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Ten-role log audit and twelve-partition source-traceability review",
+          "command": "Manual review of all ten WP-ARCH-001 work logs and all twelve canonical Project Mapping partition concerns at main @ 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc.",
+          "environment": "GitHub main repository snapshot",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "All ten role files were read and are present/readable: Senior Engineer corrective log; seven zero-byte not_applicable logs; the existing Project Structure and Project Mapping history logs. All twelve mapping concerns now have substantive or existing evidence-backed partition content. The activation index and independent Senior hand-back are still pending.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit CI for universal ten-role Work Log validation",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47882317590,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47882317590",
+          "note": "Successful exact-commit quality workflow on 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc: 74 tests passed, compileall and manifest schema passed; both Graph Guard runs reported 455 tasks, 1126 edges, 0 errors and 0 warnings.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit CI for the resumed WP-ARCH-001 checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "The Stage 3 mapping/workspace-resume commit must be checked by its own exact-commit repository quality workflow before final hand-back.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": "Resumed on 2026-12-07 after Senior Engineer provisioned the mandatory missing role paths and Graph Guard enforced the ten-log contract. The original Project Mapping activation was resumed at normal_activation_count 1; no role was reactivated.",
+      "contract_changes": [],
+      "follow_up": "Verify the Stage 3 exact-commit CI result. Then append the MAP-WP-ARCH-001-001 activation record to the root Project Mapping index, complete the independent Senior Engineer hand-back, synchronize all human-readable and machine-readable Task Status fields, and close only after ACC-007 and both required verification gates pass.",
+      "previous_attempt_hash": "c2dca1f855136b255ef04decf2338591802148c80d4cc0d971fd1dbd0bc0a919",
+      "attempt_hash": "2206644e3e5521e12c8f8f7d32988cd2685c418a1a4c11a63113e6d50fa864d9"
     }
   ],
   "execution_summary": {
-    "attempt_count": 14,
+    "attempt_count": 15,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-014",
+    "last_attempt_id": "WP-ARCH-001-STEP-015",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -1286,7 +1362,11 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
-      "Production/Development/dependency-graph.json"
+      "Production/Development/dependency-graph.json",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -1301,7 +1381,10 @@ No consultation is required for the first system-context slice. No specialist re
       "ff839d0cf30715f137b9e40ad0629c07e0f44f0d",
       "1651c45cc0fa32715a607a235eedff83393269b0",
       "7a794eb9cfb7eab0a24e35b4cb483d712eedc89c",
-      "f490b0312e70ae8c01fa5dc591817f5a14d8c9d5"
+      "f490b0312e70ae8c01fa5dc591817f5a14d8c9d5",
+      "d245fdf97038d68ffc0ae7738a4f01a77826aa4d",
+      "df876259e592685d957f6d53cc610307a821cdc8",
+      "8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -1313,27 +1396,28 @@ No consultation is required for the first system-context slice. No specialist re
       "Review main-document.md §§9–13, 17–19, 21–26, 28–29 and 31 against the workflow/state map.",
       "Review main-document.md §§4–6, 9–10, 14–19, 21, 23–26, 28–29 and 31 plus Safety Engineer overall-vision.md against the security/privacy map.",
       "Review main-document.md §§1–3, 4–6, 9–18, 21–29 and 31 against the system-architecture/deployment map and existing component/interface maps.",
-      "Review main-document.md §§1–32 as applicable, Task Catalog source-to-task mapping, current graph nodes and WP-ARCH-001 outputs against the decision/risk register."
+      "Review main-document.md §§1–32 as applicable, Task Catalog source-to-task mapping, current graph nodes and WP-ARCH-001 outputs against the decision/risk register.",
+      "Manual review of all ten WP-ARCH-001 work logs and all twelve canonical Project Mapping partition concerns at main @ 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Inspect all ten WP-ARCH-001 role work logs and every existing Project Mapping map partition.",
       "GET /repos/artinrahimi81/White-P/commits?path=<role-work-log-path>&per_page=5 for each of the eight missing paths."
     ],
-    "blocked_reason": "WP-ARCH-001 final mapping gate is blocked: eight of the ten mandatory role work logs do not exist at the inspected main snapshot and have no committed history to recover. The required Project Mapping/Senior Engineer protocol prohibits fabricating or reconstructing another role's log. ACC-007 and task closure must remain pending.",
-    "reopened_reason": null
+    "blocked_reason": null,
+    "reopened_reason": "Resumed on 2026-12-07 after Senior Engineer provisioned the mandatory missing role paths and Graph Guard enforced the ten-log contract. The original Project Mapping activation was resumed at normal_activation_count 1; no role was reactivated."
   },
   "agent_reviews": [
     {
       "role_id": "senior-engineer",
-      "state": "not_scheduled",
+      "state": "not_applicable",
       "normal_activation_count": 0,
       "execution_mode": "not_run",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
       "fixed_parameter_ids": [],
       "task_specific_parameter_ids": [],
-      "not_applicable_reason": null
+      "not_applicable_reason": "No separate Senior Engineer technical-specialist turn is required for this domain-baseline task. Mandatory orchestration remains active throughout the task and is recorded in the Senior Engineer coordinator Work Log."
     },
     {
       "role_id": "execution-engineer",
@@ -1472,7 +1556,7 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/task-catalog.md"
     ]
   },
-  "blocked_reason": "WP-ARCH-001 final mapping gate is blocked: eight of the ten mandatory role work logs do not exist at the inspected main snapshot and have no committed history to recover. The required Project Mapping/Senior Engineer protocol prohibits fabricating or reconstructing another role's log. ACC-007 and task closure must remain pending.",
+  "blocked_reason": null,
   "deferral": null,
   "task_definition": {
     "task_type": "domain-baseline",
