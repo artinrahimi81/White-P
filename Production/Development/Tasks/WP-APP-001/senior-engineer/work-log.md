@@ -21,3 +21,12 @@
 - **Root cause:** `execution_summary.tests_passed` contained a human paraphrase. Graph Guard derives this field from the exact `command` strings of passed entries in `execution_history[].tests`, so the values did not match byte-for-byte.
 - **Correction:** Append STEP-002 with the failure run ID/URL, preserve STEP-001 unchanged, derive `tests_passed` directly from canonical execution history, and derive `tests_failed`/changed-file/related-commit summaries from all attempts. No Graph Guard rule, test, schema, product requirement or acceptance criterion is weakened or bypassed.
 - **Task state:** Remains `in_progress`; the correction commit must receive a passing exact-commit quality workflow before closure.
+
+
+## 2026-12-07 — Mapping-commit CI failure and metadata correction
+
+- **Mapping commit / exact run:** bd3b0f5c0e82e8e9cf03c423b005181173c409b1 / run 47896251999.
+- **Observed:** 74 unit tests, compileall, product manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard reported only CI_GATE_WITHOUT_RUN_EVIDENCE for GATE-002.
+- **Root cause:** The passing prior exact-commit CI run 47894404891 on 4cb75588f1a04056d781038629010a679a07ae97 was recorded with a descriptive environment value rather than the canonical enum CI. Its run ID and HTTPS URL were present, and the run itself was successful.
+- **Coordinator correction:** The Task Status record normalizes GATE-002.environment to CI, retains run ID 47894404891 and its URL, recalculates the canonical attempt hash, and appends STEP-004 with the actual failure of run 47896251999. The tests/acceptance mapping partition and Project Mapping Work Log retain the same evidence.
+- **Acceptance:** No gate or validator was bypassed; no graph status or dependency was changed. WP-APP-001 remains in_progress until the correction commit's exact-CI run succeeds and the coordinator accepts the mapping hand-back.

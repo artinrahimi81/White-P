@@ -138,3 +138,13 @@ Inspected task revision: 4cb75588f1a04056d781038629010a679a07ae97. These records
 - This mapping review is a documentation/traceability pass by the same assistant, not an independent QA or autonomous-agent execution.
 
 Repository CI proves planning/tooling integrity on its exact commit only. It is not evidence that the planned Windows UI or another product capability is operational.
+
+
+### 5. Mapping-commit CI record correction — 2026-12-07
+
+- **Mapping commit:** bd3b0f5c0e82e8e9cf03c423b005181173c409b1.
+- **Run:** [47896251999](https://github.com/artinrahimi81/White-P/actions/runs/47896251999), failed on the exact mapping SHA.
+- **Observed stages:** 74 unit tests, compileall, Windows manifest schema and graph-only validation passed. Repository-wide validation failed with CI_GATE_WITHOUT_RUN_EVIDENCE for GATE-002.
+- **Root cause:** The passed baseline run 47894404891 was correctly linked by run ID and HTTPS URL but its Task Status environment property was labelled descriptively ("GitHub Actions on exact main SHA...") rather than the canonical exact value CI. The validator correctly requires environment=CI.
+- **Correction:** Append-only Task Status step WP-APP-001-STEP-004 records the failure and normalizes the environment label to CI; the previous failed run remains recorded. The actual success of run 47894404891 is unchanged. Exact-commit validation for the correction commit must pass before task closure.
+- **Scope:** This is a Task Status evidence-metadata issue, not a component map, product code, UI, manifest, security or architecture defect. No validation rule is bypassed.

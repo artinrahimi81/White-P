@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `5 / WAVE-004`
 - Scheduling: `sequential_default`; no parallel execution authorized.
-- Current task result: Design baseline and final Project Mapping are complete. Baseline CI run 47894404891 passed on exact SHA 4cb75588f1a04056d781038629010a679a07ae97; run 47893850633 failure remains preserved with its correction. Exact-commit GATE-003 for the new mapping commit is pending.
+- Current task result: Design baseline and final Project Mapping are complete. Baseline CI run 47894404891 passed on exact SHA 4cb75588f1a04056d781038629010a679a07ae97; mapping commit CI run 47896251999 failed only because the earlier passed GATE-002 environment label was not the canonical CI value. STEP-004 records the failure and corrects the metadata; exact-commit GATE-003 for the correction commit is pending.
 - Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
 
 ## 1. Task scope and source interpretation
@@ -634,11 +634,11 @@ Normal role activation is sequential. Project Structure Engineer performed the s
           "kind": "static_analysis",
           "name": "Pre-mapping exact-commit WHITE-P quality baseline",
           "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-          "environment": "GitHub Actions on exact main SHA 4cb75588f1a04056d781038629010a679a07ae97",
+          "environment": "CI",
           "result": "passed",
           "run_id": 47894404891,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/47894404891",
-          "note": "All workflow job steps passed on exact SHA 4cb755...; validates the design checkpoint, manifest schema and repository planning/task-record integrity before this mapping append. It is not a Windows product build or UI runtime test.",
+          "note": "Exact GitHub Actions workflow run 47894404891 completed successfully on SHA 4cb75588f1a04056d781038629010a679a07ae97. Canonical environment value is CI; validates Task/Design record integrity before the subsequent Project Mapping append. Not a Windows product build or UI runtime test.",
           "skipped_reason": null
         },
         {
@@ -660,13 +660,67 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "contract_changes": [],
       "follow_up": "Verify exact-commit GATE-003 after the mapping commit is published. Then the Senior Engineer must review the completed map/Task Status, record hand-back and synchronize WP-APP-001 to done only if acceptance remains valid.",
       "previous_attempt_hash": "94bda1a900415948329cacbad74563b46e88e234c744e22d563ef032f8c50164",
-      "attempt_hash": "67e1734be000507e7d6597f38c56e6d70b7b623034dc2549c6d6eb3247e5df35"
+      "attempt_hash": "aa901c7604dca9d129fb6bd4880871c47515f1e7855bac6b06262ab4d9c42c44"
+    },
+    {
+      "attempt_id": "WP-APP-001-STEP-004",
+      "started_at": "2026-12-07T18:57:54.209Z",
+      "ended_at": "2026-12-07T18:58:54.209Z",
+      "result": "partial",
+      "summary": "Diagnosed the mapping commit CI failure. All 74 unit tests, compileall, product manifest schema and graph-only validation passed. Repository-wide Graph Guard reported CI_GATE_WITHOUT_RUN_EVIDENCE for GATE-002 because the passed baseline CI run was labelled with a descriptive environment string rather than the canonical value CI, despite valid run ID and HTTPS URL. Corrected the environment metadata to CI without changing the exact successful run result; retained CI failure run 47896251999 as historical evidence.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md",
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This metadata correction is recorded by its own main commit; its exact published SHA/CI result will be cross-referenced by the next append-only attempt.",
+      "related_commits": [
+        "bd3b0f5c0e82e8e9cf03c423b005181173c409b1"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository CI record metadata correction; no product/device/runtime test was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime change was made.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "No repeat of unchanged design/map outputs",
+          "command": "No design or Project Mapping content changed in this metadata-correction step; retain the STEP-003 mapping review evidence.",
+          "environment": "GitHub main repository snapshot",
+          "result": "skipped",
+          "run_id": null,
+          "url": null,
+          "note": "The correction is limited to CI environment metadata and failure recording; mapping content is unchanged.",
+          "skipped_reason": "No map or design output was modified by this correction-only step."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-commit quality workflow for Project Mapping update",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47896251999,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47896251999",
+          "note": "Run 47896251999 was executed on exact SHA bd3b0f5c0e82e8e9cf03c423b005181173c409b1. 74 unit tests, compileall, manifest schema and graph-only validation passed. Repository-wide Guard failed with CI_GATE_WITHOUT_RUN_EVIDENCE for GATE-002 because the previous successful run had environment labelled 'GitHub Actions on exact main SHA...' rather than exact canonical 'CI'. Its run_id 47894404891 and HTTPS URL were present and the run itself succeeded. Correct the metadata label and rerun on a new exact commit.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "CI run 47896251999 failed only because the recorded passed GATE-002 environment was not the schema's exact CI enum; the prior run evidence exists and its result is success. No map partition, design output, graph structure, manifest, unit test or product artifact failure occurred.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Record the exact CI metadata correction and this failed run append-only, publish directly to main, then verify the exact correction commit's repository quality workflow before Senior Engineer closure.",
+      "previous_attempt_hash": "aa901c7604dca9d129fb6bd4880871c47515f1e7855bac6b06262ab4d9c42c44",
+      "attempt_hash": "509ad9b83c13df7308b24ae7e285c5509e1709923ca523020d42e75146b1beac"
     }
   ],
   "execution_summary": {
-    "attempt_count": 3,
+    "attempt_count": 4,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-APP-001-STEP-003",
+    "last_attempt_id": "WP-APP-001-STEP-004",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -692,7 +746,8 @@ Normal role activation is sequential. Project Structure Engineer performed the s
     ],
     "related_commits": [
       "bc134a11e9daaedb2aa5affc6a6249cc085ab031",
-      "4cb75588f1a04056d781038629010a679a07ae97"
+      "4cb75588f1a04056d781038629010a679a07ae97",
+      "bd3b0f5c0e82e8e9cf03c423b005181173c409b1"
     ],
     "tests_passed": [
       "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines.",

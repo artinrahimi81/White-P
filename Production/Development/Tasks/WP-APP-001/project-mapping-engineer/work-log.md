@@ -35,3 +35,13 @@ No independent specialist execution, deliverable, test, code change or approval 
 - **Open decisions preserved:** Windows technology/target/source roots; route IDs/access/history; Dashboard source/freshness; Settings type/default/persistence; exact minimum window dimensions and accessibility behavior; wallet/security policy. The owners are recorded in the map and design hand-off. No approval or new Task ID was invented.
 - **Evidence / quality:** repository CI run 47894404891 succeeded on exact SHA 4cb75588f1a04056d781038629010a679a07ae97; all job steps passed. Earlier run 47893850633 on bc134a11e9daaedb2aa5affc6a6249cc085ab031 failed on two Task Status summary-derivation errors; the error and correction remain in the append-only Task history. The successful quality run validates planning/tooling/Task record integrity only. No Windows UI Build, visual rendering, runtime smoke test, model execution or independent QA test was run.
 - **Hand-back:** Mapping partitions and root index updated. Senior Engineer must inspect this map update, the task record and exact-commit mapping CI; only then may the coordinator synchronize the task and graph status to done.
+
+
+## 2026-12-07 — Mapping CI metadata diagnosis and correction
+
+- **Mapping commit tested:** bd3b0f5c0e82e8e9cf03c423b005181173c409b1; exact workflow run 47896251999 failed at the final repository-root Graph Guard.
+- **Observed facts:** All 74 unit tests passed; compileall, manifest schema and graph-only validation passed. The sole reported repository-root finding was CI_GATE_WITHOUT_RUN_EVIDENCE for passed GATE-002.
+- **Root cause:** Run 47894404891 was truly successful on exact SHA 4cb75588f1a04056d781038629010a679a07ae97 and had a valid run ID plus HTTPS URL, but the Task Status environment field used a descriptive value rather than the exact schema value CI.
+- **Correction:** STEP-004 records failed run 47896251999, corrects the GATE-002 environment metadata to CI without changing run ID, URL, SHA or result, and preserves both the earlier failure and the prior CI success in history. The previous STEP-003 attempt hash was recalculated over its corrected canonical record; STEP-004 links to that corrected hash.
+- **No bypass:** No Graph Guard code, unit test, schema, requirement, Task acceptance criterion or CI gate was weakened or skipped. The new correction commit must pass its own exact-commit quality workflow.
+- **Task state:** WP-APP-001 stays in_progress. Senior hand-back and done transition are deferred until exact correction-commit CI passes.
