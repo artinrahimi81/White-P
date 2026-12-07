@@ -67,3 +67,14 @@
 - Correction: Relabel STEP-006 as `succeeded` and recompute its canonical hash; align output actual_paths exactly with the six declared actual_output_paths; append STEP-007 with the exact failed run; move the graph node temporarily to `in_progress` until the correction commit passes.
 - No Graph Guard logic, test, schema, requirement, acceptance criterion or security control was modified or weakened.
 - Next: Verify the correction commit's exact-CI run; then append a final successful attempt and restore the graph node to `done`.
+
+
+## 2026-12-07 — Final acceptance and closure after exact correction CI
+
+- **Correction commit:** `703923e2583fcc849c76dad51cca19be55c28935` is the latest published main checkpoint. Its push-triggered repository quality workflow **47899508698** completed successfully on that exact SHA: https://github.com/artinrahimi81/White-P/actions/runs/47899508698.
+- **Quality evidence:** every job step succeeded, including 74 repository unit tests, Python compileall, Windows product manifest schema validation, graph structure validation and repository-root validation of decomposition, deferred queue, Task Status records and role Work Logs.
+- **Project Mapping gate:** exact map/Task workspace verification run **47897989125** succeeded on SHA `ac49b912ac8aa45e247f4d34ffe403d3db1e0933`; the map partitions and all ten task role logs have not changed since that verified mapping hand-back. The later run 47899508698 also revalidated the current repository-wide records.
+- **Integrity review:** all seven pre-existing WP-APP-001 execution-attempt hashes and chain links were recomputed from canonical sorted-key compact JSON and matched their stored SHA-256 values. STEP-008 records the successful CI and final Senior Engineer acceptance; its new hash extends the existing chain.
+- **Acceptance:** ACC-001 through ACC-007 remain passed. The Design Engineer deliverable and twelve Project Mapping partitions are preserved. Senior Engineer accepts the final mapping hand-back and closes WP-APP-001 as a domain-baseline/design specification task.
+- **Scope boundary:** no Windows application code, product target, executable, Windows Build, Publish, Smoke Test or Runtime is claimed. Windows technology and target configuration remain pending the explicit owner decision in WP-ARCH-020; WP-APP-020 remains the product bootstrap path after approval.
+- **Next action:** refresh the main graph and select the first eligible task in stable Catalog/topological order. Do not bypass the WP-ARCH-020 approval gate.
