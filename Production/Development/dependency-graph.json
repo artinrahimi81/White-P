@@ -25,7 +25,7 @@
         "WP-INIT-002",
         "WP-ARCH-001"
       ],
-      "status": "done"
+      "status": "in_progress"
     },
     {
       "id": "WP-MODEL-001",
@@ -33,7 +33,7 @@
         "WP-INIT-002",
         "WP-ARCH-001"
       ],
-      "status": "in_progress"
+      "status": "blocked"
     },
     {
       "id": "WP-AI-LOCAL-001",

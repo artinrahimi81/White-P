@@ -1,8 +1,8 @@
 # Task Status — WP-MODEL-001: Model catalogue, provenance and licence compliance
 
 - Schema: `1.4`
-- Graph status: `in_progress`
-- Execution phase: `planning`
+- Graph status: `blocked`
+- Execution phase: `blocked`
 - Selected by: `senior-engineer`
 - Selection reason: First eligible ready task in stable Task Catalog/topological order after closing WP-APP-001; both genuine direct prerequisites are done.
 - Source baseline: `2bd1bc2750bc2172e494fffe29cad3fe49c94b66`
@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: Started as a domain-baseline task. No model family, exact revision, licence result, Windows framework or runtime has been approved. The first structural gate is queued; specialist work and all substantive deliverables remain pending.
+- Current task result: The workspace is committed, but specialist activation is temporarily held because the repository-wide quality workflow reported TASK_STATUS_READ in the historical WP-APP-001 record wrapper. The WP-MODEL-001 record and its 81 fixed/22 task-specific checks parsed successfully. Resume after the exact-main Graph Guard gate is clean.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
@@ -291,7 +291,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
 {
   "schema_version": "1.4",
   "task_id": "WP-MODEL-001",
-  "graph_status": "in_progress",
+  "graph_status": "blocked",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -439,17 +439,61 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "Production/Development/base-documents/safety-engineer/task-reports.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
   ],
-  "execution_history": [],
+  "execution_history": [
+    {
+      "attempt_id": "WP-MODEL-001-STEP-001",
+      "started_at": "2026-12-07T19:56:07.000Z",
+      "ended_at": "2026-12-07T19:56:18.000Z",
+      "result": "partial",
+      "summary": "The canonical WP-MODEL-001 Schema 1.4 Task Status and ten role logs were published on main. The exact-commit quality workflow ran 74 unit tests, compileall, manifest schema validation and the standalone dependency graph validation successfully, but the repository-root Graph Guard failed only on the already-existing WP-APP-001 Task Status duplicate END marker. The newly created WP-MODEL-001 record passed parsing and was not named in the error. To preserve sequential execution and avoid starting a specialist while the repository-wide integrity gate is red, the task is temporarily blocked pending the narrow WP-APP-001 wrapper correction.",
+      "changed_files": [],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records exact-main CI on commit 1f1c13be501b2c7e9cc279334f94391aa43b8895. It contains no separate file change; the correction and resume state will be committed in the next direct-main checkpoint.",
+      "related_commits": [
+        "1f1c13be501b2c7e9cc279334f94391aa43b8895",
+        "2bd1bc2750bc2172e494fffe29cad3fe49c94b66"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository Task Status and Graph Guard validation only; no Windows runtime or model device was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected, downloaded or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime/upgrade changed.",
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow for initial WP-MODEL-001 workspace commit",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47905400524,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47905400524",
+          "note": "Run 47905400524 on exact SHA 1f1c13be501b2c7e9cc279334f94391aa43b8895: 74 tests passed, compileall passed, Product Build Manifest schema passed, standalone Graph Guard passed (455 tasks/1126 edges); repository-root Graph Guard reported only TASK_STATUS_READ for WP-APP-001: exactly one START and two END markers.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "Global repository integrity gate failed because WP-APP-001/task-status.md had an extra trailing WHITEP_TASK_STATUS_RECORD_END marker. The selected WP-MODEL-001 task-status record itself was parsed successfully and was not the reported failure.",
+      "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on the malformed canonical Task Status record in WP-APP-001. Resume WP-MODEL-001 after the shared repository integrity gate is clean; no specialist has been activated and no model-domain output has been claimed.",
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Repair only the duplicate WP-APP-001 Task Status suffix; verify exact-main repository quality CI passes, then resume WP-MODEL-001 with Project Structure Engineer as the first specialist.",
+      "previous_attempt_hash": null,
+      "attempt_hash": "5666958b4d69cd0c293bba6680b8df2bb1a6245d02de12c77f94d04e25bcb773"
+    }
+  ],
   "execution_summary": {
-    "attempt_count": 0,
+    "attempt_count": 1,
     "failed_attempt_count": 0,
-    "last_attempt_id": null,
-    "last_attempt_result": null,
+    "last_attempt_id": "WP-MODEL-001-STEP-001",
+    "last_attempt_result": "partial",
     "changed_files": [],
-    "related_commits": [],
+    "related_commits": [
+      "1f1c13be501b2c7e9cc279334f94391aa43b8895",
+      "2bd1bc2750bc2172e494fffe29cad3fe49c94b66"
+    ],
     "tests_passed": [],
-    "tests_failed": [],
-    "blocked_reason": null,
+    "tests_failed": [
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
+    "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on the malformed canonical Task Status record in WP-APP-001. Resume WP-MODEL-001 after the shared repository integrity gate is clean; no specialist has been activated and no model-domain output has been claimed.",
     "reopened_reason": null
   },
   "agent_reviews": [
@@ -601,7 +645,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "reason": "This task creates a new domain-baseline output from the read-only source and does not modify a previously approved product requirement or shared contract. Any later approved changes must use the controlled Change Register and affected-task reconciliation.",
     "evidence": []
   },
-  "blocked_reason": null,
+  "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on the malformed canonical Task Status record in WP-APP-001. Resume WP-MODEL-001 after the shared repository integrity gate is clean; no specialist has been activated and no model-domain output has been claimed.",
   "deferral": null,
   "task_definition": {
     "task_type": "domain-baseline",

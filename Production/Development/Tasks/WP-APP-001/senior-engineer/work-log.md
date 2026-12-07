@@ -78,3 +78,13 @@
 - **Acceptance:** ACC-001 through ACC-007 remain passed. The Design Engineer deliverable and twelve Project Mapping partitions are preserved. Senior Engineer accepts the final mapping hand-back and closes WP-APP-001 as a domain-baseline/design specification task.
 - **Scope boundary:** no Windows application code, product target, executable, Windows Build, Publish, Smoke Test or Runtime is claimed. Windows technology and target configuration remain pending the explicit owner decision in WP-ARCH-020; WP-APP-020 remains the product bootstrap path after approval.
 - **Next action:** refresh the main graph and select the first eligible task in stable Catalog/topological order. Do not bypass the WP-ARCH-020 approval gate.
+
+
+## 2026-12-07 — Repository-level Task Status wrapper correction
+
+- Exact failed workflow: run **47904205575** on commit `2bd1bc2750bc2172e494fffe29cad3fe49c94b66`; URL: https://github.com/artinrahimi81/White-P/actions/runs/47904205575.
+- Root cause from the workflow job log: `TASK_STATUS_READ` for this file only. It had one `WHITEP_TASK_STATUS_RECORD_START` marker and two `WHITEP_TASK_STATUS_RECORD_END` markers. The second END marker and the 143-character fragment following the first END marker were introduced by an indexing error during the previous Task Status serialization; the original `703923e` baseline had exactly one matching marker pair.
+- The 74 unit tests, Python compileall, Product Build Manifest schema, and standalone graph validation all passed; the repository-root validator stopped on this single wrapper defect.
+- STEP-009 appends the failed run and hash-chain evidence; task is temporarily `in_progress` until the wrapper is fixed and exact-main quality verification is clean. The accepted UI design, mapping partitions and ACC-001..ACC-007 are not changed.
+- Correction scope: preserve the first complete canonical JSON block and remove only the duplicated trailing fragment. No Graph Guard code, test, requirement, evidence or acceptance threshold is weakened.
+- Next: verify correction commit CI, then append the successful final acceptance attempt and return graph status to `done`.
