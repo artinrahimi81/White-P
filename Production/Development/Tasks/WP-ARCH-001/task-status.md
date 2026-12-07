@@ -542,7 +542,7 @@ No consultation is required for the first system-context slice. No specialist re
       "contract_changes": [],
       "previous_attempt_hash": null,
       "follow_up": "Correct the missing required follow_up field in this attempt record, record the Graph Guard CI finding, then rerun the repository-level validation.",
-      "attempt_hash": "6e048803eb7fdb952c861ea02c6414d035e6998fb15104be19daa7d31f8516f1"
+      "attempt_hash": "068297e0b7b01a27f0c91705f7810633d181830e0912b00f0cf90864502fa797"
     },
     {
       "attempt_id": "WP-ARCH-001-STEP-002",
@@ -581,14 +581,54 @@ No consultation is required for the first system-context slice. No specialist re
       "reopened_reason": null,
       "contract_changes": [],
       "follow_up": "Revalidate the corrected schema 1.4 task record in the next GitHub Actions run. Once the repository-level Graph Guard passes, continue with the next WP-ARCH-001 architecture partition.",
-      "previous_attempt_hash": "6e048803eb7fdb952c861ea02c6414d035e6998fb15104be19daa7d31f8516f1",
-      "attempt_hash": "05d8e6cd0e9479644d69738d7fe50b2f1c08825a4f76b11b8ea78ff1c6afe635"
+      "previous_attempt_hash": "068297e0b7b01a27f0c91705f7810633d181830e0912b00f0cf90864502fa797",
+      "attempt_hash": "871055e02eca9823c728721491cbe5f4077061c8f253340a658cace349262d5b"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-003",
+      "started_at": "2026-12-07T14:46:46.711Z",
+      "ended_at": "2026-12-07T14:46:46.713Z",
+      "result": "partial",
+      "summary": "Recorded the second repository-level Graph Guard failure and corrected the canonical SHA-256 values for the first two attempts and their hash-chain link. Repository-level validation must be rerun before further acceptance.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This corrective attempt is included in the commit that records it; its published commit SHA is verified externally and will be cross-referenced by a subsequent append-only attempt.",
+      "related_commits": [
+        "2805760b4ada3870e1f559fe810c083d4e41b430"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record validation; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard after attempt-hash correction",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "GitHub Actions",
+          "result": "failed",
+          "run_id": 47845133450,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47845133450",
+          "note": "The run reported ATTEMPT_HASH_MISMATCH for STEP-001 and STEP-002. The SHA-256 canonical payloads and attempt-chain link have now been recalculated using standard SHA-256 and canonical sorted-key JSON.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "The repository Graph Guard identified two invalid attempt_hash values. The previous helper used to generate them was defective despite the surrounding record fields being valid. The attempt chain is corrected without removing the historical failure.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify the corrected attempt hashes with the next repository-level Graph Guard run. After the gate passes, continue with the next WP-ARCH-001 architecture partition.",
+      "previous_attempt_hash": "871055e02eca9823c728721491cbe5f4077061c8f253340a658cace349262d5b",
+      "attempt_hash": "65d5e6abfce34162d9378503039516540ecfb589d4504ff4330356cb387f4857"
     }
   ],
   "execution_summary": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-002",
+    "last_attempt_id": "WP-ARCH-001-STEP-003",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -598,7 +638,8 @@ No consultation is required for the first system-context slice. No specialist re
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
-      "261a34450b198b7be456cac31d52a0e499b88839"
+      "261a34450b198b7be456cac31d52a0e499b88839",
+      "2805760b4ada3870e1f559fe810c083d4e41b430"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition."

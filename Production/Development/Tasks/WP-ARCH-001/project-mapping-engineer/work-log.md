@@ -31,3 +31,11 @@
 - Repository-level Graph Guard found one schema completeness error: STEP-001 lacked the mandatory follow_up field.
 - Corrected that missing field, recomputed the attempt hash, and appended STEP-002 with the exact failed gate evidence. No prior output or historical result was deleted.
 - Next action: rerun Graph Guard on this corrected status record; continue WP-ARCH-001 only after the actual run result is inspected.
+
+
+## Attempt-hash validation correction — 2026-12-07T14:46:46.711Z
+
+- Workflow run 47845133450 (https://github.com/artinrahimi81/White-P/actions/runs/47845133450) reported ATTEMPT_HASH_MISMATCH for STEP-001 and STEP-002.
+- Recomputed both hashes with standard SHA-256 over canonical sorted-key JSON; updated STEP-002.previous_attempt_hash to the corrected STEP-001 hash.
+- Appended STEP-003 with the exact failed gate evidence; no attempt or failure was deleted.
+- Next: rerun Graph Guard against the corrected attempt chain before proceeding to acceptance of further task outputs.
