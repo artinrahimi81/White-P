@@ -40,3 +40,18 @@
 - **Correction:** Recalculate STEP-003 hash over the exact payload excluding `attempt_hash`; update STEP-004.previous_attempt_hash to the corrected STEP-003 hash and recalculate STEP-004 the same way; append STEP-005 for run 47897195756 and link it to the corrected STEP-004 hash. All earlier attempt details and failed CI records remain append-only.
 - **No bypass:** No Graph Guard implementation/test, schema, CI control, acceptance criterion or product requirement was changed. The new exact-commit quality run must pass before closure.
 - **Task state:** WP-APP-001 remains `in_progress`. Senior closure is not yet accepted.
+
+
+## 2026-12-07 — Final WP-APP-001 acceptance and Project Mapping hand-back
+
+- **Task:** WP-APP-001 — Windows desktop shell, navigation and dashboard.
+- **Accepted scope:** Domain-baseline/design specification only; not Windows product implementation.
+- **Prerequisites:** WP-INIT-002 and WP-ARCH-001 remained graph-status done and their validated hard-dependency reviews are retained in Task Status.
+- **Role completion:** Project Structure Engineer completed the required structural pre-execution hand-off; Design Engineer completed the canonical source-aligned design baseline; Project Mapping Engineer completed the final mapping activation. Other specialist roles were explicitly not applicable to this bounded task. All ten canonical role logs are present, non-empty and traceable. This was sequential role-scoped work by one assistant, not independent autonomous-agent execution.
+- **Project Mapping acceptance:** Accepted. Source-to-task-to-acceptance mapping, MAP-UI-COMP-001..007 logical components, current-vs-target implementation state, all twelve map partitions and open-decision ownership are documented. No API/schema/protocol/data model or dependency edge was changed.
+- **Design acceptance:** ACC-001 through ACC-007 all passed. The full source-defined view inventory, one shared shell, Top Bar, Dashboard fields/actions, seven Settings categories, approved visual system, responsive/scaling and accessibility requirements are traceable to canonical source and child owners.
+- **Exact final quality evidence:** CI run **47897989125** on exact SHA **ac49b912ac8aa45e247f4d34ffe403d3db1e0933** succeeded: https://github.com/artinrahimi81/White-P/actions/runs/47897989125. All 17 job lifecycle steps succeeded, including 74 repository unit tests, compileall, Windows product manifest schema, graph structure and repository-wide graph/decomposition/deferred-queue/task/work-log validation.
+- **Failure handling:** Earlier failures 47893850633, 47896251999 and 47897195756 remain in append-only history; each root cause was corrected without changing or disabling Graph Guard. Final run passed after correcting the canonical history hash chain.
+- **Open boundaries:** Windows framework/runtime and target/source roots remain pending owner-approved WP-ARCH-020; WP-APP-020 remains the only product bootstrap path after that approval. Actual interactive UI, Windows Build, Publish, Smoke Test and product runtime features are not delivered by this task.
+- **Senior Engineer decision:** Final hand-back accepted. All WP-APP-001 acceptance criteria and required verification gates are passed. Set Task Status and graph node to `done` for this bounded design/domain-baseline task.
+- **Next action:** Resume the next ready Task from the latest main graph in stable topological/Catalog order; do not skip the technology approval gate for any product implementation.
