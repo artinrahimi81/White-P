@@ -97,3 +97,18 @@
 - Restored `reopened_reason: null` to STEP-008. Its existing hash `40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2` is the canonical SHA-256 for the complete restored payload.
 - Appended STEP-009 with the exact failed-run evidence; no output, commit or failure history was removed.
 - Next: rerun Graph Guard for the corrected record before accepting subsequent architecture outputs.
+
+
+## Step 5 — integrated workflows and state transitions
+
+- Created: Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md.
+- Source snapshot: `Production/task-decomposition/main-document.md`, blob `5253d29bd2f70043719777d6335200b498c81ffb`, read at main commit `fd088d2c4d198ccd6e51e4c6a00146a781561115`.
+- Mapped source-defined network creation and membership steps, compute-node statuses, stage coverage and backup recovery requirements.
+- Mapped Explore/payment branches, enumerated order states, end-to-end order milestones, private deliverable controls, customer feedback semantics and the Project Settlement Record lifecycle.
+- Recorded the two separate Task Verification stages with exactly 100 valid votes per committee, minimum approval thresholds of 80 and 90 respectively, and the requirement for two independent non-overlapping committees.
+- Mapped the separate Blockchain Validator lifecycle and kept Blockchain Full Node, Blockchain Validator and AI Task Verification Node responsibilities distinct.
+- Preserved unspecified transition guards, timeouts, retry/replacement policies, committee randomness, storage/key choices, protocol and token/economic decisions as open; no transport, API, database or cryptographic scheme was selected.
+- OUT-006: verified as a source-traceable conceptual map. This does not claim implementation of a runtime state machine or product feature.
+- ACC-006 remains pending for the full security/trust/privacy partition; ACC-007 remains pending for the consolidated decision and task-traceability register. WP-ARCH-001 remains in_progress.
+- Corrected prior-checkpoint CI: run 47850380258 succeeded on exact commit `fd088d2c4d198ccd6e51e4c6a00146a781561115`; a new repository-level run is required for this checkpoint. No Windows product Build or Runtime test was executed.
+- Next: produce OUT-007 security/trust/privacy mapping, then OUT-008 consolidated decisions and traceability; preserve the one-active-task and append-only execution rules.

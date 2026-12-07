@@ -371,7 +371,8 @@ No consultation is required for the first system-context slice. No specialist re
 
 ## 14. Canonical machine-readable task-status record
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
-```json{
+```json
+{
   "schema_version": "1.4",
   "task_id": "WP-ARCH-001",
   "graph_status": "in_progress",
@@ -490,7 +491,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -503,7 +505,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
   ],
   "execution_history": [
     {
@@ -917,12 +920,77 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Re-run the repository-level Graph Guard on the corrected status record. If the exact-commit quality run passes, continue with the workflow/state-machine architecture output; do not mark the entire WP-ARCH-001 task done.",
       "previous_attempt_hash": "40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2",
       "attempt_hash": "426eacae71d897c064ba6517f462e732c68947dd10703ceeba80773c5ee86c77"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-010",
+      "started_at": "2026-12-07T16:08:40.244Z",
+      "ended_at": "2026-12-07T16:08:41.244Z",
+      "result": "partial",
+      "summary": "Produced the source-traceable integrated workflow and state-machine map for network creation/join, node recovery, orders/payments, private delivery, feedback, settlement records, two-stage verification and validator lifecycle. Preserved distinct status vocabularies, exact committee thresholds, failure invariants and unresolved transition/policy decisions. OUT-006 is verified; ACC-006/ACC-007 and the remaining architecture outputs stay open.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA will be cross-referenced by the next append-only attempt after external verification.",
+      "related_commits": [
+        "fd088d2c4d198ccd6e51e4c6a00146a781561115"
+      ],
+      "device_and_host_details_redacted": "Not applicable: conceptual architecture mapping only; no device or host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Workflow and state-machine source traceability review",
+          "command": "Review main-document.md §§9–13, 17–19, 21–26, 28–29 and 31 against the workflow/state map.",
+          "environment": "GitHub API snapshot at main commit fd088d2c4d198ccd6e51e4c6a00146a781561115",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Checked source-defined process steps, state names, 100/80 and 100/90 vote rules, private-delivery requirements, failure/recovery invariants and open decisions. Unspecified guards and protocols are explicitly marked open.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Corrected prior checkpoint repository integrity",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47850380258,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47850380258",
+          "note": "Verified successful workflow on exact prior checkpoint commit fd088d2c4d198ccd6e51e4c6a00146a781561115; this run validates the restored STEP-008 reopened_reason field and existing task records. It is not the CI result for the new STEP-010 commit.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on workflow-map checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "The new task-status attempt and output are included in this commit; the exact-commit quality workflow must run after push. No new-commit CI result is claimed yet.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue WP-ARCH-001 with OUT-007 security/trust/privacy mapping and OUT-008 consolidated decisions/traceability. Keep ACC-006 and ACC-007 pending until their full criteria pass. After each verified output, append the next attempt and commit it; do not mark WP-ARCH-001 done before all outputs, required reviews and final mapping acceptance are complete.",
+      "previous_attempt_hash": "426eacae71d897c064ba6517f462e732c68947dd10703ceeba80773c5ee86c77",
+      "attempt_hash": "b5c8aec086bebf367c7641c846286678bf58ea12e2ed636d0b4721bf274ad215"
     }
   ],
   "execution_summary": {
-    "attempt_count": 9,
+    "attempt_count": 10,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-009",
+    "last_attempt_id": "WP-ARCH-001-STEP-010",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -931,7 +999,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/Tasks/WP-ARCH-001/task-status.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -941,7 +1010,8 @@ No consultation is required for the first system-context slice. No specialist re
       "d826f6249ade2a44825a41e4591d509e65bbc74f",
       "a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1",
       "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8",
-      "c9f2940f6cf83043f5899a402a4cb62c067a946e"
+      "c9f2940f6cf83043f5899a402a4cb62c067a946e",
+      "fd088d2c4d198ccd6e51e4c6a00146a781561115"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -949,7 +1019,8 @@ No consultation is required for the first system-context slice. No specialist re
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Review main-document.md §§4, 6–9, 13, 15, 17, 21–23, 27–29 and 32 against the conceptual data model and persistence map.",
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-      "Review main-document.md §§4–6, 9–16, 17–19, 21–29 and 32 against the interface catalogue, flow dependencies and success/failure boundaries."
+      "Review main-document.md §§4–6, 9–16, 17–19, 21–29 and 32 against the interface catalogue, flow dependencies and success/failure boundaries.",
+      "Review main-document.md §§9–13, 17–19, 21–26, 28–29 and 31 against the workflow/state map."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -1280,9 +1351,13 @@ No consultation is required for the first system-context slice. No specialist re
           "ACC-005",
           "ACC-006"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+        ],
         "not_applicable_reason": null
       },
       {

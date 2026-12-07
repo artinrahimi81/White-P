@@ -1,0 +1,275 @@
+# Integrated Workflow and State-Machine Map
+
+- **Task:** WP-ARCH-001 — Product architecture boundaries and shared contracts
+- **Output:** OUT-006 — Cross-system workflow, state-transition and failure/recovery map
+- **Status:** Source-traceable logical architecture map; not an approved executable protocol or implementation.
+- **Authoritative source snapshot:** `Production/task-decomposition/main-document.md` at blob `5253d29bd2f70043719777d6335200b498c81ffb`, read from main commit `fd088d2c4d198ccd6e51e4c6a00146a781561115`.
+- **Related architecture partitions:** system context, components and ownership, domain model/data/persistence, and interface/contracts/dependencies maps.
+
+## 1. Purpose, method and boundaries
+
+This document consolidates the workflows and state information explicitly described by the read-only product source. It connects network lifecycle, order lifecycle, delivery, customer feedback, verification, settlement and node-role lifecycles.
+
+Three labels are used:
+
+- **Source-defined state:** an exact state or status named by the source.
+- **Source-defined workflow step:** an ordered action or milestone described by the source, but not necessarily a persisted state.
+- **Open transition/policy:** a transition condition, timeout, retry, rollback, arbitration rule or state meaning that the source does not fully specify.
+
+The sequences below are logical source mappings, not declarations that every adjacent pair is a complete implementation state machine. Where the source lists states without defining transition guards, this document does not invent them.
+
+**Out of scope:** choosing transports, API styles, wire formats, database technology, storage provider, cryptographic signature scheme, consensus algorithm, custody model, economic parameters, timeout values, committee replacement algorithm or product runtime. These remain with the assigned architecture/protocol/security/feasibility tasks and owner decisions.
+
+## 2. System planes and independent responsibilities
+
+The product source distinguishes three responsibility areas:
+
+1. **AI Compute Network:** model stages, compute nodes, node admission, scheduling/coverage, inference execution and recovery.
+2. **Management and ownership plane:** Network Owner identity/configuration, model manifest and partition map, defined tasks/prompts, reward settings, payout addresses, management records, logs and backups.
+3. **Blockchain Network:** ledger, transaction finality, blockchain full nodes, blockchain validators, wallet and protocol-level settlement/verification anchors.
+
+The management plane is not part of the model architecture. The blockchain network is separate from the AI Compute Network. A machine may participate in more than one node role, but role identity, eligibility/stake, duties, rewards and penalties remain separate.
+
+These operations must not be conflated: producing an AI model result; verifying an order/settlement record; and participating in blockchain consensus or validating ledger state. Distributed inference uses **Pipeline Parallelism**; this map does not substitute Tensor Parallelism.
+
+## 3. Network creation, joining and operation
+
+### 3.1 Create a network — source-defined workflow steps
+
+1. Select a compatible model that supports partitioning into independently assignable execution stages.
+2. Assess RAM/VRAM, CPU/GPU, storage, link speed/stability, runtime compatibility and the stated 20% safety margin.
+3. Check the number of assignable stages through practical benchmarking; a resource estimate alone is not a performance guarantee.
+4. The creator acts as Network Owner. The ownership/management plane establishes the Network ID and owner identity, registers the model and partition map, saves management settings, and registers the owner computer as the first member.
+
+The source does not define a persisted Create-Network state enumeration, exact failure transition for partial creation, or rollback/retry protocol. These are open implementation details.
+
+### 3.2 Join an existing network — source-defined workflow steps
+
+1. Supply a Network ID or invitation.
+2. Review model/resource requirements and run hardware compatibility checks.
+3. Estimate the stages the device can execute.
+4. Configure CPU, GPU, RAM, VRAM and bandwidth contribution limits and submit a membership request.
+5. The Network Owner approves the request and the node is registered with a technically verifiable identity.
+
+A node alias is display-only, not identity proof. Users can pause participation. Exact request states, approval timeout, rejection reason schema and revocation protocol are not defined by the source.
+
+### 3.3 Network member and stage coverage statuses
+
+The source names these compute-node connection statuses: `Active`, `Inactive`, `Weak Connection`, and `Unavailable`.
+
+Normal stage coverage and backup coverage must be presented separately. A node assignment alone does not establish resilience.
+
+### 3.4 Failure and backup-stage recovery
+
+When a primary node disconnects or performance degrades, the relevant task may be transferred to a backup node. Recovery must account for the last valid computation state so that work is not duplicated and an inconsistent output is not accepted.
+
+The source does not set numeric latency/availability thresholds, heartbeat intervals, retry counts, checkpoint frequency, stage handoff protocol or conflict-resolution rules. Real network testing must cover connectivity, transfer speed, latency, packet loss, runtime/model compatibility, stage order, a complete test request and uncovered stages.
+
+## 4. Explore, payment and order lifecycle
+
+### 4.1 Source-defined order statuses
+
+The source enumerates the following order statuses without specifying a complete transition table or guard for every edge:
+
+`Draft`, `Awaiting Payment`, `Payment Pending`, `Payment Verification`, `Queued`, `Running`, `Completed`, `Failed`, `Cancelled`, `Disputed`, and `Refunded`.
+
+The detailed distinction between `Awaiting Payment` and `Payment Pending`, and exact conditions for entering `Failed`, `Cancelled`, `Disputed` and `Refunded`, remain to be specified.
+
+### 4.2 Payment branches and queue admission
+
+**In-app payment**
+- Payment uses the project's native cryptocurrency.
+- The order is admitted to the execution queue only after the blockchain transaction reaches finality.
+- Escrow status and release conditions must follow the approved policy; this map does not define that policy.
+
+**External payment**
+- The provider/manager must have accepted the external payment method.
+- The order enters the Payment Verification Queue.
+- It moves to the execution queue only after the manager verifies the payment.
+
+The source leaves open how external payment is connected to the settlement record, price snapshot, Reputation and refund policy. No external-payment proof mechanism is selected here.
+
+### 4.3 End-to-end order workflow
+
+The source-defined happy-path milestones are:
+
+1. Discover a local or network service in Explore.
+2. Review the public service information.
+3. Continue and complete required input parameters.
+4. Create the order and its contract/version.
+5. Validate the accepted in-app or external payment method.
+6. Admit the order to the execution queue after its payment condition is satisfied.
+7. Execute with a local model or through the distributed compute network.
+8. Upload the provider's final output.
+9. Make the deliverable available to the customer for review.
+10. Record `Satisfied`, `Not Satisfied` or `No Feedback`.
+11. Submit the Settlement Record to verification stage one, then stage two.
+12. Run Final Settlement only after both verification stages pass.
+13. Record resulting payment, Reputation, rewards and final order status.
+
+Error, cancellation, dispute and refund paths must also be supported. The absence of a customer response must not automatically be interpreted as positive or negative feedback.
+
+## 5. Delivery and customer feedback
+
+### 5.1 Private delivery workflow
+
+A completed task's deliverable is uploaded to application-owned private object storage. The source requires a manifest containing Order ID, Delivery ID, file name/type/size/version, upload timestamp and SHA-256 file hash. Multiple files and a final project package are supported.
+
+Required controls include:
+- no public storage;
+- no disclosure of the underlying storage name/address to other users;
+- encryption at rest;
+- validation of actual file type and size;
+- a security scan before download;
+- Order ID and Customer ID scoped access;
+- authenticated customer access;
+- short-lived, revocable download authorization checked server-side on every request;
+- download history.
+
+After upload, the customer receives a delivery-available indication and can inspect file details/integrity and download the project. The review-window duration is not stated and must not be guessed.
+
+### 5.2 Customer feedback states and semantics
+
+The source-defined feedback values are `Satisfied`, `Not Satisfied`, and `No Feedback`.
+
+- **Satisfied:** store feedback, allocate the full Popularity Percentage to Good Reputation, then proceed to first-stage verification.
+- **Not Satisfied:** store feedback; assign 10% of the total payment amount to Bad Reputation; if Popularity Percentage exceeds 10%, allocate the excess to Good Reputation. This choice alone is not proof of provider misconduct. A contractual complaint is a separate `Dispute`.
+- **No Feedback:** record that exact state and leave Reputation pending until an approved policy determines its treatment. Do not infer satisfaction/dissatisfaction from silence or elapsed time.
+
+The review-window duration, No Feedback resolution, dispute triggers and dispute-resolution process remain open.
+
+## 6. Project Settlement Record lifecycle
+
+A separate Project Settlement Record is created for each completed order. It is the authoritative private record connecting:
+- order/customer/provider and task/model identifiers;
+- agreed price, payment amount/asset, timestamp and price/FX snapshots;
+- payment transaction and escrow status;
+- Reputation and lock/release details;
+- delivery manifest, hashes, sizes, scan status and private storage reference;
+- customer feedback and dispute status;
+- first- and second-stage committee membership, votes, ratios, results and signatures;
+- reward allocation, refund/released/pending amounts;
+- settlement hash, blockchain transaction, block height and finality.
+
+The full record remains in the application's private database. Only the settlement hash, order identifier, necessary financial information and signature roots are anchored on-chain. Private files, prompts, customer personal data and download links must not be published to the public chain.
+
+### 6.1 Source-defined Settlement Record statuses
+
+`Created`, `Payment Locked`, `Processing`, `Delivery Uploaded`, `Awaiting Customer Feedback`, `Awaiting First Verification`, `First Verification Closed`, `Awaiting Second Verification`, `Audit Completed`, `Approved`, `Disputed`, `Rejected`, `Settled`, `Refunded`, `Closed`, and the additionally specified `Frozen` state.
+
+The source explicitly associates a failed second-stage audit with `Frozen`: payment must not be finalized, the reason is recorded, and the record enters Dispute/Re-Review. A successful second-stage audit leads to `Audit Completed` and makes the record ready for Final Settlement.
+
+Other exact transition guards, reopening conditions, status ownership and terminal-state semantics are not fully specified. Order statuses and Settlement Record statuses are distinct vocabularies and must not be merged into one status field.
+
+## 7. Two-stage Task Verification
+
+Task Verification Nodes are independent from Blockchain Validators. A computer may perform both roles, but identities, eligibility, stake, duties, rewards and penalties remain distinct.
+
+### 7.1 Stage one — 100-member committee
+
+- Select 100 eligible and independent Task Verification Nodes.
+- Selection must be verifiably random, registered, conflict-aware and resistant to Sybil/control concentration.
+- Exactly 100 valid votes are required.
+- At least 80 must approve; at most 20 may reject.
+- 80/20 and 85/15 are passing examples; 79 approvals is not approved.
+- Nonresponse is not an approval.
+- Each vote is digitally signed and bound to the exact Settlement Record version hash and evidence hash. Changing the record invalidates signatures for the prior version.
+- After 100 valid votes, protocol rules calculate and close the stage; the last submitter does not acquire unilateral authority to close it.
+
+### 7.2 Stage two — independent 100-member audit committee
+
+- Select a second committee of 100 nodes with no overlap with stage one.
+- It audits the correctness and independence of stage one rather than blindly repeating the same review.
+- Exactly 100 valid audit votes are required.
+- At least 90 must approve; at most 10 may reject.
+- On success, record `Audit Completed`, confirm the first-stage result and make the record eligible for Final Settlement.
+- On failure, set the Settlement Record to `Frozen`, do not finalize payments, record the reason, and route into Dispute/Re-Review.
+
+At least 200 eligible independent nodes are therefore needed for the complete two-committee workflow. If that capacity is unavailable, the order remains `Pending Verification`; do not present a smaller committee as a complete 100-member stage.
+
+Selection randomness, common ownership detection, conflict proof, unavailable-member replacement, re-review limits and appeal periods remain open.
+
+## 8. Final Settlement and idempotency boundary
+
+Final Settlement is permitted only after stage one and stage two pass. The source-defined settlement steps are:
+
+1. Finalize the Project Settlement Record.
+2. Validate customer payment and Good/Bad Reputation allocations and locks.
+3. Calculate platform fee and the source-defined provider, network-owner, compute, task-verification and blockchain-related rewards.
+4. Release only authorized escrow amounts.
+5. Record reward transactions.
+6. Record the Final Settlement Hash.
+7. Mark settlement complete.
+
+No payment may occur twice. Every financial output must link to its Settlement Record ID and be reflected in the ledger. Exact fee/reward percentages, idempotency key design, transaction batching and rollback/refund mechanics are not specified here.
+
+## 9. Blockchain Validator lifecycle (separate from Task Verification)
+
+The source-defined Blockchain Validator statuses are `Not Registered`, `Registration Pending`, `Active`, `Standby`, `Inactive`, `Exiting`, `Unbonding`, `Suspended`, and `Slashed`.
+
+The described join lifecycle is: hardware compatibility check → generate validator identity → register validator key → lock the required stake → submit registration transaction → activation queue → active validator.
+
+The described exit lifecycle is: request unstake → stop selection for new duties → complete active commitments → enter Unbonding → release stake after the applicable violation check and unbonding period.
+
+The stake amount, duration, penalty rules and final consensus process are not determined in this architecture map. Blockchain Full Node, Blockchain Validator and AI Task Verification Node remain distinct roles.
+
+## 10. Failure, recovery and quality constraints
+
+| Risk or failure | Source-required response / invariant | Unspecified detail |
+|---|---|---|
+| Primary compute node unavailable or weak | Consider backup node and last valid computation state; prevent duplicate/inconsistent work | Detection threshold, checkpoint and transfer protocol |
+| Heterogeneous hardware or insufficient resources | Compatibility assessment, 20% margin, runtime check and practical benchmark | Benchmark suite and capacity model |
+| Slow/unstable network | Test connectivity, throughput, latency, packet loss and full-request behavior; show missing coverage | Numeric service thresholds and adaptive scheduler |
+| Owner computer failure | Protect management data and keep encrypted backups; do not make one computer the only copy | Recovery authority and failover topology |
+| Intermediate model data exposure | Minimize inputs, disclose distributed processing and avoid unnecessary retention | Confidential-compute design and approved protection level |
+| Malicious or replayed node traffic | Verify identity, protect communication, prevent replay/tampering, sandbox execution and restrict privileges | Wire protocol, cryptographic suite and concrete enforcement design |
+| Private deliverable access abuse | Server-side authorization per request, scoped access, short-lived revocable link and download history | Storage provider, key management and scan implementation |
+| Committee capacity/independence failure | Keep order Pending Verification until full independent committees are available | Replacement, timeout and resampling policy |
+| Verification rejection or audit failure | Do not settle; record reason and use Frozen/Dispute/Re-Review when second audit fails | Appeal deadlines, arbitrator and re-review count |
+| Duplicate settlement/reward | Enforce no-double-payment invariant and link all financial outputs to Settlement Record ID | Concrete idempotency and recovery mechanism |
+
+The source also warns that internet latency can severely constrain Pipeline Parallelism; large numbers of volunteer computers do not automatically provide datacenter-scale performance; and private object storage remains an application infrastructure dependency rather than a decentralized compute capability.
+
+## 11. Decisions that remain explicitly open
+
+This map does not turn unresolved questions into implementation decisions. Material open items include:
+
+- order response/review time limits; meaning and transition guards for intermediate order statuses; failed/cancelled/refund/dispute conditions;
+- No Feedback policy and its effect on Popularity Percentage and Reputation; dispute triggers and resolution;
+- external-payment verification evidence, pricing/FX snapshots and refund linkage;
+- Escrow release, Frozen resolution and repeated settlement protection;
+- committee randomness, eligibility, anti-Sybil/common-ownership and conflict checks; handling unavailable members; second-stage replacement and re-review;
+- signature algorithm, key custody/rotation/recovery, record canonicalization and on-chain anchor schema;
+- consensus/finality, blockchain validator stake, penalties and unbonding duration;
+- compute-node thresholds, stage scheduling, checkpoint/recovery protocol and intermediate-data confidentiality;
+- private object-storage provider, encryption/key ownership, malware scan and retention;
+- detailed API/transport, message schemas, retry policy and operational observability.
+
+These decisions remain assigned to the corresponding downstream architecture/protocol/security/feasibility tasks and owner approvals. They must not be inferred from this workflow map.
+
+## 12. Source traceability
+
+| Map area | Primary authoritative sections |
+|---|---|
+| Network creation, hardware admission and owner responsibilities | §§9–11 |
+| Explore, payment branches and order states | §12 |
+| End-to-end order workflow | §13 |
+| Role separation | §§14, 17 |
+| Validator membership and exit states | §18 |
+| Task Verification committees | §19, §§24–25 |
+| Private deliverable and access controls | §21 |
+| Customer feedback and Reputation semantics | §22 |
+| Settlement record fields and record states | §23 |
+| First/second verification gates | §§24–25 |
+| Final Settlement | §26 |
+| Node safety, intermediate data and wallet security | §28 |
+| Performance and failure risks | §29 |
+| Open decisions | §31 |
+
+## 13. Acceptance and limitations
+
+This partition is a source-traceable conceptual workflow/state map. It maps explicitly named lifecycle steps, status vocabularies, verification thresholds, security/failure invariants and unresolved transition decisions. It intentionally does not claim that a runtime state machine, API, scheduler, node failover, storage service, validator protocol, settlement engine or Windows application has been implemented.
+
+**OUT-006 evidence:** this document, cross-checked against the read-only source sections listed above and the existing interface/dependency map.
+
+**Still open for WP-ARCH-001:** OUT-002 system architecture/deployment context, OUT-007 security/trust/privacy map, OUT-008 consolidated decisions and task traceability. ACC-006 and ACC-007 remain pending; this step does not close the parent architecture task.
