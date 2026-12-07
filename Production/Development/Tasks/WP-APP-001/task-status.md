@@ -1,8 +1,8 @@
 # Task Status — WP-APP-001: Windows desktop shell, navigation and dashboard
 
 - Schema: 1.4
-- Graph status: `in_progress`
-- Execution phase: `final_review`
+- Graph status: `done`
+- Execution phase: `completed`
 - Selected by: `senior-engineer`
 - Selection reason: First ready task by Catalog and stable topological order; both direct hard prerequisites are done.
 - Source baseline: `30d6f0617fb3e8c7f1196c3ae147de9950704ce7`
@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `5 / WAVE-004`
 - Scheduling: `sequential_default`; no parallel execution authorized.
-- Current task result: The design and Project Mapping deliverables remain accepted, but closure commit 2bd1bc2750bc2172e494fffe29cad3fe49c94b66 failed repository-root Graph Guard because this file contained a duplicate trailing record-end marker. STEP-009 preserves the failure evidence; the task is temporarily reopened pending a narrow wrapper correction and exact-main CI revalidation.
+- Current task result: WP-APP-001 is accepted and closed as a domain-baseline/design task. The duplicate canonical record-end suffix was removed in correction commit d9c0401c44d39bad051240ed81faff01ab7d8dea; exact-main quality run 47906363702 succeeded. STEP-009 retains the previous CI failure and its root cause; STEP-010 records the successful correction verification. No Windows application source, executable, Build, Publish or Runtime is claimed.
 - Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
 
 ## 1. Task scope and source interpretation
@@ -280,7 +280,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
 {
   "schema_version": "1.4",
   "task_id": "WP-APP-001",
-  "graph_status": "in_progress",
+  "graph_status": "done",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -1022,13 +1022,80 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "follow_up": "Trim only the duplicated trailing suffix after the first canonical END marker, verify exactly one START and one END marker, rerun the exact-main workflow, then append a successful final acceptance attempt and restore graph status to done.",
       "previous_attempt_hash": "400f3521ee34efce2d0fcb7715f475f957743fd34d8d57fde337f5483f91fbd2",
       "attempt_hash": "7bf4052c224ea3435a2a776ec10ed865d4c212f583d4a3b4ffa07b67ad66b1d0"
+    },
+    {
+      "attempt_id": "WP-APP-001-STEP-010",
+      "started_at": "2026-12-07T20:01:06.000Z",
+      "ended_at": "2026-12-07T20:01:15.000Z",
+      "result": "succeeded",
+      "summary": "Completed the narrow Task Status wrapper correction. Exact-main repository quality run 47906363702 completed successfully on SHA d9c0401c44d39bad051240ed81faff01ab7d8dea. The WP-APP-001 file now contains exactly one canonical START marker and one END marker, with no trailing duplicate fragment. Rechecked the accepted Design output, ACC-001..ACC-007, ten role logs and twelve Project Mapping partitions; none changed in this correction. The prior failure remains preserved in STEP-009. Senior Engineer restores WP-APP-001 to done; no Windows application or runtime is claimed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md",
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records clean exact-main quality evidence on correction commit d9c0401c44d39bad051240ed81faff01ab7d8dea; the final graph/Task Status synchronization commit is created immediately after this record and receives its own GitHub SHA.",
+      "related_commits": [
+        "d9c0401c44d39bad051240ed81faff01ab7d8dea",
+        "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
+        "703923e2583fcc849c76dad51cca19be55c28935"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record validation and design acceptance only; no Windows device/runtime test occurred.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade/runtime change occurred.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Retained final Design and Project Mapping acceptance",
+          "command": "Review unchanged WP-APP-001 Design output, ACC-001..ACC-007, ten role logs and twelve canonical Project Mapping partitions; inspect only the record wrapper correction.",
+          "environment": "GitHub main snapshot @ d9c0401c44d39bad051240ed81faff01ab7d8dea",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The correction changed no design/map content. STEP-008's detailed acceptance review remains valid, and STEP-009 records only the serialization defect.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow after Task Status wrapper correction",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47906363702,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47906363702",
+          "note": "Run completed with conclusion success on exact SHA d9c0401c44d39bad051240ed81faff01ab7d8dea. The repository-root Task Status reader accepted exactly one canonical record block; all workflow steps succeeded.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact Project Mapping verification",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47897989125,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47897989125",
+          "note": "The exact Project Mapping verification commit ac49b912ac8aa45e247f4d34ffe403d3db1e0933 passed; none of its twelve map partitions or ten role logs changed afterward. The later exact-main run 47906363702 additionally validated the corrected current repository tree.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "WP-APP-001 is restored to done after exact-main correction verification. Resume WP-MODEL-001 from its existing committed workspace and begin the Project Structure Engineer normal activation.",
+      "previous_attempt_hash": "7bf4052c224ea3435a2a776ec10ed865d4c212f583d4a3b4ffa07b67ad66b1d0",
+      "attempt_hash": "73674c960dfa0fc92357f65a7f23cd0133126d02953eae2ed6e5bb405fe005fc"
     }
   ],
   "execution_summary": {
-    "attempt_count": 9,
+    "attempt_count": 10,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-APP-001-STEP-009",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-APP-001-STEP-010",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-APP-001/task-status.md",
@@ -1060,20 +1127,22 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "ecee42b3bda0745527fb92fe8095e08d0e0dae04",
       "703923e2583fcc849c76dad51cca19be55c28935",
       "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
-      "1f1c13be501b2c7e9cc279334f94391aa43b8895"
+      "1f1c13be501b2c7e9cc279334f94391aa43b8895",
+      "d9c0401c44d39bad051240ed81faff01ab7d8dea"
     ],
     "tests_passed": [
       "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines.",
       "Manual review of all ten WP-APP-001 role Work Logs, Task Status, source Sections 2–3, Design output, all twelve canonical map partitions, five overall-vision baselines, Catalog and WP-APP-002..007 ownership.",
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Manual final review of main-document.md §§2–3, WP-APP-001 design output, ACC-001..ACC-007, the ten WP-APP-001 Work Logs, five overall-vision baselines, all twelve canonical Project Mapping partitions, child ownership, and current-vs-target implementation state.",
-      "Manual final review of main-document.md §§2–3, WP-APP-001 Catalog scope, Task Status, ACC-001..ACC-007, the ten WP-APP-001 role Work Logs and all twelve canonical Project Mapping partitions; confirm unchanged design/map outputs and closure-only diff."
+      "Manual final review of main-document.md §§2–3, WP-APP-001 Catalog scope, Task Status, ACC-001..ACC-007, the ten WP-APP-001 role Work Logs and all twelve canonical Project Mapping partitions; confirm unchanged design/map outputs and closure-only diff.",
+      "Review unchanged WP-APP-001 Design output, ACC-001..ACC-007, ten role logs and twelve canonical Project Mapping partitions; inspect only the record wrapper correction."
     ],
     "tests_failed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": "Reopened for one narrow Task Status wrapper correction and exact-main repository CI revalidation; prior source/design acceptance artifacts remain unchanged."
+    "reopened_reason": null
   },
   "agent_reviews": [
     {

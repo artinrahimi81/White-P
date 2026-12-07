@@ -88,3 +88,12 @@
 - STEP-009 appends the failed run and hash-chain evidence; task is temporarily `in_progress` until the wrapper is fixed and exact-main quality verification is clean. The accepted UI design, mapping partitions and ACC-001..ACC-007 are not changed.
 - Correction scope: preserve the first complete canonical JSON block and remove only the duplicated trailing fragment. No Graph Guard code, test, requirement, evidence or acceptance threshold is weakened.
 - Next: verify correction commit CI, then append the successful final acceptance attempt and return graph status to `done`.
+
+
+## 2026-12-07 — Final closure after exact-main correction verification
+
+- Exact wrapper correction commit: `d9c0401c44d39bad051240ed81faff01ab7d8dea`.
+- Exact quality workflow: run **47906363702**, completed with conclusion **success** on that exact SHA: https://github.com/artinrahimi81/White-P/actions/runs/47906363702.
+- Verified all workflow steps succeeded: repository unit tests (74), compileall, Windows Product Build Manifest schema, standalone graph validation and repository-root Task Status/decomposition/work-log validation.
+- Confirmed the canonical Task Status file has exactly one START marker and one END marker; the extra 143-character suffix is gone. STEP-009 retains the previous failure; STEP-010 records the successful correction verification and extends the hash chain.
+- Senior Engineer restores WP-APP-001 to done; all seven design acceptance criteria and final Project Mapping hand-back remain accepted. No Windows application/runtime is claimed.

@@ -1,8 +1,8 @@
 # Task Status — WP-MODEL-001: Model catalogue, provenance and licence compliance
 
 - Schema: `1.4`
-- Graph status: `blocked`
-- Execution phase: `blocked`
+- Graph status: `in_progress`
+- Execution phase: `planning`
 - Selected by: `senior-engineer`
 - Selection reason: First eligible ready task in stable Task Catalog/topological order after closing WP-APP-001; both genuine direct prerequisites are done.
 - Source baseline: `2bd1bc2750bc2172e494fffe29cad3fe49c94b66`
@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: The workspace is committed, but specialist activation is temporarily held because the repository-wide quality workflow reported TASK_STATUS_READ in the historical WP-APP-001 record wrapper. The WP-MODEL-001 record and its 81 fixed/22 task-specific checks parsed successfully. Resume after the exact-main Graph Guard gate is clean.
+- Current task result: WP-MODEL-001 has resumed after repository-wide quality run 47906363702 passed on exact main SHA d9c0401c44d39bad051240ed81faff01ab7d8dea. The global Task Status wrapper defect is corrected; Project Structure Engineer remains the first queued specialist. No model-domain deliverable, exact model selection, licence approval or product runtime is claimed yet.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
@@ -291,7 +291,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
 {
   "schema_version": "1.4",
   "task_id": "WP-MODEL-001",
-  "graph_status": "blocked",
+  "graph_status": "in_progress",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -477,24 +477,73 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "follow_up": "Repair only the duplicate WP-APP-001 Task Status suffix; verify exact-main repository quality CI passes, then resume WP-MODEL-001 with Project Structure Engineer as the first specialist.",
       "previous_attempt_hash": null,
       "attempt_hash": "5666958b4d69cd0c293bba6680b8df2bb1a6245d02de12c77f94d04e25bcb773"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-002",
+      "started_at": "2026-12-07T20:01:06.500Z",
+      "ended_at": "2026-12-07T20:01:15.500Z",
+      "result": "partial",
+      "summary": "The shared repository integrity blocker has been removed. Exact-main quality workflow 47906363702 completed successfully on correction commit d9c0401c44d39bad051240ed81faff01ab7d8dea; all workflow steps succeeded, including 74 unit tests, compileall, product manifest schema, graph structure and repository-root Task Status/work-log/decomposition validation. WP-MODEL-001 is unblocked and resumed at its already committed workspace; all specialist activations remain queued, with Project Structure Engineer still first. No model-domain deliverable or product implementation is claimed by this checkpoint.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records clean repository CI on exact main correction commit d9c0401c44d39bad051240ed81faff01ab7d8dea; the direct-main unblock/status synchronization is committed separately immediately afterward.",
+      "related_commits": [
+        "d9c0401c44d39bad051240ed81faff01ab7d8dea",
+        "1f1c13be501b2c7e9cc279334f94391aa43b8895"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository CI and Task Status recovery only; no model or Windows product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade/runtime change occurred.",
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository integrity workflow after correcting the global Task Status wrapper",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47906363702,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47906363702",
+          "note": "Completed successfully on exact SHA d9c0401c44d39bad051240ed81faff01ab7d8dea. The shared WP-APP-001 Task Status wrapper is now valid and the repository-root validator passed. WP-MODEL-001 itself is unblocked; its own specialist and final mapping gates remain pending.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": "Resumed after the mandatory repository-root Graph Guard and exact-main quality workflow returned success on 2026-12-07.",
+      "contract_changes": [],
+      "follow_up": "Activate Project Structure Engineer as the first normal specialist; complete the structural path/ownership hand-off before the Feasibility Engineer authors the model-domain baseline.",
+      "previous_attempt_hash": "5666958b4d69cd0c293bba6680b8df2bb1a6245d02de12c77f94d04e25bcb773",
+      "attempt_hash": "ed2240fefe900209face0b0d49794c2eab849551cea05cdf156b4daf3c2c65ee"
     }
   ],
   "execution_summary": {
-    "attempt_count": 1,
+    "attempt_count": 2,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-001",
+    "last_attempt_id": "WP-MODEL-001-STEP-002",
     "last_attempt_result": "partial",
-    "changed_files": [],
+    "changed_files": [
+      "Production/Development/dependency-graph.json",
+      "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+      "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+    ],
     "related_commits": [
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
-      "2bd1bc2750bc2172e494fffe29cad3fe49c94b66"
+      "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
+      "d9c0401c44d39bad051240ed81faff01ab7d8dea"
     ],
-    "tests_passed": [],
+    "tests_passed": [
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
     "tests_failed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
-    "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on the malformed canonical Task Status record in WP-APP-001. Resume WP-MODEL-001 after the shared repository integrity gate is clean; no specialist has been activated and no model-domain output has been claimed.",
-    "reopened_reason": null
+    "blocked_reason": null,
+    "reopened_reason": "Resumed after the mandatory repository-root Graph Guard and exact-main quality workflow returned success on 2026-12-07."
   },
   "agent_reviews": [
     {
@@ -645,7 +694,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "reason": "This task creates a new domain-baseline output from the read-only source and does not modify a previously approved product requirement or shared contract. Any later approved changes must use the controlled Change Register and affected-task reconciliation.",
     "evidence": []
   },
-  "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on the malformed canonical Task Status record in WP-APP-001. Resume WP-MODEL-001 after the shared repository integrity gate is clean; no specialist has been activated and no model-domain output has been claimed.",
+  "blocked_reason": null,
   "deferral": null,
   "task_definition": {
     "task_type": "domain-baseline",
