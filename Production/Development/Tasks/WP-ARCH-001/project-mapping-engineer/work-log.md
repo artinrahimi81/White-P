@@ -52,3 +52,11 @@
 - ACC-003: passed for the source-defined component/actor/logical-owner/consumer catalogue. Full task acceptance remains open (ACC-004 through ACC-007 pending).
 - Prior repository validation: run 47846019171 passed on commit 03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5; this next commit requires its own CI result.
 - Next: domain model, data ownership and persistence map; then interfaces/contracts and workflows/state machines.
+
+
+## CI record correction — 2026-12-07T14:56:13.754Z
+
+- Workflow run 47847018701 (https://github.com/artinrahimi81/White-P/actions/runs/47847018701) reported two task-record errors: the PM-03 Markdown check text differed from the canonical wording, and the prior successful CI gate used an invalid environment label.
+- Restored the exact fixed-parameter wording and changed the successful gate environment to `CI`, retaining its run ID and HTTPS URL.
+- Appended STEP-005 with the exact failed-run evidence; no prior failure is removed.
+- Next: rerun Graph Guard against the corrected record before accepting the next partition.

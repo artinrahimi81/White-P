@@ -311,7 +311,7 @@ Not applicable; no additional task-specific parameter assigned.
 |---|---|---|---|---|
 | PM-01 | Identify all relevant current and planned components. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-02 | Inspect and state actual current status from real files, code or behavior. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
-| PM-03 | Identify inputs, outputs, owners and consumers. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-04 | Map component links, contracts, data flows and control flows. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
 | PM-05 | Reference actual repository paths, source sections and evidence. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
@@ -668,7 +668,7 @@ No consultation is required for the first system-context slice. No specialist re
           "kind": "static_analysis",
           "name": "Repository Graph Guard on corrected schema 1.4 task record",
           "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-          "environment": "GitHub Actions",
+          "environment": "CI",
           "result": "passed",
           "run_id": 47846019171,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/47846019171",
@@ -682,13 +682,53 @@ No consultation is required for the first system-context slice. No specialist re
       "contract_changes": [],
       "follow_up": "Verify the new commit and its automatic quality workflow, then continue WP-ARCH-001 with the domain model, data ownership and persistence partition. Do not mark the entire task done until ACC-004 through ACC-007 and all other deliverables pass.",
       "previous_attempt_hash": "65d5e6abfce34162d9378503039516540ecfb589d4504ff4330356cb387f4857",
-      "attempt_hash": "7e78921e67d8ea20021472a26f65395447d30a33511e0170872eeaf6f2c3ca5a"
+      "attempt_hash": "cffd9bcabf7c1488107eaeed067572bc715477940f2e6091abd02ab18ea2614a"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-005",
+      "started_at": "2026-12-07T14:56:13.754Z",
+      "ended_at": "2026-12-07T14:56:13.755Z",
+      "result": "partial",
+      "summary": "Recorded the repository Graph Guard failure on the component-map commit and corrected two task-record mismatches: the Markdown PM-03 row differed from the canonical parameter text, and the previous passed CI gate used an invalid environment label. The corrected record requires a new validation run.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This corrective attempt is included in the commit that records it; its published commit SHA is verified externally and will be cross-referenced by a subsequent append-only attempt.",
+      "related_commits": [
+        "d826f6249ade2a44825a41e4591d509e65bbc74f"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record validation; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on component-map checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47847018701,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47847018701",
+          "note": "The run reported FIXED_PARAMETER_MARKDOWN_MISMATCH for PM-03 and CI_GATE_WITHOUT_RUN_EVIDENCE because the passed GATE-002 entry did not use environment=CI. No graph topology error, unit-test failure or manifest-schema error was reported.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "Two repository-record consistency issues were found and are corrected in this checkpoint: restore exact canonical PM-03 wording in its Markdown table, and set the prior successful GitHub Actions gate environment to CI while preserving its run ID and HTTPS URL.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Run the repository-level Graph Guard on the corrected record. Once it passes, continue with the domain-model/data/persistence output already prepared; do not mark ACC-004 accepted until that document is committed and reviewed.",
+      "previous_attempt_hash": "cffd9bcabf7c1488107eaeed067572bc715477940f2e6091abd02ab18ea2614a",
+      "attempt_hash": "10fb41424bb4bcd8feea144653ea08d676ad80c7e21367ece0df9badff2d4ffe"
     }
   ],
   "execution_summary": {
-    "attempt_count": 4,
+    "attempt_count": 5,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-004",
+    "last_attempt_id": "WP-ARCH-001-STEP-005",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -701,7 +741,8 @@ No consultation is required for the first system-context slice. No specialist re
       "3c91f153bb064f36507857415702704159dc00dd",
       "261a34450b198b7be456cac31d52a0e499b88839",
       "2805760b4ada3870e1f559fe810c083d4e41b430",
-      "03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5"
+      "03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5",
+      "d826f6249ade2a44825a41e4591d509e65bbc74f"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
