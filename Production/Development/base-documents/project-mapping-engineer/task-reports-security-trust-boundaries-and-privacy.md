@@ -280,3 +280,10 @@ It does **not** certify security, assign likelihood scores, approve cryptographi
 **OUT-007 evidence:** this document, the read-only product source at blob 5253d29bd2f70043719777d6335200b498c81ffb, the Safety Engineer overall-vision baseline at blob 91f6db75521669911ed83d4dcf9d9cf21272ba54, and its durable task reports.
 
 **Still open for WP-ARCH-001:** OUT-002 system architecture/deployment context and OUT-008 consolidated decisions/task traceability. ACC-007 remains pending; the parent task stays in_progress.
+
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.

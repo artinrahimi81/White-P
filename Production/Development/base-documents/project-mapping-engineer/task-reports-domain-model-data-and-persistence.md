@@ -149,3 +149,9 @@ Do not resolve these questions with an arbitrary database, public-chain payload,
 This partition satisfies the domain/data/persistence mapping scope for ACC-004 at a conceptual architecture level. It does not create database migrations, API schemas, cryptographic protocol details, wallet custody decisions or production storage integrations. ACC-005 through ACC-007 and the remaining task outputs stay open.
 
 **Evidence paths:** `Production/task-decomposition/main-document.md`; `Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md`; `Production/Development/windows-product-build.json`; `Production/Development/dependency-graph.json`.
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.

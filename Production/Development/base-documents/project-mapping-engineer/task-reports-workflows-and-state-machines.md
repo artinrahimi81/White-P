@@ -273,3 +273,10 @@ This partition is a source-traceable conceptual workflow/state map. It maps expl
 **OUT-006 evidence:** this document, cross-checked against the read-only source sections listed above and the existing interface/dependency map.
 
 **Still open for WP-ARCH-001:** OUT-002 system architecture/deployment context, OUT-007 security/trust/privacy map, OUT-008 consolidated decisions and task traceability. ACC-006 and ACC-007 remain pending; this step does not close the parent architecture task.
+
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.

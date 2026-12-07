@@ -104,3 +104,70 @@ Append one entry per Task containing:
 - Senior Engineer hand-back and acceptance state.
 
 The root index is append-only. Each partition owns its detailed map content and cross-references stable element IDs rather than duplicating canonical definitions. Keep current consolidated map views and append-only Task update history consistent with the method in overall-vision.md.
+
+
+## WP-ARCH-001 — Product architecture boundaries and shared contracts
+
+- **Mapping activation:** `MAP-WP-ARCH-001-001`
+- **Final map date:** 2026-12-07
+- **Repository:** `artinrahimi81/White-P`, branch `main`
+- **Latest reviewed mapping baseline:** `8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a`
+- **Original Task workspace commit:** `261a34450b198b7be456cac31d52a0e499b88839`
+- **Authoritative product source:** `Production/task-decomposition/main-document.md`, blob `5253d29bd2f70043719777d6335200b498c81ffb`, Sections 1–32.
+- **Task Catalog:** `Production/Development/task-catalog.md`, blob `34a8805d87fc47ec4d872f7002f62a33f236413c`; 455 Task headings.
+- **Dependency graph:** 455 Task nodes, 1,126 direct edges, 19 conservative waves. WP-ARCH-001 has direct prerequisite WP-INIT-002 and 25 direct dependents; traversal found 451 transitive scheduling descendants. The descendant count is a scheduling closure, not evidence that every descendant has a semantic code regression.
+- **Task outcome:** all OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 passed for the WP-ARCH-001 architecture-baseline scope. The final Task Status and graph record the Task as done after independent Senior Engineer coordinator hand-back and exact-commit quality verification.
+- **Current/target boundary:** planned application/network/blockchain capabilities remain target architecture. The Windows build manifest remains `pending_decision`, owner approval is false, and no product source target/build/test/publish/smoke commands or executable are claimed.
+
+### Ten-role Work Log audit
+
+All ten canonical role folders and Work Log files were inspected in full after Senior Engineer corrected workspace provisioning. Every path exists and is readable.
+
+| Role | Final Task role state | Work Log result |
+|---|---|---|
+| Senior Engineer | `not_applicable` as separate technical-specialist turn; mandatory coordinator lifecycle performed | Current-dated corrective/coordinator record only, created 2026-12-07; no retrospective chronology invented |
+| Execution Engineer | `not_applicable` | Present, genuinely empty |
+| QA Testing Engineer | `not_applicable` | Present, genuinely empty |
+| Safety Engineer | `not_applicable` | Present, genuinely empty |
+| Project Structure Engineer | `completed`, one normal activation | Existing authentic history preserved |
+| Design Engineer | `not_applicable` | Present, genuinely empty |
+| UX Interaction Engineer | `not_applicable` | Present, genuinely empty |
+| Feasibility Engineer | `not_applicable` | Present, genuinely empty |
+| Idea Alignment Engineer | `not_applicable` | Present, genuinely empty |
+| Project Mapping Engineer | `completed`, one normal activation | Existing history preserved; same activation resumed and completed, `normal_activation_count = 1` |
+
+No non-activated specialist was activated to fill a missing record. Seven N/A logs are zero-byte files, not invented work histories. The two pre-existing specialist histories were not overwritten.
+
+### Twelve canonical map partitions
+
+All twelve canonical partition paths now have substantive or preserved evidence-backed content; no placeholder partition was created.
+
+1. `task-reports-system-context-and-stakeholders.md`
+2. `task-reports-requirements-and-task-traceability.md`
+3. `task-reports-system-architecture-and-deployment.md`
+4. `task-reports-components-and-ownership.md`
+5. `task-reports-domain-model-data-and-persistence.md`
+6. `task-reports-interfaces-contracts-and-dependencies.md`
+7. `task-reports-workflows-and-state-machines.md`
+8. `task-reports-security-trust-boundaries-and-privacy.md`
+9. `task-reports-tests-and-acceptance-evidence.md`
+10. `task-reports-operations-observability-and-recovery.md`
+11. `task-reports-decisions-risks-and-open-questions.md`
+12. `task-reports-change-impact-and-regression.md`
+
+The four previously absent substantive partitions were added: requirements/task traceability; tests and acceptance evidence; operations/observability/recovery; change impact/regression. Existing partition histories were retained and received a dated final-activation reconciliation note so old "pending/remaining" text remains historically intelligible rather than contradictory.
+
+### Verification and CI evidence
+
+- **Workspace provisioning:** commit `df876259e592685d957f6d53cc610307a821cdc8`; CI run [47881943308](https://github.com/artinrahimi81/White-P/actions/runs/47881943308) succeeded.
+- **Graph Guard correction:** commit `8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc`; CI run [47882317590](https://github.com/artinrahimi81/White-P/actions/runs/47882317590) succeeded; 74 tests passed, including missing/empty N/A Work Log and Senior coordinator lifecycle regressions. Compileall, manifest schema, graph-only and repository-wide checks passed; the Graph Guard runs reported 455 tasks / 1,126 edges / 0 errors / 0 warnings.
+- **Mapping resume and four new partitions:** commit `8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a`; CI run [47884612049](https://github.com/artinrahimi81/White-P/actions/runs/47884612049) succeeded; all 74 tests and each reported workflow step passed, including compileall, manifest schema, graph structure and repository-wide integrity.
+- **Independent Senior Engineer coordinator hand-back:** recorded in `Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md`; no separate Senior technical-specialist activation was created.
+- **Mapper completion record:** `Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md`; one activation only, count remains 1.
+- **Final Task Status / graph:** synchronized in the final Task closure commit; graph node shape remains exactly `id`, `depends_on`, `status`, with no dependency edges added, removed or reclassified.
+
+### Limitations and unresolved product work
+
+This mapping baseline is not a completed Windows application or release. No Windows application build, installer, launch/smoke test, local inference, distributed compute run, blockchain/validator/wallet operation, private delivery integration or production deployment is claimed. Technology and implementation decisions remain assigned to their downstream Tasks and owner approvals. The source specification remains read-only.
+
+**Senior Engineer hand-back:** accepted for WP-ARCH-001 architecture-baseline scope after verifying the ten role logs, eight output files, twelve canonical partitions, traceability, current-versus-target boundary, regression/CI evidence and unchanged graph contract.

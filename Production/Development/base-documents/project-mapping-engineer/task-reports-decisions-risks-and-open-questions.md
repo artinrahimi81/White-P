@@ -241,3 +241,10 @@ This register completes the **mapping** of the unresolved decisions and risks to
 **Owner decisions still open:** all OD entries marked open, especially OD-01 / WP-ARCH-020 (Windows technology and product target). They must be resolved only by their assigned tasks and approval authorities.
 
 **Implementation and launch boundary:** a completed WP-ARCH-001 baseline is not a completed product. The Windows application, local model runtime, distributed network, wallet, blockchain, delivery, settlement and feature security controls still require their own graph tasks, real code, tests, Windows Build/Runtime evidence, and integrated readiness approval.
+
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.

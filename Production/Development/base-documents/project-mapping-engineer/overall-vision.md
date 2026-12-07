@@ -306,3 +306,10 @@ Never create an empty placeholder map, duplicate partition, alternate map root o
 ### Mandatory append-only Task note in this overall-vision
 
 For every completed mapping activation, append one concise Task-ID-labelled durable note here, consistent with the existing role lifecycle rule. Include the Task ID, map-update ID, a reusable structural/mapping lesson or verified no-map-change result, and references to the canonical partition files/sections updated. Preserve every earlier line. Do not copy diagrams, component inventories, full traceability matrices or detailed current project-map content into this overall-vision; those belong in task-reports.md and its twelve derived map files.
+
+
+## WP-ARCH-001 — Project Mapping Engineer durable note — MAP-WP-ARCH-001-001 (2026-12-07)
+
+WP-ARCH-001's domain-baseline map is consolidated across all twelve canonical partitions, with source Sections 1–32 traced to REQ-01–REQ-16, task identities, components, outputs and acceptance evidence. The reusable process lesson is now explicit and validator-enforced: every selected Task workspace must contain all ten canonical role Work Logs regardless of specialist activation; a genuinely empty file is acceptable for a role marked `not_applicable`, while a missing or unreadable file is not. This requirement does not authorize fabrication or retrospective reconstruction of specialist work. The seven unactivated WP-ARCH-001 specialist logs remain zero-byte, the two pre-existing role histories are preserved, and the Senior Engineer coordinator record is a current-dated correction only.
+
+Canonical detailed content and the activation index are in `task-reports.md` under `MAP-WP-ARCH-001-001`, and the twelve `task-reports-*.md` partitions. The four newly completed substantive partitions are requirements/task traceability, tests/acceptance evidence, operations/observability/recovery, and change impact/regression. The map keeps graph prerequisites distinct from Catalog grouping and keeps target architecture distinct from verified implementation. The Windows application/build target remains pending owner decision; the mapping does not claim an implemented product.

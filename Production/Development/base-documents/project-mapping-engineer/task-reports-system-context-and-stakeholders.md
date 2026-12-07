@@ -118,3 +118,9 @@ Each item remains open until its designated task produces evidence and any requi
 This first slice is acceptable as a system-context and stakeholder map when its source traceability, current-versus-target distinction, infrastructure boundaries, role separation and unresolved-decision treatment are preserved. It does not complete WP-ARCH-001 by itself. Component ownership, domain/data contracts, interfaces, state/workflow maps, quality/failure analysis and the consolidated open-decision register remain outstanding.
 
 **Evidence paths:** Production/task-decomposition/main-document.md; Production/Development/task-catalog.md; Production/Development/dependency-graph.json; Production/Development/windows-product-build.json.
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.

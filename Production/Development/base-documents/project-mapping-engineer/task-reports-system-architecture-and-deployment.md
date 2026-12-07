@@ -236,3 +236,10 @@ It does **not** choose technology or physical deployment, and it does not claim 
 **OUT-002 evidence:** this document, the read-only product source at blob 5253d29bd2f70043719777d6335200b498c81ffb, the current Windows manifest at blob 87221704b3b865f77b25216f96629e430d3a3801, and the other source-traceable WP-ARCH-001 mapping outputs.
 
 **Remaining WP-ARCH-001 output:** OUT-008 consolidated decisions, residual risks and downstream task traceability. All remaining open choices must stay unapproved until their assigned tasks and required owner decisions are complete.
+
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.

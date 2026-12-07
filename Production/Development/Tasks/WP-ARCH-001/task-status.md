@@ -5,11 +5,11 @@
 - Task title: Product architecture boundaries and shared contracts
 - Objective: Create the source-traceable domain architecture and shared contract baseline required before downstream implementation.
 - Graph status: in_progress
-- Execution phase: specialist_execution
+- Execution phase: final_verification
 - Selected by: senior-engineer
-- Selection reason: No task was in_progress; WP-ARCH-001 is the only not_started task whose direct prerequisite WP-INIT-002 is done.
-- Current normal specialist turn: project-mapping-engineer
-- Orchestration state: active
+- Selection reason: WP-ARCH-001 resumed after its mandatory ten-role Workspace paths and Graph Guard validation were corrected; the same Project Mapping activation was completed and independently handed back.
+- Current normal specialist turn: none (Project Mapping activation completed)
+- Orchestration state: active; awaiting exact-commit final CI before graph closure
 - Topological position / wave: 3 / WAVE-003 (wave index 3)
 - Scheduling: sequential_default; parallel execution not authorized.
 
@@ -38,16 +38,16 @@
 | ACC-004 | Domain model, data ownership and persistence boundaries | Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md |
 | ACC-005 | Cross-domain interfaces, dependencies, state and failure contracts | Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md |
 | ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md; task-reports-workflows-and-state-machines.md |
-| ACC-007 | Open decisions and source-to-task traceability | Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks. | pending | Pending |
+| ACC-007 | Open decisions and source-to-task traceability | Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks. | passed | task-reports.md (MAP-WP-ARCH-001-001); task-reports-requirements-and-task-traceability.md; task-reports-decisions-risks-and-open-questions.md; Senior Engineer hand-back |
 
-All eight task-deliverable outputs OUT-001 through OUT-008 remain verified. The twelve canonical Project Mapping partition concerns now have substantive or existing evidence-backed content; final ACC-007 acceptance remains pending until the activation index entry and independent Senior Engineer hand-back are recorded.
+All eight task-deliverable outputs OUT-001 through OUT-008 are verified. All twelve canonical Project Mapping partitions have substantive or preserved evidence-backed content; the root index contains MAP-WP-ARCH-001-001; and the independent Senior Engineer coordinator hand-back is recorded. ACC-001 through ACC-007 are passed. The Task remains in_progress only until this candidate's exact-commit CI gate succeeds.
 
 ## 5. Agent execution order
 
 | Order | Role | Scope | State |
 |---:|---|---|---|
 | 1 | project-structure-engineer | Mandatory path/workspace gate and structural handoff | completed |
-| 2 | project-mapping-engineer | Primary owner; system context, stakeholder map and shared contract baseline | active |
+| 2 | project-mapping-engineer | Primary owner; system context, stakeholder map and shared contract baseline | completed |
 | — | Other fixed roles | Not activated unless a later deliverable requires their specialty; reasons recorded below | not_applicable / not_scheduled |
 
 ## 6. Agent lifecycle and parameter registers
@@ -66,13 +66,13 @@ Agent states: not_scheduled, queued, active, completed, not_applicable, blocked.
 
 | Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
-| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | pending |
-| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
@@ -300,7 +300,7 @@ Not applicable; no additional task-specific parameter assigned.
 
 ### project-mapping-engineer
 
-- State: active
+- State: completed
 - Normal activation_count: 1
 - Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md
@@ -316,7 +316,7 @@ Not applicable; no additional task-specific parameter assigned.
 | PM-04 | Map component links, contracts, data flows and control flows. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-05 | Reference actual repository paths, source sections and evidence. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
-| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 
 **Group 2 — task-specific parameters**
 
@@ -325,22 +325,23 @@ Not applicable; no additional task-specific parameter assigned.
 | PM-T01 | Map the system purpose, operating modes, principal actors and high-level infrastructure boundaries to source sections. | Windows-first local/distributed AI, AI Compute Network, management responsibilities, Blockchain Network and external stakeholders are explicitly separated. | System-context partition with source-section traceability. | passed |
 | PM-T02 | Trace every mapped component and stakeholder to a source requirement and identify its logical owner and consumers without inventing an organization or deployment topology. | Each actor and boundary is sourced; logical responsibility is distinguished from unresolved operational ownership. | System-context and component/ownership partitions. | passed |
 | PM-T03 | Separate observed repository implementation from the target architecture and preserve unapproved decisions as open. | No planned capability is described as implemented; Windows target/technology and runtime decisions remain open. | System-context partition and Windows build manifest. | passed |
-| PM-T04 | Maintain requirement-to-task-to-component-to-evidence traceability across all WP-ARCH-001 deliverables. | Source sections are mapped to this task and downstream packages; the final partition index is updated only when evidence-backed outputs exist. | Task-status record and completed mapping partitions. | pending |
+| PM-T04 | Maintain requirement-to-task-to-component-to-evidence traceability across all WP-ARCH-001 deliverables. | Source sections are mapped to this task and downstream packages; the final partition index is updated only when evidence-backed outputs exist. | Task-status record, MAP-WP-ARCH-001-001 root index entry and all twelve partitions. | passed |
 
 ## 7. Consultation register
 No consultation is required for the first system-context slice. No specialist response is represented as an independent-agent approval.
 
 ## 8. Integration and handoff
 - Project Structure → Project Mapping: accepted path/workspace handoff; mapping partition is on the canonical allowlist.
-- Project Mapping → Senior Engineer: first system-context partition and traceability review submitted; task remains active.
-- Remaining: architecture/deployment, component ownership, domain/data, interfaces/contracts, workflows/state machines, security/privacy and open-decision partitions.
-- No shared product API, data model or protocol is changed in this first slice.
+- Project Mapping → Senior Engineer: final MAP-WP-ARCH-001-001 index entry and twelve-partition hand-back submitted; independent coordinator review accepted.
+- No role was reactivated; Project Mapping completed the same normal activation (count 1).
+- No shared product API, data model, protocol, catalog entry or dependency edge was changed.
 
 ## 9. Final acceptance and graph decision
-- Current graph decision: in_progress.
-- Accepted partial outputs: OUT-001 and OUT-003, supporting ACC-001, ACC-002 and ACC-003; all other architecture outputs remain pending.
-- Full task acceptance: not complete; ACC-003 through ACC-007 remain pending.
-- Product implementation, Windows Build, Publish, Runtime and Artifact checks have not been run.
+- Current graph decision: in_progress pending this final candidate's exact-commit CI gate.
+- OUT-001 through OUT-008: verified.
+- ACC-001 through ACC-007: passed; Project Mapping fixed and task-specific parameters: passed; Senior coordinator controls SE-01, SE-06 and SE-07: passed.
+- Independent Senior Engineer hand-back: accepted and appended to the Senior Engineer coordinator Work Log.
+- No product implementation, Windows Build, Publish, Runtime or Artifact checks are claimed; the manifest remains pending owner decision.
 
 ## 10. Append-only change record
 
@@ -369,6 +370,11 @@ No consultation is required for the first system-context slice. No specialist re
 - Attempt STEP-015: resumed the same Project Mapping activation (normal_activation_count 1), inspected all ten work logs and completed evidence-backed content for the twelve canonical map partitions. The root index and independent Senior Engineer hand-back remain pending.
 - Workspace provisioning CI: run 47881943308 succeeded on df876259e592685d957f6d53cc610307a821cdc8. Graph Guard correction CI: run 47882317590 succeeded on 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc; 74 tests passed and repository-wide Graph Guard reported 455 tasks / 1,126 edges / 0 errors / 0 warnings.
 - The resumed checkpoint's exact-commit CI remains pending; no task closure is claimed.
+
+
+- Attempt STEP-016: completed the same Project Mapping activation; appended MAP-WP-ARCH-001-001 to the root index; reconciled all twelve canonical partitions; updated the durable Mapper overall-vision note; completed the PM Work Log and recorded independent Senior Engineer coordinator hand-back. ACC-001–ACC-007 and PM-01–PM-07 / PM-T01–PM-T04 passed. Exact-commit CI for this candidate is pending, so graph status intentionally remains in_progress.
+- CI evidence already verified: 47881943308 on df876259e592685d957f6d53cc610307a821cdc8; 47882317590 on 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc (74 tests, compileall, manifest schema and Graph Guard passed); 47884612049 on 8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a (74 tests and all workflow steps passed).
+- Final-candidate exact-commit CI gate: pending; graph and Task Status will move to done only after that run succeeds.
 
 ## 13. Contract revalidation and external deferral
 - Existing shared-contract revalidation: not_required; this task creates the initial domain baseline and does not modify a previously approved contract.
@@ -489,9 +495,15 @@ No consultation is required for the first system-context slice. No specialist re
       "description": "Open decisions and source-to-task traceability",
       "expected_result": "Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks.",
       "verification_method": "Review the decision register and final mapping index; verify that no proposal or unknown has been promoted to owner-approved status.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "rationale": "MAP-WP-ARCH-001-001 is appended to the root index; all twelve partitions and all ten Work Logs were independently reviewed; Senior Engineer accepted the traceability, open-decision fidelity and hand-back. The exact final-candidate CI is the remaining close gate."
     }
   ],
   "actual_output_paths": [
@@ -1343,12 +1355,82 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Verify the Stage 3 exact-commit CI result. Then append the MAP-WP-ARCH-001-001 activation record to the root Project Mapping index, complete the independent Senior Engineer hand-back, synchronize all human-readable and machine-readable Task Status fields, and close only after ACC-007 and both required verification gates pass.",
       "previous_attempt_hash": "c2dca1f855136b255ef04decf2338591802148c80d4cc0d971fd1dbd0bc0a919",
       "attempt_hash": "2206644e3e5521e12c8f8f7d32988cd2685c418a1a4c11a63113e6d50fa864d9"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-016",
+      "started_at": "2026-12-07T18:14:00.000Z",
+      "ended_at": "2026-12-07T18:14:10.000Z",
+      "result": "partial",
+      "summary": "Completed the same Project Mapping activation, appended MAP-WP-ARCH-001-001 to the canonical root index, reconciled all twelve partition files, appended the Project Mapping durable note and Senior Engineer independent coordinator hand-back, and verified ACC-001 through ACC-007. The final candidate remains in_progress until its own exact-commit CI passes; graph closure is deliberately deferred to a subsequent verified commit.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This append-only checkpoint is included in the commit that records it; the commit SHA and exact candidate CI result will be cross-referenced by the next checkpoint.",
+      "related_commits": [
+        "d245fdf97038d68ffc0ae7738a4f01a77826aa4d",
+        "df876259e592685d957f6d53cc610307a821cdc8",
+        "8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc",
+        "8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a"
+      ],
+      "device_and_host_details_redacted": "Not applicable: GitHub repository-only review and documentation; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Final independent architecture-map and ten-role hand-back review",
+          "command": "Review all 12 canonical Project Mapping partitions, MAP-WP-ARCH-001-001, ten WP-ARCH-001 Work Logs, source Sections 1–32, the 455-task Catalog/graph and all acceptance evidence.",
+          "environment": "GitHub main repository snapshot",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Senior Engineer coordinator independently accepted the complete architecture-baseline map. All ten role Work Logs exist and are readable; all eight outputs are verified; all twelve map partitions are substantive/preserved; ACC-001–ACC-007 and PM-01–PM-07 / PM-T01–PM-T04 pass. Separate Senior specialist activation remains not_applicable.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit CI for final map index and Senior hand-back candidate",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "This candidate will retain graph_status in_progress until its exact-commit repository quality workflow passes; only then will the graph node and Task Status be advanced to done.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": "Resumed on 2026-12-07 after Senior Engineer provisioned the mandatory missing role paths and Graph Guard enforced the ten-log contract. The original Project Mapping activation was resumed at normal_activation_count 1; no role was reactivated.",
+      "contract_changes": [],
+      "follow_up": "Run and verify the exact-commit CI for this candidate. If it passes, append the verified run evidence, set the Project Mapping activation complete and synchronize WP-ARCH-001 graph_status/status to done in a new append-only Task Status/graph commit. Then verify that done-state commit with its own repository quality workflow.",
+      "previous_attempt_hash": "2206644e3e5521e12c8f8f7d32988cd2685c418a1a4c11a63113e6d50fa864d9",
+      "attempt_hash": "52abc35944944dae3f120241650b4bafa43f04bf5c6d83e476aef5c063a0e021"
     }
   ],
   "execution_summary": {
-    "attempt_count": 15,
+    "attempt_count": 16,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-015",
+    "last_attempt_id": "WP-ARCH-001-STEP-016",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -1366,7 +1448,10 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+      "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -1384,7 +1469,8 @@ No consultation is required for the first system-context slice. No specialist re
       "f490b0312e70ae8c01fa5dc591817f5a14d8c9d5",
       "d245fdf97038d68ffc0ae7738a4f01a77826aa4d",
       "df876259e592685d957f6d53cc610307a821cdc8",
-      "8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc"
+      "8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc",
+      "8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -1397,7 +1483,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Review main-document.md §§4–6, 9–10, 14–19, 21, 23–26, 28–29 and 31 plus Safety Engineer overall-vision.md against the security/privacy map.",
       "Review main-document.md §§1–3, 4–6, 9–18, 21–29 and 31 against the system-architecture/deployment map and existing component/interface maps.",
       "Review main-document.md §§1–32 as applicable, Task Catalog source-to-task mapping, current graph nodes and WP-ARCH-001 outputs against the decision/risk register.",
-      "Manual review of all ten WP-ARCH-001 work logs and all twelve canonical Project Mapping partition concerns at main @ 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc."
+      "Manual review of all ten WP-ARCH-001 work logs and all twelve canonical Project Mapping partition concerns at main @ 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc.",
+      "Review all 12 canonical Project Mapping partitions, MAP-WP-ARCH-001-001, ten WP-ARCH-001 Work Logs, source Sections 1–32, the 455-task Catalog/graph and all acceptance evidence."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
@@ -1520,7 +1607,7 @@ No consultation is required for the first system-context slice. No specialist re
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "active",
+      "state": "completed",
       "normal_activation_count": 1,
       "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
@@ -1794,7 +1881,7 @@ No consultation is required for the first system-context slice. No specialist re
     ],
     "start_condition": "WP-INIT-002 is done; WP-ARCH-001 is the only ready not_started task in the captured graph; the main baseline and direct prerequisite have been verified; the selected task is the sole active task.",
     "acceptance_summary": "All source-defined subsystems and roles are mapped; local/distributed compute and blockchain boundaries remain explicit; Pipeline Parallelism is distinguished from Tensor Parallelism; cross-domain contracts have logical owners and versioned boundaries; unresolved choices remain open; architecture artifacts and graph/task records pass validation.",
-    "status_label_fa": "در حال انجام",
+    "status_label_fa": "در انتظار اعتبارسنجی نهایی",
     "notes": [
       "This task is a domain-baseline specification gate, not an implementation task.",
       "Current repository implementation and target architecture must remain separately labelled.",
@@ -1820,8 +1907,28 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
       "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
       "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-mapping-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/design-engineer.md",
+        "Production/Development/agents/ux-interaction-engineer.md",
+        "Production/Development/agents/feasibility-engineer.md",
+        "Production/Development/agents/idea-alignment-engineer.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
@@ -1895,8 +2002,12 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Enforce one normal activation per role and bounded consultation-only responses.",
       "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
       "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1906,8 +2017,17 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
       "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
       "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/tools/graph_guard.py",
+        "Production/Development/tests/test_graph_guard.py"
+      ],
       "rationale": null
     },
     {
@@ -2796,8 +2916,13 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
       "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
       "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/task-catalog.md"
+      ],
       "rationale": null
     },
     {
@@ -2847,8 +2972,13 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Maintain requirement-to-task-to-component-to-evidence traceability across all WP-ARCH-001 deliverables.",
       "expected_result": "Source sections are mapped to this task and downstream packages; the final partition index is updated only when evidence-backed outputs exist.",
       "evidence_required": "Task-status record and completed mapping partitions.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+      ],
       "rationale": null
     }
   ]

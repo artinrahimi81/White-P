@@ -90,3 +90,10 @@ These are not failed tests; they are outside the approved architecture-documenta
 CI run IDs are tied to the exact commit SHAs above. No success is inferred from a workflow name, local command description or previous commit. The Stage 3 mapping commit and the final Senior Engineer closure checkpoint require their own repository-quality run before their resulting state can be accepted.
 
 The test and acceptance evidence map is therefore complete at the repository-process level while the Windows product implementation and all runtime integrations remain outstanding.
+
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.

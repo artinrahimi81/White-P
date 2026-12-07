@@ -201,3 +201,17 @@
 - Mapping result: all twelve canonical partition concerns have substantive or existing evidence-backed content. ACC-006 is passed at the specified mapping level. ACC-007 remains pending until the append-only root index entry and independent Senior Engineer hand-back are committed and rechecked.
 - The task is resumed as in_progress. The root `task-reports.md` entry and final Senior review are intentionally not claimed before they exist.
 - Next: append MAP-WP-ARCH-001-001 to the root index, independently review the final map and ten role logs as Senior Engineer, record the hand-back, and close only after ACC-007 and the exact-commit quality gate pass.
+
+
+## Step 11 — final mapping hand-back and same-activation completion — 2026-12-07
+
+- Completed the same Project Mapping Engineer activation resumed at STEP-015. `normal_activation_count` remains 1; this is not a second activation.
+- Re-read and reconciled all ten Work Logs, the complete source Sections 1–32, Task Catalog, graph, Task Status, ten role prompts, five overall-vision documents and all twelve canonical map partitions.
+- Added the final dated reconciliation appendices to the twelve map files so older “pending/remaining” language remains historically preserved but no longer contradicts the final map package.
+- Appended `MAP-WP-ARCH-001-001` to the root append-only `task-reports.md`, listing the ten-role audit, the twelve canonical partition paths, source/Task/acceptance traceability, direct/transitive scheduling impact, exact CI runs and implementation limitations.
+- Appended the durable `WP-ARCH-001` lesson to Project Mapping Engineer `overall-vision.md`: every selected Task workspace must provision all ten role logs, even for roles that are not activated; a missing file is not equivalent to a genuinely empty N/A file; the mapper never invents another role’s history.
+- Verified that the map preserves all unresolved technology, product, security, economic, legal and operational decisions as open. The Windows manifest remains `pending_decision`; there is no Windows product build/runtime evidence from this architecture task.
+- Final mapping disposition: all twelve partition concerns have substantive/preserved content; OUT-001–OUT-008 verified; ACC-001–ACC-007 accepted; PM-01–PM-07 and PM-T01–PM-T04 passed. No map placeholders, new Task IDs, graph edges or product implementation claims were created.
+- Senior Engineer performed and recorded an independent coordinator hand-back; the review accepted the mapping package for WP-ARCH-001 closure.
+- Mapping CI evidence: 47884612049 succeeded on exact Stage 3 commit `8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a`; 74 tests and every reported workflow step passed.
+- Hand-back result: this Project Mapping activation is completed and returned to the Senior Engineer for final status/graph synchronization. The previous mapping activation count is preserved at 1.

@@ -99,3 +99,10 @@ The initial remediation changes only task records and the repository validator/t
 For each future contract-changing commit, append its change identifier, changed requirements/map IDs, affected task IDs, baseline/current statuses, impact classification, review decision, status transition, tests/evidence and reviewing role to the Task Status change register and affected-task reconciliation. Reopen or block only tasks with evidence-backed impact; do not fan out a blanket regression status to all graph descendants.
 
 **Senior Engineer hand-back:** verify this impact analysis against the current graph, Catalog and the four new canonical map partitions before accepting ACC-007.
+
+
+## Final activation reconciliation — MAP-WP-ARCH-001-001 — 2026-12-07
+
+The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
+
+This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
