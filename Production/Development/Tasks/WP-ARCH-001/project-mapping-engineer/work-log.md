@@ -89,3 +89,11 @@
 - No transport, endpoint, payload schema, retry count, timeout, signing algorithm or consensus protocol was invented.
 - ACC-005, PM-04 and PM-06 passed for the interface/dependency mapping; detailed workflow/state mapping, security/privacy, and final open-decision traceability remain pending.
 - Next: verify CI for this checkpoint, then complete OUT-006 workflows/state transitions and OUT-007 security/trust/privacy boundaries.
+
+
+## Interface-checkpoint Task Status correction — 2026-12-07T15:07:43Z
+
+- Workflow run 47849744013 (https://github.com/artinrahimi81/White-P/actions/runs/47849744013) reported that STEP-008 omitted the required `reopened_reason` field. Because the attempt hash had been generated over the complete object including `reopened_reason: null`, the committed JSON also produced `ATTEMPT_HASH_MISMATCH`.
+- Restored `reopened_reason: null` to STEP-008. Its existing hash `40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2` is the canonical SHA-256 for the complete restored payload.
+- Appended STEP-009 with the exact failed-run evidence; no output, commit or failure history was removed.
+- Next: rerun Graph Guard for the corrected record before accepting subsequent architecture outputs.

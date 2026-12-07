@@ -875,13 +875,54 @@ No consultation is required for the first system-context slice. No specialist re
       "contract_changes": [],
       "follow_up": "Verify this checkpoint's exact-commit CI. Then continue WP-ARCH-001 with cross-system workflow/state machines, security/privacy boundaries and the consolidated open-decision/traceability register.",
       "previous_attempt_hash": "8a84e9ed6affb78622dcfebf9c89ffff88c20e9b50930e60bb664bf6b6064308",
-      "attempt_hash": "40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2"
+      "attempt_hash": "40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2",
+      "reopened_reason": null
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-009",
+      "started_at": "2026-12-07T15:07:43Z",
+      "ended_at": "2026-12-07T15:07:44Z",
+      "result": "partial",
+      "summary": "Recorded the repository Graph Guard failure on the interface-contract checkpoint. The validator identified a missing reopened_reason key in STEP-008, which also caused that attempt's canonical SHA-256 comparison to fail. The stored attempt is corrected by adding reopened_reason: null; its original canonical hash remains valid. No interface-document or graph defect was reported.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This corrective attempt is included in the commit that records it; its published commit SHA is verified externally and will be cross-referenced by a subsequent append-only attempt.",
+      "related_commits": [
+        "c9f2940f6cf83043f5899a402a4cb62c067a946e"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record validation; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on interface-contract checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47849744013,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47849744013",
+          "note": "The run reported INCOMPLETE_ATTEMPT because STEP-008 omitted the mandatory reopened_reason key, and ATTEMPT_HASH_MISMATCH for STEP-008 because the canonical hash was generated including reopened_reason: null while that property was omitted in the committed JSON. The correction restores the missing null field; the attempt hash value remains 40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "The task-record JSON omitted reopened_reason: null from STEP-008. The canonical attempt hash was computed over the complete object including that key, so the hash mismatched the incomplete committed record. Adding the missing null key restores the payload to the exact canonical object without changing its hash.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Re-run the repository-level Graph Guard on the corrected status record. If the exact-commit quality run passes, continue with the workflow/state-machine architecture output; do not mark the entire WP-ARCH-001 task done.",
+      "previous_attempt_hash": "40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2",
+      "attempt_hash": "426eacae71d897c064ba6517f462e732c68947dd10703ceeba80773c5ee86c77"
     }
   ],
   "execution_summary": {
-    "attempt_count": 8,
+    "attempt_count": 9,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-008",
+    "last_attempt_id": "WP-ARCH-001-STEP-009",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -899,7 +940,8 @@ No consultation is required for the first system-context slice. No specialist re
       "03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5",
       "d826f6249ade2a44825a41e4591d509e65bbc74f",
       "a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1",
-      "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8"
+      "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8",
+      "c9f2940f6cf83043f5899a402a4cb62c067a946e"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
