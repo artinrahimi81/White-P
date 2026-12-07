@@ -1,0 +1,1961 @@
+# Task Status — WP-MODEL-001: Model catalogue, provenance and licence compliance
+
+- Schema: `1.4`
+- Graph status: `in_progress`
+- Execution phase: `planning`
+- Selected by: `senior-engineer`
+- Selection reason: First eligible ready task in stable Task Catalog/topological order after closing WP-APP-001; both genuine direct prerequisites are done.
+- Source baseline: `2bd1bc2750bc2172e494fffe29cad3fe49c94b66`
+- Source Blob: `5253d29bd2f70043719777d6335200b498c81ffb`
+- Graph Blob: `20c15b02e92cd884504658ebd2f4705ef9dfd720`
+- Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
+- Topological position / Wave: `6 / WAVE-004`
+- Scheduling: `sequential_default`; parallel execution not authorized.
+- Current task result: Started as a domain-baseline task. No model family, exact revision, licence result, Windows framework or runtime has been approved. The first structural gate is queued; specialist work and all substantive deliverables remain pending.
+
+## 1. Task identity and control
+- Task ID: `WP-MODEL-001`
+- Title: Model catalogue, provenance and licence compliance
+- Objective: Establish a source-traceable, versioned domain contract for model metadata, provenance, artifact integrity, licence evidence and deployment eligibility.
+- Task type: `domain-baseline` (Catalog Type: Domain baseline / specification gate).
+- Current normal specialist turn: `project-structure-engineer` queued; normal activation count 0.
+- Orchestration state: `active`.
+
+## 2. Source interpretation and boundaries
+- Authoritative read-only source: `Production/task-decomposition/main-document.md` §§2, 4, 4.1, 5, 9 and 31.1.
+- Task Catalog: the exact WP-MODEL-001 entry in `Production/Development/task-catalog.md`.
+- Detailed downstream ownership: WP-MODEL-002..006 and WP-MODEL-007..016 in `Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md`.
+- Direct predecessors: WP-INIT-002 and WP-ARCH-001; both are graph-done and have accepted Task Status records.
+- In scope: versioned metadata/domain schema; source allowlisting/provenance rules; artifact integrity/authenticity contract; exact-version licence evidence/review framework; separate local/commercial/distributed/redistribution/caching/download eligibility; failure and unknown-state semantics; child work-package contracts and mapping.
+- Out of scope: selecting initial model families/modalities; legal advice or legal clearance; choosing cryptography/signature schemes without approval; implementing download adapters/verifiers/runtime; approving any exact model/licence; changing Windows technology or Build manifest; taking over child Task outputs.
+- Unknown values: remain explicitly unknown/unverified; no publisher claims, measured hardware values, digest authenticity, licence rights or runtime support may be inferred.
+
+## 3. Direct prerequisite verification
+| Prerequisite | Graph status | Classification | Required output | Evidence | Ready |
+|---|---|---|---|---|---|
+| WP-INIT-002 | done | hard_dependency / validated | Accepted decomposition and source-to-task traceability | `Tasks/WP-INIT-002/task-status.md` | yes |
+| WP-ARCH-001 | done | hard_dependency / validated | Accepted architecture, domain and component ownership baseline | `Tasks/WP-ARCH-001/task-status.md` | yes |
+
+## 4. Deliverables and acceptance criteria
+| ID | Acceptance check | Expected result | Verification | Status |
+|---|---|---|---|---|
+| ACC-001 | The versioned model metadata schema covers all source-required catalogue fields and makes field type, unit, provenance and unknown-value behavior explicit. | Model identity/version, publisher/repository, architecture, parameter count, size/type, supported tasks, minimum/recommended hardware, RAM/VRAM, download size, quantization, inference compatibility, context length and licence/restrictions are represented with typed, traceable fields. | Review the versioned schema against source §4 and WP-MODEL-001 Catalog acceptance; inspect all field types, units and unknown-value semantics. | pending |
+| ACC-002 | Model identity, exact revision and artifact provenance prevent collisions and silent revision substitution. | A model and each exact revision/artifact are uniquely traceable to publisher, official repository and immutable revision; unknown or mutable revision metadata is never inferred as a verified release. | Inspect the model identity/revision and provenance contract, including exact artifact inventory, source and revision binding. | pending |
+| ACC-003 | Approved-source and provenance rules distinguish official origin, publisher claims, retrieved bytes and authenticity evidence. | Only evidence-backed official/approved origins and pinned revisions are eligible; source changes and redirects are visible and fail closed until reviewed. | Review source registry policy, provenance fields and failure cases against §§2 and 4.1 and the WP-MODEL-003/WP-MODEL-009/010 boundaries. | pending |
+| ACC-004 | Artifact integrity is a separate acceptance gate from source provenance and licence review. | Digest/signature evidence is bound to the exact revision and artifact manifest; mismatches, missing trusted integrity evidence or unverifiable artifacts block activation and require quarantine/audit. | Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity. | pending |
+| ACC-005 | Licence evidence and assessment are version-specific and cover weights, code and related artifacts without unsupported legal conclusions. | Each assessment record identifies exact revision/artifact scope, licence text/source, review date/reviewer, attribution and restrictions; unknown or ambiguous terms remain unresolved and cannot silently pass. | Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013. | pending |
+| ACC-006 | Eligibility is separately assessed for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | No permission is inferred from another usage context; local approval does not imply node distribution, redistribution or commercial use. Restricted and unknown cases remain context-specifically blocked. | Review the context matrix and the WP-MODEL-005/WP-MODEL-014 boundaries; verify that unknown evidence is not treated as approval. | pending |
+| ACC-007 | Hardware/runtime compatibility and license eligibility remain separate gates, and unapproved model/runtime choices remain open. | Capability evidence differentiates publisher-supplied, repository-observed and measured/benchmarked values; the source's 20% margin is provisional until benchmark validation; no model family, Windows framework or runtime is selected. | Cross-check §§5,9,31.1, the pending Windows product manifest and WP-MODEL-006/WP-MODEL-015/016 ownership. | pending |
+| ACC-008 | The baseline is traceable to its source, prerequisites and consuming child work packages without duplicating implementation ownership. | Outputs map to WP-MODEL-002..006 and their child contracts; current repository state is separated from target state; unresolved owner/legal decisions remain explicit. | Final Project Mapping review of the ten role logs, Task Status, relevant map partitions, catalog and exact-main evidence. | pending |
+
+Expected outputs:
+- OUT-001: Feasibility-owned model-domain baseline: versioned metadata schema; official-source and provenance rules; distinct artifact integrity/authenticity contract; per-exact-version licence evidence review framework; and usage-context deployment eligibility matrix. — `Production/Development/base-documents/project-structure-engineer/task-reports.md` (pending; not yet created/verified).
+- OUT-002: Safety review of model-source trust boundaries, supply-chain and artifact threats, safe failure/quarantine requirements, licence/usage risk and unresolved security decisions. — `Production/Development/base-documents/safety-engineer/task-reports.md` (pending; not yet created/verified).
+- OUT-003: Final Project Mapping hand-back and append-only updates to the canonical model-domain, interface, security, decision and requirement-traceability map partitions. — `Production/Development/base-documents/project-mapping-engineer/task-reports.md` (pending; not yet created/verified).
+
+## 5. Agent execution order
+| Order | Role | Assignment | Required output | Base-document destination | State |
+|---:|---|---|---|---|---|
+| 0 | senior-engineer | Mandatory coordination, task selection, prerequisite checks, scope and final independent acceptance; no separate normal specialist turn. | Task Status / coordinator work log | project-mapping-engineer | active coordinator |
+| 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | queued |
+| 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | queued |
+| 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | queued |
+| 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | queued (final stage only) |
+
+Not selected: execution-engineer (no implementation/code); qa-testing-engineer (specification-only, no executable product behavior); design-engineer (no visual UI output); ux-interaction-engineer (no interaction-flow output); idea-alignment-engineer (no scope expansion, source-aligned baseline).
+
+## 6. Agent lifecycle and canonical fixed-parameter register
+Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`, `blocked`. Each selected specialist has one normal activation only. Project Mapping remains queued until the final review checkpoint.
+
+### senior-engineer
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
+- Not-applicable reason: Senior Engineer performs mandatory orchestration and independent acceptance; no separate normal specialist activation is scheduled. Coordinator checks remain in the canonical Group 1 register and Senior Engineer work log.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+
+### execution-engineer
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
+- Not-applicable reason: WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| EX-01 | Conform to approved requirements and the exact task scope. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| EX-02 | Verify implementation logic and relevant state transitions. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+
+### qa-testing-engineer
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/safety-engineer`.
+- Not-applicable reason: This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| QA-01 | Map every acceptance criterion to a check. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| QA-02 | Verify valid and normal/positive workflows. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| QA-04 | Test boundary values and state transitions. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| QA-05 | Verify relevant component integration and contracts. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| QA-06 | Check for regressions in related existing behavior. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| QA-08 | Record defects, severity, evidence, and retest results. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+
+### safety-engineer
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/safety-engineer`.
+- Assignment: Selected because the task defines model source trust, artifact authenticity/integrity and failure/quarantine boundaries; the role will identify task-relevant threats and residual risks without approving cryptography or claiming implemented controls.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SAF-04 | Identify preventive controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+Task-specific Group 2 checks:
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SAF-T01 | Identify assets, actors, source trust boundaries and realistic supply-chain threats in the model acquisition and update path. | Publisher, source, transport, metadata, artifact, cache and consumer trust boundaries are explicit; observed facts are separated from hypothetical threats. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| SAF-T02 | Assess tampering, malicious/replaced artifacts, compromised source metadata, redirect abuse, interrupted downloads and revision-substitution scenarios. | Threats have likelihood/impact uncertainty, prevention/detection/containment requirements and safe fail-closed outcomes; no control is described as implemented. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| SAF-T03 | Review how provenance evidence, digest evidence and authenticity/signature evidence differ and what each does not prove. | A computed digest alone is not treated as publisher authenticity; independent trust evidence is required before activation. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| SAF-T04 | Identify license/usage-policy risks arising from local, commercial, redistribution, node-transfer and caching contexts. | Unclear or conflicting evidence blocks the affected context; no legal clearance or family-wide license conclusion is claimed. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| SAF-T05 | Record residual risks, open cryptographic/source-approval decisions and the owners/evidence required for later closure. | All unapproved cryptographic, source-allowlist, legal and model-selection decisions remain open with explicit downstream ownership. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+
+### project-structure-engineer
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
+- Assignment: Selected first because creating the WP-MODEL-001 task workspace and its canonical ten role logs is a structural change; it must validate the exact paths, ownership and read-only boundaries before the domain deliverable is authored.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PS-05 | Verify links, imports, config paths and documentation references. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PS-06 | Assess reference and migration risk before any authorized move or rename. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PS-07 | Preserve existing files and verify final repository integrity. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+Task-specific Group 2 checks:
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PS-T01 | Inspect the selected task workspace, canonical ten role-log paths, and assigned baseline destinations before authoring; confirm all new paths stay under Production/Development. | Only the exact selected task workspace and existing authorized baseline paths are used; no future child workspace or duplicate path is created. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PS-T02 | Verify the path ownership and append-only boundaries for the Feasibility, Safety and Project Mapping outputs. | Each output is assigned to an existing canonical task-report or map partition with a clear role owner; existing content is preserved. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PS-T03 | Verify links, expected/actual paths and preservation of the read-only product source and existing repository files. | All references resolve, the source specification is unchanged, and no unrelated path is created, moved or deleted. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+
+### design-engineer
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/design-engineer`.
+- Not-applicable reason: The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| DE-01 | Maintain coherent visual identity. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| DE-02 | Ensure shared components and patterns are consistent. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| DE-03 | Define consistent colors, tokens, contrast and semantic states. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| DE-04 | Specify readable typography and hierarchy. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| DE-05 | Check layout, spacing, alignment, density and content priority. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| DE-06 | Specify relevant loading, empty, success, warning, error, disabled, selected and focus states. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| DE-07 | Consider Windows desktop sizes, resizing and scaling. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| DE-08 | Provide measurable, implementation-ready specifications. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+
+### ux-interaction-engineer
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/ux-interaction-engineer`.
+- Not-applicable reason: No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| UX-01 | Map the user goal and complete interaction flow. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| UX-02 | Ensure controls, terms, decisions and feedback are understandable. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| UX-03 | Remove unnecessary steps and cognitive load without weakening safety. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| UX-04 | Prevent avoidable user errors through clear constraints and feedback. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| UX-05 | Address loading, empty, progress, success, error, cancellation and timeout states. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| UX-06 | Provide suitable retry, resume, undo and recovery paths. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| UX-07 | Consider keyboard use, focus, readability and accessibility. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| UX-08 | Preserve terminology, navigation and predictable state transitions. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+
+### feasibility-engineer
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
+- Assignment: Primary owner in Task Catalog; the core output is a model catalogue, source/provenance, version-specific licence assessment and deployment-eligibility domain baseline.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| FE-01 | Assess technical feasibility and platform/architecture constraints. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| FE-02 | Assess effort, duration and sequencing realistically. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| FE-05 | List assumptions and evidence required to validate them. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| FE-06 | State estimate confidence, uncertainty and missing information. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| FE-07 | Compare realistic alternatives and fallbacks. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+Task-specific Group 2 checks:
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| FE-T01 | Define a versioned model metadata domain schema covering every source-required catalogue field, with explicit field types, units, provenance and unknown-value behavior. | The schema has typed identity, revision, artifact, capability, hardware, quantization, runtime-compatibility and licence-evidence fields; unknown values are never inferred. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T02 | Define the approved-source and provenance contract for publisher identity, official repository, immutable revision, retrieval provenance and redirect/source changes. | Every catalogue entry is tied to a publisher, approved origin and exact revision; no unapproved source or floating latest revision is silently accepted. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T03 | Define an artifact integrity/authenticity contract distinct from source provenance, including manifest-to-artifact binding and failure/quarantine behavior. | Each artifact has an explicit digest/signature evidence reference bound to exact revision; mismatch or unverifiable integrity blocks activation and preserves auditable evidence. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T04 | Define the exact-version licence evidence and review record for weights, code and associated artifacts, without making unsupported legal conclusions. | Each assessment cites exact revision, artifact scope, primary licence text/source, retrieval/review date, reviewer, attribution and restrictions; unknown or ambiguous terms remain blocked for review. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T05 | Define deployment-eligibility decisions separately for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | Each usage context receives its own evidence-backed allow/restrict/block/unknown result; local eligibility never implies distributed or redistribution eligibility. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T06 | Separate publisher-supplied capability claims, repository-observed metadata, locally measured hardware and benchmark-derived compatibility evidence. | Every figure records source, unit, collection/test method and confidence; the source's 20% hardware margin remains provisional until benchmarks validate it. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T07 | Identify unresolved model-selection, modality, pipeline partitioning, Windows runtime and legal approval dependencies without deciding them. | Open questions are assigned to their authoritative tasks/owner decisions; no model family, exact model version, runtime or legal interpretation is assumed. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T08 | Map the parent baseline to WP-MODEL-002..006 and their children so downstream contracts consume explicit outputs without duplicating ownership. | Each child package has a defined consumed output and retained boundary; no child implementation or task ownership is absorbed into WP-MODEL-001. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+
+### idea-alignment-engineer
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
+- Not-applicable reason: The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| IA-01 | Check alignment with the approved product purpose. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| IA-02 | Preserve the intended value proposition. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| IA-03 | Check fit with target users and documented needs. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| IA-04 | Respect approved scope, exclusions and decisions. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| IA-05 | Detect feature creep, assumption-driven changes and goal substitution. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+| IA-06 | Explain long-term impact and fidelity to user intent. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
+
+### project-mapping-engineer
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
+- Assignment: Mandatory final mapping role for every task eligible to close; it will review the final task hand-back and update only the relevant canonical map partitions after specialist work and verification.
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PM-01 | Identify all relevant current and planned components. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PM-03 | Trace inputs, outputs, owners and consumers. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PM-04 | Map component links, contracts, data flows and control flows. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PM-05 | Reference actual repository paths, source sections and evidence. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+Task-specific Group 2 checks:
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PM-T01 | Inspect all ten WP-MODEL-001 role work logs and the full Task Status; distinguish activated, queued and not-applicable roles. | All ten exact paths are readable; role execution claims match actual work-log entries and activation counts. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PM-T02 | Map source §§2,4,4.1,5,9 and 31.1 to the model metadata, source/provenance, integrity, licensing and eligibility outputs. | Every accepted model-domain requirement is traceable to an output, acceptance criterion and downstream task; unresolved source questions remain open. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PM-T03 | Update only relevant canonical Project Mapping partitions and root index; preserve unrelated partitions and existing evidence. | Domain model, interfaces/dependencies, security/trust, decisions/risks and requirement-traceability partitions reference the new baseline with exact paths and evidence. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PM-T04 | Map outputs to consuming children WP-MODEL-002..006 and their child contracts without changing graph or catalog ownership. | Producer/consumer and prerequisite relations are explicit, and no duplicate child output or unsupported dependency is introduced. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PM-T05 | Inspect current repository product state and distinguish proposed domain contracts from implemented behavior. | No model catalogue service, acquisition adapter, artifact verifier, runtime, product build or legal approval is represented as implemented. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PM-T06 | Complete final mapping hand-back only after all selected specialist reviews, criteria and exact-commit quality verification are ready. | Mapping activation occurs once and last; any gap is returned to Senior Engineer without changing graph status. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+
+## 7. Structural Handoff Brief — pending Project Structure Engineer review
+- Purpose: provision only the selected WP-MODEL-001 task workspace required by the Senior Engineer canonical layout.
+- Exact permitted paths: `Production/Development/Tasks/WP-MODEL-001/task-status.md` and one `work-log.md` under each of the ten fixed role-ID folders.
+- No new product source root, model catalogue runtime, child task workspace, README, duplicate template or new base-document path is authorized.
+- Role ownership: Feasibility is primary owner; Safety reviews the trust/risk boundary; Project Mapping is the final mapper; Senior Engineer alone maintains graph/catalog and coordinates the task.
+- Preservation: the source specification remains read-only; existing reports/map partitions are append-only; do not move/rename/delete any pre-existing file.
+- Handoff: Project Structure Engineer must inspect the live paths and validate the ten role logs, fixed names, baseline destinations and references before Feasibility authors the domain report.
+
+## 8. Open decisions and constraints
+- Initial model families, exact model revisions and supported modalities: open under source §31.1.
+- Runtime/model execution technology and Windows target: owner decision WP-ARCH-020; current manifest remains pending_decision.
+- Signature/key scheme, trusted source allowlist, legal interpretation, commercial usage and redistribution rights: not approved here.
+- Model capability values and the §5 20% resource margin require publisher evidence and later benchmarks; no unmeasured performance or resource claim is accepted.
+
+## 9. Verification gates and progress
+| Gate | Kind | Verification | Requirement | State |
+|---|---|---|---|---|
+| GATE-001 | documentation | Senior Engineer source-to-schema/acceptance review against exact read-only source §§2,4,4.1,5,9,31.1 and all model child boundaries. | Specialist/manual evidence | pending |
+| GATE-002 | security | Safety Engineer evidence-based model-source, artifact-integrity, trust-boundary and fail-closed review; proposed controls must be distinguished from implemented controls. | Specialist/manual evidence | pending |
+| GATE-003 | static_analysis | GitHub Actions repository quality workflow on the exact final main commit, including unit tests, compileall, product manifest schema, Graph Guard and repository-root task-record validation. | Exact SHA CI | pending |
+| GATE-004 | documentation | Final Project Mapping activation validates all ten role logs, the canonical relevant map partitions, source/task traceability and Senior Engineer hand-back. | Specialist/manual evidence | pending |
+
+All initial outputs, acceptance criteria and specialist parameters are pending. No implementation, model approval, exact-version legal review, Windows Build, Runtime or product feature is claimed at task start.
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
+```json
+{
+  "schema_version": "1.4",
+  "task_id": "WP-MODEL-001",
+  "graph_status": "in_progress",
+  "source_baseline": {
+    "source_path": "Production/task-decomposition/main-document.md",
+    "source_version": "1.0",
+    "main_commit_sha": "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
+    "source_blob_sha": "5253d29bd2f70043719777d6335200b498c81ffb",
+    "graph_blob_sha": "20c15b02e92cd884504658ebd2f4705ef9dfd720",
+    "catalog_blob_sha": "34a8805d87fc47ec4d872f7002f62a33f236413c",
+    "captured_at": "2026-12-07T19:54:31.171Z"
+  },
+  "execution_plan": {
+    "topological_order": 6,
+    "wave_id": "WAVE-004",
+    "wave_index": 4,
+    "scheduling_mode": "sequential_default",
+    "parallelism_authorized": false,
+    "parallelism_reason": "Wave membership confirms prerequisite readiness only. WHITE-P defaults to one active Task and one normal specialist activation at a time; the owner has not authorized parallel execution for this task.",
+    "parallelism_evidence": []
+  },
+  "prerequisite_reviews": [
+    {
+      "task_id": "WP-INIT-002",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "rationale": "WP-MODEL-001 consumes the accepted decomposition and source-to-task ownership baseline from WP-INIT-002.",
+      "evidence": [
+        "Production/Development/Tasks/WP-INIT-002/task-status.md"
+      ],
+      "required_artifact": "Accepted task decomposition and source-to-task traceability baseline.",
+      "consumer_reason": "Required foundation for the model catalogue/provenance/licence domain baseline and its child work-package contracts.",
+      "reviewed_by": "senior-engineer",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done",
+      "reviewed_at": "2026-12-07T19:54:31.171Z"
+    },
+    {
+      "task_id": "WP-ARCH-001",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "rationale": "WP-MODEL-001 consumes the accepted architecture/component/domain-boundary baseline from WP-ARCH-001.",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "required_artifact": "Accepted architecture, component ownership and domain-boundary baseline.",
+      "consumer_reason": "Required foundation for the model catalogue/provenance/licence domain baseline and its child work-package contracts.",
+      "reviewed_by": "senior-engineer",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done",
+      "reviewed_at": "2026-12-07T19:54:31.171Z"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ACC-001",
+      "description": "The versioned model metadata schema covers all source-required catalogue fields and makes field type, unit, provenance and unknown-value behavior explicit.",
+      "expected_result": "Model identity/version, publisher/repository, architecture, parameter count, size/type, supported tasks, minimum/recommended hardware, RAM/VRAM, download size, quantization, inference compatibility, context length and licence/restrictions are represented with typed, traceable fields.",
+      "verification_method": "Review the versioned schema against source §4 and WP-MODEL-001 Catalog acceptance; inspect all field types, units and unknown-value semantics.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    },
+    {
+      "id": "ACC-002",
+      "description": "Model identity, exact revision and artifact provenance prevent collisions and silent revision substitution.",
+      "expected_result": "A model and each exact revision/artifact are uniquely traceable to publisher, official repository and immutable revision; unknown or mutable revision metadata is never inferred as a verified release.",
+      "verification_method": "Inspect the model identity/revision and provenance contract, including exact artifact inventory, source and revision binding.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    },
+    {
+      "id": "ACC-003",
+      "description": "Approved-source and provenance rules distinguish official origin, publisher claims, retrieved bytes and authenticity evidence.",
+      "expected_result": "Only evidence-backed official/approved origins and pinned revisions are eligible; source changes and redirects are visible and fail closed until reviewed.",
+      "verification_method": "Review source registry policy, provenance fields and failure cases against §§2 and 4.1 and the WP-MODEL-003/WP-MODEL-009/010 boundaries.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    },
+    {
+      "id": "ACC-004",
+      "description": "Artifact integrity is a separate acceptance gate from source provenance and licence review.",
+      "expected_result": "Digest/signature evidence is bound to the exact revision and artifact manifest; mismatches, missing trusted integrity evidence or unverifiable artifacts block activation and require quarantine/audit.",
+      "verification_method": "Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    },
+    {
+      "id": "ACC-005",
+      "description": "Licence evidence and assessment are version-specific and cover weights, code and related artifacts without unsupported legal conclusions.",
+      "expected_result": "Each assessment record identifies exact revision/artifact scope, licence text/source, review date/reviewer, attribution and restrictions; unknown or ambiguous terms remain unresolved and cannot silently pass.",
+      "verification_method": "Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    },
+    {
+      "id": "ACC-006",
+      "description": "Eligibility is separately assessed for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download.",
+      "expected_result": "No permission is inferred from another usage context; local approval does not imply node distribution, redistribution or commercial use. Restricted and unknown cases remain context-specifically blocked.",
+      "verification_method": "Review the context matrix and the WP-MODEL-005/WP-MODEL-014 boundaries; verify that unknown evidence is not treated as approval.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    },
+    {
+      "id": "ACC-007",
+      "description": "Hardware/runtime compatibility and license eligibility remain separate gates, and unapproved model/runtime choices remain open.",
+      "expected_result": "Capability evidence differentiates publisher-supplied, repository-observed and measured/benchmarked values; the source's 20% margin is provisional until benchmark validation; no model family, Windows framework or runtime is selected.",
+      "verification_method": "Cross-check §§5,9,31.1, the pending Windows product manifest and WP-MODEL-006/WP-MODEL-015/016 ownership.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    },
+    {
+      "id": "ACC-008",
+      "description": "The baseline is traceable to its source, prerequisites and consuming child work packages without duplicating implementation ownership.",
+      "expected_result": "Outputs map to WP-MODEL-002..006 and their child contracts; current repository state is separated from target state; unresolved owner/legal decisions remain explicit.",
+      "verification_method": "Final Project Mapping review of the ten role logs, Task Status, relevant map partitions, catalog and exact-main evidence.",
+      "evidence": [],
+      "status": "pending",
+      "rationale": null
+    }
+  ],
+  "actual_output_paths": [],
+  "evidence": [
+    "Production/task-decomposition/main-document.md",
+    "Production/Development/task-catalog.md",
+    "Production/Development/dependency-graph.json",
+    "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+    "Production/Development/windows-product-build.json",
+    "Production/Development/Tasks/WP-INIT-002/task-status.md",
+    "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+    "Production/Development/agents/senior-engineer.md",
+    "Production/Development/agents/feasibility-engineer.md",
+    "Production/Development/agents/project-structure-engineer.md",
+    "Production/Development/agents/safety-engineer.md",
+    "Production/Development/agents/project-mapping-engineer.md",
+    "Production/Development/base-documents/design-engineer/overall-vision.md",
+    "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+    "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+    "Production/Development/base-documents/safety-engineer/overall-vision.md",
+    "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+  ],
+  "execution_history": [],
+  "execution_summary": {
+    "attempt_count": 0,
+    "failed_attempt_count": 0,
+    "last_attempt_id": null,
+    "last_attempt_result": null,
+    "changed_files": [],
+    "related_commits": [],
+    "tests_passed": [],
+    "tests_failed": [],
+    "blocked_reason": null,
+    "reopened_reason": null
+  },
+  "agent_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "Senior Engineer performs mandatory orchestration and independent acceptance; no separate normal specialist activation is scheduled. Coordinator checks remain in the canonical Group 1 register and Senior Engineer work log."
+    },
+    {
+      "role_id": "execution-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "safety-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "SAF-T01",
+        "SAF-T02",
+        "SAF-T03",
+        "SAF-T04",
+        "SAF-T05"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "PS-T01",
+        "PS-T02",
+        "PS-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "design-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/design-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/ux-interaction-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "FE-T01",
+        "FE-T02",
+        "FE-T03",
+        "FE-T04",
+        "FE-T05",
+        "FE-T06",
+        "FE-T07",
+        "FE-T08"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "PM-T01",
+        "PM-T02",
+        "PM-T03",
+        "PM-T04",
+        "PM-T05",
+        "PM-T06"
+      ],
+      "not_applicable_reason": null
+    }
+  ],
+  "consultations": [],
+  "requirement_change_register": [],
+  "affected_task_reconciliation": [],
+  "edge_change_log": [],
+  "contract_revalidation": {
+    "state": "not_required",
+    "triggering_contracts": [],
+    "affected_task_ids": [],
+    "reason": "This task creates a new domain-baseline output from the read-only source and does not modify a previously approved product requirement or shared contract. Any later approved changes must use the controlled Change Register and affected-task reconciliation.",
+    "evidence": []
+  },
+  "blocked_reason": null,
+  "deferral": null,
+  "task_definition": {
+    "task_type": "domain-baseline",
+    "implementation_contract": null,
+    "title": "Model catalogue, provenance and licence compliance",
+    "section": "Production/task-decomposition/main-document.md §§2, 4, 4.1, 5, 9 and 31.1",
+    "source_task_id": null,
+    "source_change_operation": null,
+    "affected_task_ids": [],
+    "description": "Produce the approved domain architecture, contract and acceptance baseline for the model catalogue, exact model/version identity, official-source policy, provenance, artifact integrity/authenticity, version-specific licence evidence and execution-context eligibility before the child work packages implement these concerns.",
+    "implementation_focus": "Domain-baseline/specification only. Do not select initial model families or modalities, choose an unapproved Windows framework/runtime, author acquisition/integrity code, decide legal questions or take over WP-MODEL-002..006 child implementation/contract ownership.",
+    "start_condition": "Both graph-listed direct prerequisites WP-INIT-002 and WP-ARCH-001 are done and independently reviewed as validated hard dependencies. Initial model selection, modalities, maximum node counts, runtime and licensing/legal conclusions remain open and are not required to define the generic baseline.",
+    "acceptance_summary": "Eight criteria cover metadata completeness, exact revision identity, approved origin/provenance, distinct integrity/authenticity, per-version licence evidence, context-specific eligibility, technology/benchmark boundaries and child/task traceability. All require actual output and evidence; no implementation claim is implied.",
+    "status_label_fa": "در حال اجرا — مبنای دامنه، کاتالوگ مدل، منشأ و مجوز نسخه‌محور",
+    "notes": [
+      "Do not infer any licence from a model family name; evaluate each exact revision and each relevant artifact.",
+      "A computed digest is not by itself proof that an artifact came from the claimed publisher; trusted digest/signature provenance is a separate requirement.",
+      "Unknown, missing or ambiguous source/licence/integrity evidence must not be silently promoted to eligible.",
+      "Model choices and modality remain open under source §31.1; Windows technology/runtime remains subject to WP-ARCH-020 owner approval.",
+      "The 20% hardware margin in source §5 is provisional pending measured benchmark evidence.",
+      "The AI Compute Network and Blockchain Network remain distinct infrastructures."
+    ],
+    "inputs": [
+      {
+        "input_id": "IN-001",
+        "description": "Accepted task decomposition and source-to-task traceability baseline.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "provider_task_ids": [
+          "WP-INIT-002"
+        ],
+        "required_artifact": "Completed initialization/decomposition baseline and task/source ownership.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md"
+        ],
+        "notes": "The direct prerequisite is graph-done and its completion evidence was inspected at the pinned main snapshot."
+      },
+      {
+        "input_id": "IN-002",
+        "description": "Accepted architecture, component/ownership and trust-boundary context.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+        ],
+        "provider_task_ids": [
+          "WP-ARCH-001"
+        ],
+        "required_artifact": "Completed architecture baseline with model, data, interface and trust-boundary responsibilities.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+        ],
+        "notes": "The second direct prerequisite is graph-done and its accepted domain/ownership boundaries were inspected."
+      },
+      {
+        "input_id": "IN-003",
+        "description": "Owner-authored, read-only model catalogue, local execution, distributed network and open-decision requirements.",
+        "source_refs": [
+          "Production/task-decomposition/main-document.md#2",
+          "Production/task-decomposition/main-document.md#4",
+          "Production/task-decomposition/main-document.md#4.1",
+          "Production/task-decomposition/main-document.md#5",
+          "Production/task-decomposition/main-document.md#9",
+          "Production/task-decomposition/main-document.md#31.1"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Source Sections 2, 4, 4.1, 5, 9 and 31.1.",
+        "availability": "available",
+        "evidence": [
+          "Production/task-decomposition/main-document.md"
+        ],
+        "notes": "Source version 1.0, blob 5253d29bd2f70043719777d6335200b498c81ffb; immutable/read-only. Model selection, modality, pipeline granularity and maximum node count remain open in §31.1."
+      },
+      {
+        "input_id": "IN-004",
+        "description": "Canonical downstream model-domain work-package decomposition and ownership boundaries.",
+        "source_refs": [
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "WP-MODEL-002..006 child package contracts and WP-MODEL-007..016 leaf ownership.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+        ],
+        "notes": "The domain child work packages own detailed schemas, acquisition adapters, integrity verification, licence evidence records and compatibility/preflight; the parent establishes the shared baseline only."
+      },
+      {
+        "input_id": "IN-005",
+        "description": "Current Windows product target/Build approval state, used only to preserve the technology decision boundary.",
+        "source_refs": [
+          "Production/Development/windows-product-build.json",
+          "Production/Development/Tasks/WP-APP-001/task-status.md"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Observed Windows product build manifest and owner-approval state.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/windows-product-build.json"
+        ],
+        "notes": "The manifest is pending_decision with approval false and null target/technology/source roots; this task must not choose a Windows framework or runtime."
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "OUT-001",
+        "description": "Feasibility-owned model-domain baseline: versioned metadata schema; official-source and provenance rules; distinct artifact integrity/authenticity contract; per-exact-version licence evidence review framework; and usage-context deployment eligibility matrix.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": []
+      },
+      {
+        "output_id": "OUT-002",
+        "description": "Safety review of model-source trust boundaries, supply-chain and artifact threats, safe failure/quarantine requirements, licence/usage risk and unresolved security decisions.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": []
+      },
+      {
+        "output_id": "OUT-003",
+        "description": "Final Project Mapping hand-back and append-only updates to the canonical model-domain, interface, security, decision and requirement-traceability map partitions.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007",
+          "ACC-008"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": []
+      }
+    ],
+    "required_verification_gates": [
+      {
+        "gate_id": "GATE-001",
+        "kind": "documentation",
+        "description": "Senior Engineer source-to-schema/acceptance review against exact read-only source §§2,4,4.1,5,9,31.1 and all model child boundaries.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-002",
+        "kind": "security",
+        "description": "Safety Engineer evidence-based model-source, artifact-integrity, trust-boundary and fail-closed review; proposed controls must be distinguished from implemented controls.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-003",
+        "kind": "static_analysis",
+        "description": "GitHub Actions repository quality workflow on the exact final main commit, including unit tests, compileall, product manifest schema, Graph Guard and repository-root task-record validation.",
+        "ci_required": true
+      },
+      {
+        "gate_id": "GATE-004",
+        "kind": "documentation",
+        "description": "Final Project Mapping activation validates all ten role logs, the canonical relevant map partitions, source/task traceability and Senior Engineer hand-back.",
+        "ci_required": false
+      }
+    ]
+  },
+  "expected_output_paths": [
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+  ],
+  "parameter_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-01",
+      "group": "fixed",
+      "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-02",
+      "group": "fixed",
+      "check": "Select or resume only a task whose genuine direct prerequisites are satisfied.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-03",
+      "group": "fixed",
+      "check": "Keep graph nodes to exactly three keys and validate true direct acyclic dependencies.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-04",
+      "group": "fixed",
+      "check": "Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-05",
+      "group": "fixed",
+      "check": "Choose relevant roles and their order, task-specific parameters and baseline destinations before activation.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-06",
+      "group": "fixed",
+      "check": "Enforce one normal activation per role and bounded consultation-only responses.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-07",
+      "group": "fixed",
+      "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-08",
+      "group": "fixed",
+      "check": "Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-09",
+      "group": "fixed",
+      "check": "Derive a deterministic topological order and conservative execution waves from the complete current graph.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-10",
+      "group": "fixed",
+      "check": "Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-11",
+      "group": "fixed",
+      "check": "Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-12",
+      "group": "fixed",
+      "check": "Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No previously approved requirement or shared contract is changed in this task setup; this task creates a new domain baseline. Any future approved contract change must use the formal change and affected-task reconciliation registers."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-13",
+      "group": "fixed",
+      "check": "Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No previously approved requirement or shared contract is changed in this task setup; this task creates a new domain baseline. Any future approved contract change must use the formal change and affected-task reconciliation registers."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-14",
+      "group": "fixed",
+      "check": "Reconcile every affected historical task individually while preserving its baseline status and previous evidence.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No previously approved requirement or shared contract is changed in this task setup; this task creates a new domain baseline. Any future approved contract change must use the formal change and affected-task reconciliation registers."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-15",
+      "group": "fixed",
+      "check": "Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No previously approved requirement or shared contract is changed in this task setup; this task creates a new domain baseline. Any future approved contract change must use the formal change and affected-task reconciliation registers."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-16",
+      "group": "fixed",
+      "check": "Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No previously approved requirement or shared contract is changed in this task setup; this task creates a new domain baseline. Any future approved contract change must use the formal change and affected-task reconciliation registers."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-01",
+      "group": "fixed",
+      "check": "Conform to approved requirements and the exact task scope.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-02",
+      "group": "fixed",
+      "check": "Verify implementation logic and relevant state transitions.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-03",
+      "group": "fixed",
+      "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-04",
+      "group": "fixed",
+      "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-05",
+      "group": "fixed",
+      "check": "Keep changes within scope; avoid unrelated refactors and features.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-06",
+      "group": "fixed",
+      "check": "Follow existing project conventions and maintain readable, supportable code.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-07",
+      "group": "fixed",
+      "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-MODEL-001 is a domain-baseline/specification task and explicitly excludes product feature implementation, source code and runtime integration. Those outputs belong to the child implementation work packages after the relevant approval gates."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-01",
+      "group": "fixed",
+      "check": "Map every acceptance criterion to a check.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-02",
+      "group": "fixed",
+      "check": "Verify valid and normal/positive workflows.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-03",
+      "group": "fixed",
+      "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-04",
+      "group": "fixed",
+      "check": "Test boundary values and state transitions.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-05",
+      "group": "fixed",
+      "check": "Verify relevant component integration and contracts.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-06",
+      "group": "fixed",
+      "check": "Check for regressions in related existing behavior.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-07",
+      "group": "fixed",
+      "check": "Record reproducible commands, environment assumptions and actual results.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-08",
+      "group": "fixed",
+      "check": "Record defects, severity, evidence, and retest results.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task creates domain specifications and reviewable contracts, not executable product behavior. Source-to-acceptance review and repository Graph Guard/quality CI are owned by Senior Engineer; executable product tests belong to implementation children."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-01",
+      "group": "fixed",
+      "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-02",
+      "group": "fixed",
+      "check": "Identify realistic threats, misuse, failures and harm scenarios.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-03",
+      "group": "fixed",
+      "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-04",
+      "group": "fixed",
+      "check": "Identify preventive controls.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-05",
+      "group": "fixed",
+      "check": "Identify detection, containment, correction, rollback and recovery controls.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-06",
+      "group": "fixed",
+      "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-07",
+      "group": "fixed",
+      "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-01",
+      "group": "fixed",
+      "check": "Verify every path exists at the intended location and serves a defined purpose.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-02",
+      "group": "fixed",
+      "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-03",
+      "group": "fixed",
+      "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-04",
+      "group": "fixed",
+      "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-05",
+      "group": "fixed",
+      "check": "Verify links, imports, config paths and documentation references.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-06",
+      "group": "fixed",
+      "check": "Assess reference and migration risk before any authorized move or rename.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-07",
+      "group": "fixed",
+      "check": "Preserve existing files and verify final repository integrity.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-01",
+      "group": "fixed",
+      "check": "Maintain coherent visual identity.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-02",
+      "group": "fixed",
+      "check": "Ensure shared components and patterns are consistent.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-03",
+      "group": "fixed",
+      "check": "Define consistent colors, tokens, contrast and semantic states.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-04",
+      "group": "fixed",
+      "check": "Specify readable typography and hierarchy.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-05",
+      "group": "fixed",
+      "check": "Check layout, spacing, alignment, density and content priority.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-06",
+      "group": "fixed",
+      "check": "Specify relevant loading, empty, success, warning, error, disabled, selected and focus states.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-07",
+      "group": "fixed",
+      "check": "Consider Windows desktop sizes, resizing and scaling.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-08",
+      "group": "fixed",
+      "check": "Provide measurable, implementation-ready specifications.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task concerns model metadata, provenance, artifact integrity and licensing; it does not produce visual UI, interaction patterns or design-system changes."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-01",
+      "group": "fixed",
+      "check": "Map the user goal and complete interaction flow.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-02",
+      "group": "fixed",
+      "check": "Ensure controls, terms, decisions and feedback are understandable.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-03",
+      "group": "fixed",
+      "check": "Remove unnecessary steps and cognitive load without weakening safety.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-04",
+      "group": "fixed",
+      "check": "Prevent avoidable user errors through clear constraints and feedback.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-05",
+      "group": "fixed",
+      "check": "Address loading, empty, progress, success, error, cancellation and timeout states.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-06",
+      "group": "fixed",
+      "check": "Provide suitable retry, resume, undo and recovery paths.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-07",
+      "group": "fixed",
+      "check": "Consider keyboard use, focus, readability and accessibility.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-08",
+      "group": "fixed",
+      "check": "Preserve terminology, navigation and predictable state transitions.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user flow, control behavior, navigation, copy or interaction surface is being designed in this domain-baseline task. Model-selection UX and diagnostic presentation remain with their designated downstream tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-01",
+      "group": "fixed",
+      "check": "Assess technical feasibility and platform/architecture constraints.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-02",
+      "group": "fixed",
+      "check": "Assess effort, duration and sequencing realistically.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-03",
+      "group": "fixed",
+      "check": "Identify economic, hardware, service, skill and maintenance resources.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-04",
+      "group": "fixed",
+      "check": "Identify third-party, approval, licensing, infrastructure and availability dependencies.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-05",
+      "group": "fixed",
+      "check": "List assumptions and evidence required to validate them.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-06",
+      "group": "fixed",
+      "check": "State estimate confidence, uncertainty and missing information.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-07",
+      "group": "fixed",
+      "check": "Compare realistic alternatives and fallbacks.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-01",
+      "group": "fixed",
+      "check": "Check alignment with the approved product purpose.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-02",
+      "group": "fixed",
+      "check": "Preserve the intended value proposition.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-03",
+      "group": "fixed",
+      "check": "Check fit with target users and documented needs.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-04",
+      "group": "fixed",
+      "check": "Respect approved scope, exclusions and decisions.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-05",
+      "group": "fixed",
+      "check": "Detect feature creep, assumption-driven changes and goal substitution.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-06",
+      "group": "fixed",
+      "check": "Explain long-term impact and fidelity to user intent.",
+      "expected_result": "This check is not applicable to WP-MODEL-001; see the task-specific role rationale.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The task preserves the read-only source requirements and creates a bounded domain contract without expanding the product purpose or value proposition; a separate idea-alignment activation is not needed."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-01",
+      "group": "fixed",
+      "check": "Identify all relevant current and planned components.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-02",
+      "group": "fixed",
+      "check": "Inspect and state actual current status from real files, code or behavior.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-03",
+      "group": "fixed",
+      "check": "Trace inputs, outputs, owners and consumers.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-04",
+      "group": "fixed",
+      "check": "Map component links, contracts, data flows and control flows.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-05",
+      "group": "fixed",
+      "check": "Reference actual repository paths, source sections and evidence.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-06",
+      "group": "fixed",
+      "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-07",
+      "group": "fixed",
+      "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
+      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T01",
+      "group": "task_specific",
+      "check": "Inspect the selected task workspace, canonical ten role-log paths, and assigned baseline destinations before authoring; confirm all new paths stay under Production/Development.",
+      "expected_result": "Only the exact selected task workspace and existing authorized baseline paths are used; no future child workspace or duplicate path is created.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T02",
+      "group": "task_specific",
+      "check": "Verify the path ownership and append-only boundaries for the Feasibility, Safety and Project Mapping outputs.",
+      "expected_result": "Each output is assigned to an existing canonical task-report or map partition with a clear role owner; existing content is preserved.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T03",
+      "group": "task_specific",
+      "check": "Verify links, expected/actual paths and preservation of the read-only product source and existing repository files.",
+      "expected_result": "All references resolve, the source specification is unchanged, and no unrelated path is created, moved or deleted.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T01",
+      "group": "task_specific",
+      "check": "Define a versioned model metadata domain schema covering every source-required catalogue field, with explicit field types, units, provenance and unknown-value behavior.",
+      "expected_result": "The schema has typed identity, revision, artifact, capability, hardware, quantization, runtime-compatibility and licence-evidence fields; unknown values are never inferred.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T02",
+      "group": "task_specific",
+      "check": "Define the approved-source and provenance contract for publisher identity, official repository, immutable revision, retrieval provenance and redirect/source changes.",
+      "expected_result": "Every catalogue entry is tied to a publisher, approved origin and exact revision; no unapproved source or floating latest revision is silently accepted.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T03",
+      "group": "task_specific",
+      "check": "Define an artifact integrity/authenticity contract distinct from source provenance, including manifest-to-artifact binding and failure/quarantine behavior.",
+      "expected_result": "Each artifact has an explicit digest/signature evidence reference bound to exact revision; mismatch or unverifiable integrity blocks activation and preserves auditable evidence.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T04",
+      "group": "task_specific",
+      "check": "Define the exact-version licence evidence and review record for weights, code and associated artifacts, without making unsupported legal conclusions.",
+      "expected_result": "Each assessment cites exact revision, artifact scope, primary licence text/source, retrieval/review date, reviewer, attribution and restrictions; unknown or ambiguous terms remain blocked for review.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T05",
+      "group": "task_specific",
+      "check": "Define deployment-eligibility decisions separately for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download.",
+      "expected_result": "Each usage context receives its own evidence-backed allow/restrict/block/unknown result; local eligibility never implies distributed or redistribution eligibility.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T06",
+      "group": "task_specific",
+      "check": "Separate publisher-supplied capability claims, repository-observed metadata, locally measured hardware and benchmark-derived compatibility evidence.",
+      "expected_result": "Every figure records source, unit, collection/test method and confidence; the source's 20% hardware margin remains provisional until benchmarks validate it.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T07",
+      "group": "task_specific",
+      "check": "Identify unresolved model-selection, modality, pipeline partitioning, Windows runtime and legal approval dependencies without deciding them.",
+      "expected_result": "Open questions are assigned to their authoritative tasks/owner decisions; no model family, exact model version, runtime or legal interpretation is assumed.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-T08",
+      "group": "task_specific",
+      "check": "Map the parent baseline to WP-MODEL-002..006 and their children so downstream contracts consume explicit outputs without duplicating ownership.",
+      "expected_result": "Each child package has a defined consumed output and retained boundary; no child implementation or task ownership is absorbed into WP-MODEL-001.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T01",
+      "group": "task_specific",
+      "check": "Identify assets, actors, source trust boundaries and realistic supply-chain threats in the model acquisition and update path.",
+      "expected_result": "Publisher, source, transport, metadata, artifact, cache and consumer trust boundaries are explicit; observed facts are separated from hypothetical threats.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T02",
+      "group": "task_specific",
+      "check": "Assess tampering, malicious/replaced artifacts, compromised source metadata, redirect abuse, interrupted downloads and revision-substitution scenarios.",
+      "expected_result": "Threats have likelihood/impact uncertainty, prevention/detection/containment requirements and safe fail-closed outcomes; no control is described as implemented.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T03",
+      "group": "task_specific",
+      "check": "Review how provenance evidence, digest evidence and authenticity/signature evidence differ and what each does not prove.",
+      "expected_result": "A computed digest alone is not treated as publisher authenticity; independent trust evidence is required before activation.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T04",
+      "group": "task_specific",
+      "check": "Identify license/usage-policy risks arising from local, commercial, redistribution, node-transfer and caching contexts.",
+      "expected_result": "Unclear or conflicting evidence blocks the affected context; no legal clearance or family-wide license conclusion is claimed.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T05",
+      "group": "task_specific",
+      "check": "Record residual risks, open cryptographic/source-approval decisions and the owners/evidence required for later closure.",
+      "expected_result": "All unapproved cryptographic, source-allowlist, legal and model-selection decisions remain open with explicit downstream ownership.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T01",
+      "group": "task_specific",
+      "check": "Inspect all ten WP-MODEL-001 role work logs and the full Task Status; distinguish activated, queued and not-applicable roles.",
+      "expected_result": "All ten exact paths are readable; role execution claims match actual work-log entries and activation counts.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T02",
+      "group": "task_specific",
+      "check": "Map source §§2,4,4.1,5,9 and 31.1 to the model metadata, source/provenance, integrity, licensing and eligibility outputs.",
+      "expected_result": "Every accepted model-domain requirement is traceable to an output, acceptance criterion and downstream task; unresolved source questions remain open.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Update only relevant canonical Project Mapping partitions and root index; preserve unrelated partitions and existing evidence.",
+      "expected_result": "Domain model, interfaces/dependencies, security/trust, decisions/risks and requirement-traceability partitions reference the new baseline with exact paths and evidence.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T04",
+      "group": "task_specific",
+      "check": "Map outputs to consuming children WP-MODEL-002..006 and their child contracts without changing graph or catalog ownership.",
+      "expected_result": "Producer/consumer and prerequisite relations are explicit, and no duplicate child output or unsupported dependency is introduced.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T05",
+      "group": "task_specific",
+      "check": "Inspect current repository product state and distinguish proposed domain contracts from implemented behavior.",
+      "expected_result": "No model catalogue service, acquisition adapter, artifact verifier, runtime, product build or legal approval is represented as implemented.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T06",
+      "group": "task_specific",
+      "check": "Complete final mapping hand-back only after all selected specialist reviews, criteria and exact-commit quality verification are ready.",
+      "expected_result": "Mapping activation occurs once and last; any gap is returned to Senior Engineer without changing graph status.",
+      "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ]
+}
+```
+<!-- WHITEP_TASK_STATUS_RECORD_END -->
