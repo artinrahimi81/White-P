@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: Repository-root CI run 47906764220 found an invalid attempt hash in WP-MODEL-001-STEP-002, caused by the same incomplete SHA-256 helper used for WP-APP-001-STEP-010. STEP-003 records the failure; the affected hashes are recomputed with a standard-vector-verified SHA-256 implementation. Specialist work remains queued until exact-main Graph Guard passes.
+- Current task result: Run 47907159021 found that WP-MODEL-001-STEP-003.previous_attempt_hash still referenced the old STEP-002 digest. STEP-004 records the failure; the successor link and hash are recomputed with standard SHA-256. The task remains blocked until exact-main Graph Guard succeeds.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
@@ -557,14 +557,54 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "reopened_reason": "Temporarily blocked while the shared integrity gate is repaired; resume after exact-main Graph Guard success.",
       "contract_changes": [],
       "follow_up": "Correct the affected attempt hash values with standard SHA-256, append this failure to execution_history using the corrected hash chain, then rerun the exact-main repository quality gate.",
-      "previous_attempt_hash": "ed2240fefe900209face0b0d49794c2eab849551cea05cdf156b4daf3c2c65ee",
-      "attempt_hash": "3d7bca054538e741e444ba5e93e78f961f08d044439bb2d7dd414d595967dc28"
+      "previous_attempt_hash": "83287542d28436f558b6b40c73b7dde116be847f1aa57a607df6bcffd25f3842",
+      "attempt_hash": "71a1f99cf51f6365997529a59c339e74375a9afa8bab2b4641826eaebaab75a7"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-004",
+      "started_at": "2026-12-07T20:05:08.500Z",
+      "ended_at": "2026-12-07T20:05:14.500Z",
+      "result": "partial",
+      "summary": "Run 47907159021 rejected the chain link for WP-MODEL-001-STEP-003: STEP-002 hash was correctly recomputed but STEP-003.previous_attempt_hash still pointed at the old STEP-002 digest. Recomputed the prior digest with standard SHA-256, repaired the successor link and digest, and preserved this failed run as STEP-004. The task remains blocked until exact-main validation succeeds.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records the subsequent exact-main CI failure; its chain repair and evidence are included in the next direct-main correction commit.",
+      "related_commits": [
+        "a8313fbb168e1f164e3d022afeae957d954064b2",
+        "e1261a1753f377d8230b8579ec70ad1c5459b232"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record validation only; no product runtime/device test occurred.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no runtime upgrade occurred.",
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47907159021,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47907159021",
+          "note": "Run 47907159021 on exact SHA a8313fbb168e1f164e3d022afeae957d954064b2: unit tests, compileall, product manifest schema and standalone graph validation passed. Repository-root Graph Guard reported only ATTEMPT_HASH_CHAIN_LINK_MISMATCH for WP-MODEL-001-STEP-003. The preceding attempt had its attempt_hash corrected, but its successor still referenced the old previous_attempt_hash; this link and successor hash are now recomputed.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "The previous_attempt_hash field of the latest attempt was not updated after correcting the prior attempt_hash. The chain is repaired by rehashing the prior attempt with the standard SHA-256 implementation, assigning that new digest as the successor previous_attempt_hash, and recomputing the successor digest.",
+      "blocked_reason": null,
+      "reopened_reason": "Reopened for one append-only attempt-chain link correction and exact-main repository CI revalidation.",
+      "contract_changes": [],
+      "follow_up": "Verify all attempt hashes and predecessor links from the beginning of each chain, then rerun the exact-main repository quality workflow.",
+      "previous_attempt_hash": "71a1f99cf51f6365997529a59c339e74375a9afa8bab2b4641826eaebaab75a7",
+      "attempt_hash": "acdec7ece4840c3389eb221a5f4649b74deefe5ea1a8e5d574df94ffcb86f5d7"
     }
   ],
   "execution_summary": {
-    "attempt_count": 3,
+    "attempt_count": 4,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-003",
+    "last_attempt_id": "WP-MODEL-001-STEP-004",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -575,7 +615,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
       "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
       "d9c0401c44d39bad051240ed81faff01ab7d8dea",
-      "e1261a1753f377d8230b8579ec70ad1c5459b232"
+      "e1261a1753f377d8230b8579ec70ad1c5459b232",
+      "a8313fbb168e1f164e3d022afeae957d954064b2"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -584,7 +625,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": "Temporarily blocked while the shared integrity gate is repaired; resume after exact-main Graph Guard success."
+    "reopened_reason": "Reopened for one append-only attempt-chain link correction and exact-main repository CI revalidation."
   },
   "agent_reviews": [
     {
@@ -735,7 +776,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "reason": "This task creates a new domain-baseline output from the read-only source and does not modify a previously approved product requirement or shared contract. Any later approved changes must use the controlled Change Register and affected-task reconciliation.",
     "evidence": []
   },
-  "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on two invalid attempt hashes (WP-APP-001-STEP-010 and WP-MODEL-001-STEP-002) caused by an incomplete SHA-256 helper. The prior attempts were rechecked; the affected hashes are corrected using a standard-vector-verified SHA-256 implementation. Resume only after exact-main CI succeeds.",
+  "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on the latest-attempt previous_attempt_hash links for WP-APP-001 and WP-MODEL-001. Corrected chain links and attempt hashes are being committed; resume only after the exact-main repository workflow succeeds.",
   "deferral": null,
   "task_definition": {
     "task_type": "domain-baseline",

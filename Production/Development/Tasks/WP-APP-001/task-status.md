@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `5 / WAVE-004`
 - Scheduling: `sequential_default`; no parallel execution authorized.
-- Current task result: STEP-010 had an invalid stored hash due to a missing SHA-256 round constant in the helper used to create it. The original task attempts and STEP-009 remain valid; STEP-011 records exact CI run 47906764220 and reopens the task while the two affected hashes are corrected and repository CI is rerun.
+- Current task result: The corrected STEP-010 hash passed, but run 47907159021 found that STEP-011.previous_attempt_hash still referenced the old STEP-010 value. STEP-012 records the failure; the successor link and hash are recomputed with standard SHA-256. WP-APP-001 remains in_progress until exact-main CI succeeds.
 - Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
 
 ## 1. Task scope and source interpretation
@@ -1127,14 +1127,54 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "reopened_reason": "Reopened for correction of the two invalid attempt hashes and exact-main repository revalidation; prior acceptance outputs remain unchanged.",
       "contract_changes": [],
       "follow_up": "Correct the affected attempt hash values with standard SHA-256, append this failure to execution_history using the corrected hash chain, then rerun the exact-main repository quality gate.",
-      "previous_attempt_hash": "73674c960dfa0fc92357f65a7f23cd0133126d02953eae2ed6e5bb405fe005fc",
-      "attempt_hash": "6ebd57ef01905b42e7e6b1c4e4cbb578495e536ff6f6866c70647d9539a6c70c"
+      "previous_attempt_hash": "1da8cfc3fa729f0bab206cbd7e6439a73616bc392144b1a0d87f895fc8e1b903",
+      "attempt_hash": "0ba636e7d4c4823bb418832b94375789f07543400ee6ee013356e046dce0c38a"
+    },
+    {
+      "attempt_id": "WP-APP-001-STEP-012",
+      "started_at": "2026-12-07T20:05:08.000Z",
+      "ended_at": "2026-12-07T20:05:14.000Z",
+      "result": "partial",
+      "summary": "Run 47907159021 rejected the chain link for WP-APP-001-STEP-011: STEP-010 hash was correctly recomputed but STEP-011.previous_attempt_hash still pointed at the old STEP-010 digest. Recomputed the prior digest with standard SHA-256, repaired the successor link and digest, and preserved this failed run as STEP-012. The task remains temporarily reopened for exact-main validation.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records the subsequent exact-main CI failure; its chain repair and evidence are included in the next direct-main correction commit.",
+      "related_commits": [
+        "a8313fbb168e1f164e3d022afeae957d954064b2",
+        "e1261a1753f377d8230b8579ec70ad1c5459b232"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record validation only; no product runtime/device test occurred.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no runtime upgrade occurred.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47907159021,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47907159021",
+          "note": "Run 47907159021 on exact SHA a8313fbb168e1f164e3d022afeae957d954064b2: unit tests, compileall, product manifest schema and standalone graph validation passed. Repository-root Graph Guard reported only ATTEMPT_HASH_CHAIN_LINK_MISMATCH for WP-APP-001-STEP-011. The preceding attempt had its attempt_hash corrected, but its successor still referenced the old previous_attempt_hash; this link and successor hash are now recomputed.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "The previous_attempt_hash field of the latest attempt was not updated after correcting the prior attempt_hash. The chain is repaired by rehashing the prior attempt with the standard SHA-256 implementation, assigning that new digest as the successor previous_attempt_hash, and recomputing the successor digest.",
+      "blocked_reason": null,
+      "reopened_reason": "Reopened for one append-only attempt-chain link correction and exact-main repository CI revalidation.",
+      "contract_changes": [],
+      "follow_up": "Verify all attempt hashes and predecessor links from the beginning of each chain, then rerun the exact-main repository quality workflow.",
+      "previous_attempt_hash": "0ba636e7d4c4823bb418832b94375789f07543400ee6ee013356e046dce0c38a",
+      "attempt_hash": "7ca1880363c7263ba2100a191c2b36faacfc24905cc9034d03a6d5401402617b"
     }
   ],
   "execution_summary": {
-    "attempt_count": 11,
+    "attempt_count": 12,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-APP-001-STEP-011",
+    "last_attempt_id": "WP-APP-001-STEP-012",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -1169,7 +1209,8 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
       "d9c0401c44d39bad051240ed81faff01ab7d8dea",
-      "e1261a1753f377d8230b8579ec70ad1c5459b232"
+      "e1261a1753f377d8230b8579ec70ad1c5459b232",
+      "a8313fbb168e1f164e3d022afeae957d954064b2"
     ],
     "tests_passed": [
       "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines.",
@@ -1183,7 +1224,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": "Reopened for correction of the two invalid attempt hashes and exact-main repository revalidation; prior acceptance outputs remain unchanged."
+    "reopened_reason": "Reopened for one append-only attempt-chain link correction and exact-main repository CI revalidation."
   },
   "agent_reviews": [
     {

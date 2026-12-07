@@ -37,3 +37,11 @@
 - Root cause: the same SHA-256 helper omitted standard round constant `0x34b0bcb5`, so Graph Guard rejected WP-MODEL-001-STEP-002. STEP-001 hash and chain link were independently verified and remain unchanged.
 - Correct STEP-002 hash: `83287542d28436f558b6b40c73b7dde116be847f1aa57a607df6bcffd25f3842`. The corrected helper passed the standard SHA-256 `abc` vector. STEP-003 records the failed run, and the task is temporarily blocked until the exact-main CI gate is green.
 - No specialist was activated and no model-domain deliverable is claimed during this integrity correction. Resume the existing workspace after CI succeeds; Project Structure Engineer remains first.
+
+
+## 2026-12-07 — Attempt hash-chain predecessor link repair
+
+- Exact failed workflow: run **47907159021** on SHA `a8313fbb168e1f164e3d022afeae957d954064b2`: https://github.com/artinrahimi81/White-P/actions/runs/47907159021.
+- Graph Guard reported that STEP-003.previous_attempt_hash still referenced the old STEP-002 digest after STEP-002 was corrected. Recomputed STEP-002 and STEP-003 in order; set STEP-003.previous_attempt_hash to the corrected STEP-002 digest; recalculated STEP-003 and STEP-004 hashes.
+- All four attempts now pass independent canonical JSON SHA-256 recomputation and predecessor-link validation. The standard SHA-256 `abc` vector passes.
+- WP-MODEL-001 remains temporarily blocked pending exact-main CI after this chain repair; no specialist has activated and no domain output has been claimed.

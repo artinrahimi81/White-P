@@ -105,3 +105,11 @@
 - Root cause: the standalone SHA-256 helper used to generate STEP-010 omitted the standard round constant `0x34b0bcb5`; the Graph Guard independently recomputed the canonical JSON hash and rejected the stored value. The original eight attempt hashes and STEP-009 hash were independently rechecked and matched.
 - Correct STEP-010 hash: `1da8cfc3fa729f0bab206cbd7e6439a73616bc392144b1a0d87f895fc8e1b903`. The repaired implementation was checked against the standard SHA-256 `abc` vector before use. STEP-011 appends the failed run and hash-chain evidence.
 - WP-APP-001 is temporarily in_progress until the corrected record passes exact-main CI. No design output, acceptance criterion or Project Mapping content was changed.
+
+
+## 2026-12-07 — Attempt hash-chain predecessor link repair
+
+- Exact failed workflow: run **47907159021** on SHA `a8313fbb168e1f164e3d022afeae957d954064b2`: https://github.com/artinrahimi81/White-P/actions/runs/47907159021.
+- Graph Guard reported only that STEP-011.previous_attempt_hash still referenced the old STEP-010 digest after STEP-010 was corrected. Recomputed STEP-010 and STEP-011 in order; set STEP-011.previous_attempt_hash to the corrected STEP-010 digest; recalculated STEP-011 and STEP-012 hashes.
+- All 12 attempts now pass independent canonical JSON SHA-256 recomputation and predecessor-link validation. The standard SHA-256 `abc` vector passes.
+- WP-APP-001 remains in_progress pending exact-main CI after this chain repair. Previous failed runs are preserved, not deleted or rewritten.
