@@ -1,0 +1,2018 @@
+# Task Status — WP-ARCH-001
+
+## 1. Task identity and control
+- Task ID: WP-ARCH-001
+- Task title: Product architecture boundaries and shared contracts
+- Objective: Create the source-traceable domain architecture and shared contract baseline required before downstream implementation.
+- Graph status: in_progress
+- Execution phase: specialist_execution
+- Selected by: senior-engineer
+- Selection reason: No task was in_progress; WP-ARCH-001 is the only not_started task whose direct prerequisite WP-INIT-002 is done.
+- Current normal specialist turn: project-mapping-engineer
+- Orchestration state: active
+- Topological position / wave: 3 / WAVE-003 (wave index 3)
+- Scheduling: sequential_default; parallel execution not authorized.
+
+## 2. Source interpretation and task boundaries
+- Authoritative source: Production/task-decomposition/main-document.md, §§1, 2, 14, 17, 29 and 32 (read-only).
+- Task Catalog: Production/Development/task-catalog.md, WP-ARCH-001 entry.
+- In scope: system context, stakeholders, network/domain boundaries, roles, component ownership, domain/data contracts, interfaces, states/failures, quality/security/privacy boundaries, open decisions and traceability.
+- Out of scope: product feature implementation; Windows framework/runtime selection; consensus, custody, tokenomics, payments, legal or privacy policy approval; duplicating child-task ownership.
+- Verified current state: inspected tracked tree contains process documentation, Python validation tools/tests, workflows and the Windows manifest; no Windows application source target or executable was found. The manifest is pending_decision, approval false, with null technology, target, source roots and commands.
+- Intended target state: an integrated source-traceable architecture baseline consumed by WP-ARCH-002 through WP-ARCH-006.
+- Open decisions: Windows stack; model runtime/licensing; pipeline partition/scheduling/recovery; management topology; blockchain consensus/finality; custody/economics; task-verification committee; storage/privacy/retention/legal obligations.
+
+## 3. Direct prerequisite verification
+
+| Prerequisite | Graph status | Required artifact | Evidence | Ready |
+|---|---|---|---|---|
+| WP-INIT-002 | done | Accepted decomposition and source/task traceability baseline | Production/Development/Tasks/WP-INIT-002/task-status.md; current catalog and Graph Guard CI | yes |
+
+## 4. Deliverables and acceptance criteria
+
+| ID | Acceptance check | Expected result | Status | Evidence |
+|---|---|---|---|---|
+| ACC-001 | System purpose, Windows-first scope and local/distributed operating modes | The source-defined product purpose and both operating modes are explicit, with target state separated from observed implementation. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
+| ACC-002 | AI Compute Network, management responsibilities and Blockchain Network boundaries | The three responsibility domains and distinction between Pipeline Parallelism and Tensor Parallelism are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
+| ACC-003 | Complete subsystem, actor and logical ownership map | All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners. | pending | Pending |
+| ACC-004 | Domain model, data ownership and persistence boundaries | Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit. | pending | Pending |
+| ACC-005 | Cross-domain interfaces, dependencies, state and failure contracts | Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open. | pending | Pending |
+| ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | pending | Pending |
+| ACC-007 | Open decisions and source-to-task traceability | Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks. | pending | Pending |
+
+The first context/stakeholder partition is created. Remaining partitions are intentionally pending and are not represented as completed outputs.
+
+## 5. Agent execution order
+
+| Order | Role | Scope | State |
+|---:|---|---|---|
+| 1 | project-structure-engineer | Mandatory path/workspace gate and structural handoff | completed |
+| 2 | project-mapping-engineer | Primary owner; system context, stakeholder map and shared contract baseline | active |
+| — | Other fixed roles | Not activated unless a later deliverable requires their specialty; reasons recorded below | not_applicable / not_scheduled |
+
+## 6. Agent lifecycle and parameter registers
+Agent states: not_scheduled, queued, active, completed, not_applicable, blocked. The JSON record contains all ten role records and all 81 canonical fixed parameter checks. The tables preserve exact fixed-check wording.
+
+### senior-engineer
+
+- State: not_scheduled
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-mapping-engineer
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | The coordinator applies the graph, selection, baseline and acceptance controls for this task. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### execution-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-structure-engineer
+
+- Not-applicable reason: The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| EX-01 | Conform to approved requirements and the exact task scope. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| EX-02 | Verify implementation logic and relevant state transitions. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### qa-testing-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/safety-engineer
+
+- Not-applicable reason: No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| QA-01 | Map every acceptance criterion to a check. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| QA-02 | Verify valid and normal/positive workflows. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| QA-04 | Test boundary values and state transitions. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| QA-05 | Verify relevant component integration and contracts. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| QA-06 | Check for regressions in related existing behavior. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| QA-08 | Record defects, severity, evidence, and retest results. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### safety-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/safety-engineer
+
+- Not-applicable reason: This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SAF-04 | Identify preventive controls. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### project-structure-engineer
+
+- State: completed
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
+- Work log: Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-structure-engineer
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | The approved workspace/path and ownership rule is verified with repository evidence. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | The approved workspace/path and ownership rule is verified with repository evidence. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | The approved workspace/path and ownership rule is verified with repository evidence. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | The approved workspace/path and ownership rule is verified with repository evidence. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PS-05 | Verify links, imports, config paths and documentation references. | The approved workspace/path and ownership rule is verified with repository evidence. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PS-06 | Assess reference and migration risk before any authorized move or rename. | The approved workspace/path and ownership rule is verified with repository evidence. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PS-07 | Preserve existing files and verify final repository integrity. | The approved workspace/path and ownership rule is verified with repository evidence. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PS-T01 | Verify the selected WP-ARCH-001 workspace and canonical Project Mapping partition use only approved repository paths. | Only the selected task workspace and permitted system-context partition are added; no future task workspace or duplicate path is created. | Task workspace tree and approved Project Mapping partition allowlist. | passed |
+| PS-T02 | Preserve the read-only source and existing base-document indexes while completing the structural handoff. | main-document.md, existing task-reports.md and overall-vision.md remain unchanged; the handoff names the correct existing destination. | Source path, existing base-document paths and structural handoff log. | passed |
+
+### design-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/design-engineer
+
+- Not-applicable reason: No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| DE-01 | Maintain coherent visual identity. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| DE-02 | Ensure shared components and patterns are consistent. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| DE-03 | Define consistent colors, tokens, contrast and semantic states. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| DE-04 | Specify readable typography and hierarchy. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| DE-05 | Check layout, spacing, alignment, density and content priority. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| DE-06 | Specify relevant loading, empty, success, warning, error, disabled, selected and focus states. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| DE-07 | Consider Windows desktop sizes, resizing and scaling. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| DE-08 | Provide measurable, implementation-ready specifications. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### ux-interaction-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/ux-interaction-engineer
+
+- Not-applicable reason: No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| UX-01 | Map the user goal and complete interaction flow. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| UX-02 | Ensure controls, terms, decisions and feedback are understandable. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| UX-03 | Remove unnecessary steps and cognitive load without weakening safety. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| UX-04 | Prevent avoidable user errors through clear constraints and feedback. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| UX-05 | Address loading, empty, progress, success, error, cancellation and timeout states. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| UX-06 | Provide suitable retry, resume, undo and recovery paths. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| UX-07 | Consider keyboard use, focus, readability and accessibility. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| UX-08 | Preserve terminology, navigation and predictable state transitions. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### feasibility-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-structure-engineer
+
+- Not-applicable reason: No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| FE-01 | Assess technical feasibility and platform/architecture constraints. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| FE-02 | Assess effort, duration and sequencing realistically. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| FE-05 | List assumptions and evidence required to validate them. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| FE-06 | State estimate confidence, uncertainty and missing information. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| FE-07 | Compare realistic alternatives and fallbacks. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### idea-alignment-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-mapping-engineer
+
+- Not-applicable reason: No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| IA-01 | Check alignment with the approved product purpose. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| IA-02 | Preserve the intended value proposition. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| IA-03 | Check fit with target users and documented needs. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| IA-04 | Respect approved scope, exclusions and decisions. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| IA-05 | Detect feature creep, assumption-driven changes and goal substitution. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+| IA-06 | Explain long-term impact and fidelity to user intent. | Not applicable to selected task scope; see explicit role rationale. | Repository-relative path(s) or explicit task-scope rationale. | not_applicable |
+
+**Group 2 — task-specific parameters**
+
+Not applicable; no additional task-specific parameter assigned.
+
+### project-mapping-engineer
+
+- State: active
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
+- Work log: Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md
+- Base-document destination: Production/Development/base-documents/project-mapping-engineer
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PM-01 | Identify all relevant current and planned components. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| PM-04 | Map component links, contracts, data flows and control flows. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| PM-05 | Reference actual repository paths, source sections and evidence. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PM-T01 | Map the system purpose, operating modes, principal actors and high-level infrastructure boundaries to source sections. | Windows-first local/distributed AI, AI Compute Network, management responsibilities, Blockchain Network and external stakeholders are explicitly separated. | System-context partition with source-section traceability. | passed |
+| PM-T02 | Trace every mapped component and stakeholder to a source requirement and identify its logical owner and consumers without inventing an organization or deployment topology. | Each actor and boundary is sourced; logical responsibility is distinguished from unresolved operational ownership. | System-context partition and subsequent ownership map. | pending |
+| PM-T03 | Separate observed repository implementation from the target architecture and preserve unapproved decisions as open. | No planned capability is described as implemented; Windows target/technology and runtime decisions remain open. | System-context partition and Windows build manifest. | passed |
+| PM-T04 | Maintain requirement-to-task-to-component-to-evidence traceability across all WP-ARCH-001 deliverables. | Source sections are mapped to this task and downstream packages; the final partition index is updated only when evidence-backed outputs exist. | Task-status record and completed mapping partitions. | pending |
+
+## 7. Consultation register
+No consultation is required for the first system-context slice. No specialist response is represented as an independent-agent approval.
+
+## 8. Integration and handoff
+- Project Structure → Project Mapping: accepted path/workspace handoff; mapping partition is on the canonical allowlist.
+- Project Mapping → Senior Engineer: first system-context partition and traceability review submitted; task remains active.
+- Remaining: architecture/deployment, component ownership, domain/data, interfaces/contracts, workflows/state machines, security/privacy and open-decision partitions.
+- No shared product API, data model or protocol is changed in this first slice.
+
+## 9. Final acceptance and graph decision
+- Current graph decision: in_progress.
+- Accepted partial output: OUT-001 only, for ACC-001 and ACC-002.
+- Full task acceptance: not complete; ACC-003 through ACC-007 remain pending.
+- Product implementation, Windows Build, Publish, Runtime and Artifact checks have not been run.
+
+## 10. Append-only change record
+
+| Date / stage | Role | Change | Evidence |
+|---|---|---|---|
+| 2026-12-07T14:38:34.053Z | senior-engineer | Selected WP-ARCH-001 from current graph and validated WP-INIT-002 | Current dependency graph and prerequisite record |
+| 2026-12-07T14:38:34.053Z | project-structure-engineer | Completed structural handoff | Project Structure work log |
+| 2026-12-07T14:38:34.053Z | project-mapping-engineer | Created first system-context and stakeholder partition | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
+
+## 11. Dependency-edge review
+
+| Predecessor | Classification | Validation status |
+|---|---|---|
+| WP-INIT-002 | hard_dependency | validated |
+
+## 12. Task-level execution attempt ledger
+- Attempt: WP-ARCH-001-STEP-001.
+- Result: partial; Task remains in_progress.
+- Published output commit: 3c91f153bb064f36507857415702704159dc00dd.
+- Manual documentation gate: passed for the first partition only.
+- Repository Graph Guard on the in_progress schema 1.4 record: pending CI; it has not yet been claimed as passed.
+
+## 13. Contract revalidation and external deferral
+- Existing shared-contract revalidation: not_required; this task creates the initial domain baseline and does not modify a previously approved contract.
+- Open technology/economic/security/legal decisions remain open; no external deferral status is assigned.
+
+## 14. Canonical machine-readable task-status record
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
+```json
+{
+  "schema_version": "1.4",
+  "task_id": "WP-ARCH-001",
+  "graph_status": "in_progress",
+  "source_baseline": {
+    "source_path": "Production/task-decomposition/main-document.md",
+    "source_version": "not_versioned",
+    "main_commit_sha": "17da7e9bdbd33f7db1b7f249bcbed7056690ec33",
+    "source_blob_sha": "5253d29bd2f70043719777d6335200b498c81ffb",
+    "graph_blob_sha": "2a976a99d0f3d7ff369ac6690d012530f57bed09",
+    "catalog_blob_sha": "34a8805d87fc47ec4d872f7002f62a33f236413c",
+    "captured_at": "2026-12-07T14:38:32.049Z"
+  },
+  "execution_plan": {
+    "topological_order": 3,
+    "wave_id": "WAVE-003",
+    "wave_index": 3,
+    "scheduling_mode": "sequential_default",
+    "parallelism_authorized": false,
+    "parallelism_reason": "Wave membership is readiness only; one active task and sequential specialist roles are the default.",
+    "parallelism_evidence": []
+  },
+  "prerequisite_reviews": [
+    {
+      "task_id": "WP-INIT-002",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "rationale": "WP-ARCH-001 consumes the completed initial decomposition and source-to-task traceability established by WP-INIT-002.",
+      "evidence": [
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "required_artifact": "Accepted granular decomposition and source/task identity baseline.",
+      "consumer_reason": "This domain baseline must preserve existing requirements, task identities and direct dependency model before downstream architecture packages proceed.",
+      "reviewed_by": "senior-engineer",
+      "reviewed_at": "2026-12-07T14:38:32.049Z",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ACC-001",
+      "description": "System purpose, Windows-first scope and local/distributed operating modes",
+      "expected_result": "The source-defined product purpose and both operating modes are explicit, with target state separated from observed implementation.",
+      "verification_method": "Review the system-context partition against main-document.md §§1–2 and the current tracked repository tree.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+      ],
+      "rationale": null
+    },
+    {
+      "id": "ACC-002",
+      "description": "AI Compute Network, management responsibilities and Blockchain Network boundaries",
+      "expected_result": "The three responsibility domains and distinction between Pipeline Parallelism and Tensor Parallelism are explicit.",
+      "verification_method": "Review the context map against §§1, 14 and 17; ensure no node role or consensus function is conflated.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+      ],
+      "rationale": null
+    },
+    {
+      "id": "ACC-003",
+      "description": "Complete subsystem, actor and logical ownership map",
+      "expected_result": "All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners.",
+      "verification_method": "Cross-check the component/ownership partition and downstream task traceability against source §§14, 17 and 32.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-004",
+      "description": "Domain model, data ownership and persistence boundaries",
+      "expected_result": "Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit.",
+      "verification_method": "Review the domain/data partition against source-defined workflows and records; verify unresolved storage and retention choices remain open.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-005",
+      "description": "Cross-domain interfaces, dependencies, state and failure contracts",
+      "expected_result": "Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open.",
+      "verification_method": "Review interfaces and workflow partitions against §§14, 17 and 29; validate that no unapproved protocol is specified as final.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-006",
+      "description": "Quality attributes, security/privacy trust boundaries and failure cases",
+      "expected_result": "Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished.",
+      "verification_method": "Review quality, failure and trust-boundary partitions against §§17 and 29 and the Safety Engineer baseline.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-007",
+      "description": "Open decisions and source-to-task traceability",
+      "expected_result": "Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks.",
+      "verification_method": "Review the decision register and final mapping index; verify that no proposal or unknown has been promoted to owner-approved status.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ],
+  "actual_output_paths": [
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+  ],
+  "evidence": [
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/task-decomposition/main-document.md",
+    "Production/Development/task-catalog.md",
+    "Production/Development/dependency-graph.json",
+    "Production/Development/Tasks/WP-INIT-002/task-status.md",
+    "Production/Development/windows-product-build.json",
+    "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+    "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+  ],
+  "execution_history": [
+    {
+      "attempt_id": "WP-ARCH-001-STEP-001",
+      "started_at": "2026-12-07T14:38:32.049Z",
+      "ended_at": "2026-12-07T14:38:34.053Z",
+      "result": "partial",
+      "summary": "Published the first source-traceable system-context and stakeholder partition and completed the Project Structure handoff. WP-ARCH-001 remains in_progress; seven further architecture deliverables remain pending.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": "3c91f153bb064f36507857415702704159dc00dd",
+      "commit_sha_reason": null,
+      "related_commits": [
+        "3c91f153bb064f36507857415702704159dc00dd"
+      ],
+      "device_and_host_details_redacted": "Not applicable: architecture documentation task; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "System context and stakeholder source traceability",
+          "command": "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
+          "environment": "GitHub API snapshot at baseline 17da7e9bdbd33f7db1b7f249bcbed7056690ec33",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Manual content review passed for the first partition only.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "GitHub Actions after the task activation commit",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "No CI result for the in_progress graph and schema 1.4 record exists yet.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "previous_attempt_hash": null,
+      "attempt_hash": "945ed08855df37447be3d8a2470612e403f459ecbccd8222211e39f1db4bd03c"
+    }
+  ],
+  "execution_summary": {
+    "attempt_count": 1,
+    "failed_attempt_count": 0,
+    "last_attempt_id": "WP-ARCH-001-STEP-001",
+    "last_attempt_result": "partial",
+    "changed_files": [
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+      "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+      "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+    ],
+    "related_commits": [
+      "3c91f153bb064f36507857415702704159dc00dd"
+    ],
+    "tests_passed": [
+      "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition."
+    ],
+    "tests_failed": [],
+    "blocked_reason": null,
+    "reopened_reason": null
+  },
+  "agent_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "state": "not_scheduled",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "safety-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PS-T01",
+        "PS-T02"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "design-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/design-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/ux-interaction-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
+      "work_log_path": "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [
+        "PM-01",
+        "PM-02",
+        "PM-03",
+        "PM-04",
+        "PM-05",
+        "PM-06",
+        "PM-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PM-T01",
+        "PM-T02",
+        "PM-T03",
+        "PM-T04"
+      ],
+      "not_applicable_reason": null
+    }
+  ],
+  "consultations": [],
+  "requirement_change_register": [],
+  "affected_task_reconciliation": [],
+  "edge_change_log": [],
+  "contract_revalidation": {
+    "state": "not_required",
+    "triggering_contracts": [],
+    "affected_task_ids": [],
+    "reason": "This is the initial source-traceable domain baseline; no previously approved source requirement or shared contract is modified.",
+    "evidence": [
+      "Production/Development/task-catalog.md"
+    ]
+  },
+  "blocked_reason": null,
+  "deferral": null,
+  "task_definition": {
+    "task_type": "domain-baseline",
+    "implementation_contract": null,
+    "title": "Product architecture boundaries and shared contracts",
+    "section": "Source §§1, 2, 14, 17, 29 and 32; Task Catalog entry WP-ARCH-001",
+    "source_task_id": null,
+    "source_change_operation": null,
+    "affected_task_ids": [],
+    "description": "Produce a source-traceable architecture baseline mapping system context, actors, component/domain boundaries, data ownership, cross-domain interfaces, states, failure cases, quality constraints, security/privacy boundaries and open decisions, preserving the existing task decomposition.",
+    "implementation_focus": "Architecture and contract specification only. No product feature implementation, Windows framework selection, model runtime choice, consensus/custody/economic policy approval or unowned protocol implementation.",
+    "inputs": [
+      {
+        "input_id": "IN-001",
+        "description": "Accepted granular decomposition and traceability baseline from WP-INIT-002.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "provider_task_ids": [
+          "WP-INIT-002"
+        ],
+        "required_artifact": "Completed WP-INIT-002 decomposition and source/task traceability baseline.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md"
+        ],
+        "notes": "The graph lists WP-INIT-002 as the only direct prerequisite and its current status is done."
+      },
+      {
+        "input_id": "IN-002",
+        "description": "Authoritative product requirements for system purpose, platform, network domains, roles, risks and ecosystem scope.",
+        "source_refs": [
+          "Production/task-decomposition/main-document.md#§1",
+          "Production/task-decomposition/main-document.md#§2",
+          "Production/task-decomposition/main-document.md#§14",
+          "Production/task-decomposition/main-document.md#§17",
+          "Production/task-decomposition/main-document.md#§29",
+          "Production/task-decomposition/main-document.md#§32"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Read-only source sections 1, 2, 14, 17, 29 and 32.",
+        "availability": "available",
+        "evidence": [
+          "Production/task-decomposition/main-document.md"
+        ],
+        "notes": "Only task-relevant sections are used; the source is not modified."
+      },
+      {
+        "input_id": "IN-003",
+        "description": "Current task identity, graph dependencies, task type and canonical deliverable scope.",
+        "source_refs": [
+          "Production/Development/dependency-graph.json",
+          "Production/Development/task-catalog.md#WP-ARCH-001"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Current graph snapshot and WP-ARCH-001 catalog contract.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/dependency-graph.json",
+          "Production/Development/task-catalog.md"
+        ],
+        "notes": "Graph nodes remain limited to id, depends_on and status."
+      },
+      {
+        "input_id": "IN-004",
+        "description": "Current evidence for Windows product target/technology selection and implementation readiness.",
+        "source_refs": [
+          "Production/Development/windows-product-build.json"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Current Windows product build manifest and any tracked product source target.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/windows-product-build.json"
+        ],
+        "notes": "Manifest is pending_decision; it is evidence of an unresolved decision, not an implementation target."
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "OUT-001",
+        "description": "System context, stakeholder and high-level trust-boundary map.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002"
+        ],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+        ],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-002",
+        "description": "System architecture and deployment-context map for client, compute, management and blockchain planes.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "acceptance_criteria_ids": [
+          "ACC-002",
+          "ACC-005",
+          "ACC-006"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-003",
+        "description": "Subsystem, actor, responsibility, logical ownership and consumer map.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "acceptance_criteria_ids": [
+          "ACC-003"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-004",
+        "description": "Domain entities, data ownership, persistence and data-classification map.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "acceptance_criteria_ids": [
+          "ACC-004"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-005",
+        "description": "Cross-domain interface, dependency, producer/consumer and contract-versioning map.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "acceptance_criteria_ids": [
+          "ACC-005"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-006",
+        "description": "Cross-system workflow, state-transition and failure/recovery map.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "acceptance_criteria_ids": [
+          "ACC-005",
+          "ACC-006"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-007",
+        "description": "Security, trust-boundary, privacy and residual-risk map.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "acceptance_criteria_ids": [
+          "ACC-006"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-008",
+        "description": "Consolidated architecture decision, open-question, risk and task traceability register.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "acceptance_criteria_ids": [
+          "ACC-007"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      }
+    ],
+    "required_verification_gates": [
+      {
+        "gate_id": "GATE-001",
+        "kind": "documentation",
+        "description": "Review architecture partitions for source traceability, current-versus-target accuracy, ownership boundaries and unresolved-decision fidelity.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-002",
+        "kind": "static_analysis",
+        "description": "Run Graph Guard with --repo-root . against the updated graph, catalog and canonical task-status record.",
+        "ci_required": true
+      }
+    ],
+    "start_condition": "WP-INIT-002 is done; WP-ARCH-001 is the only ready not_started task in the captured graph; the main baseline and direct prerequisite have been verified; the selected task is the sole active task.",
+    "acceptance_summary": "All source-defined subsystems and roles are mapped; local/distributed compute and blockchain boundaries remain explicit; Pipeline Parallelism is distinguished from Tensor Parallelism; cross-domain contracts have logical owners and versioned boundaries; unresolved choices remain open; architecture artifacts and graph/task records pass validation.",
+    "status_label_fa": "در حال انجام",
+    "notes": [
+      "This task is a domain-baseline specification gate, not an implementation task.",
+      "Current repository implementation and target architecture must remain separately labelled.",
+      "Do not choose a Windows technology or configure the product target before WP-ARCH-020 and explicit owner approval.",
+      "WP-ARCH-002 through WP-ARCH-006 retain their own downstream scope and ownership."
+    ]
+  },
+  "expected_output_paths": [
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+  ],
+  "parameter_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-01",
+      "group": "fixed",
+      "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-02",
+      "group": "fixed",
+      "check": "Select or resume only a task whose genuine direct prerequisites are satisfied.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-03",
+      "group": "fixed",
+      "check": "Keep graph nodes to exactly three keys and validate true direct acyclic dependencies.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-04",
+      "group": "fixed",
+      "check": "Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-05",
+      "group": "fixed",
+      "check": "Choose relevant roles and their order, task-specific parameters and baseline destinations before activation.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-06",
+      "group": "fixed",
+      "check": "Enforce one normal activation per role and bounded consultation-only responses.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-07",
+      "group": "fixed",
+      "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-08",
+      "group": "fixed",
+      "check": "Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-09",
+      "group": "fixed",
+      "check": "Derive a deterministic topological order and conservative execution waves from the complete current graph.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-10",
+      "group": "fixed",
+      "check": "Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-11",
+      "group": "fixed",
+      "check": "Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-12",
+      "group": "fixed",
+      "check": "Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No existing approved source requirement or shared contract is modified in this initial architecture-baseline task; change-impact reconciliation is not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-13",
+      "group": "fixed",
+      "check": "Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No existing approved source requirement or shared contract is modified in this initial architecture-baseline task; change-impact reconciliation is not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-14",
+      "group": "fixed",
+      "check": "Reconcile every affected historical task individually while preserving its baseline status and previous evidence.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No existing approved source requirement or shared contract is modified in this initial architecture-baseline task; change-impact reconciliation is not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-15",
+      "group": "fixed",
+      "check": "Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No existing approved source requirement or shared contract is modified in this initial architecture-baseline task; change-impact reconciliation is not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-16",
+      "group": "fixed",
+      "check": "Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals.",
+      "expected_result": "The coordinator applies the graph, selection, baseline and acceptance controls for this task.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No existing approved source requirement or shared contract is modified in this initial architecture-baseline task; change-impact reconciliation is not triggered."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-01",
+      "group": "fixed",
+      "check": "Conform to approved requirements and the exact task scope.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-02",
+      "group": "fixed",
+      "check": "Verify implementation logic and relevant state transitions.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-03",
+      "group": "fixed",
+      "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-04",
+      "group": "fixed",
+      "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-05",
+      "group": "fixed",
+      "check": "Keep changes within scope; avoid unrelated refactors and features.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-06",
+      "group": "fixed",
+      "check": "Follow existing project conventions and maintain readable, supportable code.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-07",
+      "group": "fixed",
+      "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The selected task is a domain-baseline specification gate and explicitly excludes product feature implementation; no source-code deliverable is assigned."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-01",
+      "group": "fixed",
+      "check": "Map every acceptance criterion to a check.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-02",
+      "group": "fixed",
+      "check": "Verify valid and normal/positive workflows.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-03",
+      "group": "fixed",
+      "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-04",
+      "group": "fixed",
+      "check": "Test boundary values and state transitions.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-05",
+      "group": "fixed",
+      "check": "Verify relevant component integration and contracts.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-06",
+      "group": "fixed",
+      "check": "Check for regressions in related existing behavior.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-07",
+      "group": "fixed",
+      "check": "Record reproducible commands, environment assumptions and actual results.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-08",
+      "group": "fixed",
+      "check": "Record defects, severity, evidence, and retest results.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product code or runtime behavior is changed in this architecture slice; repository/documentation verification is covered by task gates and full acceptance QA is deferred until the baseline is complete."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-01",
+      "group": "fixed",
+      "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-02",
+      "group": "fixed",
+      "check": "Identify realistic threats, misuse, failures and harm scenarios.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-03",
+      "group": "fixed",
+      "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-04",
+      "group": "fixed",
+      "check": "Identify preventive controls.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-05",
+      "group": "fixed",
+      "check": "Identify detection, containment, correction, rollback and recovery controls.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-06",
+      "group": "fixed",
+      "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-07",
+      "group": "fixed",
+      "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This slice maps source-defined trust boundaries and unresolved safety/privacy questions; detailed threat modelling and security-control design remain with dedicated security tasks."
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-01",
+      "group": "fixed",
+      "check": "Verify every path exists at the intended location and serves a defined purpose.",
+      "expected_result": "The approved workspace/path and ownership rule is verified with repository evidence.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-02",
+      "group": "fixed",
+      "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
+      "expected_result": "The approved workspace/path and ownership rule is verified with repository evidence.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-03",
+      "group": "fixed",
+      "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
+      "expected_result": "The approved workspace/path and ownership rule is verified with repository evidence.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-04",
+      "group": "fixed",
+      "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
+      "expected_result": "The approved workspace/path and ownership rule is verified with repository evidence.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-05",
+      "group": "fixed",
+      "check": "Verify links, imports, config paths and documentation references.",
+      "expected_result": "The approved workspace/path and ownership rule is verified with repository evidence.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-06",
+      "group": "fixed",
+      "check": "Assess reference and migration risk before any authorized move or rename.",
+      "expected_result": "The approved workspace/path and ownership rule is verified with repository evidence.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-07",
+      "group": "fixed",
+      "check": "Preserve existing files and verify final repository integrity.",
+      "expected_result": "The approved workspace/path and ownership rule is verified with repository evidence.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T01",
+      "group": "task_specific",
+      "check": "Verify the selected WP-ARCH-001 workspace and canonical Project Mapping partition use only approved repository paths.",
+      "expected_result": "Only the selected task workspace and permitted system-context partition are added; no future task workspace or duplicate path is created.",
+      "evidence_required": "Task workspace tree and approved Project Mapping partition allowlist.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T02",
+      "group": "task_specific",
+      "check": "Preserve the read-only source and existing base-document indexes while completing the structural handoff.",
+      "expected_result": "main-document.md, existing task-reports.md and overall-vision.md remain unchanged; the handoff names the correct existing destination.",
+      "evidence_required": "Source path, existing base-document paths and structural handoff log.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-01",
+      "group": "fixed",
+      "check": "Maintain coherent visual identity.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-02",
+      "group": "fixed",
+      "check": "Ensure shared components and patterns are consistent.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-03",
+      "group": "fixed",
+      "check": "Define consistent colors, tokens, contrast and semantic states.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-04",
+      "group": "fixed",
+      "check": "Specify readable typography and hierarchy.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-05",
+      "group": "fixed",
+      "check": "Check layout, spacing, alignment, density and content priority.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-06",
+      "group": "fixed",
+      "check": "Specify relevant loading, empty, success, warning, error, disabled, selected and focus states.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-07",
+      "group": "fixed",
+      "check": "Consider Windows desktop sizes, resizing and scaling.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-08",
+      "group": "fixed",
+      "check": "Provide measurable, implementation-ready specifications.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design artifact or UI component specification is in scope; visual design belongs to the dedicated app/UI tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-01",
+      "group": "fixed",
+      "check": "Map the user goal and complete interaction flow.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-02",
+      "group": "fixed",
+      "check": "Ensure controls, terms, decisions and feedback are understandable.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-03",
+      "group": "fixed",
+      "check": "Remove unnecessary steps and cognitive load without weakening safety.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-04",
+      "group": "fixed",
+      "check": "Prevent avoidable user errors through clear constraints and feedback.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-05",
+      "group": "fixed",
+      "check": "Address loading, empty, progress, success, error, cancellation and timeout states.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-06",
+      "group": "fixed",
+      "check": "Provide suitable retry, resume, undo and recovery paths.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-07",
+      "group": "fixed",
+      "check": "Consider keyboard use, focus, readability and accessibility.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-08",
+      "group": "fixed",
+      "check": "Preserve terminology, navigation and predictable state transitions.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No user-flow or interaction specification is created by this domain-baseline slice; detailed UX work belongs to dedicated UX/app tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-01",
+      "group": "fixed",
+      "check": "Assess technical feasibility and platform/architecture constraints.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-02",
+      "group": "fixed",
+      "check": "Assess effort, duration and sequencing realistically.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-03",
+      "group": "fixed",
+      "check": "Identify economic, hardware, service, skill and maintenance resources.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-04",
+      "group": "fixed",
+      "check": "Identify third-party, approval, licensing, infrastructure and availability dependencies.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-05",
+      "group": "fixed",
+      "check": "List assumptions and evidence required to validate them.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-06",
+      "group": "fixed",
+      "check": "State estimate confidence, uncertainty and missing information.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-07",
+      "group": "fixed",
+      "check": "Compare realistic alternatives and fallbacks.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, cost, performance, hardware threshold or runtime choice is approved or estimated here; those decisions remain assigned to feasibility and architecture tasks."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-01",
+      "group": "fixed",
+      "check": "Check alignment with the approved product purpose.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-02",
+      "group": "fixed",
+      "check": "Preserve the intended value proposition.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-03",
+      "group": "fixed",
+      "check": "Check fit with target users and documented needs.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-04",
+      "group": "fixed",
+      "check": "Respect approved scope, exclusions and decisions.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-05",
+      "group": "fixed",
+      "check": "Detect feature creep, assumption-driven changes and goal substitution.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-06",
+      "group": "fixed",
+      "check": "Explain long-term impact and fidelity to user intent.",
+      "expected_result": "Not applicable to selected task scope; see explicit role rationale.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose or requirement change is proposed; this task maps the existing source without changing its intent."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-01",
+      "group": "fixed",
+      "check": "Identify all relevant current and planned components.",
+      "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-02",
+      "group": "fixed",
+      "check": "Inspect and state actual current status from real files, code or behavior.",
+      "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-03",
+      "group": "fixed",
+      "check": "Trace inputs, outputs, owners and consumers.",
+      "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-04",
+      "group": "fixed",
+      "check": "Map component links, contracts, data flows and control flows.",
+      "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-05",
+      "group": "fixed",
+      "check": "Reference actual repository paths, source sections and evidence.",
+      "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-06",
+      "group": "fixed",
+      "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
+      "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-07",
+      "group": "fixed",
+      "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
+      "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
+      "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T01",
+      "group": "task_specific",
+      "check": "Map the system purpose, operating modes, principal actors and high-level infrastructure boundaries to source sections.",
+      "expected_result": "Windows-first local/distributed AI, AI Compute Network, management responsibilities, Blockchain Network and external stakeholders are explicitly separated.",
+      "evidence_required": "System-context partition with source-section traceability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T02",
+      "group": "task_specific",
+      "check": "Trace every mapped component and stakeholder to a source requirement and identify its logical owner and consumers without inventing an organization or deployment topology.",
+      "expected_result": "Each actor and boundary is sourced; logical responsibility is distinguished from unresolved operational ownership.",
+      "evidence_required": "System-context partition and subsequent ownership map.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Separate observed repository implementation from the target architecture and preserve unapproved decisions as open.",
+      "expected_result": "No planned capability is described as implemented; Windows target/technology and runtime decisions remain open.",
+      "evidence_required": "System-context partition and Windows build manifest.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/windows-product-build.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T04",
+      "group": "task_specific",
+      "check": "Maintain requirement-to-task-to-component-to-evidence traceability across all WP-ARCH-001 deliverables.",
+      "expected_result": "Source sections are mapped to this task and downstream packages; the final partition index is updated only when evidence-backed outputs exist.",
+      "evidence_required": "Task-status record and completed mapping partitions.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ]
+}
+```
+<!-- WHITEP_TASK_STATUS_RECORD_END -->
+
+## 15. Completion and preservation rules
+- This record is append-only; corrections are recorded as new attempts or addenda.
+- A partial output does not complete the entire task.
+- Marking done requires every acceptance criterion, deliverable, gate and required handoff to be verified.
+- Graph nodes remain exactly id, depends_on and status.
+
+## 16. Immutable planning baseline
+- Main commit: 17da7e9bdbd33f7db1b7f249bcbed7056690ec33.
+- Source version: not_versioned.
+- Source blob: 5253d29bd2f70043719777d6335200b498c81ffb.
+- Graph blob: 2a976a99d0f3d7ff369ac6690d012530f57bed09.
+- Catalog blob: 34a8805d87fc47ec4d872f7002f62a33f236413c.
+
+## 17. Derived topological order and execution wave
+
+| Topological order | Wave ID | Wave index | Scheduling mode | Parallel authorized |
+|---:|---|---:|---|---|
+| 3 | WAVE-003 | 3 | sequential_default | false |
+
+## 18. Versioned requirement changes and affected-task reconciliation
+No source requirement or previously approved shared contract was modified in this attempt. Both change and reconciliation registers are empty.
+
+## 19. Complete task contract
+The canonical JSON record defines the task type, inputs/providers, outputs, acceptance links, actual/expected paths, verification gates and start conditions. Those fields are not added to dependency-graph.json.
+
+## 20. Machine-readable parameter audit
+There are 81 canonical fixed-parameter records plus 6 task-specific records. Every fixed parameter is copied verbatim from the central Senior Engineer registry and has one Markdown row.
+
+## 21. Reproducible attempt and verification record
+- Attempt SHA-256: 945ed08855df37447be3d8a2470612e403f459ecbccd8222211e39f1db4bd03c
+- Previous attempt hash: null (first attempt).
+- GATE-001 passed manually for the first partition; GATE-002 awaits CI on the current in_progress commit.
+
+## 22. Schema 1.4 — task-type fidelity and implementation contract
+- Catalog type: Domain baseline / specification gate.
+- Canonical task type: domain-baseline.
+- implementation_contract: null (not an implementation task).
+- No product target, build or runtime command is invented.
