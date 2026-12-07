@@ -125,3 +125,15 @@
 - OUT-007 verified as a source-traceable architecture/security map; ACC-006 passed at the specified mapping level. Detailed threat analysis, implementation verification and security tests remain assigned downstream.
 - Prior exact-commit CI: run 47862815124 passed on `ff839d0cf30715f137b9e40ad0629c07e0f44f0d`; a separate run is required for this STEP-011 commit. No product build/runtime/security test was executed.
 - Next: OUT-002 system architecture/deployment context, then OUT-008 consolidated decisions/task traceability. ACC-007 remains pending and WP-ARCH-001 remains in_progress.
+
+
+## Step 7 — system architecture and deployment context
+
+- Created: Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md.
+- Source snapshot: `Production/task-decomposition/main-document.md`, blob `5253d29bd2f70043719777d6335200b498c81ffb`, at main commit `1651c45cc0fa32715a607a235eedff83393269b0`.
+- Reconciled the Windows desktop, local inference, AI Compute Network, management/owner plane, marketplace/order, delivery/private storage, Blockchain Network and Task Verification into logical deployment contexts.
+- Distinguished logical responsibility groups from physical processes/hosts/services. No UI framework, language, runtime, database, cloud provider, storage provider, transport or topology was selected.
+- Verified current build manifest: `pending_decision`, owner approval false, no technology/product target/source roots or build/test/publish/smoke commands. The tracked tree has no configured Windows application target or product source tree; no product Build/Runtime is claimed.
+- OUT-002 is verified as a source-traceable target-architecture view; implementation and physical deployment remain open.
+- Prior exact-commit CI: run 47863700010 passed on `1651c45cc0fa32715a607a235eedff83393269b0`; a separate run is required for STEP-012. No Windows product Build or Runtime test was executed.
+- Next: OUT-008 consolidated decisions, residual risk and task traceability; then reconcile all eight WP-ARCH-001 outputs and preserve remaining owner approval gates.

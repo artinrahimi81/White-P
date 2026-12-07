@@ -495,7 +495,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -512,7 +513,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
     "Production/Development/base-documents/safety-engineer/overall-vision.md",
-    "Production/Development/base-documents/safety-engineer/task-reports.md"
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
   ],
   "execution_history": [
     {
@@ -1056,12 +1058,77 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Continue WP-ARCH-001 with OUT-002 system architecture/deployment-context mapping and OUT-008 consolidated decisions/task traceability. Keep ACC-007 pending until the consolidated register and final source-to-task traceability pass. Do not mark the parent task done while outputs or required acceptance remain open.",
       "previous_attempt_hash": "b5c8aec086bebf367c7641c846286678bf58ea12e2ed636d0b4721bf274ad215",
       "attempt_hash": "386620442bc25bdae9f6310fd065d2299673ca0a518187c697072b4d64f7796f"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-012",
+      "started_at": "2026-12-07T16:20:49.147Z",
+      "ended_at": "2026-12-07T16:20:50.147Z",
+      "result": "partial",
+      "summary": "Produced the system architecture and deployment-context map for the Windows client, local inference, AI Compute Network, management plane, marketplace/order/delivery, private application data, Blockchain Network and Task Verification. Preserved technology and deployment choices as open. Verified the current Windows manifest is pending_decision with no approved technology/target/roots/commands. OUT-002 is verified; OUT-008 remains open.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA will be cross-referenced by the next append-only attempt after external verification.",
+      "related_commits": [
+        "1651c45cc0fa32715a607a235eedff83393269b0"
+      ],
+      "device_and_host_details_redacted": "Not applicable: conceptual deployment-context mapping only; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "System architecture and deployment-context source traceability review",
+          "command": "Review main-document.md §§1–3, 4–6, 9–18, 21–29 and 31 against the system-architecture/deployment map and existing component/interface maps.",
+          "environment": "GitHub API snapshot at main commit 1651c45cc0fa32715a607a235eedff83393269b0",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Reviewed logical planes, local/distributed contexts, owner/member roles, marketplace/delivery/settlement, separate blockchain deployment context and unresolved runtime/physical topology. No technology is selected.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit repository integrity for prior security-map checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47863700010,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47863700010",
+          "note": "Successful repository quality workflow on exact prior checkpoint commit 1651c45cc0fa32715a607a235eedff83393269b0; graph, task record and manifest-schema validation passed. This is not CI for the new STEP-012 commit.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on system-architecture checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "New task-status evidence and OUT-002 are included in this commit; exact-commit quality validation will run after push.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Produce OUT-008 as the consolidated decision, residual-risk and source-to-task traceability register. Include the current pending Windows approval gate and map each unresolved decision to its existing task ownership; preserve every unapproved choice as open. Then perform final cross-output reconciliation before considering WP-ARCH-001 completion.",
+      "previous_attempt_hash": "386620442bc25bdae9f6310fd065d2299673ca0a518187c697072b4d64f7796f",
+      "attempt_hash": "48a9f2ed563d7fd9a0e321ab2065cc0d9f7ba60ce7665742bd20c637f213e837"
     }
   ],
   "execution_summary": {
-    "attempt_count": 11,
+    "attempt_count": 12,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-011",
+    "last_attempt_id": "WP-ARCH-001-STEP-012",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -1072,7 +1139,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -1084,7 +1152,8 @@ No consultation is required for the first system-context slice. No specialist re
       "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8",
       "c9f2940f6cf83043f5899a402a4cb62c067a946e",
       "fd088d2c4d198ccd6e51e4c6a00146a781561115",
-      "ff839d0cf30715f137b9e40ad0629c07e0f44f0d"
+      "ff839d0cf30715f137b9e40ad0629c07e0f44f0d",
+      "1651c45cc0fa32715a607a235eedff83393269b0"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -1094,7 +1163,8 @@ No consultation is required for the first system-context slice. No specialist re
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Review main-document.md §§4–6, 9–16, 17–19, 21–29 and 32 against the interface catalogue, flow dependencies and success/failure boundaries.",
       "Review main-document.md §§9–13, 17–19, 21–26, 28–29 and 31 against the workflow/state map.",
-      "Review main-document.md §§4–6, 9–10, 14–19, 21, 23–26, 28–29 and 31 plus Safety Engineer overall-vision.md against the security/privacy map."
+      "Review main-document.md §§4–6, 9–10, 14–19, 21, 23–26, 28–29 and 31 plus Safety Engineer overall-vision.md against the security/privacy map.",
+      "Review main-document.md §§1–3, 4–6, 9–18, 21–29 and 31 against the system-architecture/deployment map and existing component/interface maps."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -1360,9 +1430,13 @@ No consultation is required for the first system-context slice. No specialist re
           "ACC-005",
           "ACC-006"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
+        ],
         "not_applicable_reason": null
       },
       {
