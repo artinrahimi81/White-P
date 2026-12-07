@@ -123,7 +123,7 @@ Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`,
 | QA-08 | Record defects, severity, evidence, and retest results. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
 
 ### safety-engineer
-- State: `active`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/safety-engineer`.
 - Assignment: Selected because the task defines model source trust, artifact authenticity/integrity and failure/quarantine boundaries; the role will identify task-relevant threats and residual risks without approving cryptography or claiming implemented controls.
@@ -146,7 +146,7 @@ Task-specific Group 2 checks:
 | SAF-T05 | Record residual risks, open cryptographic/source-approval decisions and the owners/evidence required for later closure. | All unapproved cryptographic, source-allowlist, legal and model-selection decisions remain open with explicit downstream ownership. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
 
 ### project-structure-engineer
-- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- State: `active`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
 - Assignment: Selected first because creating the WP-MODEL-001 task workspace and its canonical ten role logs is a structural change; it must validate the exact paths, ownership and read-only boundaries before the domain deliverable is authored.
@@ -670,12 +670,39 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "follow_up": "Finish remaining path ownership/reference checks, update PS-01..PS-07 and PS-T01..PS-T03 with evidence, append the structural hand-off to this role's Work Log, and hand the accepted task to Feasibility Engineer.",
       "previous_attempt_hash": "a2926a047fd0d1074cf85fda386927fd819f9d33a76cc2dc45bf5c376b13172e",
       "attempt_hash": "85a886e1b13c2fd0f48f638a6621a81793c34bbcffd5680f473cadbedccbaea5"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-007",
+      "started_at": "2026-12-07T20:12:32.500Z",
+      "ended_at": "2026-12-07T20:12:42.000Z",
+      "result": "partial",
+      "summary": "Corrected a Markdown-only role lifecycle presentation mismatch discovered in the activation commit diff. A broad first-match replacement had updated the Safety Engineer detail row instead of the Project Structure Engineer detail row. The canonical JSON lifecycle was correct (Project Structure active once; Safety queued), and the ordered role table was correct; this checkpoint aligns the individual role detail headings with the canonical JSON and role order: Project Structure active, Safety queued. No role activation count was changed, no specialist other than Project Structure was activated, and no structural deliverable or path was changed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This entry records the Markdown lifecycle correction, which is published in the following direct-main commit.",
+      "related_commits": [
+        "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef"
+      ],
+      "device_and_host_details_redacted": "Not applicable: Task Status lifecycle presentation correction only.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime changed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Finish the structural path, ownership and reference checks; mark PS-01..PS-07 and PS-T01..PS-T03 with evidence; append accepted structural hand-off before Feasibility activation.",
+      "previous_attempt_hash": "85a886e1b13c2fd0f48f638a6621a81793c34bbcffd5680f473cadbedccbaea5",
+      "attempt_hash": "543645dc3fecda130f2673e1b8a8a3e632e1957b7903046506993800da247719"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
+    "attempt_count": 7,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-006",
+    "last_attempt_id": "WP-MODEL-001-STEP-007",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -690,7 +717,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "e1261a1753f377d8230b8579ec70ad1c5459b232",
       "a8313fbb168e1f164e3d022afeae957d954064b2",
       "e2d95b8c872e9356c5807359b36bc82054446593",
-      "22cb5d559a7724f3f57bc5c2411b29008b762d72"
+      "22cb5d559a7724f3f57bc5c2411b29008b762d72",
+      "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"

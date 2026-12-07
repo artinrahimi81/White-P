@@ -19,3 +19,11 @@
 - Initial path inspection: the WP-MODEL-001 root contains exactly task-status.md and the ten fixed role directories; each role directory contains exactly one work-log.md. No future child workspace or additional path was found.
 - The full structural review remains in progress. PS-01..PS-07 and PS-T01..PS-T03 will be marked only after evidence for each check is recorded.
 - Next: complete path ownership, baseline destination and reference checks; append final hand-off and completion evidence; leave shared base documents unchanged unless durable new cross-task knowledge is proven.
+
+
+## 2026-12-07 — Role lifecycle Markdown correction
+
+- The activation commit changed the first matching generic role-state line, which was the Safety Engineer detail section, rather than the Project Structure Engineer detail section.
+- Corrected the human-readable role detail sections to match the canonical JSON and ordered execution table: Project Structure Engineer = active, normal activation 1; Safety Engineer = queued, normal activation 0.
+- This is a Task Status presentation repair only. No extra role activation occurred; Feasibility, Safety and Project Mapping remain queued; no role output, source ownership or product behavior changed.
+- The role's single normal activation continues from the already saved STEP-006 checkpoint.
