@@ -473,9 +473,11 @@ No consultation is required for the first system-context slice. No specialist re
       "description": "Quality attributes, security/privacy trust boundaries and failure cases",
       "expected_result": "Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished.",
       "verification_method": "Review quality, failure and trust-boundary partitions against §§17 and 29 and the Safety Engineer baseline.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+      ],
+      "rationale": "The source-traceable security map captures the required trust boundaries, role separation, intermediate-data privacy limitation, latency/heterogeneous-hardware/node/owner failure risks, private-delivery and settlement constraints, and clearly distinguishes source requirements, durable baseline rules, open decisions and unverified implementation. Likelihood is explicitly left unassessed pending deployment evidence; no deployed control is claimed."
     },
     {
       "id": "ACC-007",
@@ -492,7 +494,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -506,7 +509,10 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/safety-engineer/overall-vision.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md"
   ],
   "execution_history": [
     {
@@ -985,12 +991,77 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Continue WP-ARCH-001 with OUT-007 security/trust/privacy mapping and OUT-008 consolidated decisions/traceability. Keep ACC-006 and ACC-007 pending until their full criteria pass. After each verified output, append the next attempt and commit it; do not mark WP-ARCH-001 done before all outputs, required reviews and final mapping acceptance are complete.",
       "previous_attempt_hash": "426eacae71d897c064ba6517f462e732c68947dd10703ceeba80773c5ee86c77",
       "attempt_hash": "b5c8aec086bebf367c7641c846286678bf58ea12e2ed636d0b4721bf274ad215"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-011",
+      "started_at": "2026-12-07T16:12:53.043Z",
+      "ended_at": "2026-12-07T16:12:54.043Z",
+      "result": "partial",
+      "summary": "Produced the source-traceable security, trust-boundary and privacy map using the product source and Safety Engineer durable baseline. Mapped assets, actors, 10 trust boundaries, source-required controls, failure scenarios, privacy limits, UI trust constraints and residual decisions; distinguished requirements from unverified implementation. OUT-007 and ACC-006 are verified; OUT-002/OUT-008 and ACC-007 remain open.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA will be cross-referenced by the next append-only attempt after external verification.",
+      "related_commits": [
+        "ff839d0cf30715f137b9e40ad0629c07e0f44f0d"
+      ],
+      "device_and_host_details_redacted": "Not applicable: conceptual security/privacy mapping only; no device or host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Security and trust-boundary source traceability review",
+          "command": "Review main-document.md §§4–6, 9–10, 14–19, 21, 23–26, 28–29 and 31 plus Safety Engineer overall-vision.md against the security/privacy map.",
+          "environment": "GitHub API snapshot at main commit ff839d0cf30715f137b9e40ad0629c07e0f44f0d",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Reviewed assets, actors, boundaries, source-required controls, intermediate-data exposure, role separation, failure modes, and open decisions. Risk likelihood and implementation effectiveness were not fabricated.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit repository integrity for prior workflow-map checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47862815124,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47862815124",
+          "note": "Successful repository quality workflow on exact prior checkpoint commit ff839d0cf30715f137b9e40ad0629c07e0f44f0d; all graph/execution-record validation steps passed. This does not constitute CI for the new STEP-011 commit.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on security-map checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "New task-status evidence and OUT-007 are included in this commit; exact-commit quality validation will run after push. No new-commit CI result is claimed yet.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue WP-ARCH-001 with OUT-002 system architecture/deployment-context mapping and OUT-008 consolidated decisions/task traceability. Keep ACC-007 pending until the consolidated register and final source-to-task traceability pass. Do not mark the parent task done while outputs or required acceptance remain open.",
+      "previous_attempt_hash": "b5c8aec086bebf367c7641c846286678bf58ea12e2ed636d0b4721bf274ad215",
+      "attempt_hash": "386620442bc25bdae9f6310fd065d2299673ca0a518187c697072b4d64f7796f"
     }
   ],
   "execution_summary": {
-    "attempt_count": 10,
+    "attempt_count": 11,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-010",
+    "last_attempt_id": "WP-ARCH-001-STEP-011",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -1000,7 +1071,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -1011,7 +1083,8 @@ No consultation is required for the first system-context slice. No specialist re
       "a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1",
       "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8",
       "c9f2940f6cf83043f5899a402a4cb62c067a946e",
-      "fd088d2c4d198ccd6e51e4c6a00146a781561115"
+      "fd088d2c4d198ccd6e51e4c6a00146a781561115",
+      "ff839d0cf30715f137b9e40ad0629c07e0f44f0d"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -1020,7 +1093,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Review main-document.md §§4, 6–9, 13, 15, 17, 21–23, 27–29 and 32 against the conceptual data model and persistence map.",
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Review main-document.md §§4–6, 9–16, 17–19, 21–29 and 32 against the interface catalogue, flow dependencies and success/failure boundaries.",
-      "Review main-document.md §§9–13, 17–19, 21–26, 28–29 and 31 against the workflow/state map."
+      "Review main-document.md §§9–13, 17–19, 21–26, 28–29 and 31 against the workflow/state map.",
+      "Review main-document.md §§4–6, 9–10, 14–19, 21, 23–26, 28–29 and 31 plus Safety Engineer overall-vision.md against the security/privacy map."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -1368,9 +1442,13 @@ No consultation is required for the first system-context slice. No specialist re
         "acceptance_criteria_ids": [
           "ACC-006"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+        ],
         "not_applicable_reason": null
       },
       {

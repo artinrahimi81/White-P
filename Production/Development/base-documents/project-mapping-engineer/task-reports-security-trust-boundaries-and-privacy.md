@@ -1,0 +1,282 @@
+# Security, Trust-Boundary and Privacy Map
+
+- **Task:** WP-ARCH-001 — Product architecture boundaries and shared contracts
+- **Output:** OUT-007 — Security, trust-boundary, privacy and residual-risk map
+- **Status:** Source-traceable architecture/security map; not a threat-model approval, implemented control, security certification or deployed privacy guarantee.
+- **Authoritative product source:** Production/task-decomposition/main-document.md, blob 5253d29bd2f70043719777d6335200b498c81ffb, read at main commit ff839d0cf30715f137b9e40ad0629c07e0f44f0d.
+- **Safety baseline reviewed:** Production/Development/base-documents/safety-engineer/overall-vision.md, blob 91f6db75521669911ed83d4dcf9d9cf21272ba54.
+- **Related maps:** system context; components and logical ownership; domain model/data/persistence; interfaces/contracts/dependencies; integrated workflow/state-machine map.
+
+## 1. Purpose and assurance boundary
+
+This partition identifies the security-relevant assets, actors, privileges, data classes, trust boundaries, source-required controls, failure scenarios and residual decisions described by the product specification and the durable Safety Engineer baseline.
+
+The map distinguishes four evidence states:
+
+- **Source requirement:** a normative control or boundary explicitly required by the product source. It is not proof that the control exists in code.
+- **Durable baseline rule:** a cross-task constraint from the Safety Engineer baseline. It is not a deployed control.
+- **Open decision:** the source identifies a need but does not choose the mechanism, policy or owner.
+- **Observed implementation evidence:** an inspectable code path and test/build/runtime result proving a control is implemented. No product implementation evidence was found for this task's mapped areas at this repository baseline.
+
+Likelihood is not scored here because the source supplies no empirical threat-frequency, deployment or adversary data. Potential impact is described separately so that unknown likelihood is not mistaken for low risk. Dedicated security tasks must perform scoped threat assessment, verify implementations and record residual-risk disposition.
+
+## 2. Security objectives and quality attributes
+
+The source and Safety Engineer baseline require the following properties to be addressed:
+
+1. **Identity and role separation:** prove technical node identity; do not treat display aliases as identity; keep compute, full-node, blockchain-validator, task-verification, owner and wallet roles/keys/privileges separate.
+2. **Confidentiality and privacy:** protect customer inputs, prompts, intermediate model data, private files, wallet secrets and management records; disclose material distributed-processing exposure.
+3. **Integrity and provenance:** verify exact model version/files and software versions; bind signatures to the exact Settlement Record version and evidence; detect replay, tampering and conflicting transactions.
+4. **Authorization and least privilege:** scope private file access to the relevant customer/order; check access server-side; restrict process privileges and unknown code execution.
+5. **Availability and recoverability:** account for node failure, network partition, latency, heterogeneous hardware and owner-computer failure; maintain backup/recovery paths.
+6. **Financial correctness:** preserve transaction finality, explicit states, role separation and the no-double-payment invariant.
+7. **Auditability:** keep inspectable identity, delivery, download, transaction, vote, signature and settlement evidence while avoiding disclosure of private payloads.
+8. **Safe failure:** do not silently treat an unknown transaction result as success; do not auto-convert No Feedback into satisfaction; do not finalize funds when required verification fails.
+
+These are product requirements and architecture constraints. They are not claims about present implementation or test coverage.
+
+## 3. Assets and data classification
+
+| Asset / data | Security property | Source-supported handling boundary |
+|---|---|---|
+| Model weights, files, version and licence | Authenticity, integrity, usage rights | Official/verified source; exact version and file integrity checked; licence tied to that version and redistribution/use examined |
+| Application/software version and runtime | Integrity and execution trust | Signed software version requirement; runtime compatibility; isolated/limited execution environment |
+| Customer parameters, prompt and generated prompt | Confidentiality and instruction integrity | Treat customer input as data, separate it from trusted prompt instructions; minimize sensitive input |
+| Intermediate Pipeline Parallelism data / activations | Confidentiality and integrity | Data may be visible to assigned compute nodes; transport encryption alone does not hide plaintext from a participating node |
+| Network identity/configuration and owner records | Integrity, availability and confidentiality | Encrypt sensitive management data; maintain backups; do not keep the only critical copy on the owner computer |
+| Node/role credentials and signing keys | Authenticity, authorization and secrecy | Technically verifiable identity; separate role keys; protect private keys and recovery material |
+| Wallet, treasury and validator funds | Authorization and financial integrity | Review recipient, network and amount before signing; protect keys; prevent double spending |
+| Order, payment and Settlement Record | Integrity, non-repudiation and privacy | Bind vote/signature to exact record version; keep the full record private; anchor only permitted summary data on-chain |
+| Delivery files and private storage references | Confidentiality, integrity and access control | Private storage; encryption at rest; hash, type/size checks and security scan; server-side order/customer authorization |
+| Committee membership, votes and evidence | Integrity, independence and accountability | Verifiable selection, conflict/Sybil resistance, separate non-overlapping committees and signed evidence |
+| Public blockchain data | Integrity and appropriate disclosure | Only the settlement hash, order identifier, necessary financial data and signature roots are specified for public-chain anchoring; private payloads and download URLs stay off-chain |
+
+The labels “private”, “restricted” and “integrity-critical” describe the source-supported security intent; they do not replace a future approved data-classification schema or retention policy.
+
+## 4. Actors, privileges and role boundaries
+
+| Actor / role | Legitimate responsibility in the source | Boundary that must remain explicit |
+|---|---|---|
+| Local application user / customer | Select models, provide task inputs, use local inference, place orders, review delivery and use wallet | Customer input is untrusted data; the user must not gain access to another customer's records or files |
+| Network Owner | Own/manage network identity, configuration, model manifest/partition map, defined tasks/prompts, rewards, payout addresses, records, logs and backups | Owner authority is separate from model execution and blockchain consensus; owner device must not be the only copy of critical state |
+| Compute Node / provider | Execute assigned model stages and contribute bounded resources | A compute role does not grant wallet, owner, blockchain-validator or task-verifier authority; assigned nodes may observe data sent to them |
+| Network management/coordinator functions | Coordinate membership, stage assignment, node discovery and recovery within the approved architecture | Exact coordinator authority, delegation and recovery topology remain open |
+| Blockchain Full Node | Receive blocks/transactions, verify ledger rules and maintain ledger state | Not interchangeable with compute or Task Verification roles |
+| Blockchain Validator | Participate in blockchain consensus and validator duties | Separate identity, key, eligibility/stake, rewards and penalties |
+| AI Task Verification Node | Review order/settlement evidence, calculations, delivery and feedback; sign review results | Not a blockchain consensus vote and not a model-output execution node |
+| Service provider / AI task manager | Define service/task inputs, prompts, price and payment acceptance; deliver work | Must not treat customer-supplied values as trusted system instructions or expose another customer's data |
+| Private object-storage service | Store final deliverables privately for the application | Storage provider and key ownership are unresolved; server-side authorization remains required |
+| Model/software publisher | Supply model artifacts or application software | Repository availability alone does not establish a safe model, valid licence or trusted software update |
+
+A computer can host multiple roles, but role co-location does not merge credentials, privileges, stake, records or approval authority.
+
+## 5. Trust-boundary register
+
+### TB-01 — Official model source to local model catalogue and runtime
+
+**Assets:** model files/weights, manifest, exact version, licence, runtime package.
+
+**Threat/failure:** tampered or substituted model files; incompatible or impermissibly redistributed weights; untrusted software/runtime version.
+
+**Source requirements:** obtain models from official/verified repositories; record exact version and licence; verify received files; assess the licence for the intended local or distributed use, including weight distribution; use signed software versions; check runtime compatibility.
+
+**Open:** signature format and trust roots, model manifest schema, provenance attestation, key revocation, package/update verification implementation and licence-review owner. A model being downloadable does not establish commercial or redistribution permission.
+
+### TB-02 — User/customer input to trusted prompt and model execution
+
+**Assets:** customer parameters, prompt content, substituted values and generated prompt.
+
+**Threat/failure:** prompt injection or untrusted customer text being interpreted as privileged instructions; unnecessary collection or disclosure of sensitive inputs.
+
+**Source requirements:** customer input is separated from the manager's main prompt as data; variable substitution must not turn it into trusted system instructions; minimize inputs and explain material data use.
+
+**Open:** exact prompt-template isolation, input filtering/validation, policy enforcement, logging/redaction and retention. No prompt-injection defense is claimed implemented by this map.
+
+### TB-03 — Application process to local operating system and model runtime
+
+**Assets:** local files, process privileges, model memory, CPU/GPU/RAM/VRAM/storage and user data.
+
+**Threat/failure:** malicious or malformed model/runtime behavior, excessive resource use, unauthorized local access or unsafe execution of received code.
+
+**Source requirements:** do not execute unknown code received from other nodes; execute models in a limited/isolated environment; restrict system-resource privileges; check model files and runtime compatibility; benchmark actual resource use.
+
+**Open:** sandbox technology, operating-system isolation boundary, permission model, quotas, local secret access, crash containment and update rollback. No Windows UI/runtime framework or isolation technology is selected here.
+
+### TB-04 — Network Owner management plane to compute-network members
+
+**Assets:** Network Identity, Network Configuration, Model Manifest, Model Partition Map, Defined Tasks, Prompts, Reward Settings, Payout Addresses, ownership/management records, logs and backups.
+
+**Threat/failure:** owner-device compromise or loss; unauthorized management changes; exposure of sensitive network settings; a single computer becoming the only recovery point.
+
+**Source requirements:** keep management/ownership separate from model architecture; encrypt sensitive management information and back it up; do not store the only critical copy on the owner's computer; technically verify node identities; allow contributors to bound and pause resource participation.
+
+**Open:** coordinator authority/delegation, management authentication and authorization, backup encryption/key custody, owner recovery/failover, audit trails, revocation and conflict resolution.
+
+### TB-05 — Compute-node to compute-node Pipeline Parallelism transfer
+
+**Assets:** model-stage inputs/outputs, intermediate activations, task identifiers, stage assignments and checkpoint/recovery state.
+
+**Threat/failure:** participating nodes observe intermediate plaintext; data leakage or tampering; malicious/compromised node returns invalid results; duplicate or inconsistent stage execution after a failure.
+
+**Source requirements:** protect communications, verify node identity, prevent replay/tampering, isolate execution, minimize customer input, disclose distributed-processing implications, avoid unnecessary temporary-data retention, and recover using the last valid computation state.
+
+**Critical privacy limitation:** encryption in transit does not prevent a node participating in the computation from observing plaintext that it must process. The source explicitly recognizes this limitation and only identifies more advanced confidential-computing approaches for future investigation.
+
+**Open:** exact activation visibility, per-stage data minimization, confidential-compute feasibility, stage-output attestation, checkpoint format, deletion proof, retry/deduplication protocol and malicious-result detection.
+
+### TB-06 — Node admission, identity and network discovery
+
+**Assets:** node identity, owner relationship, invitations, membership records, contribution limits and node availability.
+
+**Threat/failure:** Sybil identities, node impersonation, unauthorized joining, abusive resource allocation or misleading display aliases.
+
+**Source requirements:** technically verifiable node identity; alias is display-only; owner approval for membership; user-configurable CPU/GPU/RAM/VRAM/bandwidth limits and ability to pause.
+
+**Open:** identity issuance/proof, ownership clustering, invitation expiry, revocation, anti-Sybil mechanism, role credential rotation and owner recovery.
+
+### TB-07 — AI Compute Network to Blockchain Network and public ledger
+
+**Assets:** order/payment references, finality status, settlement hash, financial summaries, signature roots and role credentials.
+
+**Threat/failure:** conflated compute/consensus authority; duplicate spending or settlement; public disclosure of customer payload or file references; accepting a transaction before finality.
+
+**Source requirements:** keep AI Compute and Blockchain networks separate; wait for chain finality before in-app order execution; keep private files, prompts, customer personal data and download links off public chain; record only the specified minimized settlement anchors; avoid double spending and duplicate reward/payment.
+
+**Open:** consensus/finality rules, RPC authentication, public-data minimization, settlement serialization, transaction idempotency and cross-network failure handling.
+
+### TB-08 — Wallet/role secrets to signing and recovery operations
+
+**Assets:** wallet private keys, backup/recovery material, validator keys, task-verifier keys, owner/treasury keys and payout addresses.
+
+**Threat/failure:** theft or disclosure of private keys; accidental signing to a wrong recipient/network/amount; shared credentials causing privilege escalation; unsafe recovery; double spending.
+
+**Source requirements:** protect private keys; provide backup/recovery; review amount/address before signing; separate keys for different roles; protect treasury and management keys. The UI baseline says never request private keys/recovery phrases in ordinary forms, logs, notifications or support flows.
+
+**Open:** custody model, key derivation/storage, hardware-backed protection, backup encryption, recovery authority, key rotation/revocation, multi-party authorization and role-specific signing policies. The source's Self-Custody discussion is not a final approved choice for all wallets.
+
+### TB-09 — Application backend to private object storage and customer download
+
+**Assets:** final deliverable, file manifest, customer/order identifiers, private storage reference, download authorization and download history.
+
+**Threat/failure:** public exposure of files; cross-customer/order access; URL leakage; malicious or malformed files; silent file modification.
+
+**Source requirements:** private object storage; encryption at rest; actual file type/size validation; security scan before download; SHA-256 file hash; access scoped to Order ID and Customer ID; authenticated customer; short-lived and revocable download authorization; server-side authorization on every request; download history. Hiding a URL alone is insufficient.
+
+**Open:** storage provider, key ownership/rotation, malware-scanning engine, file-size/type policy, deletion/retention period, token issuance/revocation propagation and backup/restore.
+
+### TB-10 — Settlement Record to verification committees and chain anchor
+
+**Assets:** contract/price/payment snapshots, Reputation calculations, delivery hashes, feedback, committee identities/votes, signatures, evidence hashes and reward allocations.
+
+**Threat/failure:** altered record after a vote; non-independent or colluding committee; Sybil control; invalid signatures; incorrect financial calculation; duplicate reward or premature settlement.
+
+**Source requirements:** bind each signed vote to the exact Settlement Record version hash and evidence hash; any record change invalidates signatures for its previous version; require exactly 100 valid votes in each stage; require at least 80 approvals in stage one and 90 in the independent non-overlapping second stage; nonresponse is not approval; do not settle after failed audit; keep private payloads off public chain.
+
+**Open:** signature standard and library, committee random-selection source, conflict/common-owner proof, anti-collusion controls, member replacement, appeal/re-review process, evidence availability and settlement-record canonicalization. The source explicitly warns that a majority vote alone does not provide sufficient security against fake identities, collusion and vote manipulation.
+
+## 6. Source-required controls versus implementation evidence
+
+| Control area | Source-required / baseline control | Evidence status at this repository snapshot |
+|---|---|---|
+| Model provenance and licence | Official source, exact version, file integrity and version-specific licence review | Requirement mapped; no model catalogue/runtime implementation inspected or certified |
+| Node identity and messaging | Verifiable identity, encrypted communication, replay/tampering protection | Requirement mapped; no deployed node protocol or test evidence |
+| Code execution | No unknown peer code; sandbox/isolated model execution; least privilege | Requirement mapped; isolation technology not selected or verified |
+| Prompt safety | Separate untrusted customer input from trusted prompt instructions | Requirement mapped; no implementation test evidence |
+| Intermediate-data privacy | Minimize and disclose; no false claim that transport encryption hides plaintext from participating nodes | Risk explicitly documented; confidential-compute approach remains open |
+| Owner management resilience | Encrypt sensitive data and maintain backups beyond a single owner device | Requirement mapped; backup/recovery implementation not verified |
+| Wallet security | Private-key protection, backup/recovery, role-key separation and transaction review | Requirement mapped; custody and key architecture remain open |
+| Delivery privacy | Private storage, encryption at rest, file checks, server-side authorization, scoped short-lived links | Requirement mapped; no storage or authorization service implementation evidence |
+| Committee and settlement integrity | Independent committees, version-bound signatures, anti-Sybil/conflict controls and no-double-payment | Requirements mapped; no selection/consensus/settlement implementation evidence |
+| Public-chain privacy | Only specified minimized settlement anchors; no private files, prompts, personal data or URLs | Requirement mapped; no chain schema or deployment evidence |
+
+**No control in this table is marked implemented or effective.** The current repository tree at the inspected commit contains planning records, validation tools/tests and a pending Windows build manifest; it does not contain a configured Windows application target or product source/runtime proving these controls. Static planning validation is not product security testing.
+
+## 7. Threat and failure register
+
+Impact is described qualitatively. Likelihood is **not assessed at this architecture-mapping gate** because no deployment topology, adversary telemetry or runtime evidence is available.
+
+| Scenario named or directly grounded in the source | Potential impact | Required response / evidence still needed |
+|---|---|---|
+| Sybil identities or common ownership across committee nodes | One actor may dominate admission or verification and undermine independence | Verifiable identity/ownership controls, auditable selection evidence and anti-Sybil tests |
+| Node impersonation or replayed/tampered messages | Unauthorized membership, false stage/control messages or altered results | Identity proof, message integrity/replay protection and adversarial protocol tests |
+| Malicious compute node or invalid computation result | Incorrect output, customer-data exposure or corrupted pipeline state | Isolation, provenance, independent result checks and failure/recovery tests |
+| Collusion or committee vote manipulation | Invalid settlement accepted or legitimate settlement rejected | Conflict/independence proofs, role separation, signed version-bound votes and adversarial committee testing |
+| Denial of service or network partition | Inference/verification stalls; availability degrades | Capacity/health testing, bounded retries, safe pending states and recovery evidence |
+| Owner-node failure | Loss of management capability or inability to recover network state | Encrypted backups, recovery authority and restoration exercises |
+| Intermediate data exposed to participating nodes | Customer prompt/data confidentiality may be lost even with encrypted transport | Minimize inputs, explicit disclosure, data-flow restrictions and evidence for any stronger confidentiality technology |
+| Wallet key compromise or wrong signing context | Unauthorized asset transfer or loss of funds | Protected key lifecycle, role separation and transaction review/recovery testing |
+| Double spending or duplicate payout | Financial loss and inconsistent ledger/settlement state | Consensus/finality checks, idempotent settlement and replay/duplicate-submission tests |
+| Private delivery access-control failure | Cross-customer disclosure or unauthorized download | Server-side authorization, order/customer scoping, revocable links and negative access tests |
+| Malformed/malicious deliverable | Unsafe file processing or customer endpoint exposure | File type/size inspection, security scanning and safe download validation |
+| Model/file/software substitution | Execution of untrusted artifacts or licence violation | Version/file integrity, official-source provenance, signed updates and supply-chain tests |
+
+## 8. Availability, resilience and privacy constraints
+
+- Internet latency can materially constrain Pipeline Parallelism. Hardware heterogeneity complicates balanced placement; practical benchmarks are required, not just resource estimates.
+- Primary-node loss requires backup coverage and recovery from the last valid computation state. The source does not define checkpoint cadence, timeouts or consistency protocol.
+- The owner computer must not be the sole location of critical management state. Backup integrity and recovery need later tests.
+- A network of many volunteer computers does not automatically achieve datacenter or supercomputer performance; real measurements are required.
+- The two independent verification committees require at least 200 eligible nodes. When that capacity is absent, the order must remain Pending Verification rather than pretending a smaller committee is complete.
+- Private object storage remains an application infrastructure dependency and does not make the compute network itself decentralized.
+- No unapproved retention period is inferred. Temporary data should not be retained without reason, but exact deletion timing and proof remain open.
+
+## 9. User-facing trust and high-consequence interactions
+
+The Safety Engineer baseline adds application-wide presentation constraints that preserve these security boundaries:
+
+- Clearly label Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node; do not use color alone to communicate trust, authorization, pending, failure or finality.
+- Before signing/submitting a wallet transaction, show the full inspectable recipient address, selected network, amount, fee and total.
+- Distinguish Signed, Broadcast, Pending, Confirmed, Finalized and Failed; do not show Pending as final.
+- Distinguish available, locked, pending, unbonding and finalized balances; do not imply locked/pending funds are spendable.
+- Keep Satisfied, Not Satisfied, No Feedback, Dispute and verification results separate.
+- On timeouts or interrupted connections, distinguish confirmed failure from an unknown result; do not encourage blind retries for transactions, uploads or settlement.
+- Do not expose private keys, recovery phrases, customer prompts, intermediate data, private storage references or other customers' order data to unauthorized users.
+
+These are future UI requirements, not proof of backend authorization or secure key storage.
+
+## 10. Residual risks and owner/downstream decisions
+
+The following cannot be closed by this architecture map:
+
+1. **Intermediate-data confidentiality:** participating compute nodes may observe plaintext model-stage data. Confidential-compute feasibility and acceptable disclosure must be assessed; transport encryption alone is insufficient.
+2. **Identity and independence:** identity proof, common ownership, Sybil resistance, committee randomness and collusion controls need explicit protocol and test evidence.
+3. **Key custody and recovery:** wallet custody, key storage, backup, role separation, rotation, revocation and owner/treasury recovery remain unresolved.
+4. **Consensus and signatures:** consensus/finality mechanism, digital-signature standard/library, evidence serialization and signing-key lifecycle require approved technical decisions.
+5. **Owner and coordinator failure:** management authority, delegated recovery, backup restoration and coordinator availability need a defined failover policy.
+6. **Private storage and deletion:** provider, encryption/key owner, malware scanning, retention/deletion, revocation and backup policy remain open.
+7. **Model/software supply chain:** provenance trust roots, signed update verification, licence compliance and rollback/revocation process need implementation and audit evidence.
+8. **Operational response:** monitoring, incident triage, isolation, credential revocation, recovery ownership and security-event retention need dedicated operational/security tasks.
+9. **Risk acceptance:** likelihood, impact/severity and residual-risk disposition must be assessed against an actual deployment and approved by the assigned owner. This map does not accept or waive risks.
+
+The source's open-decision section and downstream security, identity, network, wallet, settlement and readiness tasks remain authoritative for assigning these decisions.
+
+## 11. Source and baseline traceability
+
+| Security map area | Primary source sections / baseline |
+|---|---|
+| Exact model version, licence, download integrity and runtime compatibility | §§4–5 |
+| Customer inputs and prompt-injection boundary | §6.2 |
+| Owner management assets, backup and node admission | §§9–10 |
+| Independent AI Compute / Blockchain planes | §§14–17 |
+| Wallet, role keys, transaction signing and status | §§15–16 |
+| Node roles and privilege separation | §17 |
+| Validator identity/stake lifecycle | §18 |
+| Committee independence and Sybil/collusion controls | §19 |
+| Private delivery, file hashes and authorization | §21 |
+| Settlement record and private/on-chain data split | §23 |
+| Version-bound signatures and voting rules | §§24–25 |
+| No-double-payment and settlement integrity | §26 |
+| Intermediate-data privacy, node security and named attacks | §28 |
+| Latency, heterogeneity, failure, owner SPOF and private-storage dependency | §29 |
+| Open security, custody, identity and committee decisions | §31 |
+| Durable controls and UI trust rules | Safety Engineer overall-vision.md and task-reports.md |
+
+## 12. Acceptance boundary
+
+This output satisfies the source-mapping requirement for security/privacy trust boundaries, named threats and failure cases, role separation, quality attributes, and source-required versus proposed/open versus implemented evidence status.
+
+It does **not** certify security, assign likelihood scores, approve cryptographic/custody/privacy policy, or prove that any control is deployed. Those require downstream specialist work, implementation and reproducible security tests.
+
+**OUT-007 evidence:** this document, the read-only product source at blob 5253d29bd2f70043719777d6335200b498c81ffb, the Safety Engineer overall-vision baseline at blob 91f6db75521669911ed83d4dcf9d9cf21272ba54, and its durable task reports.
+
+**Still open for WP-ARCH-001:** OUT-002 system architecture/deployment context and OUT-008 consolidated decisions/task traceability. ACC-007 remains pending; the parent task stays in_progress.

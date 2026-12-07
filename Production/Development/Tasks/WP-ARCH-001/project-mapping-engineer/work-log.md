@@ -112,3 +112,16 @@
 - ACC-006 remains pending for the full security/trust/privacy partition; ACC-007 remains pending for the consolidated decision and task-traceability register. WP-ARCH-001 remains in_progress.
 - Corrected prior-checkpoint CI: run 47850380258 succeeded on exact commit `fd088d2c4d198ccd6e51e4c6a00146a781561115`; a new repository-level run is required for this checkpoint. No Windows product Build or Runtime test was executed.
 - Next: produce OUT-007 security/trust/privacy mapping, then OUT-008 consolidated decisions and traceability; preserve the one-active-task and append-only execution rules.
+
+
+## Step 6 — security, trust boundaries and privacy map
+
+- Created: Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md.
+- Source snapshot: `Production/task-decomposition/main-document.md`, blob `5253d29bd2f70043719777d6335200b498c81ffb`, at main commit `ff839d0cf30715f137b9e40ad0629c07e0f44f0d`.
+- Safety baseline reviewed: `Production/Development/base-documents/safety-engineer/overall-vision.md` (blob `91f6db75521669911ed83d4dcf9d9cf21272ba54`) and `task-reports.md` (blob `14eae3d1eaad3dde7e8129f424c7abbeb31fb71a`).
+- Mapped security-relevant assets/data, actor privileges, ten trust boundaries, source-required controls and residual decisions across model supply chain, prompts, local runtime, owner/compute plane, Pipeline Parallelism data, node identity, blockchain, wallet, private delivery and committee/settlement.
+- Recorded the explicit limitation that transport encryption does not conceal plaintext intermediate data from participating compute nodes.
+- Distinguished source requirements, durable baseline rules, open decisions and unverified implementation; no control effectiveness, risk likelihood or deployment guarantee was invented.
+- OUT-007 verified as a source-traceable architecture/security map; ACC-006 passed at the specified mapping level. Detailed threat analysis, implementation verification and security tests remain assigned downstream.
+- Prior exact-commit CI: run 47862815124 passed on `ff839d0cf30715f137b9e40ad0629c07e0f44f0d`; a separate run is required for this STEP-011 commit. No product build/runtime/security test was executed.
+- Next: OUT-002 system architecture/deployment context, then OUT-008 consolidated decisions/task traceability. ACC-007 remains pending and WP-ARCH-001 remains in_progress.
