@@ -35,7 +35,7 @@
 | ACC-001 | System purpose, Windows-first scope and local/distributed operating modes | The source-defined product purpose and both operating modes are explicit, with target state separated from observed implementation. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
 | ACC-002 | AI Compute Network, management responsibilities and Blockchain Network boundaries | The three responsibility domains and distinction between Pipeline Parallelism and Tensor Parallelism are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
 | ACC-003 | Complete subsystem, actor and logical ownership map | All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md |
-| ACC-004 | Domain model, data ownership and persistence boundaries | Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit. | pending | Pending |
+| ACC-004 | Domain model, data ownership and persistence boundaries | Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md |
 | ACC-005 | Cross-domain interfaces, dependencies, state and failure contracts | Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open. | pending | Pending |
 | ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | pending | Pending |
 | ACC-007 | Open decisions and source-to-task traceability | Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks. | pending | Pending |
@@ -450,9 +450,11 @@ No consultation is required for the first system-context slice. No specialist re
       "description": "Domain model, data ownership and persistence boundaries",
       "expected_result": "Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit.",
       "verification_method": "Review the domain/data partition against source-defined workflows and records; verify unresolved storage and retention choices remain open.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+      ],
+      "rationale": "The conceptual model identifies source-defined entities and relationships, logical data authorities, sensitive-data boundaries and specified persistence locations, while keeping unspecified retention, custody, provider and schema decisions open."
     },
     {
       "id": "ACC-005",
@@ -484,7 +486,8 @@ No consultation is required for the first system-context slice. No specialist re
   ],
   "actual_output_paths": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -495,7 +498,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/windows-product-build.json",
     "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
     "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
   ],
   "execution_history": [
     {
@@ -723,31 +727,87 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Run the repository-level Graph Guard on the corrected record. Once it passes, continue with the domain-model/data/persistence output already prepared; do not mark ACC-004 accepted until that document is committed and reviewed.",
       "previous_attempt_hash": "cffd9bcabf7c1488107eaeed067572bc715477940f2e6091abd02ab18ea2614a",
       "attempt_hash": "10fb41424bb4bcd8feea144653ea08d676ad80c7e21367ece0df9badff2d4ffe"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-006",
+      "started_at": "2026-12-07T14:58:16.146Z",
+      "ended_at": "2026-12-07T14:58:16.147Z",
+      "result": "partial",
+      "summary": "Produced the conceptual domain model, data ownership and persistence boundary map. It captures source-defined entities and relationships, logical data authorities, the private settlement database versus on-chain anchor, private object-storage controls and open wallet/model/management data decisions. ACC-004 is satisfied at the architecture-mapping level; the remaining task outputs are pending.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA is verified externally and will be cross-referenced by a subsequent append-only attempt.",
+      "related_commits": [
+        "a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1"
+      ],
+      "device_and_host_details_redacted": "Not applicable: conceptual data architecture; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Domain model and persistence source traceability",
+          "command": "Review main-document.md §§4, 6–9, 13, 15, 17, 21–23, 27–29 and 32 against the conceptual data model and persistence map.",
+          "environment": "GitHub API snapshot at main commit a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The entity catalogue, source-supported relationships, data authorities, private/on-chain separation and unresolved controls were checked against the referenced source sections.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on corrected component-map checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47847900960,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47847900960",
+          "note": "Run succeeded on exact commit a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1. 71 unit tests passed; compileall and Manifest schema validation passed; Graph Guard reported 455 tasks and 1126 edges with 0 errors and 0 warnings. This validates the corrected status record before STEP-006 is appended; a fresh run is required for the upcoming commit.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify the commit and its automatic quality workflow, then continue WP-ARCH-001 with interfaces/contracts, cross-domain workflows and state transitions. Keep security/privacy and final open-decision reconciliation outstanding.",
+      "previous_attempt_hash": "10fb41424bb4bcd8feea144653ea08d676ad80c7e21367ece0df9badff2d4ffe",
+      "attempt_hash": "8acac445ba708e2dbf9db9a4da3678a36fbdc7096d73f087dc846078f685fe55"
     }
   ],
   "execution_summary": {
-    "attempt_count": 5,
+    "attempt_count": 6,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-005",
+    "last_attempt_id": "WP-ARCH-001-STEP-006",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
       "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
       "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
       "Production/Development/Tasks/WP-ARCH-001/task-status.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
       "261a34450b198b7be456cac31d52a0e499b88839",
       "2805760b4ada3870e1f559fe810c083d4e41b430",
       "03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5",
-      "d826f6249ade2a44825a41e4591d509e65bbc74f"
+      "d826f6249ade2a44825a41e4591d509e65bbc74f",
+      "a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
       "Review main-document.md §§1, 2, 4–17, 21–29 and 32 against the component and logical-ownership map.",
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "Review main-document.md §§4, 6–9, 13, 15, 17, 21–23, 27–29 and 32 against the conceptual data model and persistence map."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -1043,9 +1103,13 @@ No consultation is required for the first system-context slice. No specialist re
         "acceptance_criteria_ids": [
           "ACC-004"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+        ],
         "not_applicable_reason": null
       },
       {

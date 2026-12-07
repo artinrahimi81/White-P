@@ -60,3 +60,15 @@
 - Restored the exact fixed-parameter wording and changed the successful gate environment to `CI`, retaining its run ID and HTTPS URL.
 - Appended STEP-005 with the exact failed-run evidence; no prior failure is removed.
 - Next: rerun Graph Guard against the corrected record before accepting the next partition.
+
+
+## Step 3 — domain model, data ownership and persistence
+
+- Created: Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md.
+- Mapped core entities and identity relationships: Network/Owner/Node, Model/Version/Manifest/Partition Map, Defined Task/Parameter/Prompt, Service/Order/Payment/Escrow, Delivery, Feedback/Reputation, Reward Allocation, Project Settlement Record, Transaction/Block and Wallet security material.
+- Preserved source limits: 100 input parameters per task; unique Keyword up to 32 characters; exact model-version licence; one private settlement record per completed order; private object storage scoped to Order ID and Customer ID; SHA-256 file integrity; short-lived/revocable download authorization.
+- Clarified storage: full Settlement Record in the app's private database; only settlement hash, order identifier, necessary financial information and signature roots on-chain; private files/prompts/customer data/download links remain off public chain.
+- Identified owner/data-authority boundaries and open decisions for database, storage provider, encryption keys, model artifact distribution, customer-data retention, wallet custody and regional/legal requirements.
+- ACC-004: passed at conceptual architecture-map level; no deployed database/schema/storage integration is claimed.
+- CI evidence from run 47847900960 on commit a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1: 71 tests passed; compileall, Manifest validation and both Graph Guard runs passed; 455 tasks/1126 edges; 0 errors/0 warnings. A new run is required for this next commit.
+- Next: cross-domain interface contracts and workflow/state transition map.
