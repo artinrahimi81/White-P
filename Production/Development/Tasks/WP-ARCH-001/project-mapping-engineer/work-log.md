@@ -23,3 +23,11 @@
 - Full Task acceptance remains open. Architecture/deployment, component ownership, domain/data, interface contracts, workflows/states, security/privacy and consolidated decision/risk partitions remain outstanding.
 - First commit is a partial checkpoint; its SHA is verified externally and will be cross-referenced by a later append-only attempt.
 - Next: complete component/deployment and interface ownership maps, then integrate data/state and risk/decision partitions; do not alter the source document or select an unapproved Windows technology.
+
+## CI validation correction — 2026-12-07T14:42:12.744Z
+
+- Workflow run: 47844699787 (https://github.com/artinrahimi81/White-P/actions/runs/47844699787).
+- Unit tests, Python compilation, Windows manifest schema validation and graph-only validation passed.
+- Repository-level Graph Guard found one schema completeness error: STEP-001 lacked the mandatory follow_up field.
+- Corrected that missing field, recomputed the attempt hash, and appended STEP-002 with the exact failed gate evidence. No prior output or historical result was deleted.
+- Next action: rerun Graph Guard on this corrected status record; continue WP-ARCH-001 only after the actual run result is inspected.
