@@ -461,7 +461,8 @@ def validate_schema_12_record(task,by_id,record,markdown,root,out):
   out.append(Finding("ERROR","FIXED_PARAMETER_SET_MISMATCH",f"{ctx}: missing={sorted(set(expected_fixed)-found_fixed)}; extra={sorted(found_fixed-set(expected_fixed))}."))
  for role,agent in agents.items():
   fixed_items=[x for x in reviews if isinstance(x,dict) and x.get("role_id")==role and x.get("group")=="fixed"]
-  if agent.get("state")=="not_applicable":
+  # Senior fixed checks audit the mandatory coordinator lifecycle; they remain applicable even when no separate Senior specialist turn is scheduled.
+  if agent.get("state")=="not_applicable" and role!="senior-engineer":
    bad=[x.get("parameter_id") for x in fixed_items if x.get("status")!="not_applicable" or not str(x.get("rationale") or "").strip()]
    if bad: out.append(Finding("ERROR","NA_ROLE_PARAMETER_MISMATCH",f"{ctx}: {role} not_applicable role has non-NA fixed checks {bad}."))
   if agent.get("state")=="completed":
@@ -977,6 +978,18 @@ def validate_record(task,by_id,record,markdown,root,out,plan_by_id,expected_task
   if state=="completed" and (activation!=1 or mode=="not_run"): out.append(Finding("ERROR","COMPLETED_AGENT_LIFECYCLE",f"{ctx}: completed role {role} requires one activation and execution mode."))
   if state=="not_applicable" and (activation!=0 or mode!="not_run"): out.append(Finding("ERROR","NA_AGENT_LIFECYCLE",f"{ctx}: N/A role {role} requires zero activations and not_run."))
   if state=="not_applicable" and not str(agent.get("not_applicable_reason","")).strip(): out.append(Finding("ERROR","NA_AGENT_WITHOUT_REASON",f"{ctx}: {role} needs a reason."))
+  # Every selected task workspace must contain the canonical ten role logs,
+  # regardless of whether a specialist role was activated.
+  expected_work_log=(Path("Production")/"Development"/"Tasks"/tid/role/"work-log.md").as_posix()
+  if agent.get("work_log_path")!=expected_work_log:
+   out.append(Finding("ERROR","INVALID_AGENT_WORK_LOG_PATH",f"{ctx}: {role} work_log_path must be {expected_work_log!r}."))
+  else:
+   work_log,problem=safe_repo_file(root,expected_work_log)
+   if problem or work_log is None or not work_log.is_file():
+    out.append(Finding("ERROR","MISSING_AGENT_WORK_LOG",f"{ctx}: {role} work log is missing or unsafe."))
+   else:
+    try: work_log.read_text(encoding="utf-8")
+    except (OSError,UnicodeError) as exc: out.append(Finding("ERROR","UNREADABLE_AGENT_WORK_LOG",f"{ctx}: {role} work log cannot be read as UTF-8: {exc}."))
   if state=="completed":
    expected=(LEGACY_FIXED_PARAMETER_IDS if schema_version=="1.0" else {**FIXED_PARAMETER_IDS,role:fixed_ids_from_prompt(root,role)})[role]; actual=agent.get("fixed_parameter_ids",[])
    if actual!=expected: out.append(Finding("ERROR","FIXED_PARAMETER_REGISTER_MISMATCH",f"{ctx}: {role} fixed IDs must be {expected}."))
@@ -991,8 +1004,6 @@ def validate_record(task,by_id,record,markdown,root,out,plan_by_id,expected_task
     for pid in task_ids:
      if not valid_task_parameter_id(prefix,pid) or pid not in markdown:
       out.append(Finding("ERROR","TASK_PARAMETERS_NOT_COPIED",f"{ctx}: {role} task-specific ID {pid!r} is invalid or missing."))
-   log,problem=safe_repo_file(root,agent.get("work_log_path"))
-   if problem or log is None or not log.is_file(): out.append(Finding("ERROR","MISSING_AGENT_WORK_LOG",f"{ctx}: {role} work log is missing or unsafe."))
    dest=agent.get("base_document_destination"); allowed={f"Production/Development/base-documents/{name}" for name in BASE_DOCUMENT_ROLES}
    if not isinstance(dest,str) or dest.rstrip("/") not in allowed: out.append(Finding("ERROR","INVALID_BASE_DOCUMENT_DESTINATION",f"{ctx}: {role} must use one of five baseline folders."))
    else:

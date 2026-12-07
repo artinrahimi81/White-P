@@ -329,6 +329,10 @@ class Schema12ProjectParityTests(unittest.TestCase):
   lines=["# Task Status",*markdown_rows,STATUS_START,fence+"json",json.dumps(record,ensure_ascii=False,indent=2),fence,STATUS_END]
   folder=root/"Production"/"Development"/"Tasks"/task_id
   folder.mkdir(parents=True,exist_ok=True)
+  for role in ROLE_IDS:
+   log=folder/role/"work-log.md"
+   log.parent.mkdir(parents=True,exist_ok=True)
+   log.write_text("",encoding="utf-8")
   (folder/"task-status.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
   return graph,record,folder/"task-status.md",definitions
 
@@ -347,6 +351,41 @@ class Schema12ProjectParityTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td); graph,record,status_path,_=self.make_fixture(root)
    self.assertEqual(validate_with_repository_fixture(graph,root),[])
+
+ def test_schema12_missing_log_blocks_not_applicable_role(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); graph,record,status_path,definitions=self.make_fixture(root)
+   reason="No specialist implementation work is in this task scope."
+   agent=next(x for x in record["agent_reviews"] if x["role_id"]=="execution-engineer")
+   agent["state"]="not_applicable"; agent["not_applicable_reason"]=reason
+   (root/agent["work_log_path"]).unlink()
+   self.save_fixture_status(root,record,definitions)
+   errors={x.code for x in validate_with_repository_fixture(graph,root)}
+   self.assertIn("MISSING_AGENT_WORK_LOG",errors)
+
+ def test_schema12_empty_log_is_allowed_for_not_applicable_role(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); graph,record,status_path,definitions=self.make_fixture(root)
+   reason="No specialist implementation work is in this task scope."
+   agent=next(x for x in record["agent_reviews"] if x["role_id"]=="execution-engineer")
+   agent["state"]="not_applicable"; agent["not_applicable_reason"]=reason
+   for item in record["parameter_reviews"]:
+    if item["role_id"]=="execution-engineer":
+     item["status"]="not_applicable"; item["rationale"]=reason
+   (root/agent["work_log_path"]).write_text("",encoding="utf-8")
+   self.save_fixture_status(root,record,definitions)
+   errors={x.code for x in validate_with_repository_fixture(graph,root)}
+   self.assertNotIn("MISSING_AGENT_WORK_LOG",errors)
+
+ def test_schema12_senior_coordinator_can_be_active_without_specialist_activation(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); graph,record,status_path,definitions=self.make_fixture(root)
+   agent=next(x for x in record["agent_reviews"] if x["role_id"]=="senior-engineer")
+   agent["state"]="not_applicable"
+   agent["not_applicable_reason"]="No separate Senior technical specialist turn is required; orchestration remains active."
+   self.save_fixture_status(root,record,definitions)
+   errors={x.code for x in validate_with_repository_fixture(graph,root)}
+   self.assertNotIn("NA_ROLE_PARAMETER_MISMATCH",errors)
 
  def test_schema12_requires_complete_task_inputs_and_outputs(self):
   with tempfile.TemporaryDirectory() as td:
