@@ -496,7 +496,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -514,7 +515,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
     "Production/Development/base-documents/safety-engineer/overall-vision.md",
     "Production/Development/base-documents/safety-engineer/task-reports.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
   ],
   "execution_history": [
     {
@@ -1123,12 +1125,89 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Produce OUT-008 as the consolidated decision, residual-risk and source-to-task traceability register. Include the current pending Windows approval gate and map each unresolved decision to its existing task ownership; preserve every unapproved choice as open. Then perform final cross-output reconciliation before considering WP-ARCH-001 completion.",
       "previous_attempt_hash": "386620442bc25bdae9f6310fd065d2299673ca0a518187c697072b4d64f7796f",
       "attempt_hash": "48a9f2ed563d7fd9a0e321ab2065cc0d9f7ba60ce7665742bd20c637f213e837"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-013",
+      "started_at": "2026-12-07T16:28:37.344Z",
+      "ended_at": "2026-12-07T16:28:38.344Z",
+      "result": "partial",
+      "summary": "Produced OUT-008, the consolidated architecture decision, open-question, residual-risk and source-to-task traceability register. It preserves source-defined constraints, maps 20 open decision domains to existing task ownership, captures current WP-ARCH-020/APP-020 gates, task hierarchy and source-to-task traceability. The document output is verified; ACC-007 and task closure remain pending because the mandatory final Project Mapping review cannot be completed while eight of ten required role work logs are missing.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA will be cross-referenced by the next append-only attempt after external verification.",
+      "related_commits": [
+        "7a794eb9cfb7eab0a24e35b4cb483d712eedc89c"
+      ],
+      "device_and_host_details_redacted": "Not applicable: architecture decision/risk mapping only; no device or host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Open-decision and source-to-task traceability review",
+          "command": "Review main-document.md §§1–32 as applicable, Task Catalog source-to-task mapping, current graph nodes and WP-ARCH-001 outputs against the decision/risk register.",
+          "environment": "GitHub API snapshot at main commit 7a794eb9cfb7eab0a24e35b4cb483d712eedc89c",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Decision rows preserve open status and map to existing tasks; source-defined constraints are distinguished from unresolved options and no owner approval is inferred.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Mandatory ten-role work-log and full map-index completeness gate",
+          "command": "Inspect all ten WP-ARCH-001 role work logs and every existing Project Mapping map partition.",
+          "environment": "GitHub API snapshot at main commit 7a794eb9cfb7eab0a24e35b4cb483d712eedc89c",
+          "result": "failed",
+          "run_id": null,
+          "url": null,
+          "note": "Only project-structure-engineer and project-mapping-engineer logs are present/readable. The other eight required paths return GitHub 404. The Project Mapping prompt explicitly prohibits reconstructing another role's missing log. Existing map index has no completed WP-ARCH-001 entry; four other canonical partition files are absent and no empty placeholders were created. Final mapping closure is therefore blocked.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit repository integrity for prior system-architecture checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47865356876,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47865356876",
+          "note": "Successful repository quality workflow on exact prior checkpoint commit 7a794eb9cfb7eab0a24e35b4cb483d712eedc89c; this does not represent CI for the new STEP-013 commit.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on decision-register checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "The OUT-008 document and appended Task Status record are included in this commit; exact-commit quality validation remains pending.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "Final Project Mapping closure was not accepted. The fixed Senior Engineer/Project Mapping protocol requires all ten task-specific work logs to be readable in full. At this SHA only project-structure-engineer and project-mapping-engineer logs exist; the eight paths recorded in the mandatory-gate check return HTTP 404. The mapping protocol explicitly prohibits creating or reconstructing another role's log. The root map index has no completed WP-ARCH-001 entry, and the canonical requirements/traceability, tests/evidence, operations/recovery and change-impact partitions are not present at this revision. No historical log or empty placeholder was fabricated.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Obtain the eight missing role work logs from authentic repository history/evidence through an authorized recovery; do not generate or backfill another role's history. Then read all ten logs in full, complete the remaining canonical map-partition disposition (create only where substantive evidence exists), append a unique MAP-WP-ARCH-001-NNN entry to task-reports.md only after the mapping activation is complete, perform independent Senior Engineer review and revalidate ACC-007. Keep WP-ARCH-001 in_progress until that gate passes.",
+      "previous_attempt_hash": "48a9f2ed563d7fd9a0e321ab2065cc0d9f7ba60ce7665742bd20c637f213e837",
+      "attempt_hash": "42a154d4afa6056c4231ae81af3a902c82f7d22d8463bb0bcac1710130f1290a"
     }
   ],
   "execution_summary": {
-    "attempt_count": 12,
+    "attempt_count": 13,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-012",
+    "last_attempt_id": "WP-ARCH-001-STEP-013",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -1140,7 +1219,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -1153,7 +1233,8 @@ No consultation is required for the first system-context slice. No specialist re
       "c9f2940f6cf83043f5899a402a4cb62c067a946e",
       "fd088d2c4d198ccd6e51e4c6a00146a781561115",
       "ff839d0cf30715f137b9e40ad0629c07e0f44f0d",
-      "1651c45cc0fa32715a607a235eedff83393269b0"
+      "1651c45cc0fa32715a607a235eedff83393269b0",
+      "7a794eb9cfb7eab0a24e35b4cb483d712eedc89c"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -1164,10 +1245,12 @@ No consultation is required for the first system-context slice. No specialist re
       "Review main-document.md §§4–6, 9–16, 17–19, 21–29 and 32 against the interface catalogue, flow dependencies and success/failure boundaries.",
       "Review main-document.md §§9–13, 17–19, 21–26, 28–29 and 31 against the workflow/state map.",
       "Review main-document.md §§4–6, 9–10, 14–19, 21, 23–26, 28–29 and 31 plus Safety Engineer overall-vision.md against the security/privacy map.",
-      "Review main-document.md §§1–3, 4–6, 9–18, 21–29 and 31 against the system-architecture/deployment map and existing component/interface maps."
+      "Review main-document.md §§1–3, 4–6, 9–18, 21–29 and 31 against the system-architecture/deployment map and existing component/interface maps.",
+      "Review main-document.md §§1–32 as applicable, Task Catalog source-to-task mapping, current graph nodes and WP-ARCH-001 outputs against the decision/risk register."
     ],
     "tests_failed": [
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "Inspect all ten WP-ARCH-001 role work logs and every existing Project Mapping map partition."
     ],
     "blocked_reason": null,
     "reopened_reason": null
@@ -1533,9 +1616,13 @@ No consultation is required for the first system-context slice. No specialist re
         "acceptance_criteria_ids": [
           "ACC-007"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+        ],
         "not_applicable_reason": null
       }
     ],
