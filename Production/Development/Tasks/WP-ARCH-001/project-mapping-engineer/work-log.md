@@ -39,3 +39,16 @@
 - Recomputed both hashes with standard SHA-256 over canonical sorted-key JSON; updated STEP-002.previous_attempt_hash to the corrected STEP-001 hash.
 - Appended STEP-003 with the exact failed gate evidence; no attempt or failure was deleted.
 - Next: rerun Graph Guard against the corrected attempt chain before proceeding to acceptance of further task outputs.
+
+
+## Step 2 — components and logical ownership
+
+- Created: Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md.
+- Mapped all eight AI Compute components named in source §14.1 and all ten Blockchain components named in §14.2.
+- Added the source-defined Blockchain Full Node, Blockchain Validator and AI Task Verification Node role map; kept Compute Node separate from all three.
+- Added cross-cutting Model Catalogue/Licence, Local Inference, Task/Prompt, Explore/Marketplace, Order Management, Private Delivery Storage, Reputation/Reward and Project Settlement Record capabilities.
+- For every component, recorded logical responsibility, inputs, outputs and consumers. The source does not establish individual/organizational code owners, implementation paths or deployment topology; these remain explicit unknowns rather than invented assignments.
+- Source review: §§1–2, 4–17, 21–29 and 32; management/ownership §9.3, order workflow §13, component boundaries §14, role separation §17, settlement record §23 and technical constraints §29.
+- ACC-003: passed for the source-defined component/actor/logical-owner/consumer catalogue. Full task acceptance remains open (ACC-004 through ACC-007 pending).
+- Prior repository validation: run 47846019171 passed on commit 03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5; this next commit requires its own CI result.
+- Next: domain model, data ownership and persistence map; then interfaces/contracts and workflows/state machines.

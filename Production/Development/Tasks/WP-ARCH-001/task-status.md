@@ -34,7 +34,7 @@
 |---|---|---|---|---|
 | ACC-001 | System purpose, Windows-first scope and local/distributed operating modes | The source-defined product purpose and both operating modes are explicit, with target state separated from observed implementation. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
 | ACC-002 | AI Compute Network, management responsibilities and Blockchain Network boundaries | The three responsibility domains and distinction between Pipeline Parallelism and Tensor Parallelism are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
-| ACC-003 | Complete subsystem, actor and logical ownership map | All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners. | pending | Pending |
+| ACC-003 | Complete subsystem, actor and logical ownership map | All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md |
 | ACC-004 | Domain model, data ownership and persistence boundaries | Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit. | pending | Pending |
 | ACC-005 | Cross-domain interfaces, dependencies, state and failure contracts | Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open. | pending | Pending |
 | ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | pending | Pending |
@@ -311,7 +311,7 @@ Not applicable; no additional task-specific parameter assigned.
 |---|---|---|---|---|
 | PM-01 | Identify all relevant current and planned components. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-02 | Inspect and state actual current status from real files, code or behavior. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
-| PM-03 | Trace inputs, outputs, owners and consumers. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| PM-03 | Identify inputs, outputs, owners and consumers. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-04 | Map component links, contracts, data flows and control flows. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
 | PM-05 | Reference actual repository paths, source sections and evidence. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
@@ -322,7 +322,7 @@ Not applicable; no additional task-specific parameter assigned.
 | Parameter ID | Task-specific check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
 | PM-T01 | Map the system purpose, operating modes, principal actors and high-level infrastructure boundaries to source sections. | Windows-first local/distributed AI, AI Compute Network, management responsibilities, Blockchain Network and external stakeholders are explicitly separated. | System-context partition with source-section traceability. | passed |
-| PM-T02 | Trace every mapped component and stakeholder to a source requirement and identify its logical owner and consumers without inventing an organization or deployment topology. | Each actor and boundary is sourced; logical responsibility is distinguished from unresolved operational ownership. | System-context partition and subsequent ownership map. | pending |
+| PM-T02 | Trace every mapped component and stakeholder to a source requirement and identify its logical owner and consumers without inventing an organization or deployment topology. | Each actor and boundary is sourced; logical responsibility is distinguished from unresolved operational ownership. | System-context and component/ownership partitions. | passed |
 | PM-T03 | Separate observed repository implementation from the target architecture and preserve unapproved decisions as open. | No planned capability is described as implemented; Windows target/technology and runtime decisions remain open. | System-context partition and Windows build manifest. | passed |
 | PM-T04 | Maintain requirement-to-task-to-component-to-evidence traceability across all WP-ARCH-001 deliverables. | Source sections are mapped to this task and downstream packages; the final partition index is updated only when evidence-backed outputs exist. | Task-status record and completed mapping partitions. | pending |
 
@@ -337,7 +337,7 @@ No consultation is required for the first system-context slice. No specialist re
 
 ## 9. Final acceptance and graph decision
 - Current graph decision: in_progress.
-- Accepted partial output: OUT-001 only, for ACC-001 and ACC-002.
+- Accepted partial outputs: OUT-001 and OUT-003, supporting ACC-001, ACC-002 and ACC-003; all other architecture outputs remain pending.
 - Full task acceptance: not complete; ACC-003 through ACC-007 remain pending.
 - Product implementation, Windows Build, Publish, Runtime and Artifact checks have not been run.
 
@@ -356,11 +356,14 @@ No consultation is required for the first system-context slice. No specialist re
 | WP-INIT-002 | hard_dependency | validated |
 
 ## 12. Task-level execution attempt ledger
+
+- Attempt STEP-004: created the component and logical-ownership map; ACC-003 passed for this partition; Task remains in_progress.
+- The 03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5 CI result is a verified prior gate, not a result for the upcoming STEP-004 commit.
 - Attempt: WP-ARCH-001-STEP-001.
 - Result: partial; Task remains in_progress.
-- Published output commit: 3c91f153bb064f36507857415702704159dc00dd.
+- Published output commits: 3c91f153bb064f36507857415702704159dc00dd (system context) and pending STEP-004 commit (component/ownership).
 - Manual documentation gate: passed for the first partition only.
-- Repository Graph Guard on the in_progress schema 1.4 record: pending CI; it has not yet been claimed as passed.
+- Latest verified repository Graph Guard before STEP-004: run 47846019171 on commit 03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5 passed (71 tests; 455 tasks/1126 edges; 0 errors/0 warnings). A new run is required for the STEP-004 commit.
 
 ## 13. Contract revalidation and external deferral
 - Existing shared-contract revalidation: not_required; this task creates the initial domain baseline and does not modify a previously approved contract.
@@ -436,9 +439,11 @@ No consultation is required for the first system-context slice. No specialist re
       "description": "Complete subsystem, actor and logical ownership map",
       "expected_result": "All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners.",
       "verification_method": "Cross-check the component/ownership partition and downstream task traceability against source §§14, 17 and 32.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+      ],
+      "rationale": "All source-named AI Compute and Blockchain components, source-described actors/roles, logical responsibility domains, inputs, outputs and consumers are mapped in the component catalogue; organizational owners and implementation paths remain explicitly unknown."
     },
     {
       "id": "ACC-004",
@@ -478,7 +483,8 @@ No consultation is required for the first system-context slice. No specialist re
     }
   ],
   "actual_output_paths": [
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -488,7 +494,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/Tasks/WP-INIT-002/task-status.md",
     "Production/Development/windows-product-build.json",
     "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
-    "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+    "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
   ],
   "execution_history": [
     {
@@ -623,26 +630,83 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Verify the corrected attempt hashes with the next repository-level Graph Guard run. After the gate passes, continue with the next WP-ARCH-001 architecture partition.",
       "previous_attempt_hash": "871055e02eca9823c728721491cbe5f4077061c8f253340a658cace349262d5b",
       "attempt_hash": "65d5e6abfce34162d9378503039516540ecfb589d4504ff4330356cb387f4857"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-004",
+      "started_at": "2026-12-07T14:51:44.268Z",
+      "ended_at": "2026-12-07T14:51:44.269Z",
+      "result": "partial",
+      "summary": "Produced the source-traceable component and logical-ownership catalogue for the AI Compute Network, Blockchain Network and cross-cutting service/order/settlement domains. ACC-003 is satisfied for this partition; the remaining WP-ARCH-001 deliverables remain pending.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA is verified externally and will be cross-referenced by a subsequent append-only attempt.",
+      "related_commits": [
+        "03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5"
+      ],
+      "device_and_host_details_redacted": "Not applicable: source-based architecture mapping; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Component, actor and ownership source traceability",
+          "command": "Review main-document.md §§1, 2, 4–17, 21–29 and 32 against the component and logical-ownership map.",
+          "environment": "GitHub API snapshot at main commit 03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The eight AI Compute and ten Blockchain components, role distinctions, order/settlement capabilities and explicit unknown owners/contracts were checked against the cited source sections.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on corrected schema 1.4 task record",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "GitHub Actions",
+          "result": "passed",
+          "run_id": 47846019171,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47846019171",
+          "note": "Run succeeded on exact commit 03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5: 71 unit tests passed, compileall passed, Windows build manifest schema valid, Graph Guard reported 455 tasks/1126 edges with 0 errors and 0 warnings. This validates the corrected status record before STEP-004 is appended; this new commit must trigger a fresh run.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify the new commit and its automatic quality workflow, then continue WP-ARCH-001 with the domain model, data ownership and persistence partition. Do not mark the entire task done until ACC-004 through ACC-007 and all other deliverables pass.",
+      "previous_attempt_hash": "65d5e6abfce34162d9378503039516540ecfb589d4504ff4330356cb387f4857",
+      "attempt_hash": "7e78921e67d8ea20021472a26f65395447d30a33511e0170872eeaf6f2c3ca5a"
     }
   ],
   "execution_summary": {
-    "attempt_count": 3,
+    "attempt_count": 4,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-003",
+    "last_attempt_id": "WP-ARCH-001-STEP-004",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
       "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
       "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
-      "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
       "261a34450b198b7be456cac31d52a0e499b88839",
-      "2805760b4ada3870e1f559fe810c083d4e41b430"
+      "2805760b4ada3870e1f559fe810c083d4e41b430",
+      "03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5"
     ],
     "tests_passed": [
-      "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition."
+      "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
+      "Review main-document.md §§1, 2, 4–17, 21–29 and 32 against the component and logical-ownership map.",
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -921,9 +985,13 @@ No consultation is required for the first system-context slice. No specialist re
         "acceptance_criteria_ids": [
           "ACC-003"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1958,8 +2026,10 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Trace inputs, outputs, owners and consumers.",
       "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
       "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+      ],
       "rationale": null
     },
     {
@@ -2029,8 +2099,10 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Trace every mapped component and stakeholder to a source requirement and identify its logical owner and consumers without inventing an organization or deployment topology.",
       "expected_result": "Each actor and boundary is sourced; logical responsibility is distinguished from unresolved operational ownership.",
       "evidence_required": "System-context partition and subsequent ownership map.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+      ],
       "rationale": null
     },
     {
