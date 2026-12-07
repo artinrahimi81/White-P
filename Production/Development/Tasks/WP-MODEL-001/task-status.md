@@ -1,8 +1,8 @@
 # Task Status — WP-MODEL-001: Model catalogue, provenance and licence compliance
 
 - Schema: `1.4`
-- Graph status: `blocked`
-- Execution phase: `blocked`
+- Graph status: `in_progress`
+- Execution phase: `planning`
 - Selected by: `senior-engineer`
 - Selection reason: First eligible ready task in stable Task Catalog/topological order after closing WP-APP-001; both genuine direct prerequisites are done.
 - Source baseline: `2bd1bc2750bc2172e494fffe29cad3fe49c94b66`
@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: Run 47907159021 found that WP-MODEL-001-STEP-003.previous_attempt_hash still referenced the old STEP-002 digest. STEP-004 records the failure; the successor link and hash are recomputed with standard SHA-256. The task remains blocked until exact-main Graph Guard succeeds.
+- Current task result: WP-MODEL-001 resumed after exact-main quality run 47907617930 succeeded on SHA e2d95b8c872e9356c5807359b36bc82054446593. All four prior attempt records and chain links were revalidated; the ten canonical role logs are present. Project Structure Engineer remains first and queued with activation count zero; substantive domain output is pending.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
@@ -291,7 +291,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
 {
   "schema_version": "1.4",
   "task_id": "WP-MODEL-001",
-  "graph_status": "blocked",
+  "graph_status": "in_progress",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -599,12 +599,55 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "follow_up": "Verify all attempt hashes and predecessor links from the beginning of each chain, then rerun the exact-main repository quality workflow.",
       "previous_attempt_hash": "71a1f99cf51f6365997529a59c339e74375a9afa8bab2b4641826eaebaab75a7",
       "attempt_hash": "acdec7ece4840c3389eb221a5f4649b74deefe5ea1a8e5d574df94ffcb86f5d7"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-005",
+      "started_at": "2026-12-07T20:07:28.500Z",
+      "ended_at": "2026-12-07T20:07:42.500Z",
+      "result": "partial",
+      "summary": "The shared repository integrity gate is now clean. Exact-main quality run 47907617930 succeeded on SHA e2d95b8c872e9356c5807359b36bc82054446593; all workflow steps passed, including repository-root Task Status, work-log and dependency graph validation. The WP-MODEL-001 workspace and all ten canonical role logs remain intact, both direct prerequisites remain done, and its four-attempt hash chain is valid. Resume the selected task from its existing workspace. The next normal specialist is Project Structure Engineer (activation count still zero); no specialist has been activated yet and no substantive model-domain output is claimed in this checkpoint.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records clean exact-main repository CI on e2d95b8c872e9356c5807359b36bc82054446593; the unblock/status synchronization is committed separately immediately after this record.",
+      "related_commits": [
+        "e2d95b8c872e9356c5807359b36bc82054446593",
+        "d9c0401c44d39bad051240ed81faff01ab7d8dea",
+        "1f1c13be501b2c7e9cc279334f94391aa43b8895"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository integrity recovery only; no model or Windows runtime was selected or executed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime/upgrade changed.",
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository integrity workflow after correcting Task Status and attempt chains",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47907617930,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47907617930",
+          "note": "Completed with success on exact SHA e2d95b8c872e9356c5807359b36bc82054446593. The Task Status markers, all canonical attempt hashes and predecessor links passed the repository-root validator.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": "Resumed after exact-main repository quality run 47907617930 passed on 2026-12-07.",
+      "contract_changes": [],
+      "follow_up": "Activate Project Structure Engineer once for the assigned structural hand-off; verify the selected workspace and canonical paths before activating Feasibility Engineer.",
+      "previous_attempt_hash": "acdec7ece4840c3389eb221a5f4649b74deefe5ea1a8e5d574df94ffcb86f5d7",
+      "attempt_hash": "a2926a047fd0d1074cf85fda386927fd819f9d33a76cc2dc45bf5c376b13172e"
     }
   ],
   "execution_summary": {
-    "attempt_count": 4,
+    "attempt_count": 5,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-004",
+    "last_attempt_id": "WP-MODEL-001-STEP-005",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -616,7 +659,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "2bd1bc2750bc2172e494fffe29cad3fe49c94b66",
       "d9c0401c44d39bad051240ed81faff01ab7d8dea",
       "e1261a1753f377d8230b8579ec70ad1c5459b232",
-      "a8313fbb168e1f164e3d022afeae957d954064b2"
+      "a8313fbb168e1f164e3d022afeae957d954064b2",
+      "e2d95b8c872e9356c5807359b36bc82054446593"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -625,7 +669,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": "Reopened for one append-only attempt-chain link correction and exact-main repository CI revalidation."
+    "reopened_reason": "Resumed after exact-main repository quality run 47907617930 passed on 2026-12-07."
   },
   "agent_reviews": [
     {
@@ -776,7 +820,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "reason": "This task creates a new domain-baseline output from the read-only source and does not modify a previously approved product requirement or shared contract. Any later approved changes must use the controlled Change Register and affected-task reconciliation.",
     "evidence": []
   },
-  "blocked_reason": "Sequential execution is temporarily held because the mandatory repository-root Graph Guard/quality gate is failing on the latest-attempt previous_attempt_hash links for WP-APP-001 and WP-MODEL-001. Corrected chain links and attempt hashes are being committed; resume only after the exact-main repository workflow succeeds.",
+  "blocked_reason": null,
   "deferral": null,
   "task_definition": {
     "task_type": "domain-baseline",

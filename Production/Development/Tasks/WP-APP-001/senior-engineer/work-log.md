@@ -113,3 +113,12 @@
 - Graph Guard reported only that STEP-011.previous_attempt_hash still referenced the old STEP-010 digest after STEP-010 was corrected. Recomputed STEP-010 and STEP-011 in order; set STEP-011.previous_attempt_hash to the corrected STEP-010 digest; recalculated STEP-011 and STEP-012 hashes.
 - All 12 attempts now pass independent canonical JSON SHA-256 recomputation and predecessor-link validation. The standard SHA-256 `abc` vector passes.
 - WP-APP-001 remains in_progress pending exact-main CI after this chain repair. Previous failed runs are preserved, not deleted or rewritten.
+
+
+## 2026-12-07 — Final closure revalidation after attempt-chain repair
+
+- Exact successful workflow: run **47907617930** on SHA `e2d95b8c872e9356c5807359b36bc82054446593`: https://github.com/artinrahimi81/White-P/actions/runs/47907617930.
+- Every workflow step succeeded: 74 repository unit tests, Python compileall, Windows Product Build Manifest schema, standalone graph validation and repository-root Task Status/decomposition/work-log validation.
+- Independent standard SHA-256 verification confirmed all 12 prior WP-APP-001 attempt hashes and predecessor links. The repaired canonical status file contains exactly one record-start and one record-end marker.
+- STEP-013 records the exact-main CI success and Senior Engineer final review. WP-APP-001 is restored to `done`; ACC-001..ACC-007 and the final Project Mapping hand-back remain accepted.
+- Product scope remains design/domain-baseline only; no Windows executable, Build, Publish or Runtime is claimed.

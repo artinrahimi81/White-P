@@ -45,3 +45,12 @@
 - Graph Guard reported that STEP-003.previous_attempt_hash still referenced the old STEP-002 digest after STEP-002 was corrected. Recomputed STEP-002 and STEP-003 in order; set STEP-003.previous_attempt_hash to the corrected STEP-002 digest; recalculated STEP-003 and STEP-004 hashes.
 - All four attempts now pass independent canonical JSON SHA-256 recomputation and predecessor-link validation. The standard SHA-256 `abc` vector passes.
 - WP-MODEL-001 remains temporarily blocked pending exact-main CI after this chain repair; no specialist has activated and no domain output has been claimed.
+
+
+## 2026-12-07 — WP-MODEL-001 resumed after clean repository integrity gate
+
+- Exact successful workflow: run **47907617930** on SHA `e2d95b8c872e9356c5807359b36bc82054446593`: https://github.com/artinrahimi81/White-P/actions/runs/47907617930.
+- Every workflow step succeeded, including 74 repository unit tests, compileall, product manifest schema, graph structure and repository-root Task Status/work-log/decomposition validation.
+- All four previous WP-MODEL-001 attempt hashes and predecessor links independently validate. The canonical ten-role workspace and Schema 1.4 Task Status remain intact.
+- STEP-005 records the resume checkpoint and successful exact-main CI evidence. The task is `in_progress`, no role has activated yet, and Project Structure Engineer remains the first queued normal activation.
+- Next: perform the one normal Project Structure Engineer activation, inspect the task-specific canonical paths/logs/vision baselines, and deliver its structural hand-off before Feasibility authors the model-domain baseline.
