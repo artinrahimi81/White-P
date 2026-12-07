@@ -55,3 +55,15 @@
 - **Open boundaries:** Windows framework/runtime and target/source roots remain pending owner-approved WP-ARCH-020; WP-APP-020 remains the only product bootstrap path after that approval. Actual interactive UI, Windows Build, Publish, Smoke Test and product runtime features are not delivered by this task.
 - **Senior Engineer decision:** Final hand-back accepted. All WP-APP-001 acceptance criteria and required verification gates are passed. Set Task Status and graph node to `done` for this bounded design/domain-baseline task.
 - **Next action:** Resume the next ready Task from the latest main graph in stable topological/Catalog order; do not skip the technology approval gate for any product implementation.
+
+
+## 2026-12-07 — Closure CI schema findings and corrective checkpoint
+
+- Closure commit tested: `ecee42b3bda0745527fb92fe8095e08d0e0dae04`; exact quality workflow run `47898457901`.
+- Observed: 74 repository unit tests, compileall, Windows manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard identified four Task Status errors:
+  - `INVALID_ATTEMPT_RESULT`: STEP-006 used `success`; the canonical completion token is `succeeded`.
+  - `DONE_WITHOUT_SUCCESSFUL_ATTEMPT` and `DONE_WITHOUT_LATEST_SUCCESSFUL_ATTEMPT`: consequences of the invalid latest result token.
+  - `ACTUAL_OUTPUT_PATH_SET_MISMATCH`: actual_output_paths contained Project Mapping paths not included in the declared output object's actual_paths.
+- Correction: Relabel STEP-006 as `succeeded` and recompute its canonical hash; align output actual_paths exactly with the six declared actual_output_paths; append STEP-007 with the exact failed run; move the graph node temporarily to `in_progress` until the correction commit passes.
+- No Graph Guard logic, test, schema, requirement, acceptance criterion or security control was modified or weakened.
+- Next: Verify the correction commit's exact-CI run; then append a final successful attempt and restore the graph node to `done`.

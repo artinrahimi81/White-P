@@ -1,8 +1,8 @@
 # Task Status — WP-APP-001: Windows desktop shell, navigation and dashboard
 
 - Schema: 1.4
-- Graph status: `done`
-- Execution phase: `completed`
+- Graph status: `in_progress`
+- Execution phase: `final_review`
 - Selected by: `senior-engineer`
 - Selection reason: First ready task by Catalog and stable topological order; both direct hard prerequisites are done.
 - Source baseline: `30d6f0617fb3e8c7f1196c3ae147de9950704ce7`
@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `5 / WAVE-004`
 - Scheduling: `sequential_default`; no parallel execution authorized.
-- Current task result: Design baseline, all seven acceptance criteria and final Project Mapping are accepted; Senior Engineer hand-back is complete. Exact-commit full repository quality CI succeeded on SHA ac49b912ac8aa45e247f4d34ffe403d3db1e0933 (run 47897989125). WP-APP-001 is done as a domain-baseline/design task only; no Windows executable or UI runtime implementation is claimed.
+- Current task result: Design and Project Mapping outputs are accepted, but closure CI run 47898457901 exposed Task Status schema defects: STEP-006 must use result `succeeded`, and actual_output_paths must equal declared output actual_paths. STEP-007 records the failure; the task is temporarily in_progress while the record/graph is corrected and revalidated.
 - Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
 
 ## 1. Task scope and source interpretation
@@ -43,7 +43,7 @@ This is a `domain-baseline` / specification gate owned by Design Engineer. It re
 
 ## 4. Execution history
 
-The canonical design baseline and final Project Mapping are complete and accepted. Exact-commit repository quality run 47897989125 passed on SHA ac49b912ac8aa45e247f4d34ffe403d3db1e0933; all 74 unit tests and all repository-wide Graph Guard/Task Status/Work Log checks passed. Earlier CI failures remain preserved in append-only execution history and were corrected. WP-APP-001 is now `done` for its domain-baseline/design scope. No product source code, Windows Build, Publish, runtime smoke test or device test is claimed.
+The canonical design baseline and final Project Mapping are complete. Exact-commit run 47897989125 passed on SHA ac49b912ac8aa45e247f4d34ffe403d3db1e0933. The first closure commit CI run 47898457901 exposed a schema-only Task Status issue; STEP-007 records it, STEP-006 is corrected to the required `succeeded` enum, and the declared output actual-path set is aligned. The graph is temporarily in_progress pending correction CI. No product source code, Windows Build, Publish, runtime smoke test or device test is claimed.
 
 ## 5. Agent execution and fixed parameter register
 
@@ -275,14 +275,14 @@ Normal role activation is sequential. Project Structure Engineer performed the s
 - Dashboard data producers/freshness and actions are assigned to WP-APP-005.
 - Settings preference types/persistence are assigned to WP-APP-006.
 - Keyboard, focus and contrast/high-DPI implementation acceptance are assigned to WP-APP-007.
-- Final Project Mapping activation and map append are complete. Senior Engineer accepted the mapping hand-back; GATE-003 passed on exact main SHA ac49b912ac8aa45e247f4d34ffe403d3db1e0933, run 47897989125. All task acceptance criteria are satisfied for the design/domain-baseline scope.
+- Final Project Mapping activation and map append are complete. Run 47897989125 passed on exact SHA ac49b912ac8aa45e247f4d34ffe403d3db1e0933. The later closure validation run 47898457901 found result-enum and actual-output-set mismatches; these are recorded and corrected. Keep graph status in_progress until the correction CI passes.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
   "schema_version": "1.4",
   "task_id": "WP-APP-001",
-  "graph_status": "done",
+  "graph_status": "in_progress",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -778,7 +778,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "attempt_id": "WP-APP-001-STEP-006",
       "started_at": "2026-12-07T19:04:24.531Z",
       "ended_at": "2026-12-07T19:05:54.531Z",
-      "result": "success",
+      "result": "succeeded",
       "summary": "Completed the final source/design and Project Mapping hand-back. Rechecked the source-aligned UI baseline, all seven acceptance criteria, all ten role logs and all twelve Project Mapping partitions. The canonical five-attempt history and hash chain were independently verified. Exact main commit ac49b912ac8aa45e247f4d34ffe403d3db1e0933 passed the complete repository quality workflow run 47897989125; all job steps succeeded, including repository-wide graph/task/work-log/decomposition validation. Senior Engineer accepts the deliverable and closes WP-APP-001. This is completion of the design/domain-baseline task only, not Windows product implementation.",
       "changed_files": [
         "Production/Development/Tasks/WP-APP-001/task-status.md",
@@ -841,14 +841,79 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "contract_changes": [],
       "follow_up": "WP-APP-001 is done as a design/domain-baseline task. Resume the next eligible graph task using the current main HEAD; preserve the owner-approved Windows technology gate and do not claim product implementation from this design work.",
       "previous_attempt_hash": "f3efa9b21fb0bed24f1e7a8b28ffaa73017c9632824962ca3839ee0b78b96593",
-      "attempt_hash": "05c465dd9be074c68f04759d39bc648580bc9b90dd5935391e672f79cf7124ea"
+      "attempt_hash": "0dc0c62a6312bcc0fa7008a847051e141ea1330687a8916f3031f8021a5dc03c"
+    },
+    {
+      "attempt_id": "WP-APP-001-STEP-007",
+      "started_at": "2026-12-07T19:10:21.801Z",
+      "ended_at": "2026-12-07T19:11:51.801Z",
+      "result": "partial",
+      "summary": "Recorded the failed exact-commit quality run after the first closure commit. Unit tests, compileall, product manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard rejected the closure record because STEP-006 used the invalid result token 'success' instead of the required 'succeeded', did not register a successful attempt, and actual_output_paths listed five Project Mapping files not included in the output actual_paths set. Correct the result enum and hash, align actual paths exactly with the declared output actual_paths, and preserve the design/mapping files as actual deliverables.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md",
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This correction is captured in its own main commit; its exact published SHA and exact-run CI result will be cross-referenced by the next attempt.",
+      "related_commits": [
+        "ecee42b3bda0745527fb92fe8095e08d0e0dae04"
+      ],
+      "device_and_host_details_redacted": "Not applicable: task record and graph validation correction only; no product runtime/device test performed.",
+      "model_revision_and_sha256": "Not applicable: no model selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "No repeat of unchanged design/map content",
+          "command": "No design or Project Mapping content changed in this correction step; retain the final source-to-map review.",
+          "environment": "GitHub main repository snapshot",
+          "result": "skipped",
+          "run_id": null,
+          "url": null,
+          "note": "The correction is limited to final attempt-result enum, output path set and recording the exact CI validation failure.",
+          "skipped_reason": "No design or Project Mapping deliverable was altered."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit complete WHITE-P repository quality workflow",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47898457901,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47898457901",
+          "note": "Exact commit ecee42b3bda0745527fb92fe8095e08d0e0dae04 passed the 74 unit tests, compileall, manifest schema and graph-only Graph Guard, but repository-root Graph Guard reported INVALID_ATTEMPT_RESULT, DONE_WITHOUT_SUCCESSFUL_ATTEMPT, ACTUAL_OUTPUT_PATH_SET_MISMATCH and DONE_WITHOUT_LATEST_SUCCESSFUL_ATTEMPT. These findings are recorded and corrected without weakening validation.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-commit Project Mapping and Task workspace verification",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47898457901,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47898457901",
+          "note": "Same exact run 47898457901; mapping and task files were not defective, but the coordinator's final attempt result enum and actual-output path set did not satisfy repository schema.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "CI run 47898457901 failed only on Task Status closure schema: attempt result must be succeeded, the latest done attempt must be succeeded, and actual_output_paths must exactly equal the union of declared output actual_paths.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Publish this Task Status and graph correction with WP-APP-001 temporarily returned to in_progress. Verify the correction commit's repository quality CI. Then record the successful exact run in a new final attempt, restore graph/task status to done and verify the closure commit CI.",
+      "previous_attempt_hash": "0dc0c62a6312bcc0fa7008a847051e141ea1330687a8916f3031f8021a5dc03c",
+      "attempt_hash": "2f01f4e5ebb1757b1b10dafa9c811fd110d61fe91defc48766a637398caf76ef"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
+    "attempt_count": 7,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-APP-001-STEP-006",
-    "last_attempt_result": "success",
+    "last_attempt_id": "WP-APP-001-STEP-007",
+    "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-APP-001/task-status.md",
@@ -876,7 +941,8 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "4cb75588f1a04056d781038629010a679a07ae97",
       "bd3b0f5c0e82e8e9cf03c423b005181173c409b1",
       "564d1fbe5da620830777b8a7846071b0ee6c2bfa",
-      "ac49b912ac8aa45e247f4d34ffe403d3db1e0933"
+      "ac49b912ac8aa45e247f4d34ffe403d3db1e0933",
+      "ecee42b3bda0745527fb92fe8095e08d0e0dae04"
     ],
     "tests_passed": [
       "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines.",
@@ -1150,7 +1216,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
     "outputs": [
       {
         "output_id": "OUT-001",
-        "description": "Consolidated Windows desktop shell, navigation, Dashboard, Settings and responsive/accessibility design baseline appended to the Design Engineer's canonical overall-vision document.",
+        "description": "Canonical source-aligned Windows desktop shell, navigation, Dashboard and Settings design baseline with its final Project Mapping traceability, component ownership, acceptance evidence, change impact and open-decision hand-back.",
         "output_type": "design",
         "expected_path": "Production/Development/base-documents/design-engineer/overall-vision.md",
         "acceptance_criteria_ids": [
@@ -1164,7 +1230,12 @@ Normal role activation is sequential. Project Structure Engineer performed the s
         ],
         "status": "verified",
         "actual_paths": [
-          "Production/Development/base-documents/design-engineer/overall-vision.md"
+          "Production/Development/base-documents/design-engineer/overall-vision.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
         ],
         "evidence": [
           "Production/Development/base-documents/design-engineer/overall-vision.md",
@@ -1195,7 +1266,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
     ],
     "start_condition": "WP-INIT-002 and WP-ARCH-001 must both be graph status done; their evidence-backed task records and the read-only product Sections 2–3 must be available; the Design Engineer and Project Structure baselines must be inspected.",
     "acceptance_summary": "All source-defined UI destinations are mapped; a single Windows shell and Top Bar are specified; Dashboard and Settings content are fully enumerated with data/persistence uncertainty preserved; approved design and responsive rules are carried forward; child-task ownership is explicit; no implementation or unapproved technology decision is claimed.",
-    "status_label_fa": "تکمیل و پذیرش‌شده — مشخصات دامنه و تحویل نهایی Project Mapping تأیید شد؛ پیاده‌سازی محصول Windows در Taskهای جداگانه انجام می‌شود.",
+    "status_label_fa": "در حال تکمیل — نتیجهٔ CI نهایی، اصلاح enum و همگام‌سازی مجموعهٔ actual_output_paths در Task Status در حال اصلاح است.",
     "notes": [
       "This is a design/domain baseline, not product implementation.",
       "Route IDs and detailed interaction/access policies are owned by WP-APP-003 and its children.",
