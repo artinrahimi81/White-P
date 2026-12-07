@@ -97,3 +97,44 @@ The test and acceptance evidence map is therefore complete at the repository-pro
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+## WP-APP-001 — Design specification and exact repository CI evidence — MAP-WP-APP-001-001 — 2026-12-07
+
+Inspected task revision: 4cb75588f1a04056d781038629010a679a07ae97. These records distinguish specification review and repository-process validation from product UI tests.
+
+### 1. Task acceptance mapping
+
+| Task criterion | Evidence inspected | Observed result | Assurance boundary |
+|---|---|---|---|
+| ACC-001 — source-defined view inventory | Design Engineer overall-vision.md §1; source §3.2 | Passed manual source-to-design comparison | Not a rendered navigation test |
+| ACC-002 — shared shell and Top Bar | Same file §2; source §§3.1 and 3.4 | Passed manual specification review | Not a runtime shell test |
+| ACC-003 — shared design system | Same file §3; existing Design baseline | Passed consistency review | Not a contrast/rendering test |
+| ACC-004 — Dashboard fields/actions | Same file §4; source §3.5 | Passed inventory and owner-boundary review | No data feed or live metrics tested |
+| ACC-005 — Settings categories | Same file §5; source §3.2 | Passed category coverage review | No settings persistence/save tested |
+| ACC-006 — responsive/accessibility criteria | Same file §6; approved Design/UX baselines | Passed criteria/ownership review | No executable keyboard/scaling/screen-reader test |
+| ACC-007 — child ownership/open decisions | Same file §§7–8; Catalog and breakdown | Passed boundary/hand-off review | No downstream child task completed by this parent |
+
+### 2. Exact GitHub quality workflow evidence
+
+| Run | Commit SHA | Result | Observed checks | Meaning |
+|---|---|---|---|---|
+| 47893850633 | bc134a11e9daaedb2aa5affc6a6249cc085ab031 | Failure | 74 unit tests, compileall, manifest schema and graph-only validation passed; repository-wide Task Status integrity reported PASSED_TEST_SUMMARY_MISMATCH and EXECUTION_SUMMARY_DERIVATION_MISMATCH | Real record-integrity defect found and retained in execution history; this run is not reported as passing |
+| 47894404891 | 4cb75588f1a04056d781038629010a679a07ae97 | Success | All job steps passed: setup, checkout, Python, graph-guard tests, compileall, manifest schema, graph structure and repository-wide graph/task/work-log/decomposition validation | Validates repository planning and task-record integrity on this exact SHA; not a Windows product build or UI runtime test |
+
+### 3. Repository-quality command set
+
+- python -m unittest discover -s Production/Development/tests -v
+- python -m compileall -q Production/Development/tools Production/Development/tests
+- python Production/Development/tools/product_build_guard.py --stage schema
+- python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves
+- python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves
+
+### 4. Explicitly unperformed product verification
+
+- No Windows application Restore/Build/Test/Publish/Smoke Test ran; the manifest is pending_decision, owner approval is false, target and source roots are unset, and build/test/publish/smoke commands are null.
+- No visual rendering, interactive navigation, Dashboard data request, Settings persistence, keyboard/focus, high-DPI or screen-reader test ran.
+- No local AI model, distributed network, blockchain, wallet, storage or marketplace runtime was tested.
+- Seven non-selected specialist roles have explicit N/A records; their log contents are scope records, not evidence that they executed specialist tests.
+- This mapping review is a documentation/traceability pass by the same assistant, not an independent QA or autonomous-agent execution.
+
+Repository CI proves planning/tooling integrity on its exact commit only. It is not evidence that the planned Windows UI or another product capability is operational.

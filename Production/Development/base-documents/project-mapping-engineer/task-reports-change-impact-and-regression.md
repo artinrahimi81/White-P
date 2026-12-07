@@ -106,3 +106,40 @@ For each future contract-changing commit, append its change identifier, changed 
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+## WP-APP-001 — Design-baseline change impact and regression scope — MAP-WP-APP-001-001 — 2026-12-07
+
+Compared revisions: task checkpoint 4cb75588f1a04056d781038629010a679a07ae97 against source baseline 30d6f0617fb3e8c7f1196c3ae147de9950704ce7. Product source version 1.0, Blob 5253d29bd2f70043719777d6335200b498c81ffb. Map outcome: documentation/design additions only; no product API, wire protocol, data model, persistence schema, model execution contract, chain contract or deployment configuration changed.
+
+### 1. Change classification
+
+| Change element | Observed change | Impact class | Revalidation required |
+|---|---|---|---|
+| Design Engineer overall-vision.md | Added source-aligned Windows UI inventory, shell, Dashboard/Settings and responsive/accessibility specification | Design/specification addition | WP-APP-001 acceptance review and child-task hand-off |
+| Design Engineer task-reports.md | Added concise task result/report | Process evidence | Task-record consistency |
+| WP-APP-001 task-status.md and ten role work logs | Created canonical task workspace; recorded prerequisites, criteria and role history | Task execution record | Repository-wide Graph Guard on exact commit |
+| dependency-graph.json | Changed only WP-APP-001 status from not_started to in_progress; node remains exactly id, depends_on, status | One task lifecycle transition, not dependency/contract change | Graph Guard; no edge migration |
+| Project Mapping partitions/index | Added UI traceability, logical component ownership, exact quality evidence and impact analysis | Project map addition | Senior hand-back and task-record/CI validation |
+
+No new graph node, dependency edge, Change ID, API version, schema version, migration, contract revalidation or affected historical-task status transition was required. Product source remained read-only.
+
+### 2. Direct and downstream consumers
+
+- Shared shell/window lifecycle and resizing: WP-APP-002.
+- Navigation identity/access/history: WP-APP-003.
+- Reusable components and semantic states: WP-APP-004.
+- Dashboard source/freshness: WP-APP-005 and data/action children WP-APP-014/015.
+- Settings categories and persistence: WP-APP-006 and WP-APP-016/017.
+- Integrated accessibility: WP-APP-007 and WP-APP-018/019.
+- WP-APP-020 remains separately gated by WP-ARCH-020 owner approval and its own graph prerequisites. This mapping adds no shortcut or edge.
+
+These are responsibility/consumer relations, not additional prerequisite edges. Existing graph edges remain authoritative.
+
+### 3. Regression and status reconciliation
+
+- No completed historical task is shown to consume a changed API/schema/runtime contract from this design-only change; no completed task was reopened.
+- Downstream UI tasks retain their graph-governed statuses; no child task was marked done by the parent design specification.
+- The initial exact CI failure on bc134a11e9daaedb2aa5affc6a6249cc085ab031 was a Task Status summary mismatch, not a UI regression. It was corrected without weakening Graph Guard and exact corrective revision 4cb75588f1a04056d781038629010a679a07ae97 passed run 47894404891.
+- Product UI regression tests are unavailable until an executable UI target and implementation exist; they remain required by the relevant implementation and acceptance tasks.
+
+Impact result: no cross-task contract change; no historical-task status transition; no blanket downstream re-review. Preserve all open decisions and execute child tasks only when their explicit graph prerequisites are met.

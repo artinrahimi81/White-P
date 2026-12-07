@@ -248,3 +248,23 @@ This register completes the **mapping** of the unresolved decisions and risks to
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+
+## WP-APP-001 — UI decision and open-question traceability — MAP-WP-APP-001-001 — 2026-12-07
+
+**Inspected task revision:** 4cb75588f1a04056d781038629010a679a07ae97. The WP-APP-001 design baseline records the following as open or delegated; none is approved by this mapping pass.
+
+| Question / boundary | Current status | Owning task / authority | Required evidence before closure |
+|---|---|---|---|
+| Windows UI framework, runtime, toolchain, product target and source roots | Open — owner decision; manifest remains pending_decision and approval.approved=false | WP-ARCH-020 plus explicit owner approval; only then WP-APP-020 may bootstrap the product target | Approved decision record, configured manifest, real source target and Windows build/test/publish/smoke commands |
+| Stable destination/route IDs, authorization gates, breadcrumbs and navigation history | Detailed specification pending; no route-ID syntax approved here | WP-APP-003 and its children | Canonical destination registry, access/route contract, transition/history behavior and tests |
+| Dashboard producers, units where unspecified, query contracts, refresh cadence and stale thresholds | Open / unassigned values must not be fabricated | WP-APP-005; data dictionary and producer mapping WP-APP-014; actions/errors WP-APP-015 | Authoritative producer for each field, query/authorization/freshness contract, unknown/error/zero semantics and tests |
+| Settings fields, types, defaults and local-vs-account-synced persistence | Open; WP-APP-001 specifies only the seven source-defined categories | WP-APP-006; preference schema/ownership WP-APP-016; edit/save/reset behavior WP-APP-017 | Typed preference catalog, data classification, persistence owner, validation, success/failure and recovery tests |
+| Exact minimum window size, control-level keyboard/focus, contrast and high-DPI behavior | Minimum dimensions remain an open implementation decision; approved breakpoints/scaling are preserved | WP-APP-007; detailed focus/keyboard and contrast/high-DPI WP-APP-018/019 | Measurable viewport, keyboard/focus, contrast, scaling and screen-reader acceptance with Windows runtime evidence |
+| Wallet, secrets, privacy, role/authorization and high-consequence interactions in the shell | No new secret, custody, privacy, authorization or retry policy is approved by the UI baseline | Existing wallet/identity/security tasks and approved source policies | Domain-owned interaction contracts, security review and negative/authorization tests |
+
+### Mapping decision boundary
+
+The design specification may identify where a source-defined status, balance or action belongs in the UI, but it does not choose the API, source of truth, permission rule, retention policy, custody method, error/retry semantics or runtime mechanism. Unknown data must remain distinguishable from a numeric zero, and status unknown/stale/unavailable must not be displayed as healthy.
+
+The current quality workflow's successful manifest-schema and Graph Guard steps do not approve the Windows technology or prove that an executable exists. No decision entry above changes owner approval, creates a Change ID, or changes any graph edge/status. Resolve each item only through its listed task and approval authority.

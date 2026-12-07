@@ -81,3 +81,50 @@ This file provides evidence-backed traceability across the 32-section source, th
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+## WP-APP-001 — Windows UI domain-baseline traceability — MAP-WP-APP-001-001 — 2026-12-07
+
+Inspected main commit: 4cb75588f1a04056d781038629010a679a07ae97. Read-only product source: main-document.md version 1.0, Blob 5253d29bd2f70043719777d6335200b498c81ffb. Design output: Design Engineer overall-vision.md, Blob d1173fe86299a0caac30a9d6076133089b5a8774. WP-APP-001 remains in_progress at this mapping revision; its output is a domain/design specification, not product implementation.
+
+### 1. Source requirement and destination traceability
+
+Existing REQ-02 already covers Windows-first desktop scope, English UI, shell and user-facing areas. This mapping refines its Section 3 substructure; it creates no new source requirement or graph edge.
+
+| Source clause | Source-defined destination / element | Task/output trace | Evidence and state |
+|---|---|---|---|
+| §§2–3.1 | Windows-first application; Navigation Sidebar; Top Bar; Main Content Area; collapsible sidebar and resize adaptation | WP-APP-001 / ACC-002; lifecycle and reflow: WP-APP-002 | Design baseline §2; design_specified, not implemented |
+| §3.2 | AI Workspace, Explore, Blockchain & Wallet, Settings as the four primary areas | WP-APP-001 / ACC-001; destination identities/access: WP-APP-003 | Design baseline §1; source_defined and design_specified |
+| §3.2 | Dashboard and Orders & Deliveries as supplementary global operational views | WP-APP-001 / ACC-001; detailed page flows retain feature-task owners | Design baseline §1; source grouping preserved |
+| §§3.2–3.3 | AI Workspace: Run Model Locally; Create a Network; Join an Existing Network; Defined Tasks; Completed Tasks History; Rewards | WP-APP-001 / ACC-001; capabilities remain in their feature tasks | Design baseline §1; no feature implementation claimed |
+| §3.2 | Explore: Discover Services; Categories; Search and Filters | WP-APP-001 / ACC-001; service discovery remains in marketplace tasks | Design baseline §1; no live discovery claimed |
+| §3.2 | Orders & Deliveries: My Orders; Incoming Orders; Deliveries; Disputes | WP-APP-001 / ACC-001; order/delivery semantics remain with their tasks | Design baseline §1; no workflow implemented here |
+| §3.2 | Blockchain & Wallet: Overview; Wallet; Send; Receive; Transaction History; Reputation; Reputation Bonds; Validator Center; Task Verification Center; Coin Rules; Blockchain Explorer | WP-APP-001 / ACC-001; chain, wallet, verification and settlement contracts remain in their tasks | Design baseline §1; no chain or wallet behavior implemented |
+| §3.2 | Settings: Account; Security; Wallet Security; Notifications; Privacy; Storage; Application Preferences | WP-APP-001 / ACC-005; schema/persistence: WP-APP-006 and WP-APP-016/017 | Design baseline §5; categories specified, persistence unresolved |
+| §3.4 | Top Bar: Page Title, Breadcrumb Navigation, Internet Status, Blockchain Synchronization Status, Wallet Balance, Notifications, Account Menu; conditional Network selector | WP-APP-001 / ACC-002; route/access and interaction detail: WP-APP-003/004 | Design baseline §2; values/producers not fabricated |
+| §3.5 | Account Overview: Available Balance, Locked Reputation, Locked Validator Stake, Pending Rewards | WP-APP-001 / ACC-004; Dashboard data dictionary/freshness: WP-APP-005 and WP-APP-014 | Design baseline §4; fields specified, data not implemented |
+| §3.5 | AI Overview: Active Models, Active Networks, Active Tasks, Network Health | WP-APP-001 / ACC-004; data sources/freshness: WP-APP-005 and WP-APP-014 | Design baseline §4; fields specified, data not implemented |
+| §3.5 | Orders Overview: Incoming Orders, Active Orders, Completed Orders, Orders Requiring Attention | WP-APP-001 / ACC-004; query/action/error behavior: WP-APP-005 and WP-APP-015 | Design baseline §4; fields specified, data not implemented |
+| §3.5 | Recent Activity: Latest Transactions, Latest Rewards, Latest Orders, Latest Network Events | WP-APP-001 / ACC-004; activity producer/freshness: WP-APP-005 and WP-APP-014/015 | Design baseline §4; no events or feeds fabricated |
+| §3.5 | Quick Actions: Run Model, Create Network, Join Network, Explore Services, Open Wallet | WP-APP-001 / ACC-004; action destinations and interaction/error semantics: WP-APP-005 and WP-APP-015 | Design baseline §4; destination map only |
+| Design Engineer baseline | Five approved color tokens, typography, spacing, semantic states, Windows breakpoints/scaling | WP-APP-001 / ACC-003 and ACC-006; integrated accessibility: WP-APP-007 and WP-APP-018/019 | Design baseline §§3 and 6; existing visual decisions reused |
+
+### 2. Acceptance-to-evidence chain
+
+| Acceptance | Verified design statement | Canonical evidence | Verification limit |
+|---|---|---|---|
+| ACC-001 | Complete source-defined global/primary view inventory and destination hierarchy | Design Engineer overall-vision.md §1; source §3.2 | Manual source-to-design review only |
+| ACC-002 | One shared Sidebar / Top Bar / Main Content shell; exact Top Bar fields and conditional Network selector | Same file §2; source §§3.1 and 3.4 | No running UI test |
+| ACC-003 | Approved palette and shared visual/semantic conventions preserved | Same file §3; existing Design baseline | Not rendered contrast verification |
+| ACC-004 | Dashboard fields, activity and actions enumerated; data ownership/freshness remain delegated | Same file §4; source §3.5; WP-APP-005/014/015 | No live metric or Dashboard API tested |
+| ACC-005 | All seven Settings categories represented without inventing fields/defaults/persistence | Same file §5; source §3.2; WP-APP-006/016/017 | No settings store or save workflow |
+| ACC-006 | Approved breakpoints, scaling, viewport sizes and keyboard/focus ownership traceable | Same file §6; Design baseline; WP-APP-007/018/019 | No executable accessibility test |
+| ACC-007 | Child-task ownership and open technology, route, data, persistence and security decisions preserved | Same file §§7–8; Catalog and breakdown | Mapping does not approve open decisions |
+
+### 3. Current-versus-target classification
+
+- Source-defined: Windows-first target, English UI, the four primary areas, global Dashboard/Orders & Deliveries, named destinations, Top Bar fields, Dashboard groups and Settings categories.
+- Design-specified: consolidated screen inventory, page grouping, shared shell, visual conventions, responsive layout, data-source boundaries and child-task hand-offs.
+- Not verified implemented: no Windows app source path, executable target, rendered page, navigation runtime, Dashboard data feed or Settings persistence implementation was found in the inspected tracked tree. The design file is not a product source path.
+- Open/unapproved: framework/runtime, target/source roots, route IDs, Dashboard producers/freshness, settings defaults/persistence, exact minimum window dimensions and sensitive wallet/security interactions.
+
+A source requirement mapped to a task does not itself create a dependency edge. The graph remains the sole authority; this map adds no edge and changes no downstream status. Evidence includes source Blob 5253d29..., Design output Blob d1173fe..., current Task Status, Catalog and execution breakdown, and exact repository quality CI run 47894404891 on commit 4cb75588f1a04056d781038629010a679a07ae97. UI runtime acceptance remains downstream.
