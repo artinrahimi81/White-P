@@ -18,7 +18,7 @@
 - Title: Model catalogue, provenance and licence compliance
 - Objective: Establish a source-traceable, versioned domain contract for model metadata, provenance, artifact integrity, licence evidence and deployment eligibility.
 - Task type: `domain-baseline` (Catalog Type: Domain baseline / specification gate).
-- Current normal specialist turn: `project-structure-engineer` active; normal activation count 1.
+- Current normal specialist turn: `feasibility-engineer` queued; Project Structure Engineer completed its single normal activation.
 - Orchestration state: `active`.
 
 ## 2. Source interpretation and boundaries
@@ -57,7 +57,7 @@ Expected outputs:
 | Order | Role | Assignment | Required output | Base-document destination | State |
 |---:|---|---|---|---|---|
 | 0 | senior-engineer | Mandatory coordination, task selection, prerequisite checks, scope and final independent acceptance; no separate normal specialist turn. | Task Status / coordinator work log | project-mapping-engineer | active coordinator |
-| 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | active |
+| 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | completed |
 | 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | queued |
 | 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | queued |
 | 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | queued (final stage only) |
@@ -146,7 +146,7 @@ Task-specific Group 2 checks:
 | SAF-T05 | Record residual risks, open cryptographic/source-approval decisions and the owners/evidence required for later closure. | All unapproved cryptographic, source-allowlist, legal and model-selection decisions remain open with explicit downstream ownership. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
 
 ### project-structure-engineer
-- State: `active`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
+- State: `completed`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
 - Assignment: Selected first because creating the WP-MODEL-001 task workspace and its canonical ten role logs is a structural change; it must validate the exact paths, ownership and read-only boundaries before the domain deliverable is authored.
@@ -262,13 +262,15 @@ Task-specific Group 2 checks:
 | PM-T05 | Inspect current repository product state and distinguish proposed domain contracts from implemented behavior. | No model catalogue service, acquisition adapter, artifact verifier, runtime, product build or legal approval is represented as implemented. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
 | PM-T06 | Complete final mapping hand-back only after all selected specialist reviews, criteria and exact-commit quality verification are ready. | Mapping activation occurs once and last; any gap is returned to Senior Engineer without changing graph status. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
 
-## 7. Structural Handoff Brief — pending Project Structure Engineer review
+## 7. Structural Handoff Brief — Project Structure Engineer review completed
 - Purpose: provision only the selected WP-MODEL-001 task workspace required by the Senior Engineer canonical layout.
 - Exact permitted paths: `Production/Development/Tasks/WP-MODEL-001/task-status.md` and one `work-log.md` under each of the ten fixed role-ID folders.
 - No new product source root, model catalogue runtime, child task workspace, README, duplicate template or new base-document path is authorized.
 - Role ownership: Feasibility is primary owner; Safety reviews the trust/risk boundary; Project Mapping is the final mapper; Senior Engineer alone maintains graph/catalog and coordinates the task.
 - Preservation: the source specification remains read-only; existing reports/map partitions are append-only; do not move/rename/delete any pre-existing file.
-- Handoff: Project Structure Engineer must inspect the live paths and validate the ten role logs, fixed names, baseline destinations and references before Feasibility authors the domain report.
+- Structural review result: PASS. The task root has exactly task-status.md and ten fixed role directories; each has one work-log.md. All five overall-vision files, assigned project-structure task report, Safety/Project Mapping destinations and all referenced source/catalog/EWB/manifest/prerequisite/role paths were verified. No missing, duplicate, shadow, ambiguous or out-of-bound path was found; no move/rename was required.
+- Ownership outcome: Feasibility writes only to project-structure-engineer/task-reports.md; Safety writes only to safety-engineer/task-reports.md; Project Mapping owns its canonical report and map partitions. All three destinations already exist. Existing shared documents remain unchanged.
+- Handoff: Senior Engineer accepts the structural hand-off. Feasibility Engineer is next and remains queued; Safety and Project Mapping remain queued in their prescribed later order.
 
 ## 8. Open decisions and constraints
 - Initial model families, exact model revisions and supported modalities: open under source §31.1.
@@ -697,13 +699,42 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "follow_up": "Finish the structural path, ownership and reference checks; mark PS-01..PS-07 and PS-T01..PS-T03 with evidence; append accepted structural hand-off before Feasibility activation.",
       "previous_attempt_hash": "85a886e1b13c2fd0f48f638a6621a81793c34bbcffd5680f473cadbedccbaea5",
       "attempt_hash": "543645dc3fecda130f2673e1b8a8a3e632e1957b7903046506993800da247719"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-008",
+      "started_at": "2026-12-07T20:14:09.500Z",
+      "ended_at": "2026-12-07T20:16:10.000Z",
+      "result": "succeeded",
+      "summary": "Completed the single Project Structure Engineer normal activation and structural hand-off. Seven fixed checks resolved: PS-01, PS-02, PS-03, PS-04, PS-05 and PS-07 passed; PS-06 is not_applicable because no move/rename is authorized or required. All three task-specific checks PS-T01..PS-T03 passed. The task root contains exactly task-status.md and ten fixed role directories; every role directory contains exactly one work-log.md. All five canonical overall-vision files, assigned project-structure task-reports.md, Safety and Project Mapping task reports, and all source/catalog/graph/EWB/manifest/prerequisite/role-prompt references were verified. Feasibility, Safety and Project Mapping output ownership is distinct and the destinations already exist. No duplicate/ambiguous path, missing required destination, shadow file, out-of-bound location, move, rename or delete was found. Existing shared overall-vision and task-reports were left unchanged because the established structural conventions already cover the reusable rules. Exact-main quality run 47908936070 succeeded on SHA c24787a95c608de2a5bdad9374a4f02516178087 and repository-root integrity validation passed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records completion of the structural role; its Task Status/work-log checkpoint is published in the next direct-main commit.",
+      "related_commits": [
+        "c24787a95c608de2a5bdad9374a4f02516178087",
+        "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef",
+        "22cb5d559a7724f3f57bc5c2411b29008b762d72"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository structure and path verification only; no Windows runtime or device test occurred.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade/runtime changed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Senior Engineer has accepted the structural hand-off. Activate Feasibility Engineer next as the primary normal specialist to author the first substantive versioned model catalogue/provenance/licence domain baseline. Safety Engineer remains queued for its subsequent trust-boundary review; Project Mapping remains the final role.",
+      "previous_attempt_hash": "543645dc3fecda130f2673e1b8a8a3e632e1957b7903046506993800da247719",
+      "attempt_hash": "376629406c52d1b9aad8b4ce5bcad5e78c29c067a1e96dc7771fb0e47827ce72"
     }
   ],
   "execution_summary": {
-    "attempt_count": 7,
+    "attempt_count": 8,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-007",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-MODEL-001-STEP-008",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-MODEL-001/task-status.md",
@@ -718,7 +749,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "a8313fbb168e1f164e3d022afeae957d954064b2",
       "e2d95b8c872e9356c5807359b36bc82054446593",
       "22cb5d559a7724f3f57bc5c2411b29008b762d72",
-      "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef"
+      "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef",
+      "c24787a95c608de2a5bdad9374a4f02516178087"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -782,7 +814,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "active",
+      "state": "completed",
       "normal_activation_count": 1,
       "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
@@ -1530,10 +1562,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-01",
       "group": "fixed",
       "check": "Verify every path exists at the intended location and serves a defined purpose.",
-      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "expected_result": "All Task Status, ten canonical role logs and assigned baseline destinations exist at intended locations.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/"
+      ],
       "rationale": null
     },
     {
@@ -1541,10 +1576,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-02",
       "group": "fixed",
       "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
-      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "expected_result": "All ten role folder names use exact fixed lower-kebab-case identifiers; task-status.md and work-log.md retain canonical filenames.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/"
+      ],
       "rationale": null
     },
     {
@@ -1552,10 +1589,15 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-03",
       "group": "fixed",
       "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
-      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "expected_result": "Task root contains exactly task-status.md and ten fixed role directories; each directory contains exactly one work-log.md. Assigned baseline destinations are distinct; no duplicate, ambiguous, shadow or misleading path exists.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/",
+        "Production/Development/base-documents/project-structure-engineer/",
+        "Production/Development/base-documents/safety-engineer/",
+        "Production/Development/base-documents/project-mapping-engineer/"
+      ],
       "rationale": null
     },
     {
@@ -1563,10 +1605,16 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-04",
       "group": "fixed",
       "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
-      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "expected_result": "All task workspace, role logs and assigned outputs remain within Production/Development. The owner source remains at its fixed read-only Production/task-decomposition path.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/",
+        "Production/Development/base-documents/project-structure-engineer/",
+        "Production/Development/base-documents/safety-engineer/",
+        "Production/Development/base-documents/project-mapping-engineer/",
+        "Production/task-decomposition/main-document.md"
+      ],
       "rationale": null
     },
     {
@@ -1574,10 +1622,28 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-05",
       "group": "fixed",
       "check": "Verify links, imports, config paths and documentation references.",
-      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "expected_result": "All source, Catalog, graph, execution breakdown, Windows manifest, prerequisite, role instruction, five overall-vision and assigned report references used by this task resolve at the pinned snapshot.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/dependency-graph.json",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/windows-product-build.json",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/agents/feasibility-engineer.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/project-mapping-engineer.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
@@ -1585,21 +1651,26 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-06",
       "group": "fixed",
       "check": "Assess reference and migration risk before any authorized move or rename.",
-      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "expected_result": "No move or rename is required or authorized in this task; no migration is performed, so existing references remain on their original canonical paths.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "not_applicable",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/"
+      ],
+      "rationale": "No migration operation exists in this hand-off. The migration-risk safeguard is not applicable; no file is moved or renamed."
     },
     {
       "role_id": "project-structure-engineer",
       "parameter_id": "PS-07",
       "group": "fixed",
       "check": "Preserve existing files and verify final repository integrity.",
-      "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
+      "expected_result": "Existing files and shared reports were preserved; exact-main repository quality run 47908936070 succeeded on commit c24787a95c608de2a5bdad9374a4f02516178087 and repository-root integrity validation passed.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "https://github.com/artinrahimi81/White-P/actions/runs/47908936070",
+        "https://github.com/artinrahimi81/White-P/commit/c24787a95c608de2a5bdad9374a4f02516178087"
+      ],
       "rationale": null
     },
     {
@@ -2003,10 +2074,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-T01",
       "group": "task_specific",
       "check": "Inspect the selected task workspace, canonical ten role-log paths, and assigned baseline destinations before authoring; confirm all new paths stay under Production/Development.",
-      "expected_result": "Only the exact selected task workspace and existing authorized baseline paths are used; no future child workspace or duplicate path is created.",
+      "expected_result": "Verified the exact task root, Task Status, ten canonical role-log paths, five overall-vision documents and all three existing report destinations; no child or duplicate workspace/path exists.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
       "rationale": null
     },
     {
@@ -2014,10 +2088,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-T02",
       "group": "task_specific",
       "check": "Verify the path ownership and append-only boundaries for the Feasibility, Safety and Project Mapping outputs.",
-      "expected_result": "Each output is assigned to an existing canonical task-report or map partition with a clear role owner; existing content is preserved.",
+      "expected_result": "Feasibility owns project-structure-engineer/task-reports.md; Safety owns safety-engineer/task-reports.md; Project Mapping owns mapping task reports/partitions. All are existing canonical paths with append-only preservation; no shared document was changed.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
       "rationale": null
     },
     {
@@ -2025,10 +2103,15 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "parameter_id": "PS-T03",
       "group": "task_specific",
       "check": "Verify links, expected/actual paths and preservation of the read-only product source and existing repository files.",
-      "expected_result": "All references resolve, the source specification is unchanged, and no unrelated path is created, moved or deleted.",
+      "expected_result": "All referenced source, Catalog, graph, breakdown, manifest, prerequisites, role prompts, visions and report paths resolve; main-document.md remains read-only. No unrelated path was created, moved, renamed or deleted.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/windows-product-build.json"
+      ],
       "rationale": null
     },
     {
