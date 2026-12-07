@@ -17,7 +17,7 @@
       "depends_on": [
         "WP-INIT-002"
       ],
-      "status": "in_progress"
+      "status": "done"
     },
     {
       "id": "WP-APP-001",

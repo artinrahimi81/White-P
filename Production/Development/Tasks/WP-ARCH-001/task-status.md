@@ -4,12 +4,12 @@
 - Task ID: WP-ARCH-001
 - Task title: Product architecture boundaries and shared contracts
 - Objective: Create the source-traceable domain architecture and shared contract baseline required before downstream implementation.
-- Graph status: in_progress
-- Execution phase: final_verification
+- Graph status: done
+- Execution phase: completed
 - Selected by: senior-engineer
-- Selection reason: WP-ARCH-001 resumed after its mandatory ten-role Workspace paths and Graph Guard validation were corrected; the same Project Mapping activation was completed and independently handed back.
+- Selection reason: WP-ARCH-001 resumed after correction of mandatory Workspace provisioning and Graph Guard coverage; the same Project Mapping activation completed and the independent Senior Engineer hand-back and exact-commit CI both passed.
 - Current normal specialist turn: none (Project Mapping activation completed)
-- Orchestration state: active; awaiting exact-commit final CI before graph closure
+- Orchestration state: completed
 - Topological position / wave: 3 / WAVE-003 (wave index 3)
 - Scheduling: sequential_default; parallel execution not authorized.
 
@@ -40,7 +40,7 @@
 | ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md; task-reports-workflows-and-state-machines.md |
 | ACC-007 | Open decisions and source-to-task traceability | Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks. | passed | task-reports.md (MAP-WP-ARCH-001-001); task-reports-requirements-and-task-traceability.md; task-reports-decisions-risks-and-open-questions.md; Senior Engineer hand-back |
 
-All eight task-deliverable outputs OUT-001 through OUT-008 are verified. All twelve canonical Project Mapping partitions have substantive or preserved evidence-backed content; the root index contains MAP-WP-ARCH-001-001; and the independent Senior Engineer coordinator hand-back is recorded. ACC-001 through ACC-007 are passed. The Task remains in_progress only until this candidate's exact-commit CI gate succeeds.
+All eight task-deliverable outputs OUT-001 through OUT-008 are verified. All twelve canonical Project Mapping partitions have substantive or preserved evidence-backed content; the root index contains MAP-WP-ARCH-001-001; the independent Senior Engineer coordinator hand-back is recorded; and ACC-001 through ACC-007 are passed. The candidate CI run 47888341939 succeeded on e4622b6bdb87734e2fdaf8515d2b94527822bab1. The final synchronized graph and Task Status now record done.
 
 ## 5. Agent execution order
 
@@ -337,10 +337,11 @@ No consultation is required for the first system-context slice. No specialist re
 - No shared product API, data model, protocol, catalog entry or dependency edge was changed.
 
 ## 9. Final acceptance and graph decision
-- Current graph decision: in_progress pending this final candidate's exact-commit CI gate.
+- Current graph decision: done; Task Status and dependency graph are synchronized.
 - OUT-001 through OUT-008: verified.
 - ACC-001 through ACC-007: passed; Project Mapping fixed and task-specific parameters: passed; Senior coordinator controls SE-01, SE-06 and SE-07: passed.
 - Independent Senior Engineer hand-back: accepted and appended to the Senior Engineer coordinator Work Log.
+- Final candidate CI run 47888341939 passed on e4622b6bdb87734e2fdaf8515d2b94527822bab1; the done-state commit receives its own exact-commit CI check.
 - No product implementation, Windows Build, Publish, Runtime or Artifact checks are claimed; the manifest remains pending owner decision.
 
 ## 10. Append-only change record
@@ -376,6 +377,10 @@ No consultation is required for the first system-context slice. No specialist re
 - CI evidence already verified: 47881943308 on df876259e592685d957f6d53cc610307a821cdc8; 47882317590 on 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc (74 tests, compileall, manifest schema and Graph Guard passed); 47884612049 on 8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a (74 tests and all workflow steps passed).
 - Final-candidate exact-commit CI gate: pending; graph and Task Status will move to done only after that run succeeds.
 
+
+- Attempt STEP-017: exact-commit CI 47888341939 succeeded on candidate e4622b6bdb87734e2fdaf8515d2b94527822bab1; 74 tests and all workflow steps passed. ACC-001–ACC-007 and OUT-001–OUT-008 are verified; Senior hand-back and MAP-WP-ARCH-001-001 index are complete. Synchronized dependency-graph.json node and Task Status graph_status to done; Task Status label is تکمیل شده. Project Mapping remains one activation (count 1); no role activation or graph edge changed.
+- The synchronized done-state commit must pass its own exact-commit CI; its run is recorded in the next append-only checkpoint after verification.
+
 ## 13. Contract revalidation and external deferral
 - Existing shared-contract revalidation: not_required; this task creates the initial domain baseline and does not modify a previously approved contract.
 - Open technology/economic/security/legal decisions remain open; no external deferral status is assigned.
@@ -386,7 +391,7 @@ No consultation is required for the first system-context slice. No specialist re
 {
   "schema_version": "1.4",
   "task_id": "WP-ARCH-001",
-  "graph_status": "in_progress",
+  "graph_status": "done",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "not_versioned",
@@ -1425,13 +1430,68 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Run and verify the exact-commit CI for this candidate. If it passes, append the verified run evidence, set the Project Mapping activation complete and synchronize WP-ARCH-001 graph_status/status to done in a new append-only Task Status/graph commit. Then verify that done-state commit with its own repository quality workflow.",
       "previous_attempt_hash": "2206644e3e5521e12c8f8f7d32988cd2685c418a1a4c11a63113e6d50fa864d9",
       "attempt_hash": "52abc35944944dae3f120241650b4bafa43f04bf5c6d83e476aef5c063a0e021"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-017",
+      "started_at": "2026-12-07T18:16:00.000Z",
+      "ended_at": "2026-12-07T18:16:10.000Z",
+      "result": "succeeded",
+      "summary": "Closed WP-ARCH-001 after the exact-commit quality gate for the final mapping/index/Senior hand-back candidate passed. The same Project Mapping activation remains completed at normal_activation_count 1; ACC-001 through ACC-007 and all eight outputs are verified; the graph node and Task Status are synchronized to done without changing the node's three-field shape or any dependency edge.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This final closure attempt is included in the commit that records it; the commit SHA is retained by Git history and the exact-commit CI is referenced by run ID.",
+      "related_commits": [
+        "e4622b6bdb87734e2fdaf8515d2b94527822bab1",
+        "df876259e592685d957f6d53cc610307a821cdc8",
+        "8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc",
+        "8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository documentation and static validation only; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Final architecture-baseline acceptance and Senior hand-back",
+          "command": "Review MAP-WP-ARCH-001-001, the twelve canonical partitions, ten role Work Logs, source/task traceability, all eight outputs and ACC-001 through ACC-007.",
+          "environment": "GitHub main repository snapshot",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Senior Engineer coordinator accepted the complete architecture-baseline hand-back; Project Mapping completed its existing single activation; all acceptance criteria and outputs are verified.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit CI for the completed map index, work-log audit and Senior hand-back",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47888341939,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47888341939",
+          "note": "Successful quality gate on exact candidate commit e4622b6bdb87734e2fdaf8515d2b94527822bab1. Job completed successfully; 74 tests, compileall, Windows manifest schema, graph validation and repository-wide task execution integrity steps passed. The checked candidate retained WP-ARCH-001 in_progress pending this synchronized closure commit.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": "Resumed on 2026-12-07 after Senior Engineer provisioned the mandatory missing role paths and Graph Guard enforced the ten-log contract. The original Project Mapping activation was resumed at normal_activation_count 1; no role was reactivated.",
+      "contract_changes": [],
+      "follow_up": "Verify the synchronized done-state commit with its exact-commit CI. The architecture baseline is closed; downstream implementation tasks and owner decisions remain independently governed by the graph and Catalog.",
+      "previous_attempt_hash": "52abc35944944dae3f120241650b4bafa43f04bf5c6d83e476aef5c063a0e021",
+      "attempt_hash": "779e234ee9226301dbeb3d826580b07106355e57fdac00046727aaa402df2785"
     }
   ],
   "execution_summary": {
-    "attempt_count": 16,
+    "attempt_count": 17,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-016",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-ARCH-001-STEP-017",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
       "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
@@ -1470,7 +1530,8 @@ No consultation is required for the first system-context slice. No specialist re
       "d245fdf97038d68ffc0ae7738a4f01a77826aa4d",
       "df876259e592685d957f6d53cc610307a821cdc8",
       "8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc",
-      "8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a"
+      "8efd0d37e8d5a4ab47a8b4a559b8cff008734e7a",
+      "e4622b6bdb87734e2fdaf8515d2b94527822bab1"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -1484,7 +1545,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Review main-document.md §§1–3, 4–6, 9–18, 21–29 and 31 against the system-architecture/deployment map and existing component/interface maps.",
       "Review main-document.md §§1–32 as applicable, Task Catalog source-to-task mapping, current graph nodes and WP-ARCH-001 outputs against the decision/risk register.",
       "Manual review of all ten WP-ARCH-001 work logs and all twelve canonical Project Mapping partition concerns at main @ 8f0ae5ea4591d630a610a4aecc0fbd6a95b0f9bc.",
-      "Review all 12 canonical Project Mapping partitions, MAP-WP-ARCH-001-001, ten WP-ARCH-001 Work Logs, source Sections 1–32, the 455-task Catalog/graph and all acceptance evidence."
+      "Review all 12 canonical Project Mapping partitions, MAP-WP-ARCH-001-001, ten WP-ARCH-001 Work Logs, source Sections 1–32, the 455-task Catalog/graph and all acceptance evidence.",
+      "Review MAP-WP-ARCH-001-001, the twelve canonical partitions, ten role Work Logs, source/task traceability, all eight outputs and ACC-001 through ACC-007."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
@@ -1881,7 +1943,7 @@ No consultation is required for the first system-context slice. No specialist re
     ],
     "start_condition": "WP-INIT-002 is done; WP-ARCH-001 is the only ready not_started task in the captured graph; the main baseline and direct prerequisite have been verified; the selected task is the sole active task.",
     "acceptance_summary": "All source-defined subsystems and roles are mapped; local/distributed compute and blockchain boundaries remain explicit; Pipeline Parallelism is distinguished from Tensor Parallelism; cross-domain contracts have logical owners and versioned boundaries; unresolved choices remain open; architecture artifacts and graph/task records pass validation.",
-    "status_label_fa": "در انتظار اعتبارسنجی نهایی",
+    "status_label_fa": "تکمیل شده",
     "notes": [
       "This task is a domain-baseline specification gate, not an implementation task.",
       "Current repository implementation and target architecture must remain separately labelled.",
