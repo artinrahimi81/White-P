@@ -72,3 +72,20 @@
 - ACC-004: passed at conceptual architecture-map level; no deployed database/schema/storage integration is claimed.
 - CI evidence from run 47847900960 on commit a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1: 71 tests passed; compileall, Manifest validation and both Graph Guard runs passed; 455 tasks/1126 edges; 0 errors/0 warnings. A new run is required for this next commit.
 - Next: cross-domain interface contracts and workflow/state transition map.
+
+
+## CI verification for domain/data checkpoint — 2026-12-07T15:04:12Z
+
+- Verified run 47848730469 (https://github.com/artinrahimi81/White-P/actions/runs/47848730469) on exact commit d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8.
+- 71 unit tests passed; compileall and Windows manifest schema validation passed; both Graph Guard executions reported 455 tasks, 1126 edges, 0 errors and 0 warnings.
+- The domain/data/persistence checkpoint and Task Status record therefore passed the repository-level gate; no product Windows Build or Runtime test was executed.
+
+## Step 4 — cross-domain interfaces and dependencies
+
+- Created: Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md.
+- Catalogued 23 logical interfaces spanning model provenance/local runtime, hardware assessment, network create/join, node discovery, partitioning, stage assignment/transfer/recovery, task/prompt/order, payments, private delivery/download, feedback, two-stage verification, settlement anchoring, wallet/RPC, blockchain P2P/full node/consensus, Explorer and governance.
+- For each interface mapped provider, consumer, purpose, source-defined data, dependency gate, success/failure boundary and unresolved protocol details.
+- Preserved exact source constraints: Pipeline Parallelism; owner approval and verified node identity; chain finality before in-app order execution; server-side, order/customer-scoped delivery authorization; 100-member first verification committee with ≥80 approvals; independent non-overlapping 100-member audit committee with ≥90 approvals; private Settlement Record with minimized on-chain anchor.
+- No transport, endpoint, payload schema, retry count, timeout, signing algorithm or consensus protocol was invented.
+- ACC-005, PM-04 and PM-06 passed for the interface/dependency mapping; detailed workflow/state mapping, security/privacy, and final open-decision traceability remain pending.
+- Next: verify CI for this checkpoint, then complete OUT-006 workflows/state transitions and OUT-007 security/trust/privacy boundaries.

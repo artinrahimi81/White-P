@@ -36,7 +36,7 @@
 | ACC-002 | AI Compute Network, management responsibilities and Blockchain Network boundaries | The three responsibility domains and distinction between Pipeline Parallelism and Tensor Parallelism are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md |
 | ACC-003 | Complete subsystem, actor and logical ownership map | All source-defined subsystems, actors, inputs, outputs, consumers and logical owners are mapped without inventing operational owners. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md |
 | ACC-004 | Domain model, data ownership and persistence boundaries | Core entities, authoritative data owners, sensitive data boundaries, persistence responsibilities and unresolved retention decisions are explicit. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md |
-| ACC-005 | Cross-domain interfaces, dependencies, state and failure contracts | Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open. | pending | Pending |
+| ACC-005 | Cross-domain interfaces, dependencies, state and failure contracts | Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open. | passed | Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md |
 | ACC-006 | Quality attributes, security/privacy trust boundaries and failure cases | Latency, heterogeneous hardware, node failure, control-plane availability, intermediate-data confidentiality and role separation are captured with observed/proposed status distinguished. | pending | Pending |
 | ACC-007 | Open decisions and source-to-task traceability | Relevant open decisions remain explicitly unresolved and every architecture output is traceable to source sections and downstream tasks. | pending | Pending |
 
@@ -312,9 +312,9 @@ Not applicable; no additional task-specific parameter assigned.
 | PM-01 | Identify all relevant current and planned components. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-02 | Inspect and state actual current status from real files, code or behavior. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-03 | Trace inputs, outputs, owners and consumers. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
-| PM-04 | Map component links, contracts, data flows and control flows. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| PM-04 | Map component links, contracts, data flows and control flows. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-05 | Reference actual repository paths, source sections and evidence. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
-| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | passed |
 | PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The architecture map remains source-traceable; completion is recorded only when mapped content is verified. | Repository-relative path(s) or explicit task-scope rationale. | pending |
 
 **Group 2 — task-specific parameters**
@@ -461,9 +461,11 @@ No consultation is required for the first system-context slice. No specialist re
       "description": "Cross-domain interfaces, dependencies, state and failure contracts",
       "expected_result": "Producer/consumer ownership, contract purpose/versioning, success/failure states and recovery boundaries are identified; unspecified protocol details remain open.",
       "verification_method": "Review interfaces and workflow partitions against §§14, 17 and 29; validate that no unapproved protocol is specified as final.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+      ],
+      "rationale": "The interface catalogue identifies logical providers/consumers, source-defined data crossing each boundary, dependency gates, success/failure states and unresolved protocol/versioning decisions without inventing API schemas or transports."
     },
     {
       "id": "ACC-006",
@@ -487,7 +489,8 @@ No consultation is required for the first system-context slice. No specialist re
   "actual_output_paths": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -499,7 +502,8 @@ No consultation is required for the first system-context slice. No specialist re
     "Production/Development/Tasks/WP-ARCH-001/project-structure-engineer/work-log.md",
     "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
   ],
   "execution_history": [
     {
@@ -780,12 +784,104 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Verify the commit and its automatic quality workflow, then continue WP-ARCH-001 with interfaces/contracts, cross-domain workflows and state transitions. Keep security/privacy and final open-decision reconciliation outstanding.",
       "previous_attempt_hash": "10fb41424bb4bcd8feea144653ea08d676ad80c7e21367ece0df9badff2d4ffe",
       "attempt_hash": "8acac445ba708e2dbf9db9a4da3678a36fbdc7096d73f087dc846078f685fe55"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-007",
+      "started_at": "2026-12-07T15:04:12Z",
+      "ended_at": "2026-12-07T15:04:13Z",
+      "result": "partial",
+      "summary": "Verified the successful GitHub Actions quality run for the exact domain-model/persistence commit d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8. The run passed all 71 unit tests, compileall, Windows manifest schema validation and both Graph Guard invocations with 455 tasks, 1126 edges, zero errors and zero warnings. WP-ARCH-001 remains in_progress.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This verification record is included in the commit that records it; the published commit SHA is verified externally and will be cross-referenced by a subsequent append-only attempt.",
+      "related_commits": [
+        "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8"
+      ],
+      "device_and_host_details_redacted": "Not applicable: CI verification of repository records; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit repository quality gate for domain model and persistence checkpoint",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47848730469,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47848730469",
+          "note": "The workflow was executed on exact commit d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8. All 71 unit tests passed; compileall and Manifest schema validation passed; both Graph Guard runs reported 455 tasks, 1126 edges, 0 errors and 0 warnings.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue WP-ARCH-001 with the cross-domain interface/dependency map and the separate workflow/state-machine map; maintain all unapproved protocol choices as open.",
+      "previous_attempt_hash": "8acac445ba708e2dbf9db9a4da3678a36fbdc7096d73f087dc846078f685fe55",
+      "attempt_hash": "8a84e9ed6affb78622dcfebf9c89ffff88c20e9b50930e60bb664bf6b6064308"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-008",
+      "started_at": "2026-12-07T15:04:14Z",
+      "ended_at": "2026-12-07T15:04:15Z",
+      "result": "partial",
+      "summary": "Produced a source-traceable cross-domain interface and dependency catalogue covering model provenance/local execution, node admission/discovery, pipeline stage scheduling/transfer/recovery, order/payment, private delivery, feedback, independent verification, settlement anchoring, wallet/RPC and blockchain governance. ACC-005 and the PM-04/PM-06 checks are satisfied at the logical contract-mapping level; wire protocols, schemas, transports, cryptographic formats and detailed workflow/state mapping remain open.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA is verified externally and will be cross-referenced by a subsequent append-only attempt.",
+      "related_commits": [
+        "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8"
+      ],
+      "device_and_host_details_redacted": "Not applicable: logical interface architecture; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Cross-domain interface and dependency source traceability",
+          "command": "Review main-document.md §§4–6, 9–16, 17–19, 21–29 and 32 against the interface catalogue, flow dependencies and success/failure boundaries.",
+          "environment": "GitHub API snapshot at main commit d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Reviewed source-defined producer/consumer boundaries, required data classes and source-defined failure/finality gates. Protocol details not defined in the source are explicitly marked unknown/open.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on interface-contract checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "The commit containing this task record must run the repository-level validation; no result for that future commit is claimed.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify this checkpoint's exact-commit CI. Then continue WP-ARCH-001 with cross-system workflow/state machines, security/privacy boundaries and the consolidated open-decision/traceability register.",
+      "previous_attempt_hash": "8a84e9ed6affb78622dcfebf9c89ffff88c20e9b50930e60bb664bf6b6064308",
+      "attempt_hash": "40d453d5767daf4bd6f37d1c65f8bc0f13c5d95cbfd1ef083c12f942749c93f2"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
+    "attempt_count": 8,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-006",
+    "last_attempt_id": "WP-ARCH-001-STEP-008",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -793,7 +889,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md",
       "Production/Development/Tasks/WP-ARCH-001/task-status.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -801,13 +898,16 @@ No consultation is required for the first system-context slice. No specialist re
       "2805760b4ada3870e1f559fe810c083d4e41b430",
       "03e406ff57476ab8dbc6fb1d6e9b7e276c0912c5",
       "d826f6249ade2a44825a41e4591d509e65bbc74f",
-      "a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1"
+      "a5d024df95ca991e422bc90c3ed8b0fa2b9ef1f1",
+      "d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
       "Review main-document.md §§1, 2, 4–17, 21–29 and 32 against the component and logical-ownership map.",
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-      "Review main-document.md §§4, 6–9, 13, 15, 17, 21–23, 27–29 and 32 against the conceptual data model and persistence map."
+      "Review main-document.md §§4, 6–9, 13, 15, 17, 21–23, 27–29 and 32 against the conceptual data model and persistence map.",
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "Review main-document.md §§4–6, 9–16, 17–19, 21–29 and 32 against the interface catalogue, flow dependencies and success/failure boundaries."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -1120,9 +1220,13 @@ No consultation is required for the first system-context slice. No specialist re
         "acceptance_criteria_ids": [
           "ACC-005"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -2144,8 +2248,10 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Map component links, contracts, data flows and control flows.",
       "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
       "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+      ],
       "rationale": null
     },
     {
@@ -2169,8 +2275,10 @@ No consultation is required for the first system-context slice. No specialist re
       "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
       "expected_result": "The architecture map remains source-traceable; completion is recorded only when mapped content is verified.",
       "evidence_required": "Repository-relative path(s) or explicit task-scope rationale.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+      ],
       "rationale": null
     },
     {
@@ -2278,3 +2386,10 @@ There are 81 canonical fixed-parameter records plus 6 task-specific records. Eve
 - Canonical task type: domain-baseline.
 - implementation_contract: null (not an implementation task).
 - No product target, build or runtime command is invented.
+
+
+## 23. Subsequent execution checkpoints
+
+- STEP-007 verified the exact-commit CI run 47848730469 for d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8: 71 tests passed, compileall and Manifest schema passed, Graph Guard twice reported 455 tasks/1126 edges/0 errors/0 warnings.
+- STEP-008 created the cross-domain interface/dependency catalogue at Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md; ACC-005, PM-04 and PM-06 are passed at the logical architecture-map level.
+- New CI for the commit that adds STEP-008 remains pending and is recorded as such; no result is assumed.

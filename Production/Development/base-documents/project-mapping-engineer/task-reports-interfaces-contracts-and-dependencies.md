@@ -1,0 +1,150 @@
+# Cross-Domain Interfaces, Contracts and Dependencies — WP-ARCH-001
+
+**Map state:** Source-traceable logical interface catalogue and dependency contract. It defines what each boundary must exchange and the conditions that govern the exchange. It is not an implemented API, wire protocol, transport selection, database schema or approved protocol specification.
+
+**Repository baseline:** `artinrahimi81/White-P`, `main`, commit `d374ad51eb7ad24b6aa22a7d5f9c0b340be48dd8`.
+
+**Authoritative source:** `Production/task-decomposition/main-document.md`, especially §§4–6, 9–16, 17–19, 21–29 and 32; data boundary support also appears in the domain model and persistence map. The original source remains read-only.
+
+## 1. Contract rules and status semantics
+
+This map distinguishes a **logical interface contract** from its future wire-level implementation.
+
+- `source_defined`: the source explicitly requires the interaction, component, field or state.
+- `inferred_unverified`: a logical boundary required to connect source-defined components, but its final contract still requires a dedicated decision or protocol specification.
+- `unknown`: the source does not specify the schema, endpoint, transport, encoding, version policy, authentication mechanism or exact error semantics.
+- An interface ID (`IF-xx`) is a documentation identifier only. It is not a new protocol name, endpoint, API version or implementation identifier.
+- The provider/consumer direction indicates logical responsibility; it does not claim that a component is a separate process, service or deployed machine.
+- No request/response field, retry count, timeout, transport, serialization format, authentication algorithm or idempotency key is invented where the source is silent.
+- Every actual contract introduced later must be versioned, authenticated where appropriate, compatibility-tested and traceable to its producer and consumers.
+
+## 2. Logical interface catalogue
+
+| ID | Provider → consumer | Purpose and contract obligation | Source-defined information crossing the boundary | Success / failure boundary | Status |
+|---|---|---|---|---|---|
+| **IF-01** | Model Catalogue / approved source → Local Model Runtime | Supply the exact model/version and the reviewed metadata needed before model installation or execution | Model ID/name/version, developer, official repository, architecture, size, quantization, supported inference engines, hardware requirements and version-specific licence/restrictions | Success only after source/version/integrity and licence checks pass; unavailable, corrupted, incompatible or disallowed version must not be presented as eligible | `source_defined`; artifact protocol and cache contract `unknown` (§§4–5) |
+| **IF-02** | Local Hardware Assessment → Local Model Runtime / desktop client | Determine whether the selected local model can be run on this computer | CPU/GPU, RAM/VRAM, storage, drivers, Runtime compatibility, context memory and a 20% initial headroom estimate | `Compatible`, `Compatible with Performance Warning`, or `Not Compatible`; benchmark evidence supplements, not replaces, minimum-resource evaluation | `source_defined`; benchmark thresholds and measurement protocol remain open (§§5, 9.2) |
+| **IF-03** | Desktop Network Setup / Network Owner → Network Coordinator | Create a network and establish its control identity/configuration | Network ID, owner identity, Network Identity, Network Configuration, Model Manifest, Model Partition Map and protected management records | Network creation succeeds only when the identity/configuration and required model/partition records are established; persistence must be encrypted/backed up and not owner-device-only | `source_defined`; provisioning protocol and owner recovery contract `unknown` (§9.3–9.4) |
+| **IF-04** | Joining desktop / candidate node → Network Owner / Network Coordinator | Request admission to an existing network after the candidate understands the model and its resource commitment | Network ID or invitation, model/resource requirements, hardware assessment, estimated executable stages, resource contribution and technical node identity | Admission requires owner approval and registration; alias is display-only, and a node must have verifiable technical identity. Rejection, unavailable network and incompatible hardware are not successful admission | `source_defined`; invitation format, identity proof and admission-message schema `unknown` (§10) |
+| **IF-05** | Node Discovery → Network Coordinator / Task Scheduler | Make candidate network nodes and their current liveness/capability visible to coordination | Node ID, model/runtime compatibility, stage capacity, resource contribution, connection status and last-seen/availability observations | Candidate may be Active, Inactive, Weak Connection or Unavailable; stale liveness must not be treated as available capacity | `source_defined` / `inferred_unverified`; discovery protocol, trust handshake and freshness contract `unknown` (§§11, 14) |
+| **IF-06** | Model Partition Manager → Task Scheduler | Supply the valid stage/block map and constraints for Pipeline Parallelism | Model/version, executable stage descriptors, stage order, compatibility/resource requirements and stage-to-node placement map | A schedule must cover the required stage sequence; gaps/unassigned stages must be visible. Partition representation and validation format remain unspecified | `source_defined`; serialization and partition version compatibility `unknown` (§§1, 9, 11, 14) |
+| **IF-07** | Task Scheduler → Compute Node / Model Runtime | Assign an executable task or model stage to an eligible node | Task/stage assignment, model/version and stage reference, input or intermediate activation reference, resource constraints and required execution context | Node must report execution status and a valid stage result or explicit failure; incompatible runtime, insufficient resources or disconnected node cannot produce a successful stage result | `source_defined`; assignment schema, authentication, execution isolation and error taxonomy `unknown` (§§9–11, 14, 28) |
+| **IF-08** | Compute Node / Model Runtime → next pipeline stage / Task Scheduler | Transfer stage output to the next ordered stage and expose task progress | Intermediate activation/result, stage identity/order, model version, task reference and integrity evidence | Data is accepted only for the expected stage/model/task context; transport encryption does not conceal plaintext from a node processing the data. Serialization, confidentiality and integrity protocol remain open | `source_defined`; wire format and confidential-compute guarantee `unknown` (§§1, 14, 28.2) |
+| **IF-09** | Node health / Compute Node → Backup Node Manager / Task Scheduler | Trigger safe replacement when a participating computer becomes unavailable or weak | Node identity, connection/health state, assigned stage, last valid computation state, backup availability and current assignment status | Replacement must use the last valid computation state and prevent duplicate or incompatible output; a backup assignment alone does not prove redundancy or readiness | `source_defined`; recovery checkpoint, duplicate suppression and promotion protocol `unknown` (§11.5, §29) |
+| **IF-10** | Defined Task / Prompt Management → Explore / Order Management | Publish a discoverable service and validate customer input before creating an order | Service name/provider/category/specialty, AI type, model, price, estimated time, availability, reputation, defined Input Parameters, unique Keywords and prompt template | Required parameters must be completed; no more than 100 parameters per task; each Keyword is unique and at most 32 characters. Customer values are data, not trusted system instructions | `source_defined`; listing API, task-template versioning and prompt-resolution schema `unknown` (§§6, 12) |
+| **IF-11** | Order Management → Payment / Escrow and Blockchain Transaction System | Accept an in-app payment and gate execution on final transaction confirmation | Order ID, agreed payment, payment asset, transaction reference, Escrow ID/status and payment state | In-app order moves to execution only after blockchain transaction finality; `Signed`, `Broadcast`, `Pending`, `Confirmed`, `Finalized` and `Failed` must not be collapsed into one success state | `source_defined`; escrow contract, chain finality rule and payment API `unknown` (§§12.2, 13, 16, 23) |
+| **IF-12** | External payment evidence / provider → Payment Verification Queue / Order Management | Validate an accepted off-platform payment before an order is eligible for execution | Order ID, agreed price, external payment evidence and owner verification decision | Execution queue admission follows explicit payment verification; the external payment-to-settlement, refund and dispute proof contract remains open | `source_defined`; provider-specific verification and evidence model `unknown` (§12.3) |
+| **IF-13** | Order Management → AI Compute execution path / local inference | Dispatch only an order whose payment or external verification condition has been met | Order/Task reference, accepted task definition, resolved customer inputs, selected local/network AI type, model/version and execution request | Order is `Queued` before `Running`; failure, cancellation, dispute, refund and payment-pending states must not be reported as successful execution | `source_defined`; execution envelope, authorization and cancellation semantics `unknown` (§§12.4, 13) |
+| **IF-14** | Delivery provider → Private Object Storage / Order Management | Store completed outputs privately and attach verifiable delivery metadata to an order | Order ID, Delivery ID, filenames, file type/size/version, upload time, SHA-256 file hash, security-scan status and private storage reference | Upload accepted only after type/size/integrity and security checks; private file bytes and customer download URL must not be published to the public chain | `source_defined`; storage provider, object API, encryption-key and malware-scanning implementation `unknown` (§§21, 28.4) |
+| **IF-15** | Private Object Storage / authorization service → authenticated customer | Provide private download for the customer associated with an order | Order ID, Customer ID, file metadata, private download route, authorization decision and download history | Access must be checked server-side for every request; link is short-lived and revocable. URL secrecy alone is not authorization | `source_defined`; token format, lifetime, revocation propagation and session binding `unknown` (§21.3) |
+| **IF-16** | Customer feedback / Order Management → Reputation and Settlement | Record post-delivery feedback without inferring a vote where the customer did not respond | `Satisfied`, `Not Satisfied` or `No Feedback`, feedback timestamp/signature and separate dispute state | `No Feedback` is not positive or negative. `Not Satisfied` alone is not proof of provider misconduct; dispute is a separate path | `source_defined`; feedback evidence schema and no-response timeout policy `unknown` (§§22–23) |
+| **IF-17** | Project Settlement Record / Order domain → First Task Verification Committee | Supply a version-bound record and evidence for the first independent review | Order ID, contract/payment, reputation calculations, delivery manifest/hash, reward distribution, record version hash, Committee ID, validator identity/public key, vote, evidence hash and signature | A complete first committee has 100 valid votes; approval requires at least 80 valid approvals. No response is not a vote. The vote must be signed against the exact record version | `source_defined`; committee selection proof, signing algorithm and verification wire schema `unknown` (§§23–24) |
+| **IF-18** | First verification result → independent Audit Committee | Submit the completed first-stage evidence for an independent audit | First committee identity/member set, signatures, valid-vote counts, approval ratio, calculation evidence and exact record/version hashes | Second committee has 100 different, non-overlapping eligible nodes; at least 90 valid approvals are required. If the required committee capacity is unavailable, state remains Pending Verification; do not lower the committee size | `source_defined`; independent selection proof, anti-Sybil/collusion evidence and message schema `unknown` (§§19, 23, 25) |
+| **IF-19** | Final Settlement / Reputation / Reward Accounting → Blockchain Transaction System | Anchor the approved settlement and submit ledger effects only after required verification | Settlement Record hash, Order ID, necessary financial information, cryptographic signature roots, transaction details and authorized reward/escrow movements | Full settlement document remains in the private application database; only the source-approved anchor data is on-chain. No duplicate payment/reward; each financial output remains tied to Settlement Record ID | `source_defined`; transaction batch, idempotency and on-chain schema `unknown` (§§23, 26) |
+| **IF-20** | Wallet → Blockchain RPC/API / Transaction System | Create, sign and submit a user-authorized transaction and expose its progression | Recipient Address, Amount, Network, Transaction Fee, optional Memo, sender address and user signature | User reviews amount/address/fee before signing; lifecycle is `Signed` → `Broadcast` → `Pending` → `Confirmed` → `Finalized`, or `Failed`. Private keys remain under the user's control in the stated self-custody model | `source_defined`; key derivation, signing protocol, RPC schema and fee calculation `unknown` (§§15–16, 28.3) |
+| **IF-21** | Blockchain P2P Network → Full Nodes / Blockchain Core / Consensus | Propagate transactions and candidate blocks; let full nodes validate and maintain ledger state | Protocol messages, transactions, blocks, peer observations and validation results | Full-node transaction/block validation and consensus acceptance are separate gates; invalid or conflicting data must not be treated as canonical | `source_defined`; P2P transport, peer admission, consensus and finality protocols `unknown` (§§14–17) |
+| **IF-22** | Blockchain Core / Explorer / RPC API → desktop wallet and readers | Expose canonical ledger, transaction and synchronization information | Balance, transaction history, block height, finalized block, connected peers, validator state, synchronization and transaction/finality status | Read/query consumers must distinguish local pending state from canonical confirmed/finalized state; exact index/query consistency contract `unknown` | `source_defined`; API endpoints, query schema and consistency guarantees `unknown` (§§14–16) |
+| **IF-23** | Network Governance / approved protocol configuration → Blockchain Core / Validators | Apply only protocol parameters that have passed the authorized governance process | Accepted governance decision, effective protocol parameter/version and activation reference | Governance decision must be distinguishable from ordinary management configuration; authority, quorum, delay and rollback semantics remain unresolved | `source_defined`; actual governance decision rules and protocol activation contract `unknown` (§§14–15) |
+
+## 3. Cross-domain dependency and control-flow view
+
+| Flow | Producer → consumer chain | Required dependency gate | Critical boundary |
+|---|---|---|---|
+| Local model use | Model source/catalogue → version/licence/integrity review → hardware assessment → Local Model Runtime → desktop conversation/history | Exact model version, integrity/licence and hardware/runtime compatibility must pass | No dependency on other compute nodes for local inference; model-source eligibility is distinct from runtime availability |
+| Network creation | Owner desktop → Network Identity/Configuration → Model Manifest/Partition Map → Network Coordinator → first registered node | Network identity and model/partition record exist before scheduling network work | Management records are separate from model architecture and must be encrypted/backed up |
+| Node joining | Candidate desktop → network/invitation → model information → hardware assessment → resource contribution → owner approval → technical identity registration → Node Discovery | Explicit owner admission and verifiable technical node identity | Display alias is not identity; resource commitment is separately controlled by the node operator |
+| Distributed model execution | Network Coordinator / Node Discovery → Model Partition Manager → Task Scheduler → Compute Node / Model Runtime → next stage → final output | Every required stage must have compatible, assigned, reachable compute capacity; no uncovered stage | Pipeline order and intermediate-data exposure are explicit; Tensor Parallelism is not inferred |
+| Node failure recovery | Node health observation → Backup Node Manager → Task Scheduler → replacement node → resume from last valid computation state | Replacement node must be compatible and the last valid checkpoint/stage state must be known | Must avoid duplicate execution and stale/intermediate-result acceptance; recovery protocol remains open |
+| In-app order | Explore → Defined Task/Input Parameters → Order Contract → Wallet/Transaction System → chain finality → order queue → local/distributed execution → private delivery → feedback → first verification → second audit → final settlement | Chain payment finality before queue; both verification stages before final settlement | Private delivery and full settlement record stay off-chain; public anchor is minimized |
+| External payment order | Explore → Defined Task → Order Contract → Payment Verification Queue → explicit owner verification → execution queue → delivery/review/verification/settlement | Explicit verification of external payment before execution | External evidence and refund/settlement rules require a separate provider-specific contract |
+| Reputation and rewards | Order feedback/settlement → Reputation calculations → role-specific reward allocations → verifier/audit approval → final settlement → wallet/ledger | Order-fixed Popularity Percentage, valid feedback state, both committee stages and settlement acceptance | Compute, Verification and Blockchain rewards have distinct sources and accounting paths |
+| Blockchain transaction | Wallet/user authorization → signature → RPC/API → transaction validation → P2P propagation → consensus → block/ledger → finality/query | Valid signature, transaction rules and consensus finality | Full node, validator and AI task verifier roles remain distinct |
+
+## 4. Contract data classes and visibility
+
+| Data class | Examples | Allowed logical recipients | Public-chain rule |
+|---|---|---|---|
+| Public service metadata | Service name, provider display identity, category/specialty, AI type, model, price and availability | Explore and interested users, subject to listing policy | Not automatically written to chain; on-chain publication is not implied |
+| Network coordination metadata | Network ID, node ID, node status, assigned stage and resource contribution | Network owner, coordinator and participating nodes according to membership/authorization | Not automatically public; public disclosure and peer discovery policy remain open |
+| Model/version provenance | Model ID/version, repository, licence, integrity and hardware/runtime requirements | Catalogue, runtime, partition manager, owner and user | Model weights or licences are not published to chain by this interface map |
+| Customer/task input | Order inputs, prompt values and customer content | Only components/nodes required for the selected local or distributed execution, under an approved data-minimization policy | Never publish private prompt/customer payloads to a public chain |
+| Intermediate activation | Model stage input/output transferred between compute nodes | The next authorized stage/node and coordination evidence where required | Never publish intermediate activations to a public chain |
+| Payment/settlement evidence | Payment state, settlement hash, Order ID, necessary financial data, signature roots | Order/payment/verifier/settlement components; narrowly scoped blockchain transaction data | The full Settlement Record is private; only the specified anchor fields are on-chain |
+| Private deliverables | File bytes, private storage references and download route | Authorized storage and the authenticated customer bound to the order | Never publish private files or download links to a public chain |
+| Wallet/validator secrets | Private keys, consensus keys, role credentials and recovery material | Only the role-specific secure signing boundary and authorized user/operator | Private keys and secret credentials must never be published |
+
+## 5. Success, failure and retry boundaries
+
+These are source-derived boundary rules. They do not define a final common error-code catalogue or retry protocol.
+
+1. **Model admission:** a missing, corrupted, incompatible or unlicensed model version is not eligible for execution. A later model-version change requires the exact new version to pass its own checks.
+2. **Hardware admission:** `Not Compatible` must stop assignment of the unavailable stage to that node. `Compatible with Performance Warning` is not equivalent to benchmark-proven performance.
+3. **Network admission:** a display alias is not a verifiable node identity. Owner approval and registration are prerequisites to network membership.
+4. **Stage assignment:** scheduler acceptance is not a computation result. A node must return a result tied to the expected task, model and stage; disconnection or runtime error is an execution failure state.
+5. **Intermediate transfer:** transport encryption does not prove that the processing node cannot view plaintext activations. Data-minimization and explicit disclosure remain required.
+6. **Recovery:** a backup node must resume from the last valid computation state; stale outputs and duplicate stage completion must not be accepted. A complete recovery protocol is still open.
+7. **Payment:** `Signed`, `Broadcast`, `Pending`, `Confirmed` and `Finalized` are separate states. A transaction not finalized under the chain rule does not satisfy the source's in-app execution gate.
+8. **External payment:** acceptance of an external-payment option does not equal payment verification; the order stays in the payment-verification path until the required approval exists.
+9. **Delivery:** upload completion is not acceptance of file security/integrity. File type/size, security scan, SHA-256 integrity and customer-scoped authorization remain required.
+10. **Feedback:** `No Feedback` is distinct from both positive and negative feedback. `Not Satisfied` does not itself establish provider misconduct; a dispute is a separate state path.
+11. **First verification:** approval requires 100 valid votes and at least 80 approvals. Missing votes do not count as approvals and an undersized committee must not be treated as complete.
+12. **Second verification:** the second 100-node committee must be independent and non-overlapping, with at least 90 approvals. Failure freezes settlement and routes the record to dispute/re-review under the source rules.
+13. **Settlement:** all financial outputs remain linked to the Settlement Record ID and duplicate payment/reward must be prevented. Final settlement depends on the required verification stages.
+14. **Blockchain:** a transaction's local submission or broadcast does not prove canonical finality; consumers must use the blockchain's authoritative finality state.
+
+Retry policy, idempotency key, timeout budget, compensation semantics, retry ownership and exact error codes are all `unknown` until assigned to an approved interface/protocol task.
+
+## 6. Versioning and compatibility obligations (without inventing a protocol)
+
+Each future concrete contract must specify at least:
+
+- Stable contract identifier and owning producer.
+- Consumer list and compatibility expectations.
+- Versioned schema with backward/forward compatibility rules.
+- Required versus optional fields and validation constraints.
+- Authentication, authorization and role eligibility.
+- Data classification, confidentiality, integrity and privacy rules.
+- Success, pending, rejection and failure outcomes.
+- Idempotency, duplicate suppression, retry and timeout semantics.
+- Observability/audit evidence and correlation to Task ID, Order ID, Node ID or Settlement Record ID as applicable.
+- Deprecation and migration approach.
+
+The current source does not select REST, gRPC, message queues, libp2p, WebSockets, a serialization format, database protocol, cryptographic signature algorithm or consensus messages. No such choice is made in this map.
+
+## 7. Unresolved contract decisions and owner boundaries
+
+- Node discovery/bootstrap, peer admission, node identity proof and membership revocation.
+- Network Coordinator authority, delegation, availability, state replication and owner recovery.
+- Model Manifest/Partition Map schema, model artifact provenance/signature and stage compatibility.
+- Scheduler fairness, placement, stage-result acceptance, checkpointing, recovery and duplicate suppression.
+- Intermediate activation protection, data minimization, transport and processing-node visibility.
+- Order contract versioning, payment idempotency, escrow, external-payment proof, cancellation/dispute/refund and price/FX snapshots.
+- Private Object Storage API, encryption keys, malware scanning, download token and access-revocation propagation.
+- Committee selection randomness/independence proofs, role eligibility, conflict-of-interest, anti-Sybil/collusion and signature format.
+- Project Settlement Record canonical serialization/hash, allowed on-chain fields, transaction batching and finality confirmation.
+- Wallet key derivation/storage/recovery, signing and role-specific key separation.
+- RPC/API authentication, query consistency, rate limiting, governance authorization and protocol activation.
+
+These choices remain open where the source assigns them to later protocol, feasibility, security, economic or owner decisions. This document does not approve any of them.
+
+## 8. Source traceability
+
+| Interface / flow | Primary source sections |
+|---|---|
+| Model catalogue, licence, local inference and hardware gates | §§4–5 |
+| Defined Tasks, parameters, prompt injection boundary and listing | §§6, 12 |
+| Network setup, management, node join and health/recovery | §§9–11 |
+| Payment, order and execution flow | §§12–13 |
+| AI Compute / Blockchain separation and role boundaries | §§14–17 |
+| Validator and Task Verification committee eligibility | §§18–19 |
+| Reputation calculation and reward semantics | §§8, 20, 23, 27 |
+| Private file delivery, customer authorization and data protection | §§21–23, 28 |
+| Settlement record, independent verification, audit and final settlement | §§23–26 |
+| Node failures, network security, customer data and owner-node failure | §§28–29 |
+| Wider service and settlement ecosystem | §32 |
+
+## 9. Acceptance boundary
+
+This partition maps the source-defined producer/consumer boundaries, required data classes, dependency gates and observable success/failure states across local inference, distributed compute, order/payment, delivery, verification, settlement and blockchain. It does not create executable APIs, schemas, transport protocols or security primitives. The separate detailed workflow/state-machine map, security/privacy review and consolidated decision register remain outstanding; no product interface is claimed as implemented.
+
+**Evidence paths:** `Production/task-decomposition/main-document.md`; `Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md`; `Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md`; `Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md`.
