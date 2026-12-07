@@ -1,0 +1,1971 @@
+# Task Status — WP-APP-001: Windows desktop shell, navigation and dashboard
+
+- Schema: 1.4
+- Graph status: `in_progress`
+- Execution phase: `final_review`
+- Selected by: `senior-engineer`
+- Selection reason: First ready task by Catalog and stable topological order; both direct hard prerequisites are done.
+- Source baseline: `30d6f0617fb3e8c7f1196c3ae147de9950704ce7`
+- Source Blob: `5253d29bd2f70043719777d6335200b498c81ffb`
+- Graph Blob: `d735df6d32849d4c8d00e326f2ef109a4d9e7571`
+- Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
+- Topological position / Wave: `5 / WAVE-004`
+- Scheduling: `sequential_default`; no parallel execution authorized.
+- Current task result: Design deliverable complete; exact-commit repository quality gate pending.
+- Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
+
+## 1. Task scope and source interpretation
+
+This is a `domain-baseline` / specification gate owned by Design Engineer. It refines source Sections 2–3 into a complete, reviewable UI baseline. It does not implement application features, select Windows technology, create product targets/source roots, define unapproved security/economic policies or duplicate detailed child-task outputs.
+
+## 2. Direct prerequisite verification
+
+| Task | Graph status | Classification | Validation | Evidence |
+|---|---|---|---|---|
+| WP-INIT-002 | done | hard_dependency | validated | Production/Development/Tasks/WP-INIT-002/task-status.md |
+| WP-ARCH-001 | done | hard_dependency | validated | Production/Development/Tasks/WP-ARCH-001/task-status.md |
+
+## 3. Deliverables and acceptance
+
+| Output ID | Deliverable | Expected path | Actual path | State |
+|---|---|---|---|---|
+| OUT-001 | Consolidated shell, navigation, Dashboard, Settings and responsive/accessibility design baseline | Production/Development/base-documents/design-engineer/overall-vision.md | Production/Development/base-documents/design-engineer/overall-vision.md | verified |
+
+| Acceptance ID | Required result | State | Evidence |
+|---|---|---|---|
+| ACC-001 | Complete source-defined screen inventory and navigation hierarchy | passed | Production/Development/base-documents/design-engineer/overall-vision.md |
+| ACC-002 | Single shared shell and exact Top Bar contract | passed | Production/Development/base-documents/design-engineer/overall-vision.md |
+| ACC-003 | Consistent approved visual rules and semantic states | passed | Production/Development/base-documents/design-engineer/overall-vision.md |
+| ACC-004 | Dashboard fields/actions fully enumerated without fabricated data | passed | Production/Development/base-documents/design-engineer/overall-vision.md |
+| ACC-005 | All Settings categories with persistence delegated | passed | Production/Development/base-documents/design-engineer/overall-vision.md |
+| ACC-006 | Windows resizing, scaling, keyboard and accessibility criteria | passed | Production/Development/base-documents/design-engineer/overall-vision.md |
+| ACC-007 | Child-task ownership and open decisions preserved | passed | Production/Development/base-documents/design-engineer/overall-vision.md |
+
+## 4. Execution history
+
+The first task step produced the canonical design baseline and its source traceability review. The task is still `in_progress` pending exact-commit CI and final synchronization. No product source code, Windows Build, Publish, runtime smoke test or device test is claimed.
+
+## 5. Agent execution and fixed parameter register
+
+Normal role activation is sequential. Project Structure Engineer performed the structural pre-execution hand-off first; Design Engineer then produced the deliverable. This was one assistant performing role-scoped work, not independent agent execution.
+
+
+### senior-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`
+- Not-applicable reason: The Senior Engineer acted as mandatory coordinator; no separate normal Senior Engineer specialist activation was scheduled. Coordinator checks are recorded independently in the fixed parameter register and senior-engineer work log.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | The owner-directed execution prompt limits specialist prompt reads to roles actually selected for the task; all five relevant overall-vision baselines were reviewed. Reading all nonselected role prompts is not required for this bounded task. |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md, Production/Development/dependency-graph.json |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered. |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered. |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered. |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered. |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered. |
+
+### execution-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`
+- Not-applicable reason: WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| EX-01 | Conform to approved requirements and the exact task scope. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate. |
+| EX-02 | Verify implementation logic and relevant state transitions. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate. |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate. |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate. |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate. |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate. |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate. |
+
+### qa-testing-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/qa-testing-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/safety-engineer`
+- Not-applicable reason: This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| QA-01 | Map every acceptance criterion to a check. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+| QA-02 | Verify valid and normal/positive workflows. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+| QA-04 | Test boundary values and state transitions. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+| QA-05 | Verify relevant component integration and contracts. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+| QA-06 | Check for regressions in related existing behavior. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+| QA-08 | Record defects, severity, evidence, and retest results. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks. |
+
+### safety-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/safety-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/safety-engineer`
+- Not-applicable reason: No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks. |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks. |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks. |
+| SAF-04 | Identify preventive controls. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks. |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks. |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks. |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks. |
+
+### project-structure-engineer
+
+- State: `completed`
+- Normal activation count: `1`
+- Execution mode: `same_assistant_sequential_role_scoped_pass`
+- Work log: `Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`
+- Not-applicable reason: None; selected role completed its assigned scope.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-05 | Verify links, imports, config paths and documentation references. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-06 | Assess reference and migration risk before any authorized move or rename. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-07 | Preserve existing files and verify final repository integrity. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-T01 | Inspect the actual repository tree and confirm the WP-APP-001 workspace and required log paths are absent before creating them. | The selected task workspace is created only once under Production/Development/Tasks/WP-APP-001. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-T02 | Verify all ten canonical role work-log paths and existing Design Engineer baseline paths; avoid duplicate files or role folders. | All ten exact role log paths exist and reuse the two established Design Engineer baseline files. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+| PS-T03 | Keep this specification task inside the approved Development boundary; preserve the read-only source and do not invent product source roots. | Only task-control/work-log files and the existing Design Engineer baseline documents change; no source, manifest or product target is changed. | passed | Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md, Production/Development/Tasks/WP-APP-001/task-status.md |
+
+### design-engineer
+
+- State: `completed`
+- Normal activation count: `1`
+- Execution mode: `same_assistant_sequential_role_scoped_pass`
+- Work log: `Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/design-engineer`
+- Not-applicable reason: None; selected role completed its assigned scope.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| DE-01 | Maintain coherent visual identity. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-02 | Ensure shared components and patterns are consistent. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-03 | Define consistent colors, tokens, contrast and semantic states. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-04 | Specify readable typography and hierarchy. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-05 | Check layout, spacing, alignment, density and content priority. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-06 | Specify relevant loading, empty, success, warning, error, disabled, selected and focus states. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-07 | Consider Windows desktop sizes, resizing and scaling. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-08 | Provide measurable, implementation-ready specifications. | The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T01 | Map every source-defined global view and primary navigation destination exactly once without adding unnamed feature pages. | Dashboard, all four primary areas and Orders & Deliveries are fully inventoried with the source grouping preserved. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T02 | Specify one shared shell and the exact source-defined Top Bar fields, including conditional Network selector behavior. | Sidebar, Top Bar and Main Content Area are defined once and consistently across pages. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T03 | Enumerate all dashboard metrics, activity groups and quick actions while preserving unknown data ownership/freshness as open. | All source fields and action destinations are mapped; no value, producer or freshness threshold is fabricated. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T04 | Cover each source-defined Settings category while deferring typed preferences and persistence behavior to the relevant child tasks. | All seven categories are present; no unsupported settings, defaults or storage semantics are introduced. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T05 | Apply the previously approved five-color palette, typography, spacing and reusable component conventions without drift. | Only the approved palette and shared system are referenced; page-specific visual systems are not created. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T06 | Document the approved Windows logical-width breakpoints, resizing behavior and display-scaling test set. | All five breakpoints, scaling values and viewport test sizes match the existing approved design baseline. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T07 | Document semantic states and measurable keyboard/focus/accessibility requirements with exact child ownership. | Loading/empty/zero/stale/unavailable/error and other applicable states are distinguished; keyboard and focus acceptance is assigned to WP-APP-018/019. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+| DE-T08 | Preserve implementation, technology and approval boundaries; assign detailed work to the correct child packages. | No framework or product target is selected; WP-APP-002 through WP-APP-007 retain their detailed responsibilities. | passed | Production/Development/base-documents/design-engineer/overall-vision.md, Production/Development/base-documents/design-engineer/task-reports.md, Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md |
+
+### ux-interaction-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/ux-interaction-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/ux-interaction-engineer`
+- Not-applicable reason: This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| UX-01 | Map the user goal and complete interaction flow. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+| UX-02 | Ensure controls, terms, decisions and feedback are understandable. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+| UX-03 | Remove unnecessary steps and cognitive load without weakening safety. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+| UX-04 | Prevent avoidable user errors through clear constraints and feedback. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+| UX-05 | Address loading, empty, progress, success, error, cancellation and timeout states. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+| UX-06 | Provide suitable retry, resume, undo and recovery paths. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+| UX-07 | Consider keyboard use, focus, readability and accessibility. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+| UX-08 | Preserve terminology, navigation and predictable state transitions. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks. |
+
+### feasibility-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/feasibility-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`
+- Not-applicable reason: No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| FE-01 | Assess technical feasibility and platform/architecture constraints. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks. |
+| FE-02 | Assess effort, duration and sequencing realistically. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks. |
+| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks. |
+| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks. |
+| FE-05 | List assumptions and evidence required to validate them. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks. |
+| FE-06 | State estimate confidence, uncertainty and missing information. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks. |
+| FE-07 | Compare realistic alternatives and fallbacks. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks. |
+
+### idea-alignment-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/idea-alignment-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`
+- Not-applicable reason: The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| IA-01 | Check alignment with the approved product purpose. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline. |
+| IA-02 | Preserve the intended value proposition. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline. |
+| IA-03 | Check fit with target users and documented needs. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline. |
+| IA-04 | Respect approved scope, exclusions and decisions. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline. |
+| IA-05 | Detect feature creep, assumption-driven changes and goal substitution. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline. |
+| IA-06 | Explain long-term impact and fidelity to user intent. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline. |
+
+### project-mapping-engineer
+
+- State: `not_applicable`
+- Normal activation count: `0`
+- Execution mode: `not_run`
+- Work log: `Production/Development/Tasks/WP-APP-001/project-mapping-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`
+- Not-applicable reason: This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015.
+
+| Parameter ID | Fixed check / task-specific check | Expected result | Status | Evidence / rationale |
+|---|---|---|---|---|
+| PM-01 | Identify all relevant current and planned components. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015. |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015. |
+| PM-03 | Trace inputs, outputs, owners and consumers. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015. |
+| PM-04 | Map component links, contracts, data flows and control flows. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015. |
+| PM-05 | Reference actual repository paths, source sections and evidence. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015. |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015. |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale. | not_applicable | This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015. |
+
+## 6. Open boundaries and next gate
+
+- The Windows technology/product target remains unapproved and is not changed here.
+- Detailed navigation route identities/access are assigned to WP-APP-003.
+- Dashboard data producers/freshness and actions are assigned to WP-APP-005.
+- Settings preference types/persistence are assigned to WP-APP-006.
+- Keyboard, focus and contrast/high-DPI implementation acceptance are assigned to WP-APP-007.
+- The exact-commit quality workflow must pass before this task is synchronized to `done`.
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
+```json
+{
+  "schema_version": "1.4",
+  "task_id": "WP-APP-001",
+  "graph_status": "in_progress",
+  "source_baseline": {
+    "source_path": "Production/task-decomposition/main-document.md",
+    "source_version": "1.0",
+    "main_commit_sha": "30d6f0617fb3e8c7f1196c3ae147de9950704ce7",
+    "source_blob_sha": "5253d29bd2f70043719777d6335200b498c81ffb",
+    "graph_blob_sha": "d735df6d32849d4c8d00e326f2ef109a4d9e7571",
+    "catalog_blob_sha": "34a8805d87fc47ec4d872f7002f62a33f236413c",
+    "captured_at": "2026-12-07T18:39:34.070Z"
+  },
+  "execution_plan": {
+    "topological_order": 5,
+    "wave_id": "WAVE-004",
+    "wave_index": 4,
+    "scheduling_mode": "sequential_default",
+    "parallelism_authorized": false,
+    "parallelism_reason": "The graph uses sequential_default; Wave membership establishes prerequisite readiness only and does not authorize parallel specialist execution.",
+    "parallelism_evidence": []
+  },
+  "prerequisite_reviews": [
+    {
+      "task_id": "WP-INIT-002",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "rationale": "WP-APP-001 consumes the completed project decomposition and source-to-task baseline produced by WP-INIT-002.",
+      "evidence": [
+        "Production/Development/Tasks/WP-INIT-002/task-status.md"
+      ],
+      "required_artifact": "Completed initialization/decomposition and source-to-task traceability baseline.",
+      "consumer_reason": "Required foundation for the UI domain baseline and its child work-package boundaries.",
+      "reviewed_by": "senior-engineer",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done",
+      "reviewed_at": "2026-12-07T18:39:34.070Z"
+    },
+    {
+      "task_id": "WP-ARCH-001",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "rationale": "WP-APP-001 consumes the completed architecture/component/ownership baseline recorded by WP-ARCH-001.",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+      ],
+      "required_artifact": "Completed architecture baseline and authoritative mapping/ownership hand-back.",
+      "consumer_reason": "Required architecture and ownership context before specifying the Windows shell and global UI areas.",
+      "reviewed_by": "senior-engineer",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done",
+      "reviewed_at": "2026-12-07T18:39:34.070Z"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ACC-001",
+      "description": "The screen inventory and navigation hierarchy cover all source-defined global views and page destinations exactly once.",
+      "expected_result": "Dashboard, four primary areas, Orders & Deliveries and every Section 3 destination are represented without added feature pages.",
+      "verification_method": "Manual line-by-line comparison with main-document.md Section 3 and the WP-APP-001 Catalog entry.",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "status": "passed",
+      "rationale": null
+    },
+    {
+      "id": "ACC-002",
+      "description": "The shared Windows application shell and global Top Bar are defined consistently.",
+      "expected_result": "One Sidebar, one Top Bar and one Main Content Area; all Top Bar fields are covered and Network selector is conditional.",
+      "verification_method": "Review the shell contract against source Sections 3.1 and 3.4.",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "status": "passed",
+      "rationale": null
+    },
+    {
+      "id": "ACC-003",
+      "description": "Shared visual conventions and UI state semantics preserve the approved design baseline.",
+      "expected_result": "Five palette tokens, shared component conventions, typography, spacing and distinct semantic states are mapped without new visual policy.",
+      "verification_method": "Compare this task section against the existing Design Engineer overall-vision baseline.",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md"
+      ],
+      "status": "passed",
+      "rationale": null
+    },
+    {
+      "id": "ACC-004",
+      "description": "Dashboard groups, metrics, recent activity and quick actions are completely enumerated with data ownership boundaries.",
+      "expected_result": "All Section 3.5 fields appear and unresolved source/freshness policies remain explicitly delegated rather than fabricated.",
+      "verification_method": "Cross-check every dashboard label and action against Section 3.5 and WP-APP-014/015 ownership.",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": null
+    },
+    {
+      "id": "ACC-005",
+      "description": "Settings information architecture covers every source-defined category without inventing persistence policy.",
+      "expected_result": "All seven Settings categories are present; typed preference and persistence details remain assigned to WP-APP-016/017.",
+      "verification_method": "Cross-check Section 3.2 and the WP-APP-006 child package definitions.",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": null
+    },
+    {
+      "id": "ACC-006",
+      "description": "Windows responsive, scaling, keyboard, focus and accessibility requirements are measurable and traceable.",
+      "expected_result": "All approved breakpoints/scaling/viewport values are preserved and detailed acceptance ownership is assigned to WP-APP-018/019.",
+      "verification_method": "Compare the baseline matrix to Design Engineer overall-vision and WP-APP-007 child definitions.",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": null
+    },
+    {
+      "id": "ACC-007",
+      "description": "The parent baseline preserves child-task ownership and all unapproved product/technology decisions.",
+      "expected_result": "Detailed responsibilities remain assigned to WP-APP-002..007; no code, product target, framework or open policy is created or claimed.",
+      "verification_method": "Review WP-APP-001 Catalog scope, WP-APP-002..007 breakdown and changed-path list.",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": null
+    }
+  ],
+  "actual_output_paths": [
+    "Production/Development/base-documents/design-engineer/overall-vision.md"
+  ],
+  "evidence": [
+    "Production/task-decomposition/main-document.md",
+    "Production/Development/task-catalog.md",
+    "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+    "Production/Development/base-documents/design-engineer/overall-vision.md",
+    "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+    "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+    "Production/Development/base-documents/safety-engineer/overall-vision.md",
+    "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+    "Production/Development/Tasks/WP-INIT-002/task-status.md",
+    "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+    "Production/Development/base-documents/design-engineer/task-reports.md",
+    "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+    "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md",
+    "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+    "Production/Development/agents/senior-engineer.md",
+    "Production/Development/agents/project-structure-engineer.md",
+    "Production/Development/agents/design-engineer.md"
+  ],
+  "execution_history": [
+    {
+      "attempt_id": "WP-APP-001-STEP-001",
+      "started_at": "2026-12-07T18:34:34.075Z",
+      "ended_at": "2026-12-07T18:39:34.070Z",
+      "result": "partial",
+      "summary": "Completed the Project Structure Engineer pre-execution hand-off and the Design Engineer's consolidated UI domain baseline. The design deliverable and report are prepared, all task acceptance items are manually mapped, and all ten canonical role logs are provisioned. The exact-commit quality workflow remains pending; the graph and task record therefore remain in_progress.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-APP-001/task-status.md",
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt is included in the commit that records it; the published main commit SHA and exact-commit CI result will be cross-referenced by the next append-only attempt.",
+      "related_commits": [],
+      "device_and_host_details_redacted": "Not applicable: this step produced a Windows UI design specification from repository sources; no device, host or runtime experiment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected, downloaded or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime change was made.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "WP-APP-001 source-to-design traceability review",
+          "command": "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines.",
+          "environment": "GitHub main snapshot @ 30d6f0617fb3e8c7f1196c3ae147de9950704ce7",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The complete source-defined view inventory, shell, Top Bar, Dashboard fields/actions, Settings categories and responsive/accessibility constraints were checked against their canonical sources. No implementation or runtime claim is made.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit WHITE-P repository quality workflow",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "GitHub Actions on the new WP-APP-001 main commit",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "The run cannot be verified until the commit is pushed to main; record the exact workflow result in the next append-only attempt.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Publish the validated design/workspace checkpoint directly to main, verify its exact-commit quality workflow, then append the verified workflow evidence and synchronize WP-APP-001 to done only if all required gates pass.",
+      "previous_attempt_hash": null,
+      "attempt_hash": "a15d0c70a8b7cf006b7f82faa932364232caa4b794a67b6914c6f56f2fc1e656"
+    }
+  ],
+  "execution_summary": {
+    "attempt_count": 1,
+    "failed_attempt_count": 0,
+    "last_attempt_id": "WP-APP-001-STEP-001",
+    "last_attempt_result": "partial",
+    "changed_files": [
+      "Production/Development/dependency-graph.json",
+      "Production/Development/Tasks/WP-APP-001/task-status.md",
+      "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/qa-testing-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/safety-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/ux-interaction-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/feasibility-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/idea-alignment-engineer/work-log.md",
+      "Production/Development/Tasks/WP-APP-001/project-mapping-engineer/work-log.md",
+      "Production/Development/base-documents/design-engineer/overall-vision.md",
+      "Production/Development/base-documents/design-engineer/task-reports.md"
+    ],
+    "related_commits": [],
+    "tests_passed": [
+      "Manual cross-check of WP-APP-001 design deliverable against source Sections 2–3, Catalog, breakdown and approved Design/Structure baselines."
+    ],
+    "tests_failed": [],
+    "blocked_reason": null,
+    "reopened_reason": null
+  },
+  "agent_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "The Senior Engineer acted as mandatory coordinator; no separate normal Senior Engineer specialist activation was scheduled. Coordinator checks are recorded independently in the fixed parameter register and senior-engineer work log."
+    },
+    {
+      "role_id": "execution-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/execution-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/qa-testing-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/safety-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PS-T01",
+        "PS-T02",
+        "PS-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "design-engineer",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/design-engineer",
+      "fixed_parameter_ids": [
+        "DE-01",
+        "DE-02",
+        "DE-03",
+        "DE-04",
+        "DE-05",
+        "DE-06",
+        "DE-07",
+        "DE-08"
+      ],
+      "task_specific_parameter_ids": [
+        "DE-T01",
+        "DE-T02",
+        "DE-T03",
+        "DE-T04",
+        "DE-T05",
+        "DE-T06",
+        "DE-T07",
+        "DE-T08"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/ux-interaction-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/ux-interaction-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/feasibility-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/idea-alignment-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-APP-001/project-mapping-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    }
+  ],
+  "consultations": [],
+  "requirement_change_register": [],
+  "affected_task_reconciliation": [],
+  "edge_change_log": [],
+  "contract_revalidation": {
+    "state": "not_required",
+    "triggering_contracts": [],
+    "affected_task_ids": [],
+    "reason": null,
+    "evidence": []
+  },
+  "blocked_reason": null,
+  "deferral": null,
+  "task_definition": {
+    "task_type": "domain-baseline",
+    "implementation_contract": null,
+    "title": "Windows desktop shell, navigation and dashboard",
+    "section": "Production/task-decomposition/main-document.md §§2–3",
+    "source_task_id": null,
+    "source_change_operation": null,
+    "affected_task_ids": [],
+    "description": "Produce the approved domain architecture, contract and acceptance baseline required before implementation. Refine the source requirements into a complete screen inventory, navigation map, app-shell specification, shared UI conventions, dashboard data contract boundary, Settings information architecture and accessibility/resizing requirements; preserve child ownership and unresolved decisions.",
+    "implementation_focus": "Design/specification only. No product feature implementation, Windows target creation, framework/runtime selection, route-ID implementation or unapproved policy decision.",
+    "inputs": [
+      {
+        "input_id": "IN-001",
+        "description": "Completed project decomposition and source-to-task mapping from WP-INIT-002.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "provider_task_ids": [
+          "WP-INIT-002"
+        ],
+        "required_artifact": "Accepted initialization/decomposition baseline and source-to-task traceability.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md"
+        ],
+        "notes": "The predecessor graph status is done and its task record is present."
+      },
+      {
+        "input_id": "IN-002",
+        "description": "Completed architecture and component/ownership baseline from WP-ARCH-001.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+        ],
+        "provider_task_ids": [
+          "WP-ARCH-001"
+        ],
+        "required_artifact": "Accepted architecture baseline and Project Mapping hand-back.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+        ],
+        "notes": "The predecessor graph status is done and its task record is present."
+      },
+      {
+        "input_id": "IN-003",
+        "description": "Owner-authored product platform and UI source requirements.",
+        "source_refs": [
+          "Production/task-decomposition/main-document.md#2",
+          "Production/task-decomposition/main-document.md#3"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Read-only Section 2–3 product source.",
+        "availability": "available",
+        "evidence": [
+          "Production/task-decomposition/main-document.md"
+        ],
+        "notes": "Source version 1.0; read-only and unchanged."
+      },
+      {
+        "input_id": "IN-004",
+        "description": "Approved Design Engineer visual, responsive and accessibility baseline.",
+        "source_refs": [
+          "Production/Development/base-documents/design-engineer/overall-vision.md"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Five-token palette, typography/spacing conventions, shell patterns and responsive matrix.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/base-documents/design-engineer/overall-vision.md"
+        ],
+        "notes": "Existing approved baseline is preserved; no palette or breakpoint change is proposed."
+      },
+      {
+        "input_id": "IN-005",
+        "description": "Detailed downstream UI work-package ownership and acceptance boundaries.",
+        "source_refs": [
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "WP-APP-002 through WP-APP-007 child package definitions.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+        ],
+        "notes": "Child tasks retain detailed route, component, data, settings and accessibility responsibilities."
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "OUT-001",
+        "description": "Consolidated Windows desktop shell, navigation, Dashboard, Settings and responsive/accessibility design baseline appended to the Design Engineer's canonical overall-vision document.",
+        "output_type": "design",
+        "expected_path": "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007"
+        ],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/design-engineer/overall-vision.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/design-engineer/overall-vision.md",
+          "Production/Development/base-documents/design-engineer/task-reports.md"
+        ],
+        "not_applicable_reason": null
+      }
+    ],
+    "required_verification_gates": [
+      {
+        "gate_id": "GATE-001",
+        "kind": "documentation",
+        "description": "Manual traceability review: verify the source-defined navigation and dashboard/settings fields, approved design rules, responsive requirements and child hand-offs against exact source, Catalog and execution-work-breakdown text.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-002",
+        "kind": "static_analysis",
+        "description": "Exact-commit repository quality workflow: unit tests, Python compileall, manifest schema validation, Graph Guard (both standard and --repo-root checks), and repository planning/Task Status integrity for this published main commit.",
+        "ci_required": true
+      }
+    ],
+    "start_condition": "WP-INIT-002 and WP-ARCH-001 must both be graph status done; their evidence-backed task records and the read-only product Sections 2–3 must be available; the Design Engineer and Project Structure baselines must be inspected.",
+    "acceptance_summary": "All source-defined UI destinations are mapped; a single Windows shell and Top Bar are specified; Dashboard and Settings content are fully enumerated with data/persistence uncertainty preserved; approved design and responsive rules are carried forward; child-task ownership is explicit; no implementation or unapproved technology decision is claimed.",
+    "status_label_fa": "در حال اجرا — مشخصات طراحی ثبت شده و دروازهٔ CI دقیق‌کامیت در انتظار است.",
+    "notes": [
+      "This is a design/domain baseline, not product implementation.",
+      "Route IDs and detailed interaction/access policies are owned by WP-APP-003 and its children.",
+      "Dashboard source/freshness contracts are owned by WP-APP-014/015; Settings schema/persistence by WP-APP-016/017.",
+      "The actual Windows product target remains gated by owner approval of WP-ARCH-020 and the explicit bootstrap task WP-APP-020."
+    ]
+  },
+  "expected_output_paths": [
+    "Production/Development/base-documents/design-engineer/overall-vision.md"
+  ],
+  "parameter_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-01",
+      "group": "fixed",
+      "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The owner-directed execution prompt limits specialist prompt reads to roles actually selected for the task; all five relevant overall-vision baselines were reviewed. Reading all nonselected role prompts is not required for this bounded task."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-02",
+      "group": "fixed",
+      "check": "Select or resume only a task whose genuine direct prerequisites are satisfied.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-03",
+      "group": "fixed",
+      "check": "Keep graph nodes to exactly three keys and validate true direct acyclic dependencies.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-04",
+      "group": "fixed",
+      "check": "Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-05",
+      "group": "fixed",
+      "check": "Choose relevant roles and their order, task-specific parameters and baseline destinations before activation.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-06",
+      "group": "fixed",
+      "check": "Enforce one normal activation per role and bounded consultation-only responses.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-07",
+      "group": "fixed",
+      "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-08",
+      "group": "fixed",
+      "check": "Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-09",
+      "group": "fixed",
+      "check": "Derive a deterministic topological order and conservative execution waves from the complete current graph.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-10",
+      "group": "fixed",
+      "check": "Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-11",
+      "group": "fixed",
+      "check": "Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-12",
+      "group": "fixed",
+      "check": "Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-13",
+      "group": "fixed",
+      "check": "Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-14",
+      "group": "fixed",
+      "check": "Reconcile every affected historical task individually while preserving its baseline status and previous evidence.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-15",
+      "group": "fixed",
+      "check": "Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-16",
+      "group": "fixed",
+      "check": "Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No approved requirement/API/schema/protocol change is being introduced by this design baseline; therefore change-register, affected-task reconciliation and contract-revalidation checks are not triggered."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-01",
+      "group": "fixed",
+      "check": "Conform to approved requirements and the exact task scope.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-02",
+      "group": "fixed",
+      "check": "Verify implementation logic and relevant state transitions.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-03",
+      "group": "fixed",
+      "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-04",
+      "group": "fixed",
+      "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-05",
+      "group": "fixed",
+      "check": "Keep changes within scope; avoid unrelated refactors and features.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-06",
+      "group": "fixed",
+      "check": "Follow existing project conventions and maintain readable, supportable code.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-07",
+      "group": "fixed",
+      "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "WP-APP-001 is a domain-baseline/design specification task and explicitly excludes product feature implementation. Source code and executable tests belong to later implementation tasks after the owner-approved Windows target gate."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-01",
+      "group": "fixed",
+      "check": "Map every acceptance criterion to a check.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-02",
+      "group": "fixed",
+      "check": "Verify valid and normal/positive workflows.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-03",
+      "group": "fixed",
+      "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-04",
+      "group": "fixed",
+      "check": "Test boundary values and state transitions.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-05",
+      "group": "fixed",
+      "check": "Verify relevant component integration and contracts.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-06",
+      "group": "fixed",
+      "check": "Check for regressions in related existing behavior.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-07",
+      "group": "fixed",
+      "check": "Record reproducible commands, environment assumptions and actual results.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-08",
+      "group": "fixed",
+      "check": "Record defects, severity, evidence, and retest results.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task produces a reviewable specification baseline, not an interactive product surface. Acceptance is mapped and manually reviewed here; product UI integration, executable UI tests and runtime acceptance are owned by WP-APP-026 and the relevant implementation tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-01",
+      "group": "fixed",
+      "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-02",
+      "group": "fixed",
+      "check": "Identify realistic threats, misuse, failures and harm scenarios.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-03",
+      "group": "fixed",
+      "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-04",
+      "group": "fixed",
+      "check": "Identify preventive controls.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-05",
+      "group": "fixed",
+      "check": "Identify detection, containment, correction, rollback and recovery controls.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-06",
+      "group": "fixed",
+      "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-07",
+      "group": "fixed",
+      "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No security mechanism, cryptographic policy, custody rule, permission model or privacy policy is introduced or changed. The UI categories and trust-boundary ownership are preserved and detailed in their designated security tasks."
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-01",
+      "group": "fixed",
+      "check": "Verify every path exists at the intended location and serves a defined purpose.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-02",
+      "group": "fixed",
+      "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-03",
+      "group": "fixed",
+      "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-04",
+      "group": "fixed",
+      "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-05",
+      "group": "fixed",
+      "check": "Verify links, imports, config paths and documentation references.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-06",
+      "group": "fixed",
+      "check": "Assess reference and migration risk before any authorized move or rename.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-07",
+      "group": "fixed",
+      "check": "Preserve existing files and verify final repository integrity.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T01",
+      "group": "task_specific",
+      "check": "Inspect the actual repository tree and confirm the WP-APP-001 workspace and required log paths are absent before creating them.",
+      "expected_result": "The selected task workspace is created only once under Production/Development/Tasks/WP-APP-001.",
+      "evidence_required": "Recursive Git tree snapshot and task workspace paths.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T02",
+      "group": "task_specific",
+      "check": "Verify all ten canonical role work-log paths and existing Design Engineer baseline paths; avoid duplicate files or role folders.",
+      "expected_result": "All ten exact role log paths exist and reuse the two established Design Engineer baseline files.",
+      "evidence_required": "Exact repository tree paths and each created work-log file.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T03",
+      "group": "task_specific",
+      "check": "Keep this specification task inside the approved Development boundary; preserve the read-only source and do not invent product source roots.",
+      "expected_result": "Only task-control/work-log files and the existing Design Engineer baseline documents change; no source, manifest or product target is changed.",
+      "evidence_required": "Changed-path list and read-only source SHA.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-APP-001/task-status.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-01",
+      "group": "fixed",
+      "check": "Maintain coherent visual identity.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-02",
+      "group": "fixed",
+      "check": "Ensure shared components and patterns are consistent.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-03",
+      "group": "fixed",
+      "check": "Define consistent colors, tokens, contrast and semantic states.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-04",
+      "group": "fixed",
+      "check": "Specify readable typography and hierarchy.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-05",
+      "group": "fixed",
+      "check": "Check layout, spacing, alignment, density and content priority.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-06",
+      "group": "fixed",
+      "check": "Specify relevant loading, empty, success, warning, error, disabled, selected and focus states.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-07",
+      "group": "fixed",
+      "check": "Consider Windows desktop sizes, resizing and scaling.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-08",
+      "group": "fixed",
+      "check": "Provide measurable, implementation-ready specifications.",
+      "expected_result": "The fixed coordinator/specialist check is satisfied for WP-APP-001 with the evidence listed.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T01",
+      "group": "task_specific",
+      "check": "Map every source-defined global view and primary navigation destination exactly once without adding unnamed feature pages.",
+      "expected_result": "Dashboard, all four primary areas and Orders & Deliveries are fully inventoried with the source grouping preserved.",
+      "evidence_required": "Design Engineer overall-vision.md, WP-APP-001 section.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T02",
+      "group": "task_specific",
+      "check": "Specify one shared shell and the exact source-defined Top Bar fields, including conditional Network selector behavior.",
+      "expected_result": "Sidebar, Top Bar and Main Content Area are defined once and consistently across pages.",
+      "evidence_required": "Design Engineer overall-vision.md, WP-APP-001 section.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T03",
+      "group": "task_specific",
+      "check": "Enumerate all dashboard metrics, activity groups and quick actions while preserving unknown data ownership/freshness as open.",
+      "expected_result": "All source fields and action destinations are mapped; no value, producer or freshness threshold is fabricated.",
+      "evidence_required": "Design Engineer overall-vision.md, WP-APP-001 section.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T04",
+      "group": "task_specific",
+      "check": "Cover each source-defined Settings category while deferring typed preferences and persistence behavior to the relevant child tasks.",
+      "expected_result": "All seven categories are present; no unsupported settings, defaults or storage semantics are introduced.",
+      "evidence_required": "Design Engineer overall-vision.md, WP-APP-001 section.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T05",
+      "group": "task_specific",
+      "check": "Apply the previously approved five-color palette, typography, spacing and reusable component conventions without drift.",
+      "expected_result": "Only the approved palette and shared system are referenced; page-specific visual systems are not created.",
+      "evidence_required": "Design Engineer overall-vision.md and existing design baseline.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T06",
+      "group": "task_specific",
+      "check": "Document the approved Windows logical-width breakpoints, resizing behavior and display-scaling test set.",
+      "expected_result": "All five breakpoints, scaling values and viewport test sizes match the existing approved design baseline.",
+      "evidence_required": "Design Engineer overall-vision.md, responsive specification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T07",
+      "group": "task_specific",
+      "check": "Document semantic states and measurable keyboard/focus/accessibility requirements with exact child ownership.",
+      "expected_result": "Loading/empty/zero/stale/unavailable/error and other applicable states are distinguished; keyboard and focus acceptance is assigned to WP-APP-018/019.",
+      "evidence_required": "Design Engineer overall-vision.md and execution-work-breakdown/01-architecture-desktop-and-ai.md.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-T08",
+      "group": "task_specific",
+      "check": "Preserve implementation, technology and approval boundaries; assign detailed work to the correct child packages.",
+      "expected_result": "No framework or product target is selected; WP-APP-002 through WP-APP-007 retain their detailed responsibilities.",
+      "evidence_required": "Design Engineer overall-vision.md and Task Catalog.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-APP-001/design-engineer/work-log.md"
+      ],
+      "rationale": null
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-01",
+      "group": "fixed",
+      "check": "Map the user goal and complete interaction flow.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-02",
+      "group": "fixed",
+      "check": "Ensure controls, terms, decisions and feedback are understandable.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-03",
+      "group": "fixed",
+      "check": "Remove unnecessary steps and cognitive load without weakening safety.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-04",
+      "group": "fixed",
+      "check": "Prevent avoidable user errors through clear constraints and feedback.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-05",
+      "group": "fixed",
+      "check": "Address loading, empty, progress, success, error, cancellation and timeout states.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-06",
+      "group": "fixed",
+      "check": "Provide suitable retry, resume, undo and recovery paths.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-07",
+      "group": "fixed",
+      "check": "Consider keyboard use, focus, readability and accessibility.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-08",
+      "group": "fixed",
+      "check": "Preserve terminology, navigation and predictable state transitions.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task fixes the source-defined screen inventory, grouping and high-level shell contract. Detailed route access/history, user journeys, settings save/reset and control-level recovery interactions are explicitly assigned to WP-APP-003 and WP-APP-006 child tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-01",
+      "group": "fixed",
+      "check": "Assess technical feasibility and platform/architecture constraints.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-02",
+      "group": "fixed",
+      "check": "Assess effort, duration and sequencing realistically.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-03",
+      "group": "fixed",
+      "check": "Identify economic, hardware, service, skill and maintenance resources.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-04",
+      "group": "fixed",
+      "check": "Identify third-party, approval, licensing, infrastructure and availability dependencies.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-05",
+      "group": "fixed",
+      "check": "List assumptions and evidence required to validate them.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-06",
+      "group": "fixed",
+      "check": "State estimate confidence, uncertainty and missing information.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-07",
+      "group": "fixed",
+      "check": "Compare realistic alternatives and fallbacks.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No technology, runtime, performance target, resource estimate, delivery duration or economic decision is required to produce this bounded design baseline; the relevant decisions remain open in their owner tasks."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-01",
+      "group": "fixed",
+      "check": "Check alignment with the approved product purpose.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-02",
+      "group": "fixed",
+      "check": "Preserve the intended value proposition.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-03",
+      "group": "fixed",
+      "check": "Check fit with target users and documented needs.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-04",
+      "group": "fixed",
+      "check": "Respect approved scope, exclusions and decisions.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-05",
+      "group": "fixed",
+      "check": "Detect feature creep, assumption-driven changes and goal substitution.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-06",
+      "group": "fixed",
+      "check": "Explain long-term impact and fidelity to user intent.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "The deliverable maps the already-approved product source without expanding or substituting product goals. Separate idea-alignment activation is unnecessary for this source-preserving baseline."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-01",
+      "group": "fixed",
+      "check": "Identify all relevant current and planned components.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-02",
+      "group": "fixed",
+      "check": "Inspect and state actual current status from real files, code or behavior.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-03",
+      "group": "fixed",
+      "check": "Trace inputs, outputs, owners and consumers.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-04",
+      "group": "fixed",
+      "check": "Map component links, contracts, data flows and control flows.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-05",
+      "group": "fixed",
+      "check": "Reference actual repository paths, source sections and evidence.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-06",
+      "group": "fixed",
+      "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-07",
+      "group": "fixed",
+      "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
+      "expected_result": "This check is not applicable to the assigned WP-APP-001 scope; see the recorded rationale.",
+      "evidence_required": "A traceable source, task record, work log or approved design baseline demonstrating the check or its non-applicability.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This task does not author domain data models, system interfaces or cross-domain component maps. Dashboard data producer ownership and detailed query traceability are explicitly delegated to WP-APP-014/015."
+    }
+  ]
+}
+```
+<!-- WHITEP_TASK_STATUS_RECORD_END -->

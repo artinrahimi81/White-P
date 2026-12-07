@@ -103,3 +103,116 @@ A screen is not design-complete unless it:
 4. defines default, hover, focus, selected, disabled, loading, empty, success, warning and error appearances where relevant;
 5. remains consistent with the source-defined page and workflow; and
 6. can be implemented without inventing an unapproved product capability.
+
+
+## WP-APP-001 — Windows desktop shell, navigation and dashboard baseline — 2026-12-07
+
+**Status and authority.** This is the design/domain baseline produced for WP-APP-001. It refines only the owner-authored product source in `Production/task-decomposition/main-document.md` §§2–3 and the existing design baseline above. It does not approve an application framework, runtime, route-ID syntax, storage policy, wallet/security policy, new feature or backend ownership. English is the required UI language; Windows is the initial target. Current design is specified below; it is not evidence that a Windows application or interactive screen has already been implemented.
+
+### 1. Screen inventory and navigation map
+
+The four primary product areas remain exactly those in the source: **AI Workspace**, **Explore**, **Blockchain & Wallet**, and **Settings**. **Dashboard** and **Orders & Deliveries** are global operational views in the detailed information architecture; they supplement rather than replace the four primary areas.
+
+| Global view / primary area | Source-defined destinations |
+|---|---|
+| Dashboard | Overview |
+| AI Workspace | Run Model Locally; Create a Network; Join an Existing Network; Defined Tasks; Completed Tasks History; Rewards |
+| Explore | Discover Services; Categories; Search and Filters |
+| Orders & Deliveries | My Orders; Incoming Orders; Deliveries; Disputes |
+| Blockchain & Wallet | Overview; Wallet; Send; Receive; Transaction History; Reputation; Reputation Bonds; Validator Center; Task Verification Center; Coin Rules; Blockchain Explorer |
+| Settings | Account; Security; Wallet Security; Notifications; Privacy; Storage; Application Preferences |
+
+**Navigation hierarchy.** Present Dashboard and Orders & Deliveries as global operational destinations, and preserve the four source-defined primary product areas as the main feature groups. Keep each listed destination under exactly one parent in the canonical destination registry. Do not silently add an unnamed feature page, move a destination into a competing navigation system, or hide Orders & Deliveries inside Explore. The exact visual order, stable route identifiers, route guards, breadcrumb derivation, history behavior and unavailable-route behavior are assigned to WP-APP-010/WP-APP-011; this baseline fixes the inventory and grouping, not those lower-level contracts.
+
+### 2. Shared application shell
+
+Use one application-wide shell for every destination; page modules supply only the content region and must not create parallel sidebars, top bars or competing navigation.
+
+| Region | Required content and behavior |
+|---|---|
+| Navigation Sidebar | Global navigation destinations from the inventory above. It can collapse; selected destination and current focus remain discernible. At narrow widths it becomes the approved navigation drawer/overlay instead of consuming the content width. |
+| Top Bar | Page Title; Breadcrumb Navigation; Internet Status; Blockchain Synchronization Status; Wallet Balance; Notifications; Account Menu. Show the Network selector only when more than one network is active. Do not display a permanent selector for a single-network or no-network state. |
+| Main Content Area | The page heading and page-specific content, composed using shared layout, cards, forms, tables, dialogs, status indicators and common empty/loading/error patterns. It owns vertical page scrolling; wide data tables may scroll inside their own bounded region. |
+
+The Top Bar is global and consistent. A page may expose context-specific actions in its content area, but it must not duplicate or redefine global status indicators. A status that is unknown or unavailable must not be presented as healthy. Wallet and network information must come from an authorized current source; the shell must not synthesize balance, synchronization or connectivity values.
+
+### 3. Shared UI conventions and semantic states
+
+Use only the five already-approved palette tokens: Primary Blue `#2563EB`, Deep Navy `#0F172A`, Slate Gray `#64748B`, Soft Gray `#F1F5F9`, and White `#FFFFFF`. Do not add a sixth hue, an unapproved gradient or page-specific palette. Opacity variants may derive from the five approved colors. Do not use color alone for success, warning, error, pending, disabled or destructive meaning; pair the state with clear text and/or an icon/shape. Actual contrast pairs still require verification.
+
+Use the shared Segoe UI/system UI typography approach and 4/8/12/16/24/32 spacing scale defined in the Design Engineer baseline. Keep headings, page headers, cards, buttons, form controls, tabs, breadcrumbs, tables, dialogs, notifications and status treatments consistent across all page groups. Prefer readable density and clear alignment over decorative variation. Reuse shared components rather than creating page-specific lookalikes.
+
+Define and preserve distinct states where relevant: loading, empty, zero-result, stale, unavailable, success, warning, error, disabled, selected, busy and keyboard focus. A true numeric zero is not the same as missing/unavailable data; a stale value is not current; an empty list is not a failed query. Errors need an actionable, safe recovery message when the owning workflow defines one. Unapproved retry, cancellation or persistence semantics remain with the appropriate child contract.
+
+### 4. Dashboard content and data contract boundary
+
+The Dashboard is an account-level summary, not a second source of truth. Display the source-defined groups and fields:
+
+| Dashboard group | Fields |
+|---|---|
+| Account Overview | Available Balance; Locked Reputation; Locked Validator Stake; Pending Rewards |
+| AI Overview | Active Models; Active Networks; Active Tasks; Network Health |
+| Orders Overview | Incoming Orders; Active Orders; Completed Orders; Orders Requiring Attention |
+| Recent Activity | Latest Transactions; Latest Rewards; Latest Orders; Latest Network Events |
+| Quick Actions | Run Model; Create Network; Join Network; Explore Services; Open Wallet |
+
+For every displayed metric or activity item, the eventual data contract must identify its authoritative producer, unit/format where applicable, observation/freshness information, authorization boundary and unavailable behavior. **Those producer identities, query shapes, refresh intervals and stale thresholds are not decided here**; WP-APP-014 owns the dashboard field dictionary/freshness/query contract, and WP-APP-015 owns action destinations and interaction/error states. Until those contracts exist, do not invent values, counts, balances, network health or recent events, and do not render missing data as zero.
+
+Quick Actions must resolve to the corresponding existing source-defined capability: Run Model → Run Model Locally; Create Network → Create a Network; Join Network → Join an Existing Network; Explore Services → Discover Services; Open Wallet → Wallet. This is a destination mapping, not authorization to implement those capabilities in the dashboard task. Role-specific information must not be shown merely because a role exists in the product; show it only when relevant to the user's activated role and authorization.
+
+### 5. Settings information architecture
+
+Keep the source-defined categories intact and make them discoverable under one Settings area:
+
+1. Account
+2. Security
+3. Wallet Security
+4. Notifications
+5. Privacy
+6. Storage
+7. Application Preferences
+
+This task establishes the category inventory only. It does not invent individual preferences, default values, settings types, local-versus-account-synced persistence, secret storage, synchronization, retention or reset behavior. WP-APP-016 owns typed preference groups and persistence ownership; WP-APP-017 owns edit/save/cancel/reset, validation, conflict, sensitive-change confirmation and failed-persistence behavior. A control must never imply that an edit is saved until the owning persistence operation confirms success.
+
+### 6. Windows resizing, display scaling and accessibility
+
+Apply the existing canonical logical-viewport breakpoints without inventing alternatives:
+
+| Logical width | Shell behavior |
+|---|---|
+| `>= 1440 px` | Expanded 256 px sidebar; fluid multi-column content where readable |
+| `1200–1439 px` | Expanded 256 px sidebar; normally two or three content columns |
+| `1024–1199 px` | 72 px icon rail with accessible labels/tooltips; at most two content columns |
+| `768–1023 px` | Accessible navigation drawer; one content column by default |
+| `< 768 px` | Single-column flow and overlay navigation; stack cards and form fields |
+
+Use logical viewport width and Windows scaling, not physical monitor size or device labels. Respect the approved scaling test points 100%, 125%, 150%, 175% and 200%. The 800 × 600 logical-pixel value is a minimum recommended usable-window target, not a fixed enforced minimum or permission to clip content below it. Use fluid Grid/Flex layouts, allow children to shrink, prevent long IDs/addresses/filenames from widening the whole app, and confine horizontal scrolling to genuinely wide tables. Keep essential financial, security, order and validation information reachable. Dialogs and menus must remain viewport-bounded and scroll safely.
+
+Keyboard access is a required acceptance dimension, not an optional polish item: navigation and critical actions must be operable without pointer-only interaction; focus must remain visible; opening/closing a dialog must not strand focus. Exact tab order, escape handling, modal focus trap/restore and control-specific keyboard rules are delegated to WP-APP-018. Contrast, text hierarchy, clipping and high-DPI pass/fail rules are delegated to WP-APP-019. The accepted viewport verification set remains 1024×768, 1280×720, 1366×768, 1920×1080, 2560×1440 and 3440×1440, with representative scaling checks at 100%, 125%, 150% and 200%. These are future implementation acceptance conditions, not claims of a runtime test already passed.
+
+### 7. Explicit ownership and downstream hand-off
+
+| Work package | Downstream responsibility |
+|---|---|
+| WP-APP-002 | Window lifecycle, shell-region constraints, resize/reflow behavior; implementation remains separately gated |
+| WP-APP-003 | Canonical destination registry, route identity, authorization, breadcrumbs and navigation history |
+| WP-APP-004 | Reusable component contracts, interaction APIs and semantic state catalogue |
+| WP-APP-005 | Dashboard authoritative data sources, freshness/query contract and action/error behavior |
+| WP-APP-006 | Settings preference schema, persistence classification and save/reset interactions |
+| WP-APP-007 | Keyboard/focus specification, contrast/typography/high-DPI matrix and later integrated acceptance |
+
+No work package above is claimed complete by this parent baseline. The parent establishes the source-aligned inventory and shared acceptance boundary; each child retains ownership of its detailed output and verification. WP-APP-020 remains the only task allowed to bootstrap the actual Windows product target, and only after the owner-approved WP-ARCH-020 decision. Do not create application source roots, choose a UI framework or claim a build/runtime result in WP-APP-001.
+
+### 8. Open decisions deliberately preserved
+
+The following remain unresolved and are not silently decided by this UI baseline: Windows UI framework and runtime; product target/source roots; exact stable route-ID convention; exact minimum window dimensions; dashboard data producers, units where unspecified, refresh intervals and stale thresholds; settings preference types/defaults and local-versus-account-synced ownership; wallet/secret handling; exact error/retry/cancel behavior in domain workflows. Resolve each only in its owning approved task or explicit owner decision.
+
+### 9. WP-APP-001 acceptance mapping
+
+- The six global/primary groups and all source-defined destinations above cover the complete Section 3 inventory.
+- Windows-first and English UI constraints are explicit and testable.
+- The one-shell/three-region structure and conditional Network selector are specified.
+- Dashboard metrics, activity and actions are enumerated, with data-source and freshness ownership explicitly assigned downstream instead of fabricated.
+- All seven Settings categories are present; preference and persistence decisions remain with their designated child tasks.
+- Shared visual states, keyboard/focus requirements, breakpoints, Windows scaling and responsive verification sizes are documented and traceable to the approved Design Engineer baseline.
+- Implementation, Windows build, runtime and integration acceptance are explicitly not claimed by this specification task.
