@@ -152,3 +152,22 @@
 - OUT-008 is verified as a source-traceable decision/risk/ownership document. ACC-007 remains pending until the mandatory final map review and hand-back can be completed. WP-ARCH-001 remains `in_progress`.
 - Prior exact-commit CI: run 47865356876 passed on `7a794eb9cfb7eab0a24e35b4cb483d712eedc89c`; a separate repository-level run is required for STEP-013. No Windows product Build or Runtime test was executed.
 - Next: recover the eight authentic missing logs from repository history/evidence, inspect them in full, finish the twelve-partition disposition and Senior Engineer independent review; then revalidate ACC-007 and decide final graph closure.
+
+
+## Step 9 — authentic history recovery check and blocker state
+
+- Searched GitHub commit history independently for all eight missing paths:
+  - `Production/Development/Tasks/WP-ARCH-001/senior-engineer/work-log.md`: zero commits returned by the path-specific history query.
+  - `Production/Development/Tasks/WP-ARCH-001/execution-engineer/work-log.md`: zero commits returned by the path-specific history query.
+  - `Production/Development/Tasks/WP-ARCH-001/qa-testing-engineer/work-log.md`: zero commits returned by the path-specific history query.
+  - `Production/Development/Tasks/WP-ARCH-001/safety-engineer/work-log.md`: zero commits returned by the path-specific history query.
+  - `Production/Development/Tasks/WP-ARCH-001/design-engineer/work-log.md`: zero commits returned by the path-specific history query.
+  - `Production/Development/Tasks/WP-ARCH-001/ux-interaction-engineer/work-log.md`: zero commits returned by the path-specific history query.
+  - `Production/Development/Tasks/WP-ARCH-001/feasibility-engineer/work-log.md`: zero commits returned by the path-specific history query.
+  - `Production/Development/Tasks/WP-ARCH-001/idea-alignment-engineer/work-log.md`: zero commits returned by the path-specific history query.
+- The missing files were never found in the repository's committed history; no authentic historical blob exists at this repository path.
+- Reconfirmed that creating/reconstructing another role's history is explicitly prohibited by the Project Mapping/Senior Engineer method. No Work Log was fabricated.
+- Since this is an obligatory final acceptance input and no authentic recovery source is available, changed the `WP-ARCH-001` graph Node from `in_progress` to `blocked` and synchronized Task Status `graph_status` / `blocked_reason`. Node schema remains exactly `id`, `depends_on`, `status`; no dependency edge was changed.
+- All eight outputs remain verified. ACC-007 remains pending; no `done` claim or mapping-completion index entry was made.
+- The eight authentic missing logs must be supplied/restored or the project owner must formally revise the governing requirement before final map acceptance can resume.
+- Previous exact-commit CI: run 47866999232 passed on `f490b0312e70ae8c01fa5dc591817f5a14d8c9d5`; a new exact-commit quality run is required for this blocker-state commit.

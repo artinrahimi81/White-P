@@ -375,7 +375,7 @@ No consultation is required for the first system-context slice. No specialist re
 {
   "schema_version": "1.4",
   "task_id": "WP-ARCH-001",
-  "graph_status": "in_progress",
+  "graph_status": "blocked",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "not_versioned",
@@ -1202,12 +1202,77 @@ No consultation is required for the first system-context slice. No specialist re
       "follow_up": "Obtain the eight missing role work logs from authentic repository history/evidence through an authorized recovery; do not generate or backfill another role's history. Then read all ten logs in full, complete the remaining canonical map-partition disposition (create only where substantive evidence exists), append a unique MAP-WP-ARCH-001-NNN entry to task-reports.md only after the mapping activation is complete, perform independent Senior Engineer review and revalidate ACC-007. Keep WP-ARCH-001 in_progress until that gate passes.",
       "previous_attempt_hash": "48a9f2ed563d7fd9a0e321ab2065cc0d9f7ba60ce7665742bd20c637f213e837",
       "attempt_hash": "42a154d4afa6056c4231ae81af3a902c82f7d22d8463bb0bcac1710130f1290a"
+    },
+    {
+      "attempt_id": "WP-ARCH-001-STEP-014",
+      "started_at": "2026-12-07T16:31:24.204Z",
+      "ended_at": "2026-12-07T16:31:25.204Z",
+      "result": "partial",
+      "summary": "Searched GitHub's committed history for all eight missing WP-ARCH-001 role work-log paths. Each path returned zero commits, confirming there is no authentic repository version to restore. Since the final Project Mapping review cannot proceed without the ten required logs and the protocol forbids fabrication, the active task was moved to blocked with a precise blocker. All eight architecture outputs remain verified; ACC-007 remains pending.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt record is included in the commit that records it; its published commit SHA will be cross-referenced by the next append-only attempt after external verification.",
+      "related_commits": [
+        "f490b0312e70ae8c01fa5dc591817f5a14d8c9d5"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository evidence recovery only; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Historical recovery lookup for eight missing role work logs",
+          "command": "GET /repos/artinrahimi81/White-P/commits?path=<role-work-log-path>&per_page=5 for each of the eight missing paths.",
+          "environment": "GitHub REST API, main evidence snapshot f490b0312e70ae8c01fa5dc591817f5a14d8c9d5",
+          "result": "failed",
+          "run_id": null,
+          "url": null,
+          "note": "All eight path-specific commit-history queries returned an empty commit list. No authentic prior log is available in this repository history; no role log was generated or reconstructed.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit repository integrity for prior decision-register checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 47866999232,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47866999232",
+          "note": "Successful repository quality workflow on exact prior checkpoint f490b0312e70ae8c01fa5dc591817f5a14d8c9d5. The new blocked graph/status checkpoint requires its own CI run.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository Graph Guard on blocked mapping checkpoint",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "pending",
+          "run_id": null,
+          "url": null,
+          "note": "Graph and Task Status are changed together to blocked; exact-commit quality validation remains pending.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "No authentic source for the eight missing role logs exists in the repository's commit history (zero matching commits for every path). Project Mapping rules prohibit creating/reconstructing other role work logs or claiming independent execution. Final map review therefore cannot complete.",
+      "blocked_reason": "WP-ARCH-001 final mapping gate is blocked: eight of the ten mandatory role work logs do not exist at the inspected main snapshot and have no committed history to recover. The required Project Mapping/Senior Engineer protocol prohibits fabricating or reconstructing another role's log. ACC-007 and task closure must remain pending.",
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Resume WP-ARCH-001 only after the eight authentic work logs are supplied/restored from a verifiable source or the project owner formally changes the governing mapping requirement. Then inspect all ten logs, complete the four missing canonical partition dispositions without placeholders, append the completed mapping entry to task-reports.md and revalidate ACC-007. No other not_started task is currently ready because the graph's direct prerequisites remain incomplete.",
+      "previous_attempt_hash": "42a154d4afa6056c4231ae81af3a902c82f7d22d8463bb0bcac1710130f1290a",
+      "attempt_hash": "c2dca1f855136b255ef04decf2338591802148c80d4cc0d971fd1dbd0bc0a919"
     }
   ],
   "execution_summary": {
-    "attempt_count": 13,
+    "attempt_count": 14,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-001-STEP-013",
+    "last_attempt_id": "WP-ARCH-001-STEP-014",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
@@ -1220,7 +1285,8 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+      "Production/Development/dependency-graph.json"
     ],
     "related_commits": [
       "3c91f153bb064f36507857415702704159dc00dd",
@@ -1234,7 +1300,8 @@ No consultation is required for the first system-context slice. No specialist re
       "fd088d2c4d198ccd6e51e4c6a00146a781561115",
       "ff839d0cf30715f137b9e40ad0629c07e0f44f0d",
       "1651c45cc0fa32715a607a235eedff83393269b0",
-      "7a794eb9cfb7eab0a24e35b4cb483d712eedc89c"
+      "7a794eb9cfb7eab0a24e35b4cb483d712eedc89c",
+      "f490b0312e70ae8c01fa5dc591817f5a14d8c9d5"
     ],
     "tests_passed": [
       "Review main-document.md §§1, 2, 14, 17, 29 and 32 against the system-context partition.",
@@ -1250,9 +1317,10 @@ No consultation is required for the first system-context slice. No specialist re
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-      "Inspect all ten WP-ARCH-001 role work logs and every existing Project Mapping map partition."
+      "Inspect all ten WP-ARCH-001 role work logs and every existing Project Mapping map partition.",
+      "GET /repos/artinrahimi81/White-P/commits?path=<role-work-log-path>&per_page=5 for each of the eight missing paths."
     ],
-    "blocked_reason": null,
+    "blocked_reason": "WP-ARCH-001 final mapping gate is blocked: eight of the ten mandatory role work logs do not exist at the inspected main snapshot and have no committed history to recover. The required Project Mapping/Senior Engineer protocol prohibits fabricating or reconstructing another role's log. ACC-007 and task closure must remain pending.",
     "reopened_reason": null
   },
   "agent_reviews": [
@@ -1404,7 +1472,7 @@ No consultation is required for the first system-context slice. No specialist re
       "Production/Development/task-catalog.md"
     ]
   },
-  "blocked_reason": null,
+  "blocked_reason": "WP-ARCH-001 final mapping gate is blocked: eight of the ten mandatory role work logs do not exist at the inspected main snapshot and have no committed history to recover. The required Project Mapping/Senior Engineer protocol prohibits fabricating or reconstructing another role's log. ACC-007 and task closure must remain pending.",
   "deferral": null,
   "task_definition": {
     "task_type": "domain-baseline",
