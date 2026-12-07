@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `5 / WAVE-004`
 - Scheduling: `sequential_default`; no parallel execution authorized.
-- Current task result: Design deliverable complete; exact-commit repository quality gate pending.
+- Current task result: Design deliverable complete. Exact-commit CI run 47893850633 exposed two task-record summary mismatches; STEP-002 derives tests_passed from execution_history and records the failure without rewriting prior history. The correction commit must pass exact-commit CI before closure.
 - Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
 
 ## 1. Task scope and source interpretation
@@ -501,12 +501,64 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "follow_up": "Publish the validated design/workspace checkpoint directly to main, verify its exact-commit quality workflow, then append the verified workflow evidence and synchronize WP-APP-001 to done only if all required gates pass.",
       "previous_attempt_hash": null,
       "attempt_hash": "a15d0c70a8b7cf006b7f82faa932364232caa4b794a67b6914c6f56f2fc1e656"
+    },
+    {
+      "attempt_id": "WP-APP-001-STEP-002",
+      "started_at": "2026-12-07T18:45:04.051Z",
+      "ended_at": "2026-12-07T18:45:05.051Z",
+      "result": "partial",
+      "summary": "Diagnosed the failed exact-commit quality run. The two repository-wide Graph Guard errors were both caused by a summary derivation mismatch: execution_summary.tests_passed used a manually paraphrased description instead of the exact passed command recorded in execution_history. Corrected the summary from the canonical attempt records and retained the original CI failure as append-only evidence.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md",
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This corrective attempt is included in the commit that records it; its published commit SHA and exact-commit CI result will be cross-referenced by the next append-only attempt.",
+      "related_commits": [
+        "bc134a11e9daaedb2aa5affc6a6249cc085ab031"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository task-status correction and CI diagnosis only; no device/host experiment performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime change was made.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Reuse prior source-to-design review without re-execution",
+          "command": "No design output changed in this correction-only checkpoint; retain the STEP-001 source-to-design review evidence.",
+          "environment": "GitHub main repository snapshot",
+          "result": "skipped",
+          "run_id": null,
+          "url": null,
+          "note": "The design artifact, source inputs and design work log are unchanged; no repeat review was necessary.",
+          "skipped_reason": "Correction only updates the derived execution summary and records the failed exact-commit CI."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit repository quality workflow diagnosis",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47893850633,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47893850633",
+          "note": "74 unit tests passed; compileall, Windows manifest schema and the standalone Graph Guard passed. The repository-wide Graph Guard reported exactly PASSED_TEST_SUMMARY_MISMATCH and EXECUTION_SUMMARY_DERIVATION_MISMATCH because execution_summary.tests_passed differed from the canonical command string in execution_history. The corrective edit now derives the field directly from that history.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "CI run 47893850633 failed only at repository-wide Task Status execution-summary consistency: the summary had a paraphrase, while the history contained the canonical test command. No source-design, graph topology, schema marker, test suite, or product manifest failure was reported.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify the corrective commit's exact-commit quality workflow. If it passes, append the exact CI evidence in a new checkpoint and close WP-APP-001 only after final Task Status/graph synchronization and the closure commit's own exact-commit CI.",
+      "previous_attempt_hash": "a15d0c70a8b7cf006b7f82faa932364232caa4b794a67b6914c6f56f2fc1e656",
+      "attempt_hash": "94bda1a900415948329cacbad74563b46e88e234c744e22d563ef032f8c50164"
     }
   ],
   "execution_summary": {
-    "attempt_count": 1,
+    "attempt_count": 2,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-APP-001-STEP-001",
+    "last_attempt_id": "WP-APP-001-STEP-002",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -524,11 +576,15 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "Production/Development/base-documents/design-engineer/overall-vision.md",
       "Production/Development/base-documents/design-engineer/task-reports.md"
     ],
-    "related_commits": [],
-    "tests_passed": [
-      "Manual cross-check of WP-APP-001 design deliverable against source Sections 2–3, Catalog, breakdown and approved Design/Structure baselines."
+    "related_commits": [
+      "bc134a11e9daaedb2aa5affc6a6249cc085ab031"
     ],
-    "tests_failed": [],
+    "tests_passed": [
+      "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines."
+    ],
+    "tests_failed": [
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },

@@ -12,3 +12,12 @@
 - **Scope boundary:** No source change, API/protocol/data model change, technology decision, product target/source-root creation, code implementation or product runtime acceptance was authorized. Detailed route identity, Dashboard sources/freshness, Settings persistence and accessibility verification remain with the designated child packages.
 - **Result:** The structural hand-off was accepted and the consolidated design baseline was produced in the established Design Engineer overall-vision file. Acceptance criteria ACC-001 through ACC-007 are manually mapped to the source and artifact. The exact-commit quality workflow remains pending publication and independent GitHub verification; task and graph remain `in_progress`.
 - **Execution mode:** Same-assistant sequential role-scoped passes only. No independent Agent execution is claimed.
+
+
+## 2026-12-07 — Exact-commit CI failure diagnosis and corrective record
+
+- **Exact commit under test:** `bc134a11e9daaedb2aa5affc6a6249cc085ab031`; quality workflow run `47893850633` failed at the repository-wide Task Status integrity step.
+- **Observed results:** 74 unit tests passed; Python compileall passed; Windows manifest schema passed; Graph Guard without `--repo-root` passed (455 tasks, 1,126 edges, zero errors/warnings). The repository-root validation reported exactly `PASSED_TEST_SUMMARY_MISMATCH` and `EXECUTION_SUMMARY_DERIVATION_MISMATCH` for WP-APP-001.
+- **Root cause:** `execution_summary.tests_passed` contained a human paraphrase. Graph Guard derives this field from the exact `command` strings of passed entries in `execution_history[].tests`, so the values did not match byte-for-byte.
+- **Correction:** Append STEP-002 with the failure run ID/URL, preserve STEP-001 unchanged, derive `tests_passed` directly from canonical execution history, and derive `tests_failed`/changed-file/related-commit summaries from all attempts. No Graph Guard rule, test, schema, product requirement or acceptance criterion is weakened or bypassed.
+- **Task state:** Remains `in_progress`; the correction commit must receive a passing exact-commit quality workflow before closure.
