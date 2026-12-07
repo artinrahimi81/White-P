@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `5 / WAVE-004`
 - Scheduling: `sequential_default`; no parallel execution authorized.
-- Current task result: Design baseline and final Project Mapping are complete. Baseline CI run 47894404891 passed on exact SHA 4cb75588f1a04056d781038629010a679a07ae97; mapping commit CI run 47896251999 failed only because the earlier passed GATE-002 environment label was not the canonical CI value. STEP-004 records the failure and corrects the metadata; exact-commit GATE-003 for the correction commit is pending.
+- Current task result: Design baseline and final Project Mapping are complete. Baseline CI run 47894404891 passed on exact SHA 4cb75588f1a04056d781038629010a679a07ae97; mapping runs 47896251999 and 47897195756 remain recorded as failures. STEP-005 corrects the canonical attempt hash calculation by excluding attempt_hash from the payload and repairs the chain links; exact-commit GATE-003 is pending.
 - Canonical deliverable: `Production/Development/base-documents/design-engineer/overall-vision.md`
 
 ## 1. Task scope and source interpretation
@@ -660,7 +660,7 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "contract_changes": [],
       "follow_up": "Verify exact-commit GATE-003 after the mapping commit is published. Then the Senior Engineer must review the completed map/Task Status, record hand-back and synchronize WP-APP-001 to done only if acceptance remains valid.",
       "previous_attempt_hash": "94bda1a900415948329cacbad74563b46e88e234c744e22d563ef032f8c50164",
-      "attempt_hash": "aa901c7604dca9d129fb6bd4880871c47515f1e7855bac6b06262ab4d9c42c44"
+      "attempt_hash": "2d683d628ffa1c620a979138cd75b7806674449ae9873045cb7d28c2eb205579"
     },
     {
       "attempt_id": "WP-APP-001-STEP-004",
@@ -713,14 +713,67 @@ Normal role activation is sequential. Project Structure Engineer performed the s
       "reopened_reason": null,
       "contract_changes": [],
       "follow_up": "Record the exact CI metadata correction and this failed run append-only, publish directly to main, then verify the exact correction commit's repository quality workflow before Senior Engineer closure.",
-      "previous_attempt_hash": "aa901c7604dca9d129fb6bd4880871c47515f1e7855bac6b06262ab4d9c42c44",
-      "attempt_hash": "509ad9b83c13df7308b24ae7e285c5509e1709923ca523020d42e75146b1beac"
+      "previous_attempt_hash": "2d683d628ffa1c620a979138cd75b7806674449ae9873045cb7d28c2eb205579",
+      "attempt_hash": "66365a368ae610a91c0ff2ccfd0c8fdb20a041d4ad23320f111bb82e833ceccf"
+    },
+    {
+      "attempt_id": "WP-APP-001-STEP-005",
+      "started_at": "2026-12-07T19:01:37.181Z",
+      "ended_at": "2026-12-07T19:03:07.181Z",
+      "result": "partial",
+      "summary": "Diagnosed the exact-commit quality failure after the CI environment metadata correction. All 74 unit tests, compileall, product manifest schema and graph-only Graph Guard passed. Repository-wide Graph Guard reported ATTEMPT_HASH_MISMATCH for STEP-003. The validator hashes the canonical JSON payload with the attempt_hash field excluded; the prior correction recalculated the field while accidentally including its old hash value. Recomputed STEP-003 using the canonical payload rule, updated STEP-004's previous_attempt_hash and its hash, and recorded run 47897195756 as the failed evidence for this attempt. No validator or acceptance requirement was weakened.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md",
+        "Production/Development/Tasks/WP-APP-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This hash-chain correction is published with its own main commit; its exact published SHA and quality CI result will be cross-referenced by the next append-only attempt.",
+      "related_commits": [
+        "564d1fbe5da620830777b8a7846071b0ee6c2bfa"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record hash correction and CI diagnosis only; no product/device/runtime experiment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime change was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "No repeat of unchanged design and mapping deliverables",
+          "command": "No design or Project Mapping content changed in this hash-chain correction step; retain the STEP-003 source-to-map review evidence.",
+          "environment": "GitHub main repository snapshot",
+          "result": "skipped",
+          "run_id": null,
+          "url": null,
+          "note": "The correction is limited to the canonical attempt hash chain and the exact-run failure record.",
+          "skipped_reason": "No design/map content was changed in this correction-only step."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-commit quality workflow for mapping metadata correction",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 47897195756,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47897195756",
+          "note": "Run 47897195756 was executed on exact SHA 564d1fbe5da620830777b8a7846071b0ee6c2bfa. 74 unit tests, compileall, Windows manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard reported ATTEMPT_HASH_MISMATCH for STEP-003. The validator's canonical payload excludes the attempt_hash property; STEP-003 was rehashed without including the previous hash value, STEP-004's previous_attempt_hash and hash were then recalculated.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "CI run 47897195756 failed only on ATTEMPT_HASH_MISMATCH for STEP-003. The metadata value environment=CI, run ID and HTTPS URL are now correct. No unit test, compile, manifest, graph structure, design acceptance or product artifact failure occurred.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Publish this canonical hash-chain correction directly to main, then validate the exact commit via repository CI. If Graph Guard passes, record the successful run and perform Senior Engineer final hand-back and task/graph closure.",
+      "previous_attempt_hash": "66365a368ae610a91c0ff2ccfd0c8fdb20a041d4ad23320f111bb82e833ceccf",
+      "attempt_hash": "f3efa9b21fb0bed24f1e7a8b28ffaa73017c9632824962ca3839ee0b78b96593"
     }
   ],
   "execution_summary": {
-    "attempt_count": 4,
+    "attempt_count": 5,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-APP-001-STEP-004",
+    "last_attempt_id": "WP-APP-001-STEP-005",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -747,7 +800,8 @@ Normal role activation is sequential. Project Structure Engineer performed the s
     "related_commits": [
       "bc134a11e9daaedb2aa5affc6a6249cc085ab031",
       "4cb75588f1a04056d781038629010a679a07ae97",
-      "bd3b0f5c0e82e8e9cf03c423b005181173c409b1"
+      "bd3b0f5c0e82e8e9cf03c423b005181173c409b1",
+      "564d1fbe5da620830777b8a7846071b0ee6c2bfa"
     ],
     "tests_passed": [
       "Manual cross-check of main-document.md §§2–3, WP-APP-001 Catalog scope, WP-APP-002..007 breakdown ownership and the approved Design/Structure baselines.",

@@ -30,3 +30,13 @@
 - **Root cause:** The passing prior exact-commit CI run 47894404891 on 4cb75588f1a04056d781038629010a679a07ae97 was recorded with a descriptive environment value rather than the canonical enum CI. Its run ID and HTTPS URL were present, and the run itself was successful.
 - **Coordinator correction:** The Task Status record normalizes GATE-002.environment to CI, retains run ID 47894404891 and its URL, recalculates the canonical attempt hash, and appends STEP-004 with the actual failure of run 47896251999. The tests/acceptance mapping partition and Project Mapping Work Log retain the same evidence.
 - **Acceptance:** No gate or validator was bypassed; no graph status or dependency was changed. WP-APP-001 remains in_progress until the correction commit's exact-CI run succeeds and the coordinator accepts the mapping hand-back.
+
+
+## 2026-12-07 — Canonical attempt-hash correction after exact CI run 47897195756
+
+- **Exact commit under test:** `564d1fbe5da620830777b8a7846071b0ee6c2bfa`; run `47897195756`.
+- **Observed results:** 74 unit tests, Python compileall, Windows manifest schema, and Graph Guard without repo-root all passed. Repository-root Graph Guard reported only `ATTEMPT_HASH_MISMATCH` for `WP-APP-001-STEP-003`.
+- **Root cause:** Graph Guard canonicalizes each attempt using JSON with `ensure_ascii=False`, sorted keys, compact separators `(",", ":")`, and SHA-256 over UTF-8 bytes after excluding the `attempt_hash` property. The previous correction accidentally included the existing `attempt_hash` property while calculating STEP-003, so the resulting value could never match the validator.
+- **Correction:** Recalculate STEP-003 hash over the exact payload excluding `attempt_hash`; update STEP-004.previous_attempt_hash to the corrected STEP-003 hash and recalculate STEP-004 the same way; append STEP-005 for run 47897195756 and link it to the corrected STEP-004 hash. All earlier attempt details and failed CI records remain append-only.
+- **No bypass:** No Graph Guard implementation/test, schema, CI control, acceptance criterion or product requirement was changed. The new exact-commit quality run must pass before closure.
+- **Task state:** WP-APP-001 remains `in_progress`. Senior closure is not yet accepted.

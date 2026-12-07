@@ -148,3 +148,12 @@ Repository CI proves planning/tooling integrity on its exact commit only. It is 
 - **Root cause:** The passed baseline run 47894404891 was correctly linked by run ID and HTTPS URL but its Task Status environment property was labelled descriptively ("GitHub Actions on exact main SHA...") rather than the canonical exact value CI. The validator correctly requires environment=CI.
 - **Correction:** Append-only Task Status step WP-APP-001-STEP-004 records the failure and normalizes the environment label to CI; the previous failed run remains recorded. The actual success of run 47894404891 is unchanged. Exact-commit validation for the correction commit must pass before task closure.
 - **Scope:** This is a Task Status evidence-metadata issue, not a component map, product code, UI, manifest, security or architecture defect. No validation rule is bypassed.
+
+
+### 6. Canonical attempt hash correction — exact CI run 47897195756
+
+- **Commit tested:** `564d1fbe5da620830777b8a7846071b0ee6c2bfa`; [run 47897195756](https://github.com/artinrahimi81/White-P/actions/runs/47897195756) failed only with `ATTEMPT_HASH_MISMATCH` for STEP-003 in repository-root Graph Guard.
+- **Other observed gates:** 74 tests, compileall, Windows manifest schema and standalone graph validation passed.
+- **Validator contract:** canonical JSON uses UTF-8, `ensure_ascii=False`, sorted object keys and compact separators `(",", ":")`; the hash payload excludes the `attempt_hash` field itself.
+- **Correction recorded:** STEP-005 recalculates STEP-003 without its previous attempt_hash, updates STEP-004's preceding-hash link and hash, then adds a new append-only attempt linked to the corrected STEP-004.
+- **Scope:** Only the task-history hash chain and CI diagnosis changed. Map IDs, mapping content, acceptance, graph node shape and project architecture are unchanged. Exact-commit quality CI for the correction is still pending.
