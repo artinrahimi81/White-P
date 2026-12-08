@@ -102,3 +102,36 @@ Each decision remains open until its assigned task supplies implementation-grade
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+
+## WP-AI-LOCAL-001 — Local model execution operations and recovery requirements — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. This entry extends the existing OPS-02 local acquisition/execution concern with the task's specific operational hand-offs. No operational runtime, telemetry pipeline, backup service or deployment is evidenced.
+
+### 1. Local execution operational responsibility map
+
+| Operational element ID | Responsibility / operational concern | Trigger or required evidence | Expected operational behavior | Owner / current state |
+|---|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-OPS-001 | Host readiness and evidence freshness | Host capability snapshot, device/driver/runtime identity, value/unit/method/time/provenance and availability | Re-evaluate when mandatory evidence is missing, stale or materially changed; do not promote unknown telemetry to readiness | WP-AI-LOCAL-007/008/009; specification only, no probe/health service observed |
+| MAP-WP-AI-LOCAL-001-OPS-002 | Model acquisition and verified cache operation | Exact revision, complete artifact inventory, source/redirect provenance, storage preflight, transfer result and verification evidence | Partial/cancelled/corrupt/untrusted artifacts remain inactive; activation is atomic; protect pinned/in-use versions | WP-AI-LOCAL-011/012/013 and WP-MODEL-001; no downloader/cache observed |
+| MAP-WP-AI-LOCAL-001-OPS-003 | Runtime readiness and resource lifecycle | Approved runtime/provider, exact model/format/device support, successful load and resource reservation | Ready only after required gates pass; release reservations on complete/cancel/failure/unload; report safe failure if release fails | WP-AI-LOCAL-014/015/016; runtime and resource telemetry unimplemented |
+| MAP-WP-AI-LOCAL-001-OPS-004 | Session response and cancellation operations | Session/turn identity, exact model revision, context status, runtime result and cancel acknowledgement | Preserve order/isolation; distinguish partial/completed/cancelled/failed results; do not claim a partial answer as final | WP-AI-LOCAL-017/018; no session service or response pipeline observed |
+| MAP-WP-AI-LOCAL-001-OPS-005 | Safe diagnostics and recovery | Non-sensitive operation state, failure category, resource state and recovery outcome | Provide actionable local failure/recovery information while redacting prompts, private output, secrets and sensitive file content; never silently remote-fallback | WP-AI-LOCAL-016/018 and Safety OUT-002; no logging/redaction/egress control tested |
+
+### 2. Operational failure and recovery map
+
+| Condition | Required local operational state | Safe recovery boundary | Evidence required from child implementation |
+|---|---|---|---|
+| Mandatory host probe unavailable/stale | Compatibility evaluation incomplete | Refresh the relevant probe; no compatibility pass/load | Probe provenance/freshness and unavailable-sensor tests |
+| Model source/revision/eligibility unknown | Model not eligible for local activation | Re-establish approved exact revision and local-use evidence | Source/redirect, revision and licence gate tests |
+| Transfer interrupted or cancelled | Partial transfer non-loadable | Resume only same immutable artifact or safely discard; no partial cache activation | Interrupted transfer, cancellation and cleanup tests |
+| Verification mismatch or untrusted artifact | Rejected/quarantined artifact | Preserve last verified revision; require fresh evidence/review | Manifest completeness, integrity/authenticity and atomic promotion tests |
+| Storage or memory insufficient | Operation rejected/cancelled with explicit resource reason | Do not evict in-use/pinned content; release acquired resources | Storage pressure, cache pinning, resource reservation/release tests |
+| Runtime unsupported/load failure/crash | Runtime failed; session result not successful | Contain runtime failure, release reservations, retain verified files, do not remote-fallback | Adapter, isolation, crash-containment and retry tests |
+| Session cancellation/timeout | Turn cancelled or explicit stop failure | Do not report complete output; do not duplicate completed turns on retry | Cancellation acknowledgement, retry idempotency and partial-output tests |
+
+### 3. Observability and operations not selected
+
+This parent baseline does not select a telemetry platform, log schema, metric names, trace exporter, retention duration, crash-report destination, alert threshold, backup engine, restore mechanism, local encryption technology, cache path, update service or operational SLO. Those require child specifications and/or explicit owner decisions. Diagnostics requirements are limited to actionable non-sensitive status and redaction boundaries; they are not evidence of an implemented observability system.
+
+The existing project-level local-operation concept OPS-02 is refined by this entry, not replaced. The AI Compute Network and Blockchain Network have separate node/validator/operations ownership and do not become local inference recovery dependencies.
