@@ -328,63 +328,105 @@ Task-specific Group 2 checks:
       "description": "The local inference domain boundary, components, responsibilities, interfaces and state ownership are defined from the source without blending local inference with AI Compute Network or Blockchain Network operation.",
       "expected_result": "One coherent local execution boundary exists; local inference does not require remote compute-node or blockchain participation; consumers and child owners are explicit.",
       "verification_method": "Manual traceability review against main-document.md §§2,5,29, the accepted WP-APP-001 design baseline, WP-MODEL-001 model-domain contract and selected Catalog entry.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": "Senior re-review of OUT-001 §§1–2 and 8 against source §§2/5/29 and accepted WP-APP-001/WP-MODEL-001 boundaries confirms local inference is host-bound and independent from compute-network/blockchain participation; responsibility and child owners are explicit."
     },
     {
       "id": "ACC-002",
       "description": "The hardware inventory specifies every source-required compatibility dimension and the model/context memory inputs.",
       "expected_result": "CPU, GPU, RAM, VRAM, storage, GPU driver, runtime compatibility and model/context execution capacity are individually defined with required/observed data and evidence expectations; no unsupported vendor/runtime prerequisite is assumed.",
       "verification_method": "Review inventory and measurement contract against source §5.1 and the accepted model-domain interface boundary.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": "OUT-001 §3 plus FE-001 §14.2 define CPU, GPU, RAM, VRAM, storage, driver, runtime and model/context inputs individually, including units, evidence provenance, freshness and unavailable states."
     },
     {
       "id": "ACC-003",
       "description": "The three source-defined hardware compatibility outcomes are measurable and correctly separated.",
       "expected_result": "Not Compatible when any critical minimum is unmet; Compatible when every critical resource reaches at least 1.20× requirement; Compatible with Performance Warning when all minimums are met but at least one is below 1.20×. The margin is explicitly provisional; missing mandatory telemetry makes the test incomplete, not compatible.",
       "verification_method": "Boundary-value/manual review of the compatibility predicate against source §§5.1–5.2; benchmark work calibrates the provisional threshold later.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": "OUT-001 §4 and FE-001 §14.3 define the three source outcomes and exact 1.20x provisional boundary; mandatory missing/stale evidence is incomplete, not compatible; benchmark calibration is retained for child tasks."
     },
     {
       "id": "ACC-004",
       "description": "The local acquisition, artifact verification and activation lifecycle consumes the approved model revision/provenance contract and fails closed.",
       "expected_result": "Acquisition is bound to an exact eligible revision and official/approved origin; integrity and authenticity remain distinct; incomplete or unverified artifacts cannot be activated.",
       "verification_method": "Review lifecycle/state transitions and failure cases against source §§2,5.3 and WP-MODEL-001's exact-version provenance/integrity contract; no downloader implementation is claimed.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": "OUT-001 §5 and OUT-002 §§3–6 consume WP-MODEL-001 exact revision/provenance/licence evidence, separate origin/integrity/authenticity/eligibility and prohibit activating incomplete/unverified artifacts."
     },
     {
       "id": "ACC-005",
       "description": "The model runtime and local inference lifecycle are specified without choosing an unapproved Windows framework or runtime.",
       "expected_result": "Runtime readiness, model load/use/unload, memory/resource ownership, inference completion/failure and local-session boundaries are defined. WP-ARCH-020 remains the authority for Windows technology approval; no runtime product is claimed.",
       "verification_method": "Cross-check domain architecture against the current pending_decision Windows manifest and WP-ARCH-020 decision boundary.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": "OUT-001 §6 preserves technology-neutral lifecycle boundaries and owner approval under WP-ARCH-020; current manifest remains pending_decision and no runtime is asserted as selected."
     },
     {
       "id": "ACC-006",
       "description": "Local conversation/session behavior and context-capacity constraints are defined at the domain boundary.",
       "expected_result": "A session is associated with its selected exact model revision and local runtime; context capacity is tied to actual model/runtime/hardware limits; cancellation and resource-release expectations are explicit; detailed implementation remains assigned to the relevant child task.",
       "verification_method": "Review session state, ownership and cancellation expectations against source §5 and WP-AI-LOCAL child definitions; do not invent persistence or cloud-sync policy.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": "OUT-001 §7 and OUT-002's local session privacy assessment define exact-revision session binding, context, ordering, cancellation, partial/completed output distinctions and resource-release expectations without inventing persistence/cloud sync."
     },
     {
       "id": "ACC-007",
       "description": "Failure, safe-stop and recovery requirements cover local acquisition and inference operations.",
       "expected_result": "Insufficient storage, interrupted/cancelled download, provenance/integrity failure, missing/incompatible drivers or runtime, memory shortage, load failure, runtime crash and cancellation have explicit expected states, cleanup and safe recovery behavior; no unverified artifact is executed.",
       "verification_method": "Scenario-by-scenario manual review of the domain state/failure matrix and Safety Engineer hand-off; product effectiveness remains unverified until implementation tests.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": null
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
+      "rationale": "OUT-001 §§5–9 and OUT-002 §§3–6 cover interrupted/cancelled downloads, provenance/integrity failures, storage/memory shortage, missing driver/runtime, load failure, crash and cancellation with expected fail-closed/recovery behaviors; deployed effectiveness remains unverified."
     },
     {
       "id": "ACC-008",
@@ -438,7 +480,10 @@ Task-specific Group 2 checks:
     "Production/Development/Tasks/WP-AI-LOCAL-001/feasibility-engineer/work-log.md",
     "https://github.com/artinrahimi81/White-P/commit/dca0708b7fd147afcd0983d814ceac6e2235f78f",
     "https://github.com/artinrahimi81/White-P/commit/d13f2857140dbe189c65f8d650274fa652dabfb7",
-    "https://github.com/artinrahimi81/White-P/actions/runs/48035900307"
+    "https://github.com/artinrahimi81/White-P/actions/runs/48035900307",
+    "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md",
+    "https://github.com/artinrahimi81/White-P/commit/1f70170ac7a2cadcbe635bb4216289935e965922",
+    "https://github.com/artinrahimi81/White-P/actions/runs/48036405167"
   ],
   "execution_history": [
     {
@@ -760,12 +805,98 @@ Task-specific Group 2 checks:
       "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, opened, hashed or executed.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade, installation, migration or product state transition was performed.",
       "attempt_hash": "eca798b7556da76a76a32acc9762a20e82f14be6d02200c9f3be305feab476d4"
+    },
+    {
+      "attempt_id": "WP-AI-LOCAL-001-STEP-006",
+      "started_at": "2026-12-08T10:07:19Z",
+      "ended_at": "2026-12-08T10:14:34.237Z",
+      "result": "partial",
+      "summary": "Senior Engineer re-reviewed OUT-001 including FE-001 Sections 14.1–14.9 against the read-only source, Catalog, child work breakdown, accepted WP-APP-001/WP-MODEL-001 boundaries, current manifest and graph. ACC-001..ACC-007 pass at specification scope; ACC-008 remains pending final Project Mapping OUT-003. GATE-001 passed again. Exact-main CI run 48036405167 passed on status checkpoint c655b57c80dd10ee51cc92d45961f12a2c6c1374. Task remains in_progress.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Senior Engineer re-review of OUT-001 including FE-001 and OUT-002",
+          "command": "Review OUT-001 Sections 1–14, OUT-002 Sections 1–9, source §§2/5/29, Catalog, execution breakdown, accepted prerequisite baselines and current Manifest.",
+          "result": "passed",
+          "environment": "Repository review",
+          "run_id": null,
+          "url": null,
+          "note": "ACC-001..ACC-007 pass for domain specification scope. ACC-008 remains pending because final mapping OUT-003/GATE-004 has not been produced."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "security",
+          "name": "Safety Engineer local execution safety review",
+          "command": "Assess local assets, trust boundaries, threat scenarios, fail-closed handling, privacy, failure recovery and residual risk.",
+          "result": "passed",
+          "environment": "Design review",
+          "run_id": null,
+          "url": null,
+          "note": "The Safety Engineer OUT-002 and GATE-002 design review remain valid; no deployed control effectiveness is claimed."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow for OUT-001 FE-001 commit",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48035900307,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48035900307",
+          "note": "Exact OUT-001+FE-001 commit dca0708b7fd147afcd0983d814ceac6e2235f78f; all 17 reported steps passed."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow for Senior re-review checkpoint",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48036405167,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48036405167",
+          "note": "Exact Task Status checkpoint c655b57c80dd10ee51cc92d45961f12a2c6c1374; all 17 steps passed including repository-root Graph Guard and execution-record validation."
+        },
+        {
+          "gate_id": "GATE-004",
+          "kind": "documentation",
+          "name": "Final Project Mapping hand-back",
+          "command": "Create/review OUT-003 mapping from source requirements to actual/current and target components, contracts, workflows, child tasks and acceptance evidence.",
+          "result": "not_run",
+          "environment": "GitHub main snapshot",
+          "run_id": null,
+          "url": null,
+          "note": "Project Mapping is not yet activated; it may be activated after this Task Status checkpoint CI succeeds."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "After exact-main CI succeeds on this checkpoint, activate Project Mapping Engineer exactly once for the final OUT-003/GATE-004 hand-back. Audit all ten role logs and twelve existing mapping partitions; keep ACC-008 pending until that output is reviewed.",
+      "commit_sha": "1f70170ac7a2cadcbe635bb4216289935e965922",
+      "related_commits": [
+        "dca0708b7fd147afcd0983d814ceac6e2235f78f",
+        "d13f2857140dbe189c65f8d650274fa652dabfb7",
+        "c655b57c80dd10ee51cc92d45961f12a2c6c1374",
+        "1f70170ac7a2cadcbe635bb4216289935e965922"
+      ],
+      "previous_attempt_hash": "eca798b7556da76a76a32acc9762a20e82f14be6d02200c9f3be305feab476d4",
+      "commit_sha_reason": "This attempt records the Senior Engineer re-review in 1f70170ac7a2cadcbe635bb4216289935e965922 and uses the exact FE-001 and Task Status CI evidence for dca0708b7fd147afcd0983d814ceac6e2235f78f and c655b57c80dd10ee51cc92d45961f12a2c6c1374.",
+      "device_and_host_details_redacted": "Not applicable: no local host hardware or physical device was inspected during specification acceptance.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was retrieved or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime-state change was performed.",
+      "attempt_hash": "d76bc0cd003c93b49bc34f67665ad58e88ff0362a0f092f461ec4785eaf42d5d"
     }
   ],
   "execution_summary": {
-    "attempt_count": 5,
+    "attempt_count": 6,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-LOCAL-001-STEP-005",
+    "last_attempt_id": "WP-AI-LOCAL-001-STEP-006",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -794,12 +925,16 @@ Task-specific Group 2 checks:
       "ac51c11a72f5bb4d2e273a120487ed7d27f455f7",
       "d43c9b59a4d7f7b18c3a70469d8de5c173ecee9f",
       "dca0708b7fd147afcd0983d814ceac6e2235f78f",
-      "d13f2857140dbe189c65f8d650274fa652dabfb7"
+      "d13f2857140dbe189c65f8d650274fa652dabfb7",
+      "c655b57c80dd10ee51cc92d45961f12a2c6c1374",
+      "1f70170ac7a2cadcbe635bb4216289935e965922"
     ],
     "tests_passed": [
       "Bootstrap Task Status JSON parse, marker uniqueness, three-field graph node, ten canonical role paths and three existing report destinations online",
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-      "Assess local assets and trust boundaries, model acquisition and artifact threats, prompt/session privacy, fail-closed behavior, safe recovery, residual risk and control status."
+      "Assess local assets and trust boundaries, model acquisition and artifact threats, prompt/session privacy, fail-closed behavior, safe recovery, residual risk and control status.",
+      "Review OUT-001 Sections 1–14, OUT-002 Sections 1–9, source §§2/5/29, Catalog, execution breakdown, accepted prerequisite baselines and current Manifest.",
+      "Assess local assets, trust boundaries, threat scenarios, fail-closed handling, privacy, failure recovery and residual risk."
     ],
     "tests_failed": [
       "GitHub Actions White-P task graph quality gate",
@@ -1294,9 +1429,14 @@ Task-specific Group 2 checks:
       "check": "Enforce one normal activation per role and bounded consultation-only responses.",
       "expected_result": "The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed.",
       "evidence_required": "Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md"
+      ],
+      "rationale": "All selected normal roles (Project Structure, Execution, Safety and Feasibility) each have exactly one activation and are completed; QA/Design/UX/Idea roles remain correctly not_applicable with reasons; Project Mapping remains queued at zero activations and is the only remaining specialist. Ten canonical role logs are retained."
     },
     {
       "role_id": "senior-engineer",
@@ -2251,9 +2391,14 @@ Task-specific Group 2 checks:
       "check": "Preserve the exact source §2/§5/§29 requirements and the Task Catalog's five-child ownership boundary.",
       "expected_result": "All outputs map to source clauses and no child deliverable is absorbed into the parent.",
       "evidence_required": "Source sections, Catalog entry, graph and child-task identifiers.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md"
+      ],
+      "rationale": "Re-checked read-only source §§2/5/29, Catalog and the five-child ownership map after FE-001; OUT-001/OUT-002 preserve child boundaries and no child deliverable is absorbed."
     },
     {
       "role_id": "senior-engineer",
@@ -2262,9 +2407,14 @@ Task-specific Group 2 checks:
       "check": "Confirm the three graph-listed direct edges are validated and retain sequential scheduling.",
       "expected_result": "All three direct predecessor records show done and validated; one Task remains active.",
       "evidence_required": "Graph snapshot, predecessor records and source-baseline record.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md"
+      ],
+      "rationale": "Current graph still has exactly three validated direct edges WP-INIT-002, WP-APP-001 and WP-MODEL-001, all done; WP-AI-LOCAL-001 is topo 23 / WAVE-005 / sequential_default with one in_progress Task."
     },
     {
       "role_id": "project-structure-engineer",
