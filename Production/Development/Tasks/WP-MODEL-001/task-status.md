@@ -11,14 +11,14 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: WP-MODEL-001 resumed after exact-main quality run 47907617930 succeeded on SHA e2d95b8c872e9356c5807359b36bc82054446593. All four prior attempt records and chain links were revalidated; the ten canonical role logs are present. Project Structure Engineer remains first and queued with activation count zero; substantive domain output is pending.
+- Current task result: Project Structure Engineer completed its single structural activation; the Feasibility Engineer completed one normal activation and authored Model Catalogue Domain Baseline v0.1.0-draft. GATE-001 source-to-domain review passed. Exact-main quality run 47992576259 succeeded on parent SHA 223200aad0d255daa4e24ac862ab3960a158b8ac after the evidence-path repair. Safety review and final Project Mapping remain pending; this Task remains in_progress.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
 - Title: Model catalogue, provenance and licence compliance
 - Objective: Establish a source-traceable, versioned domain contract for model metadata, provenance, artifact integrity, licence evidence and deployment eligibility.
 - Task type: `domain-baseline` (Catalog Type: Domain baseline / specification gate).
-- Current normal specialist turn: `feasibility-engineer` queued; Project Structure Engineer completed its single normal activation.
+- Current normal specialist turn: `safety-engineer` queued; Feasibility Engineer completed its single normal activation; Project Mapping remains the final role.
 - Orchestration state: `active`.
 
 ## 2. Source interpretation and boundaries
@@ -39,17 +39,17 @@
 ## 4. Deliverables and acceptance criteria
 | ID | Acceptance check | Expected result | Verification | Status |
 |---|---|---|---|---|
-| ACC-001 | The versioned model metadata schema covers all source-required catalogue fields and makes field type, unit, provenance and unknown-value behavior explicit. | Model identity/version, publisher/repository, architecture, parameter count, size/type, supported tasks, minimum/recommended hardware, RAM/VRAM, download size, quantization, inference compatibility, context length and licence/restrictions are represented with typed, traceable fields. | Review the versioned schema against source §4 and WP-MODEL-001 Catalog acceptance; inspect all field types, units and unknown-value semantics. | pending |
-| ACC-002 | Model identity, exact revision and artifact provenance prevent collisions and silent revision substitution. | A model and each exact revision/artifact are uniquely traceable to publisher, official repository and immutable revision; unknown or mutable revision metadata is never inferred as a verified release. | Inspect the model identity/revision and provenance contract, including exact artifact inventory, source and revision binding. | pending |
-| ACC-003 | Approved-source and provenance rules distinguish official origin, publisher claims, retrieved bytes and authenticity evidence. | Only evidence-backed official/approved origins and pinned revisions are eligible; source changes and redirects are visible and fail closed until reviewed. | Review source registry policy, provenance fields and failure cases against §§2 and 4.1 and the WP-MODEL-003/WP-MODEL-009/010 boundaries. | pending |
+| ACC-001 | The versioned model metadata schema covers all source-required catalogue fields and makes field type, unit, provenance and unknown-value behavior explicit. | Model identity/version, publisher/repository, architecture, parameter count, size/type, supported tasks, minimum/recommended hardware, RAM/VRAM, download size, quantization, inference compatibility, context length and licence/restrictions are represented with typed, traceable fields. | Review the versioned schema against source §4 and WP-MODEL-001 Catalog acceptance; inspect all field types, units and unknown-value semantics. | passed |
+| ACC-002 | Model identity, exact revision and artifact provenance prevent collisions and silent revision substitution. | A model and each exact revision/artifact are uniquely traceable to publisher, official repository and immutable revision; unknown or mutable revision metadata is never inferred as a verified release. | Inspect the model identity/revision and provenance contract, including exact artifact inventory, source and revision binding. | passed |
+| ACC-003 | Approved-source and provenance rules distinguish official origin, publisher claims, retrieved bytes and authenticity evidence. | Only evidence-backed official/approved origins and pinned revisions are eligible; source changes and redirects are visible and fail closed until reviewed. | Review source registry policy, provenance fields and failure cases against §§2 and 4.1 and the WP-MODEL-003/WP-MODEL-009/010 boundaries. | passed |
 | ACC-004 | Artifact integrity is a separate acceptance gate from source provenance and licence review. | Digest/signature evidence is bound to the exact revision and artifact manifest; mismatches, missing trusted integrity evidence or unverifiable artifacts block activation and require quarantine/audit. | Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity. | pending |
 | ACC-005 | Licence evidence and assessment are version-specific and cover weights, code and related artifacts without unsupported legal conclusions. | Each assessment record identifies exact revision/artifact scope, licence text/source, review date/reviewer, attribution and restrictions; unknown or ambiguous terms remain unresolved and cannot silently pass. | Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013. | pending |
-| ACC-006 | Eligibility is separately assessed for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | No permission is inferred from another usage context; local approval does not imply node distribution, redistribution or commercial use. Restricted and unknown cases remain context-specifically blocked. | Review the context matrix and the WP-MODEL-005/WP-MODEL-014 boundaries; verify that unknown evidence is not treated as approval. | pending |
-| ACC-007 | Hardware/runtime compatibility and license eligibility remain separate gates, and unapproved model/runtime choices remain open. | Capability evidence differentiates publisher-supplied, repository-observed and measured/benchmarked values; the source's 20% margin is provisional until benchmark validation; no model family, Windows framework or runtime is selected. | Cross-check §§5,9,31.1, the pending Windows product manifest and WP-MODEL-006/WP-MODEL-015/016 ownership. | pending |
+| ACC-006 | Eligibility is separately assessed for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | No permission is inferred from another usage context; local approval does not imply node distribution, redistribution or commercial use. Restricted and unknown cases remain context-specifically blocked. | Review the context matrix and the WP-MODEL-005/WP-MODEL-014 boundaries; verify that unknown evidence is not treated as approval. | passed |
+| ACC-007 | Hardware/runtime compatibility and license eligibility remain separate gates, and unapproved model/runtime choices remain open. | Capability evidence differentiates publisher-supplied, repository-observed and measured/benchmarked values; the source's 20% margin is provisional until benchmark validation; no model family, Windows framework or runtime is selected. | Cross-check §§5,9,31.1, the pending Windows product manifest and WP-MODEL-006/WP-MODEL-015/016 ownership. | passed |
 | ACC-008 | The baseline is traceable to its source, prerequisites and consuming child work packages without duplicating implementation ownership. | Outputs map to WP-MODEL-002..006 and their child contracts; current repository state is separated from target state; unresolved owner/legal decisions remain explicit. | Final Project Mapping review of the ten role logs, Task Status, relevant map partitions, catalog and exact-main evidence. | pending |
 
 Expected outputs:
-- OUT-001: Feasibility-owned model-domain baseline: versioned metadata schema; official-source and provenance rules; distinct artifact integrity/authenticity contract; per-exact-version licence evidence review framework; and usage-context deployment eligibility matrix. — `Production/Development/base-documents/project-structure-engineer/task-reports.md` (pending; not yet created/verified).
+- OUT-001: Feasibility-owned model-domain baseline, version 0.1.0-draft: metadata fields, approved-source/provenance contract, distinct integrity/authenticity rules, exact-version licence evidence framework and usage-context eligibility matrix. — `Production/Development/base-documents/project-structure-engineer/task-reports.md` (verified output; draft awaiting Safety and final Mapping review).
 - OUT-002: Safety review of model-source trust boundaries, supply-chain and artifact threats, safe failure/quarantine requirements, licence/usage risk and unresolved security decisions. — `Production/Development/base-documents/safety-engineer/task-reports.md` (pending; not yet created/verified).
 - OUT-003: Final Project Mapping hand-back and append-only updates to the canonical model-domain, interface, security, decision and requirement-traceability map partitions. — `Production/Development/base-documents/project-mapping-engineer/task-reports.md` (pending; not yet created/verified).
 
@@ -58,7 +58,7 @@ Expected outputs:
 |---:|---|---|---|---|---|
 | 0 | senior-engineer | Mandatory coordination, task selection, prerequisite checks, scope and final independent acceptance; no separate normal specialist turn. | Task Status / coordinator work log | project-mapping-engineer | active coordinator |
 | 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | completed |
-| 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | queued |
+| 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | completed |
 | 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | queued |
 | 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | queued (final stage only) |
 
@@ -199,30 +199,30 @@ Task-specific Group 2 checks:
 | UX-08 | Preserve terminology, navigation and predictable state transitions. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
 
 ### feasibility-engineer
-- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- State: `completed`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
-- Assignment: Primary owner in Task Catalog; the core output is a model catalogue, source/provenance, version-specific licence assessment and deployment-eligibility domain baseline.
+- Assignment: Primary owner in Task Catalog; completed the first substantive versioned model catalogue/provenance/licence domain baseline. The report remains a draft pending Safety and final Project Mapping review.
 | Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| FE-01 | Assess technical feasibility and platform/architecture constraints. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| FE-02 | Assess effort, duration and sequencing realistically. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| FE-05 | List assumptions and evidence required to validate them. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| FE-06 | State estimate confidence, uncertainty and missing information. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| FE-07 | Compare realistic alternatives and fallbacks. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| FE-01 | Assess technical feasibility and platform/architecture constraints. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| FE-02 | Assess effort, duration and sequencing realistically. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| FE-05 | List assumptions and evidence required to validate them. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| FE-06 | State estimate confidence, uncertainty and missing information. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| FE-07 | Compare realistic alternatives and fallbacks. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
 Task-specific Group 2 checks:
 | Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| FE-T01 | Define a versioned model metadata domain schema covering every source-required catalogue field, with explicit field types, units, provenance and unknown-value behavior. | The schema has typed identity, revision, artifact, capability, hardware, quantization, runtime-compatibility and licence-evidence fields; unknown values are never inferred. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| FE-T02 | Define the approved-source and provenance contract for publisher identity, official repository, immutable revision, retrieval provenance and redirect/source changes. | Every catalogue entry is tied to a publisher, approved origin and exact revision; no unapproved source or floating latest revision is silently accepted. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| FE-T03 | Define an artifact integrity/authenticity contract distinct from source provenance, including manifest-to-artifact binding and failure/quarantine behavior. | Each artifact has an explicit digest/signature evidence reference bound to exact revision; mismatch or unverifiable integrity blocks activation and preserves auditable evidence. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| FE-T04 | Define the exact-version licence evidence and review record for weights, code and associated artifacts, without making unsupported legal conclusions. | Each assessment cites exact revision, artifact scope, primary licence text/source, retrieval/review date, reviewer, attribution and restrictions; unknown or ambiguous terms remain blocked for review. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| FE-T05 | Define deployment-eligibility decisions separately for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | Each usage context receives its own evidence-backed allow/restrict/block/unknown result; local eligibility never implies distributed or redistribution eligibility. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| FE-T06 | Separate publisher-supplied capability claims, repository-observed metadata, locally measured hardware and benchmark-derived compatibility evidence. | Every figure records source, unit, collection/test method and confidence; the source's 20% hardware margin remains provisional until benchmarks validate it. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| FE-T07 | Identify unresolved model-selection, modality, pipeline partitioning, Windows runtime and legal approval dependencies without deciding them. | Open questions are assigned to their authoritative tasks/owner decisions; no model family, exact model version, runtime or legal interpretation is assumed. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| FE-T08 | Map the parent baseline to WP-MODEL-002..006 and their children so downstream contracts consume explicit outputs without duplicating ownership. | Each child package has a defined consumed output and retained boundary; no child implementation or task ownership is absorbed into WP-MODEL-001. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| FE-T01 | Define a versioned model metadata domain schema covering every source-required catalogue field, with explicit field types, units, provenance and unknown-value behavior. | The schema has typed identity, revision, artifact, capability, hardware, quantization, runtime-compatibility and licence-evidence fields; unknown values are never inferred. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| FE-T02 | Define the approved-source and provenance contract for publisher identity, official repository, immutable revision, retrieval provenance and redirect/source changes. | Every catalogue entry is tied to a publisher, approved origin and exact revision; no unapproved source or floating latest revision is silently accepted. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| FE-T03 | Define an artifact integrity/authenticity contract distinct from source provenance, including manifest-to-artifact binding and failure/quarantine behavior. | Each artifact has an explicit digest/signature evidence reference bound to exact revision; mismatch or unverifiable integrity blocks activation and preserves auditable evidence. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| FE-T04 | Define the exact-version licence evidence and review record for weights, code and associated artifacts, without making unsupported legal conclusions. | Each assessment cites exact revision, artifact scope, primary licence text/source, retrieval/review date, reviewer, attribution and restrictions; unknown or ambiguous terms remain blocked for review. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| FE-T05 | Define deployment-eligibility decisions separately for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | Each usage context receives its own evidence-backed allow/restrict/block/unknown result; local eligibility never implies distributed or redistribution eligibility. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| FE-T06 | Separate publisher-supplied capability claims, repository-observed metadata, locally measured hardware and benchmark-derived compatibility evidence. | Every figure records source, unit, collection/test method and confidence; the source's 20% hardware margin remains provisional until benchmarks validate it. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| FE-T07 | Identify unresolved model-selection, modality, pipeline partitioning, Windows runtime and legal approval dependencies without deciding them. | Open questions are assigned to their authoritative tasks/owner decisions; no model family, exact model version, runtime or legal interpretation is assumed. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| FE-T08 | Map the parent baseline to WP-MODEL-002..006 and their children so downstream contracts consume explicit outputs without duplicating ownership. | Each child package has a defined consumed output and retained boundary; no child implementation or task ownership is absorbed into WP-MODEL-001. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
 
 ### idea-alignment-engineer
 - State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
@@ -350,8 +350,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "description": "The versioned model metadata schema covers all source-required catalogue fields and makes field type, unit, provenance and unknown-value behavior explicit.",
       "expected_result": "Model identity/version, publisher/repository, architecture, parameter count, size/type, supported tasks, minimum/recommended hardware, RAM/VRAM, download size, quantization, inference compatibility, context length and licence/restrictions are represented with typed, traceable fields.",
       "verification_method": "Review the versioned schema against source §4 and WP-MODEL-001 Catalog acceptance; inspect all field types, units and unknown-value semantics.",
-      "evidence": [],
-      "status": "pending",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "status": "passed",
       "rationale": null
     },
     {
@@ -359,8 +363,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "description": "Model identity, exact revision and artifact provenance prevent collisions and silent revision substitution.",
       "expected_result": "A model and each exact revision/artifact are uniquely traceable to publisher, official repository and immutable revision; unknown or mutable revision metadata is never inferred as a verified release.",
       "verification_method": "Inspect the model identity/revision and provenance contract, including exact artifact inventory, source and revision binding.",
-      "evidence": [],
-      "status": "pending",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
       "rationale": null
     },
     {
@@ -368,8 +376,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "description": "Approved-source and provenance rules distinguish official origin, publisher claims, retrieved bytes and authenticity evidence.",
       "expected_result": "Only evidence-backed official/approved origins and pinned revisions are eligible; source changes and redirects are visible and fail closed until reviewed.",
       "verification_method": "Review source registry policy, provenance fields and failure cases against §§2 and 4.1 and the WP-MODEL-003/WP-MODEL-009/010 boundaries.",
-      "evidence": [],
-      "status": "pending",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
       "rationale": null
     },
     {
@@ -379,7 +392,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "verification_method": "Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity.",
       "evidence": [],
       "status": "pending",
-      "rationale": null
+      "rationale": "Awaiting the independent Safety Engineer threat and trust-boundary review before final acceptance."
     },
     {
       "id": "ACC-005",
@@ -388,15 +401,19 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "verification_method": "Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013.",
       "evidence": [],
       "status": "pending",
-      "rationale": null
+      "rationale": "The domain evidence framework is defined; a concrete exact-version legal/licence decision requires a selected revision and the owning governance/approval path."
     },
     {
       "id": "ACC-006",
       "description": "Eligibility is separately assessed for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download.",
       "expected_result": "No permission is inferred from another usage context; local approval does not imply node distribution, redistribution or commercial use. Restricted and unknown cases remain context-specifically blocked.",
       "verification_method": "Review the context matrix and the WP-MODEL-005/WP-MODEL-014 boundaries; verify that unknown evidence is not treated as approval.",
-      "evidence": [],
-      "status": "pending",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "status": "passed",
       "rationale": null
     },
     {
@@ -404,8 +421,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "description": "Hardware/runtime compatibility and license eligibility remain separate gates, and unapproved model/runtime choices remain open.",
       "expected_result": "Capability evidence differentiates publisher-supplied, repository-observed and measured/benchmarked values; the source's 20% margin is provisional until benchmark validation; no model family, Windows framework or runtime is selected.",
       "verification_method": "Cross-check §§5,9,31.1, the pending Windows product manifest and WP-MODEL-006/WP-MODEL-015/016 ownership.",
-      "evidence": [],
-      "status": "pending",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/windows-product-build.json",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "status": "passed",
       "rationale": null
     },
     {
@@ -415,10 +437,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "verification_method": "Final Project Mapping review of the ten role logs, Task Status, relevant map partitions, catalog and exact-main evidence.",
       "evidence": [],
       "status": "pending",
-      "rationale": null
+      "rationale": "Awaiting the mandatory final Project Mapping review and traceability hand-back."
     }
   ],
-  "actual_output_paths": [],
+  "actual_output_paths": [
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+  ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
     "Production/Development/task-catalog.md",
@@ -439,7 +463,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
     "Production/Development/base-documents/project-structure-engineer/task-reports.md",
     "Production/Development/base-documents/safety-engineer/task-reports.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
   ],
   "execution_history": [
     {
@@ -765,18 +790,60 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime changed.",
       "previous_attempt_hash": "376629406c52d1b9aad8b4ce5bcad5e78c29c067a1e96dc7771fb0e47827ce72",
       "attempt_hash": "eed88a2b1e21761007960a70d22d8070c01d9ee07e0959d991759a7dc0571cd2"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-010",
+      "started_at": "2026-12-08T05:16:00Z",
+      "ended_at": "2026-12-08T05:20:00Z",
+      "result": "succeeded",
+      "summary": "Completed the Feasibility Engineer's single normal activation and authored Model Catalogue Domain Baseline v0.1.0-draft in the assigned canonical report. The draft covers source-required catalogue fields, exact revision identity, approved-source/provenance evidence, separate artifact integrity and authenticity, per-version licence evidence, context-specific eligibility, hardware/runtime evidence boundaries, provisional 20% margin, fail-closed unknown handling, distributed Pipeline Parallelism boundary and WP-MODEL-002..016 ownership. The source-to-domain traceability review passed. Safety review and final Project Mapping remain queued; WP-MODEL-001 stays in_progress.",
+      "changed_files": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This role output, work-log and Task Status checkpoint are published in the immediately following direct-main commit; the commit cannot embed its own SHA.",
+      "related_commits": [
+        "223200aad0d255daa4e24ac862ab3960a158b8ac"
+      ],
+      "tests": [
+        {
+          "name": "Feasibility source-to-domain traceability review",
+          "command": "Manual source-to-domain traceability review: main-document.md §§2, 4, 4.1, 5, 9 and 31.1; Task Catalog WP-MODEL-001 and WP-MODEL-002..006; EWB WP-MODEL-007..016; Windows manifest pending decision.",
+          "result": "passed",
+          "environment": "Pinned repository snapshot at parent main SHA 223200aad0d255daa4e24ac862ab3960a158b8ac; source and task contracts reviewed from that snapshot.",
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "run_id": null,
+          "url": null,
+          "note": "The draft covers the source-required catalogue fields with type/unit/provenance and unknown semantics; separates publisher claims, repository observations, retrieved-byte integrity and authenticity; defines exact-revision licence evidence and independent usage contexts; preserves provisional hardware margin and open model/runtime/legal decisions; and keeps child ownership distinct. This is a domain-specification review, not an implementation or legal clearance."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Commit the Feasibility report and role checkpoint directly to main; record exact-commit quality CI; then activate Safety Engineer for supply-chain, artifact, trust-boundary and fail-closed review. Project Mapping remains the final role.",
+      "device_and_host_details_redacted": "Not applicable: domain specification only; no Windows device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime changed.",
+      "previous_attempt_hash": "eed88a2b1e21761007960a70d22d8070c01d9ee07e0959d991759a7dc0571cd2",
+      "attempt_hash": "af3f8e7bf9b1bf081befb9e08b3bc4a2d34cd056684057722c08178e9163b509"
     }
   ],
   "execution_summary": {
-    "attempt_count": 9,
+    "attempt_count": 10,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-009",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-MODEL-001-STEP-010",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-MODEL-001/task-status.md",
       "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
-      "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md"
+      "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+      "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+      "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
     ],
     "related_commits": [
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
@@ -787,16 +854,18 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "e2d95b8c872e9356c5807359b36bc82054446593",
       "22cb5d559a7724f3f57bc5c2411b29008b762d72",
       "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef",
-      "c24787a95c608de2a5bdad9374a4f02516178087"
+      "c24787a95c608de2a5bdad9374a4f02516178087",
+      "223200aad0d255daa4e24ac862ab3960a158b8ac"
     ],
     "tests_passed": [
-      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "Manual source-to-domain traceability review: main-document.md §§2, 4, 4.1, 5, 9 and 31.1; Task Catalog WP-MODEL-001 and WP-MODEL-002..006; EWB WP-MODEL-007..016; Windows manifest pending decision."
     ],
     "tests_failed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": "The exact-main repository integrity gate exposed invalid evidence path types. A limited Task Status evidence-reference correction is required before proceeding to the Feasibility deliverable."
+    "reopened_reason": null
   },
   "agent_reviews": [
     {
@@ -896,12 +965,20 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     },
     {
       "role_id": "feasibility-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "FE-01",
+        "FE-02",
+        "FE-03",
+        "FE-04",
+        "FE-05",
+        "FE-06",
+        "FE-07"
+      ],
       "task_specific_parameter_ids": [
         "FE-T01",
         "FE-T02",
@@ -1079,9 +1156,17 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
           "ACC-006",
           "ACC-007"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": []
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+          "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+          "Production/task-decomposition/main-document.md",
+          "Production/Development/task-catalog.md",
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+        ]
       },
       {
         "output_id": "OUT-002",
@@ -1946,8 +2031,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Assess technical feasibility and platform/architecture constraints.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/windows-product-build.json"
+      ],
       "rationale": null
     },
     {
@@ -1957,8 +2046,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Assess effort, duration and sequencing realistically.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -1968,8 +2061,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify economic, hardware, service, skill and maintenance resources.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
@@ -1979,8 +2077,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify third-party, approval, licensing, infrastructure and availability dependencies.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/windows-product-build.json",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
@@ -1990,8 +2094,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "List assumptions and evidence required to validate them.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md"
+      ],
       "rationale": null
     },
     {
@@ -2001,8 +2109,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "State estimate confidence, uncertainty and missing information.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/windows-product-build.json"
+      ],
       "rationale": null
     },
     {
@@ -2012,8 +2124,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Compare realistic alternatives and fallbacks.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -2228,8 +2344,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Define a versioned model metadata domain schema covering every source-required catalogue field, with explicit field types, units, provenance and unknown-value behavior.",
       "expected_result": "The schema has typed identity, revision, artifact, capability, hardware, quantization, runtime-compatibility and licence-evidence fields; unknown values are never inferred.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md"
+      ],
       "rationale": null
     },
     {
@@ -2239,8 +2359,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Define the approved-source and provenance contract for publisher identity, official repository, immutable revision, retrieval provenance and redirect/source changes.",
       "expected_result": "Every catalogue entry is tied to a publisher, approved origin and exact revision; no unapproved source or floating latest revision is silently accepted.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -2250,8 +2375,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Define an artifact integrity/authenticity contract distinct from source provenance, including manifest-to-artifact binding and failure/quarantine behavior.",
       "expected_result": "Each artifact has an explicit digest/signature evidence reference bound to exact revision; mismatch or unverifiable integrity blocks activation and preserves auditable evidence.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
@@ -2261,8 +2391,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Define the exact-version licence evidence and review record for weights, code and associated artifacts, without making unsupported legal conclusions.",
       "expected_result": "Each assessment cites exact revision, artifact scope, primary licence text/source, retrieval/review date, reviewer, attribution and restrictions; unknown or ambiguous terms remain blocked for review.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -2272,8 +2407,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Define deployment-eligibility decisions separately for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download.",
       "expected_result": "Each usage context receives its own evidence-backed allow/restrict/block/unknown result; local eligibility never implies distributed or redistribution eligibility.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -2283,8 +2423,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Separate publisher-supplied capability claims, repository-observed metadata, locally measured hardware and benchmark-derived compatibility evidence.",
       "expected_result": "Every figure records source, unit, collection/test method and confidence; the source's 20% hardware margin remains provisional until benchmarks validate it.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/windows-product-build.json",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -2294,8 +2439,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify unresolved model-selection, modality, pipeline partitioning, Windows runtime and legal approval dependencies without deciding them.",
       "expected_result": "Open questions are assigned to their authoritative tasks/owner decisions; no model family, exact model version, runtime or legal interpretation is assumed.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/windows-product-build.json",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -2305,8 +2455,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Map the parent baseline to WP-MODEL-002..006 and their children so downstream contracts consume explicit outputs without duplicating ownership.",
       "expected_result": "Each child package has a defined consumed output and retained boundary; no child implementation or task ownership is absorbed into WP-MODEL-001.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
