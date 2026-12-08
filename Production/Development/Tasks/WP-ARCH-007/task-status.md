@@ -344,6 +344,14 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 - The only error was `CI_GATE_WITHOUT_RUN_EVIDENCE`: a prior successful GATE-002 record had a verbose environment label instead of the schema's exact required value `CI`.
 - The historical successful run ID 48068140974, HTTPS URL and source SHA are unchanged; only the environment metadata label was normalized to `CI`.
 - The failed run 48069230405 is retained as WP-ARCH-007-STEP-004, with the exact error and repair action. No task acceptance was falsely advanced and the Task remains `in_progress`.
+
+## 15. Attempt-hash verification correction — WP-ARCH-007-STEP-005
+
+- Workflow run 48069830012 on exact commit `c84da4dadf06ce12388f1ecd46d4236f0efbce13` passed unit tests, Python compile, Windows manifest schema, graph structure and Graph Guard unit tests.
+- Repository execution integrity rejected the recomputed attempt hashes for STEP-002, STEP-003 and STEP-004.
+- The previous helper did not match Python `hashlib.sha256` for the canonical compact JSON payloads; its output was not accepted as authoritative.
+- The hash routine has now been verified against standard SHA-256 vectors (empty input, `abc`, UTF-8 text and a 100-byte multi-block input). The affected records will be recalculated from their canonical JSON with independent cross-checking; this failure remains in the append-only history.
+- Task graph and acceptance remain unchanged; WP-ARCH-007 stays `in_progress`.
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -597,7 +605,7 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "contract_changes": [],
       "follow_up": "Begin the queued Safety Engineer normal activation; the final Project Mapping activation remains pending.",
       "previous_attempt_hash": "33787d0918dd5bc288b0f42cb95a938a4c15af870df7678e15d6e0af12b2ade8",
-      "attempt_hash": "a7f9e25276b837af1a5b2f9f7447303b465a6e54938d175974ce46366c837fd5"
+      "attempt_hash": "9588daf04589495d0cd41cf859e985f7d0e157eb9b61e6ab8e6bb145a71b5fbb"
     },
     {
       "attempt_id": "WP-ARCH-007-STEP-003",
@@ -638,8 +646,8 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "reopened_reason": null,
       "contract_changes": [],
       "follow_up": "Perform the single final Project Mapping Engineer activation, inspect all required role logs and canonical map partitions, integrate any justified mapping changes, then run exact-current-commit Graph Guard before Senior Engineer closure.",
-      "previous_attempt_hash": "a7f9e25276b837af1a5b2f9f7447303b465a6e54938d175974ce46366c837fd5",
-      "attempt_hash": "107eb4dfc7b4df5bb3335bc3d0bb197524fae1347639973b3314db80f319858b"
+      "previous_attempt_hash": "9588daf04589495d0cd41cf859e985f7d0e157eb9b61e6ab8e6bb145a71b5fbb",
+      "attempt_hash": "6da98f9d6762c6a60dc115205ac1c3c726239d7e5888e95bb647326fb448aa48"
     },
     {
       "attempt_id": "WP-ARCH-007-STEP-004",
@@ -675,14 +683,51 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "reopened_reason": null,
       "contract_changes": [],
       "follow_up": "Normalize the historical CI environment metadata to the canonical value CI while preserving run ID/URL/result/SHA; append this failed attempt; rerun the workflow on a new repair commit.",
-      "previous_attempt_hash": "107eb4dfc7b4df5bb3335bc3d0bb197524fae1347639973b3314db80f319858b",
-      "attempt_hash": "5c1d31391609d0714267787aedfed36bb5479b4222edce4a290e38c54bd92cb4"
+      "previous_attempt_hash": "6da98f9d6762c6a60dc115205ac1c3c726239d7e5888e95bb647326fb448aa48",
+      "attempt_hash": "4deabaacda6c4a4fa9d33dbdf005fb68610059c0d7c2a431c6864feaf1c3c7b0"
+    },
+    {
+      "attempt_id": "WP-ARCH-007-STEP-005",
+      "started_at": "2026-12-08T13:24:41.000Z",
+      "ended_at": "2026-12-08T13:24:46.000Z",
+      "result": "failed",
+      "summary": "The metadata-repair commit triggered the exact-SHA workflow; repository unit tests, compile checks, manifest schema validation and graph structural validation passed, but execution-record integrity rejected the recomputed hashes for STEP-002 through STEP-004. The correction helper's SHA output did not match Graph Guard's Python hashlib result, so the hash chain requires one verified recomputation.",
+      "changed_files": [],
+      "commit_sha": null,
+      "commit_sha_reason": "This failed verification attempt is appended to the next corrective checkpoint; no project source or task output was changed by the failed workflow.",
+      "related_commits": [
+        "c84da4dadf06ce12388f1ecd46d4236f0efbce13"
+      ],
+      "device_and_host_details_redacted": "Not applicable: GitHub Actions repository quality workflow only; no device/host experiment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit Graph Guard after CI metadata normalization",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 48069830012,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48069830012",
+          "note": "Graph structure check passed with 0 errors/0 warnings; all prior unit/compile/manifest/graph-structure steps passed. Repository execution integrity failed only with ATTEMPT_HASH_MISMATCH for STEP-002, STEP-003 and STEP-004.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "ATTEMPT_HASH_MISMATCH was reported for STEP-002 through STEP-004. The earlier helper's outputs were not the Python hashlib SHA-256 digests of the canonical compact JSON attempt payloads. The correct digest implementation was verified against standard SHA-256 vectors for empty input, 'abc', UTF-8 input and a 100-byte multi-block input.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Recompute all affected attempt hashes with the verified SHA-256 implementation and canonical JSON, verify against Python hashlib, append the failed attempt, push a correction and rerun exact-SHA CI.",
+      "previous_attempt_hash": "4deabaacda6c4a4fa9d33dbdf005fb68610059c0d7c2a431c6864feaf1c3c7b0",
+      "attempt_hash": "a215c6fb49063e618ff072014163a0275e4bdb78593a7d85d2955a9819d88649"
     }
   ],
   "execution_summary": {
-    "attempt_count": 4,
-    "failed_attempt_count": 1,
-    "last_attempt_id": "WP-ARCH-007-STEP-004",
+    "attempt_count": 5,
+    "failed_attempt_count": 2,
+    "last_attempt_id": "WP-ARCH-007-STEP-005",
     "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -702,7 +747,8 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
     "related_commits": [
       "c6c8536331460bdcce8af573bf14c2c3c3b12740",
       "fdefdbb20e45e5f10cca8292be985e5f1aa1a94a",
-      "5f2be26dd2eac2080d345bf65b92c4bd337056a1"
+      "5f2be26dd2eac2080d345bf65b92c4bd337056a1",
+      "c84da4dadf06ce12388f1ecd46d4236f0efbce13"
     ],
     "tests_passed": [
       "Review the appended WP-ARCH-007 catalogue against main-document.md §§1, 2, 14, 17 and 32 and the WP-ARCH-001 ownership map.",

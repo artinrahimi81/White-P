@@ -41,3 +41,11 @@
 - Root cause: previously recorded successful GATE-002 evidence used a descriptive environment string, while Graph Guard requires the canonical exact value `CI`.
 - Corrected only that metadata label; preserved the successful run ID 48068140974, URL, result and exact SHA. Added the failed workflow as an append-only execution attempt.
 - Next: push the metadata repair directly to main and verify exact-SHA CI again before Project Mapping hand-back.
+
+
+## Second CI diagnosis — 2026-12-08
+
+- Workflow 48069830012 on `c84da4dadf06ce12388f1ecd46d4236f0efbce13` passed all unit, compile, manifest and graph structure stages but failed execution-record integrity.
+- Graph Guard reported ATTEMPT_HASH_MISMATCH for STEP-002 through STEP-004.
+- The earlier SHA helper was not accepted as authoritative for those canonical JSON payloads. A corrected digest routine was verified against standard SHA-256 test vectors; each affected hash will be independently cross-checked before another push.
+- The failed run is retained as WP-ARCH-007-STEP-005; no graph status or acceptance was advanced.
