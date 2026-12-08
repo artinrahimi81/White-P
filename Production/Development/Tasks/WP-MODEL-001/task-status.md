@@ -18,7 +18,7 @@
 - Title: Model catalogue, provenance and licence compliance
 - Objective: Establish a source-traceable, versioned domain contract for model metadata, provenance, artifact integrity, licence evidence and deployment eligibility.
 - Task type: `domain-baseline` (Catalog Type: Domain baseline / specification gate).
-- Current normal specialist turn: `project-mapping-engineer` queued as the final role; Feasibility Engineer and Safety Engineer each completed exactly one normal activation; Project Structure Engineer completed its single structural activation.
+- Current normal specialist turn: `project-mapping-engineer` active as the final role (one normal activation); Feasibility Engineer and Safety Engineer each completed exactly one normal activation; Project Structure Engineer completed its single structural activation.
 - Orchestration state: `active`.
 
 ## 2. Source interpretation and boundaries
@@ -60,12 +60,12 @@ Expected outputs:
 | 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | completed |
 | 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | completed |
 | 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | completed |
-| 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | queued (final stage only) |
+| 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | active (single final-stage activation) |
 
 Not selected: execution-engineer (no implementation/code); qa-testing-engineer (specification-only, no executable product behavior); design-engineer (no visual UI output); ux-interaction-engineer (no interaction-flow output); idea-alignment-engineer (no scope expansion, source-aligned baseline).
 
 ## 6. Agent lifecycle and canonical fixed-parameter register
-Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`, `blocked`. Each selected specialist has one normal activation only. Project Mapping remains queued until the final review checkpoint.
+Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`, `blocked`. Each selected specialist has one normal activation only. Project Mapping is active as the final normal specialist turn; its one activation is in progress.
 
 ### senior-engineer
 - State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
@@ -239,7 +239,7 @@ Task-specific Group 2 checks:
 | IA-06 | Explain long-term impact and fidelity to user intent. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
 
 ### project-mapping-engineer
-- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- State: `active`; normal activation count: `1`; execution mode: `not_run`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
 - Assignment: Mandatory final mapping role for every task eligible to close; it will review the final task hand-back and update only the relevant canonical map partitions after specialist work and verification.
@@ -1162,12 +1162,20 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "PM-01",
+        "PM-02",
+        "PM-03",
+        "PM-04",
+        "PM-05",
+        "PM-06",
+        "PM-07"
+      ],
       "task_specific_parameter_ids": [
         "PM-T01",
         "PM-T02",
