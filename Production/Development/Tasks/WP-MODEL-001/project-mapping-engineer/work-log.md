@@ -36,3 +36,13 @@
 - Security review remains design-level: TB-01..TB-08 and fail-closed requirements are mapped; no deployed control, penetration/fuzz/cryptographic/runtime test or legal review is claimed.
 - Pre-activation GATE-003 evidence: run 48003786963 succeeded on exact SHA 42e9bf198c4bdac8360cc26bfed0c91e69ab82e7. This run is not evidence for the resulting mapping commit; its own exact-main GATE-003 remains pending.
 - Handoff: mapping report submitted to Senior Engineer for independent coordinator acceptance. WP-MODEL-001 remains in_progress pending exact mapping-commit quality verification and Senior Engineer closure decision.
+
+---
+
+## 2026-12-08 — Mapping commit CI verified
+
+- The final mapping deliverable commit `63b821f4475cdd347d5b7d7c23e7673ea89e1f9c` was verified on `main`.
+- Exact-SHA GATE-003 is **passed**: GitHub Actions run `48011263607`, https://github.com/artinrahimi81/White-P/actions/runs/48011263607, completed successfully for that exact SHA.
+- Repository unit tests, Python compile, Windows manifest schema, graph validation and repository-root Task Status/execution-record checks all passed in that run.
+- This is a verification update to the single mapper activation already recorded; no second normal activation occurred.
+- This workflow is repository-quality evidence only. It is not a Windows product build, model runtime, licence clearance or product acceptance test.

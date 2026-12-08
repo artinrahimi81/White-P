@@ -173,3 +173,11 @@ No product regression test was run because there is no product model source/runt
 ### 3. Change-control result
 
 No CHG record is created because no product requirement or shared executable contract is changed. No Task Catalog entry, dependency edge, node status, owner assignment or source document is modified. This map only makes existing source/domain/child ownership and evidence relationships explicit.
+
+---
+
+## WP-MODEL-001 — Mapping commit regression gate updated — 2026-12-08
+
+The exact-main mapping commit `63b821f4475cdd347d5b7d7c23e7673ea89e1f9c` has completed its own repository-quality workflow successfully: run `48011263607`, https://github.com/artinrahimi81/White-P/actions/runs/48011263607. The successful result covers repository tests, compile checks, manifest schema, graph validation and repository-root task/execution-record validation. GATE-003 is passed for this commit; the preceding pending statement in this report is superseded.
+
+No product runtime or Windows application build was executed, and no model-specific legal or cryptographic choice was approved.

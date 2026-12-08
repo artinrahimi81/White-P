@@ -193,3 +193,15 @@ Repository CI proves planning/tooling integrity on its exact commit only. It is 
 No model was selected or downloaded; no model-specific licence was reviewed; no Windows Product Restore/Build/Test/Publish/Smoke Test ran; no model catalogue, source adapter, artifact verifier, local runtime or model loader was exercised; no local inference or multi-node Pipeline Parallelism run or benchmark was performed; no blockchain/wallet/marketplace runtime test or legal/security certification was performed.
 
 The current manifest remains `pending_decision` with `approval.approved=false`, null technology/target/build/test/publish/smoke commands and empty product source roots. The repository quality workflow validates repository records and tools; it is not a product Build or runtime test.
+
+---
+
+## WP-MODEL-001 — Final exact-SHA GATE-003 result — 2026-12-08
+
+The mapping deliverable commit `63b821f4475cdd347d5b7d7c23e7673ea89e1f9c` was tested by GitHub Actions run `48011263607` on that exact SHA and completed with conclusion `success`.
+
+URL: https://github.com/artinrahimi81/White-P/actions/runs/48011263607
+
+The `Task graph and execution-record validation` job completed successfully, including graph-guard unit tests, Python compile, Windows Build Manifest schema validation, standalone Graph Guard, and repository-root Task Status/decomposition/execution integrity validation. GATE-003 is now passed for the mapping commit; the earlier pending note above is historical and superseded by this exact-SHA result.
+
+This is not evidence of a Windows product Build/Publish/Smoke Test or model runtime.
