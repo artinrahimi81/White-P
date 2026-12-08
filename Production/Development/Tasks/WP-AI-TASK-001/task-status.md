@@ -10,8 +10,8 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T15:57:46.702Z
-- Current normal specialist turn: execution-engineer (queued; mandatory structural gate accepted by Senior Engineer)
+- Last updated at: 2026-12-08T16:07:57.762Z
+- Current normal specialist turn: execution-engineer (active; normal activation 1)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -85,14 +85,20 @@ All three direct edges are classified and validated in the canonical machine rec
 
 | ID | Required output / acceptance check | Expected result | Actual output path | Verification method | Evidence | Status |
 |---|---|---|---|---|---|---|
-| ACC-001 | The Defined Task domain entity and its ownership/consumer boundaries are fully specified and traceable. | The baseline distinguishes the reusable task/service definition, provider/owner, task identity/title, model reference, input schema, prompt template, general information, publication state and the order's accepted snapshot without inventing storage or API technology. | pending | Review the canonical domain-baseline output against source §§3 and 6, accepted WP-APP-001/WP-MODEL-001 baselines and the child package boundaries. | pending | pending |
-| ACC-002 | Task versioning and publication lifecycle invariants are explicit. | Validation-before-publish, immutable accepted version binding, update-as-new-version, pause/retire behavior and historical-order reference behavior are defined at the domain-contract level; detailed implementation remains assigned to WP-AI-TASK-002 and children. | pending | Inspect the version/publication contract, state-transition table, child hand-off and failure cases. | pending | pending |
-| ACC-003 | The Input Parameters contract preserves every measurable Section 6.1 constraint. | Maximum 100 parameters; supported types are open-ended response and exactly four-choice question; each has a unique keyword of at most 32 characters and required/optional status; required inputs block progression when missing. | pending | Cross-check every constraint and boundary case against source §6.1 and the WP-AI-TASK-003/008/009 ownership boundary. | pending | pending |
-| ACC-004 | Main Prompt variable grammar and reference integrity are explicitly defined. | The /keyword reference form, variable insertion/autocomplete, deterministic resolution and detection of missing, ambiguous, renamed or deleted keywords are specified; no broken reference is silently accepted or rewritten. | pending | Review the prompt grammar and reference-lifecycle contract against source §6.2 and WP-AI-TASK-004/010/011 scope. | pending | pending |
+| ACC-001 | The Defined Task domain entity and its ownership/consumer boundaries are fully specified and traceable. | The baseline distinguishes the reusable task/service definition, provider/owner, task identity/title, model reference, input schema, prompt template, general information, publication state and the order's accepted snapshot without inventing storage or API technology. | Production/Development/base-documents/project-structure-engineer/task-reports.md | Review the canonical domain-baseline output against source §§3 and 6, accepted WP-APP-001/WP-MODEL-001 baselines and the child package boundaries. | Production/Development/base-documents/project-structure-engineer/task-reports.md | pending |
+| ACC-002 | Task versioning and publication lifecycle invariants are explicit. | Validation-before-publish, immutable accepted version binding, update-as-new-version, pause/retire behavior and historical-order reference behavior are defined at the domain-contract level; detailed implementation remains assigned to WP-AI-TASK-002 and children. | Production/Development/base-documents/project-structure-engineer/task-reports.md | Inspect the version/publication contract, state-transition table, child hand-off and failure cases. | Production/Development/base-documents/project-structure-engineer/task-reports.md | pending |
+| ACC-003 | The Input Parameters contract preserves every measurable Section 6.1 constraint. | Maximum 100 parameters; supported types are open-ended response and exactly four-choice question; each has a unique keyword of at most 32 characters and required/optional status; required inputs block progression when missing. | Production/Development/base-documents/project-structure-engineer/task-reports.md | Cross-check every constraint and boundary case against source §6.1 and the WP-AI-TASK-003/008/009 ownership boundary. | Production/Development/base-documents/project-structure-engineer/task-reports.md | pending |
+| ACC-004 | Main Prompt variable grammar and reference integrity are explicitly defined. | The /keyword reference form, variable insertion/autocomplete, deterministic resolution and detection of missing, ambiguous, renamed or deleted keywords are specified; no broken reference is silently accepted or rewritten. | Production/Development/base-documents/project-structure-engineer/task-reports.md | Review the prompt grammar and reference-lifecycle contract against source §6.2 and WP-AI-TASK-004/010/011 scope. | Production/Development/base-documents/project-structure-engineer/task-reports.md | pending |
 | ACC-005 | Customer values are separated from trusted instructions in the prompt contract. | Provider/system instructions and customer-provided values have distinct trust roles; substitution cannot turn customer data into trusted instructions or permit instruction override. The task does not claim a deployed prompt-injection control. | pending | Inspect the domain baseline and Safety Engineer hand-back against source §6.2 and §28.5. | pending | pending |
-| ACC-006 | General Information fields and commercial metadata constraints are fully specified without approving open economic decisions. | Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment (Yes/No) are represented; expected response time is an estimate, and token conversion is not assumed without a trusted FX source. | pending | Compare the metadata contract with source §6.3 and record unresolved FX/payment verification decisions. | pending | pending |
+| ACC-006 | General Information fields and commercial metadata constraints are fully specified without approving open economic decisions. | Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment (Yes/No) are represented; expected response time is an estimate, and token conversion is not assumed without a trusted FX source. | Production/Development/base-documents/project-structure-engineer/task-reports.md | Compare the metadata contract with source §6.3 and record unresolved FX/payment verification decisions. | Production/Development/base-documents/project-structure-engineer/task-reports.md | pending |
 | ACC-007 | Customer-input minimization and distributed-compute privacy disclosures remain explicit. | Only necessary inputs are requested or transmitted; customers are informed of relevant distributed processing; the baseline does not imply that transport encryption hides intermediate plaintext from participating compute nodes; retention, encryption and advanced confidential-compute choices remain open where unapproved. | pending | Review the Safety hand-back and domain contract against source §28.2 and the task's open-decision register. | pending | pending |
-| ACC-008 | Downstream task ownership and current-versus-target state are preserved. | WP-AI-TASK-002..005 retain their specific child deliverables; this parent defines their shared baseline only. No UI implementation, product code, runtime, payment/FX mechanism, database, API or security control is claimed as implemented. | pending | Cross-check the current Task Catalog, execution breakdown, final Project Mapping hand-back and exact changed-path list. | pending | pending |
+| ACC-008 | Downstream task ownership and current-versus-target state are preserved. | WP-AI-TASK-002..005 retain their specific child deliverables; this parent defines their shared baseline only. No UI implementation, product code, runtime, payment/FX mechanism, database, API or security control is claimed as implemented. | Production/Development/base-documents/project-structure-engineer/task-reports.md | Cross-check the current Task Catalog, execution breakdown, final Project Mapping hand-back and exact changed-path list. | Production/Development/base-documents/project-structure-engineer/task-reports.md | pending |
+
+## 4.1. Execution Engineer output checkpoint — STEP-003 (2026-12-08T16:07:57.762Z)
+
+- OUT-001 has a first substantive draft at `Production/Development/base-documents/project-structure-engineer/task-reports.md`, using the existing path accepted by the Project Structure gate.
+- The checkpoint defines core entities and ownership, the source-defined Input Parameters limits, immutable published-version/order binding, the General Information fields, prompt-reference invariants, the untrusted customer-input boundary, distributed-processing privacy constraints and child-package ownership.
+- Output state: `created`; this is not final acceptance. The remaining deterministic token grammar, field-level metadata validation, complete failure/edge matrix and QA/Safety hand-backs remain open. No product implementation or automated task test was performed.
 
 ## 5. Agent execution order
 
@@ -102,7 +108,7 @@ The normal specialist sequence is strictly sequential. Senior Engineer coordinat
 |---:|---|---|---|---|---|---|---|
 | 0 | senior-engineer | Sole coordinator, acceptance owner and graph controller | Task contract, hand-offs, independent acceptance | agents/senior-engineer.md | Tasks/WP-AI-TASK-001/senior-engineer/work-log.md | base-documents/project-mapping-engineer/ | coordinator |
 | 1 | project-structure-engineer | Mandatory pre-execution path/ownership gate and structural hand-off | Accepted path plan, reuse decision, structural log | agents/project-structure-engineer.md | Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md | base-documents/project-structure-engineer/ | completed |
-| 2 | execution-engineer | Author the domain model, version/publication, parameter, prompt and general-information baseline | OUT-001 | agents/execution-engineer.md | Tasks/WP-AI-TASK-001/execution-engineer/work-log.md | base-documents/project-structure-engineer/ | queued |
+| 2 | execution-engineer | Author the domain model, version/publication, parameter, prompt and general-information baseline | OUT-001 | agents/execution-engineer.md | Tasks/WP-AI-TASK-001/execution-engineer/work-log.md | base-documents/project-structure-engineer/ | active |
 | 3 | qa-testing-engineer | Review measurable acceptance and boundary/negative-case matrix | QA acceptance review and matrix hand-off | agents/qa-testing-engineer.md | Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md | base-documents/safety-engineer/ | queued |
 | 4 | safety-engineer | Review prompt trust boundaries, data minimization and distributed-data risk | OUT-002 | agents/safety-engineer.md | Tasks/WP-AI-TASK-001/safety-engineer/work-log.md | base-documents/safety-engineer/ | queued |
 | 5 | project-mapping-engineer | Final requirement/source/output/acceptance/child traceability hand-back | OUT-003 and relevant map partition updates | agents/project-mapping-engineer.md | Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md | base-documents/project-mapping-engineer/ | queued |
@@ -143,9 +149,9 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 
 ### execution-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Execution mode: not_run
+- State: active
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: `Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md`
 - Base-document destination: `Production/Development/base-documents/project-structure-engineer/`
 - Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
@@ -560,7 +566,9 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "rationale": null
     }
   ],
-  "actual_output_paths": [],
+  "actual_output_paths": [
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+  ],
   "evidence": [
     "Production/Development/base-documents/project-structure-engineer/task-reports.md",
     "Production/Development/base-documents/safety-engineer/task-reports.md",
@@ -583,7 +591,9 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     "Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md",
     "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
     "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
-    "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md"
+    "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md",
+    "Production/task-decomposition/main-document.md",
+    "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
   ],
   "execution_history": [
     {
@@ -708,12 +718,40 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Senior Engineer has accepted the path gate. Queue and perform the single normal Execution Engineer activation to author OUT-001 at the accepted existing path; QA and Safety follow sequentially, then final Project Mapping. Do not select technology or change any product implementation boundary.",
       "previous_attempt_hash": "941dc49556168fdb71977043e407587582702b3e6fd4f42a3c90e5e3238f9ca3",
       "attempt_hash": "ad0aa8b2ce8c236380faa4539a25b9b2eb53f9b939ff4092c0580d6275cb1cc6"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-003",
+      "started_at": "2026-12-08T16:07:56.762Z",
+      "ended_at": "2026-12-08T16:07:57.762Z",
+      "result": "partial",
+      "summary": "Execution Engineer began its one normal role-scoped activation and created the first substantive OUT-001 domain-baseline checkpoint at the accepted existing Project Structure Engineer task-reports path. The draft covers Defined Task concepts and ownership, Input Parameters source invariants and boundaries, version/publication immutability, model/order references, General Information, prompt-reference boundaries, customer-data trust/privacy rules, child-task ownership and explicit open decisions. It is a draft, not final accepted output; prompt grammar detail and a complete QA/Safety-refined failure matrix remain for the next checkpoint. No product implementation or product test is claimed.",
+      "changed_files": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This append-only task checkpoint and its role work log are committed together; the resulting commit SHA is verified from GitHub after registration.",
+      "related_commits": [
+        "6111af6c11a647e07d24b1173ed4187cef6777db"
+      ],
+      "device_and_host_details_redacted": "Not applicable: domain specification authored against repository sources; no physical device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue the same Execution Engineer normal activation: refine deterministic /keyword reference integrity and General Information field semantics; add the complete validation/failure/edge-case matrix and explicit child-task hand-offs. Then finish OUT-001 and hand off to QA Testing Engineer. Do not activate QA or Safety while the Execution Engineer output remains incomplete.",
+      "previous_attempt_hash": "ad0aa8b2ce8c236380faa4539a25b9b2eb53f9b939ff4092c0580d6275cb1cc6",
+      "attempt_hash": "3b68cc1e0427386536b4e687a12e667235b97e84287439766fae149572797616"
     }
   ],
   "execution_summary": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-002",
+    "last_attempt_id": "WP-AI-TASK-001-STEP-003",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
@@ -726,11 +764,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md",
       "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
       "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
-      "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md"
+      "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md",
+      "Production/Development/base-documents/project-structure-engineer/task-reports.md"
     ],
     "related_commits": [
       "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777",
-      "b531a8956980011a5927e6aa8964203d7bce8267"
+      "b531a8956980011a5927e6aa8964203d7bce8267",
+      "6111af6c11a647e07d24b1173ed4187cef6777db"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -758,9 +798,9 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     },
     {
       "role_id": "execution-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
       "fixed_parameter_ids": [],
@@ -1026,9 +1066,16 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
           "ACC-006",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "created",
+        "actual_paths": [
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+          "Production/task-decomposition/main-document.md",
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+          "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+        ],
         "not_applicable_reason": null
       },
       {

@@ -659,3 +659,182 @@ The assessment does not convert an unmeasured resource, unspecified model or uns
 
 **Feasibility conclusion:** the parent domain-baseline specification is sufficiently feasible for Senior Engineer acceptance at specification level after this addendum. Downstream implementation readiness remains conditional; WP-ARCH-020 approval, child contracts, exact model evidence, representative hardware measurements and benchmark calibration are not claimed complete. This role has not run product code, a Windows Build, a model download, an inference runtime or a physical-device benchmark.
 
+
+
+## WP-AI-TASK-001 — Defined Task domain baseline (OUT-001, Execution Engineer draft — checkpoint 1)
+
+**Task:** WP-AI-TASK-001 — Defined Tasks authoring and prompt templating  
+**Document state:** First substantive domain-baseline draft. It is an actual task output, but remains unaccepted and will be refined through the remaining Execution Engineer activation, QA/Safety review and final Project Mapping hand-back.  
+**Authority:** Read-only product specification §§3, 6 and 28; Task Catalog WP-AI-TASK-001; Execution Work Breakdown WP-AI-TASK-002..005; accepted prerequisite baselines WP-INIT-002, WP-APP-001 and WP-MODEL-001.  
+**Current implementation state:** This document specifies target domain behavior. It does not evidence an implemented editor, database, API, runtime, prompt assembly control or Windows executable.
+
+### 1. Purpose and bounded context
+
+A **Defined Task** is a reusable provider-authored service/task definition associated with the provider's model offering and exposed through the existing AI Workspace / Defined Tasks and Explore workflows. It describes what a provider offers, which customer values are requested, how the provider's main prompt refers to those values, and the general information presented to a prospective customer.
+
+A Defined Task is not:
+- an execution instance or completed-task history record;
+- a customer order;
+- a model catalogue record or licence grant;
+- a wallet/payment/settlement record; or
+- a new application shell or top-level navigation destination.
+
+The Defined Tasks destination remains within the existing **AI Workspace** information architecture. Section 3 names AI Workspace, Explore, Blockchain & Wallet and Settings as the four base navigation areas; Dashboard and Orders & Deliveries are additional operational views. This task does not add a new top-level navigation area or alter the accepted application shell.
+
+### 2. Domain concepts and logical ownership
+
+The following are conceptual domain boundaries, not a selection of database tables, API resources, programming-language classes or serialization formats.
+
+| Concept | Meaning and responsibility | Logical owner / writer | Principal consumers |
+|---|---|---|---|
+| Defined Task | Stable logical identity of a reusable provider offering; groups its authored definition and published revisions. | Provider/owner controls the offering; the platform validates and exposes it. | AI Workspace, Explore, order creation and provider management. |
+| Task Definition Draft | Mutable provider-authored working definition before publication. | Provider/authorized task owner. | Defined Tasks authoring and validation. |
+| Published Task Version | Immutable accepted snapshot of the definition used by a customer order. A published revision is not edited in place. | Platform records the published snapshot from a validated provider draft; provider initiates a later revision. | Explore listing, order creation, prompt assembly, order history and audit/traceability. |
+| Input Parameter Definition | One named customer-input field, including its type, required/optional behavior and unique keyword. | Provider authors it within the task draft; validation checks it before publication. | Task editor, customer input flow and prompt-reference resolution. |
+| Main Prompt Template | Provider-authored prompt text containing references to defined input keywords. | Provider authors it; the platform validates its references. | Prompt-template editor, prompt assembly and execution workflow. |
+| General Information | The six source-defined descriptive/commercial fields displayed for the offering. | Provider authors values; the platform applies field validation and display rules. | Defined Tasks details, Explore and customer review. |
+| Customer Input Values | Values supplied by a customer for one order or request. They are data, not provider instructions or trusted system policy. | Customer supplies the values; the platform validates their shape and association with the selected task version. | Order flow and later prompt assembly. |
+| Model Reference | A link to the model identity/revision and provenance maintained by the model catalogue. The Defined Task consumes a reference; it does not become the owner of model metadata or licensing evidence. | Model catalogue remains authoritative for model identity, version and provenance; provider selects from eligible catalogue entries. | Task validation, model selection and execution eligibility checks. |
+| Order Version Reference | The exact published Task Version accepted for an order, distinct from the current/latest provider draft. | Order workflow records the reference at acceptance. | Order processing, historical review, delivery and dispute/settlement workflows. |
+
+The provider owns the semantics and authored content of the reusable offering. The customer owns the values they submit for a particular request. The model catalogue remains authoritative for model identity, exact revision and provenance. The order lifecycle owns the accepted-order reference and customer submission context. The platform is responsible for validation and preservation of the accepted snapshot, but the storage and service implementation mechanism is deliberately unspecified here.
+
+### 3. Definition fields and ownership boundaries
+
+The shared definition is logically composed of:
+- a stable Defined Task identity and its accountable provider/owner;
+- the task name/title;
+- a reference to the selected model offering/revision, resolved through the model catalogue;
+- an ordered collection of Input Parameter Definitions;
+- the Main Prompt Template and its parameter references;
+- General Information; and
+- a publication/version reference identifying which revision is available for new orders.
+
+The exact identifier format, version-number format, database schema, API shape, serialization contract and persistence technology are not decided by this parent task. The model reference must not duplicate model publisher, licence, artifact or provenance data that WP-MODEL-001 and its downstream work own.
+
+Customer values are not stored as edits to the provider's definition. An order/request consumes an accepted published revision and carries its own customer-supplied values. A later provider edit cannot rewrite either the already-published version or the version reference of an accepted order.
+
+### 4. Input Parameters contract — source-defined invariants
+
+The provider defines the information a customer must supply. Section 6.1 imposes these invariants:
+
+1. No more than **100 Input Parameters** may belong to one Defined Task.
+2. The source-defined parameter types are:
+   - open-ended / descriptive response; and
+   - a four-choice question with **exactly four** defined options.
+3. Every parameter has a **unique Keyword** whose length is at most **32 characters**.
+4. Every parameter is marked required or optional.
+5. The customer cannot proceed to the next order step while a required parameter is missing.
+
+The domain contract therefore requires the validator to reject a 101st parameter, an unsupported parameter type, a four-choice field with a number of options other than four, a duplicate keyword, an overlength keyword, or a request that omits a required value. Optional values may be absent without being fabricated or substituted with an invented default.
+
+Boundary cases to carry into the downstream validation work include 0, 1, 100 and 101 parameters; missing required versus absent optional values; and 3, 4 or 5 choice options. The source sets an upper bound but does not state a minimum number of parameters, so the 0-parameter outcome remains an explicit boundary decision for WP-AI-TASK-003 / WP-AI-TASK-008 rather than an assumed acceptance. The source also does not define the exact allowed character set, Unicode length-counting rule, case-folding rule for uniqueness, label uniqueness or ordering of choice options; these must be settled in the child specification without changing the source's 32-character and unique-keyword invariants.
+
+### 5. Version and publication invariants
+
+The domain distinguishes a mutable draft from a published revision:
+
+- A provider may edit its draft before publication.
+- A draft must pass its applicable definition, parameter and prompt-reference validation before it can be published.
+- Publishing produces a specific revision that can be referenced by an order.
+- A published revision is immutable for order-consumption purposes. A provider change to the offering produces a new revision; it does not silently mutate the revision already accepted by an order.
+- An accepted order remains bound to the exact published revision it accepted, even when the provider later publishes a newer revision or changes the current availability of the offering.
+- Pausing an offering prevents new orders while preserving the meaning of already accepted orders.
+- Retiring an offering prevents new orders; historical references and accepted orders must remain resolvable. Exact retention, deletion and legal-retention behavior remain open where not approved.
+
+The conceptual lifecycle vocabulary is **Draft**, **Published**, **Paused** and **Retired**. These are domain states for specification and hand-off, not approved database enum strings or API values. The detailed validation-before-publish rules, pause/resume permissions, retire behavior, version replacement and historical-version access are owned by WP-AI-TASK-002 and its children; the input editor and parser details remain with WP-AI-TASK-003 and WP-AI-TASK-004.
+
+### 6. Main Prompt and parameter-reference boundary
+
+The provider writes the Main Prompt and may reference customer inputs using the source-defined `/keyword` form. The source also requires the editor to distinguish keywords visually, display available keywords when the provider types `/`, allow insertion of a selected variable, and detect when a keyword used in the prompt is deleted or renamed.
+
+At the domain boundary:
+- every reference must resolve to a parameter definition belonging to the relevant Defined Task revision;
+- unresolved, ambiguous, deleted or renamed references must be surfaced rather than silently dropped, remapped or rewritten;
+- a published prompt snapshot must stay associated with the same parameter definitions and exact task version that an order accepted; and
+- a customer value is substituted as untrusted data, never elevated to a system or provider instruction.
+
+The exact token grammar, escaping, whitespace handling, duplicate-reference behavior, case sensitivity, autocomplete insertion semantics and immutable prompt snapshot representation are delegated to WP-AI-TASK-004 / WP-AI-TASK-010 / WP-AI-TASK-011. The domain baseline does not select a parser implementation or prompt-engine technology.
+
+### 7. General Information and commercial metadata
+
+Section 6.3 names these fields:
+- **Category**
+- **Specialty**
+- **Expected Response Time**
+- **Contact Method**
+- **Service Price (USD)**
+- **Accepts External Payment (Yes / No)**
+
+Expected Response Time is an estimate, not a guaranteed service-level commitment. Service Price is expressed in USD as the source's stated reference amount. A USD amount must not be presented as a fixed equivalent in the network's native token: the source requires a trusted exchange-rate source before such a conversion can be treated as valid. The Yes/No external-payment field records whether the provider says it accepts that route; it does not itself verify receipt, authorize settlement, define a payment processor or approve a legal/payment policy.
+
+The source does not define requiredness, normalization, allowed values, update permissions or display ordering for every General Information field. Those details remain for the downstream contract/editor work and any required owner decision.
+
+### 8. Authoring-to-order data and control flow
+
+The source-supported conceptual flow is:
+
+1. Provider opens the existing AI Workspace / Defined Tasks destination and chooses Add New Task.
+2. Provider supplies the task name and authors its input definitions, Main Prompt and General Information.
+3. The platform validates the definition, parameter limits and prompt-reference integrity before publication.
+4. A published revision can be represented in the existing Explore / service-discovery experience using its defined general information.
+5. A customer selects the offering, supplies the required parameter values and proceeds through the order flow.
+6. The accepted order references the exact published Task Version and its parameter schema; later provider revisions do not rewrite that historical reference.
+7. A later execution workflow assembles the provider-authored prompt with the customer's actual values while preserving the trusted-instruction boundary.
+
+Detailed screen layout and interaction behavior belong to the relevant UX/design children. Order payment, delivery, feedback, dispute and settlement state machines remain in their own marketplace/order work packages.
+
+### 9. Trust, privacy and failure invariants
+
+Section 6.2 explicitly requires customer input to remain data separate from the main instruction so that prompt injection is reduced. Section 28.2 additionally requires minimum necessary inputs, disclosure of distributed processing, avoidance of unnecessary sensitive information, and avoidance of needless temporary-data storage. It expressly warns that transport encryption alone does not ensure that intermediate model data is invisible to participating compute nodes.
+
+Accordingly, this domain contract does not:
+- treat a customer value as trusted system/provider instruction;
+- claim that simple string insertion is a safe prompt-assembly control;
+- promise end-to-end confidentiality of intermediate values from compute nodes;
+- approve a data-retention duration, encryption algorithm, isolation mechanism, storage provider or confidential-compute technology; or
+- represent any proposed mitigation as an implemented or tested product control.
+
+Relevant failure cases include invalid parameter count/type, invalid choice cardinality, duplicate or overlength keyword, a missing required value, unresolved prompt reference, an edit that would alter an already-published version, a paused/retired offering receiving a new order, and a customer value attempting to override trusted instructions. The later Safety hand-back must assess these boundaries against the broader source threat list, including malicious-node, node-impersonation, replay and owner-node failure risks where they affect the task/order workflow.
+
+### 10. Downstream work-package ownership
+
+| Downstream work package | Responsibility retained by the child package |
+|---|---|
+| WP-AI-TASK-002 — Defined Task entity, version and publication lifecycle | Detailed identity/version fields, field mutation ownership, publication validation, pause/retire transitions and historical-order binding. |
+| WP-AI-TASK-003 — Input parameter editor and field validation | Editor fields, allowed types, bounds, required/optional behavior, choice and keyword validation, boundary/error behavior. |
+| WP-AI-TASK-004 — Prompt-template parser and keyword reference integrity | Exact `/keyword` grammar, tokenization, escaping, autocomplete insertion, reference lifecycle and immutable prompt snapshot format. |
+| WP-AI-TASK-005 — Customer input validation and trusted/untrusted prompt assembly | Customer value validation, prompt-injection boundary, structured trust separation, safe rendering/logging and data-minimization rules. |
+
+This parent establishes shared domain invariants and acceptance boundaries only. It does not complete or absorb any of the four child work packages or their granular children.
+
+### 11. Open decisions and specification boundaries
+
+The following remain unresolved rather than being silently selected here:
+- minimum number of parameters and the exact behavior of a definition with zero parameters;
+- keyword allowed characters, Unicode length-counting, case sensitivity and uniqueness normalization;
+- exact four-choice option label uniqueness/order rules;
+- token grammar details for whitespace, escaping and repeated references;
+- stable ID and version-number format, draft concurrency, history retention and retirement/deletion policy;
+- exact model-revision eligibility checks and commercial-use/licence decisions, which remain with the model catalogue and authorized approval process;
+- payment verification, external-payment evidence, FX source and USD-to-token conversion policy;
+- input size limits, retention duration, redaction/logging policy, cryptographic profile and execution isolation;
+- any API, database, persistence or runtime technology; and
+- developer/open-source distribution track and public-release classification for this artifact.
+
+The Windows technology decision remains governed by WP-ARCH-020 and its owner-approval requirement. This specification does not change the Windows Build Manifest or claim a configured product target.
+
+### 12. Initial acceptance-to-evidence alignment
+
+| Task criterion | Domain-baseline evidence section | Further required hand-off |
+|---|---|---|
+| ACC-001 — Defined Task entity and owners/consumers | §§2–3 | Senior Engineer and final Project Mapping review against prerequisite task records. |
+| ACC-002 — Immutable version/publication invariants | §5 | Detailed lifecycle and historical-order rules from WP-AI-TASK-002/006/007. |
+| ACC-003 — Input Parameters constraints | §4 | QA boundary matrix and WP-AI-TASK-003/008/009 details. |
+| ACC-004 — Main Prompt references | §6 | WP-AI-TASK-004/010/011 grammar and reference-integrity hand-off. |
+| ACC-005 — Trusted instructions versus customer values | §§6 and 9 | Safety Engineer review of prompt-injection/instruction-precedence boundary. |
+| ACC-006 — General Information/commercial metadata | §7 | Field validation and explicit open FX/payment decisions. |
+| ACC-007 — Input minimization and distributed privacy disclosure | §9 | Safety Engineer hand-back against source §28.2 and residual risks. |
+| ACC-008 — Child ownership and current/target separation | §§1, 8, 10 and 11 | Final Project Mapping traceability; no child implementation or product behavior is claimed. |
+
+**Checkpoint 1 completion:** the shared concepts, field ownership, parameter invariants, version immutability and parent/child boundaries have been drafted as substantive content. The Prompt grammar detail, General Information field-level validation, complete failure/edge-case matrix and cross-role refinements remain open for the next Execution Engineer checkpoint. All acceptance criteria remain pending until the full baseline and required reviews are complete.
