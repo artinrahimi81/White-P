@@ -10,8 +10,8 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T16:15:46.330Z
-- Current normal specialist turn: qa-testing-engineer (queued; Execution Engineer normal activation completed)
+- Last updated at: 2026-12-08T17:19:15.850Z
+- Current normal specialist turn: safety-engineer (queued; QA Testing Engineer normal activation completed)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -188,35 +188,36 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 
 ### qa-testing-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Execution mode: not_run
+- State: completed
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: `Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md`
 - Base-document destination: `Production/Development/base-documents/safety-engineer/`
-- Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
+- Role reason: Completed the single bounded acceptance-measurability and boundary/negative-case review after the Execution Engineer hand-off. This is a domain/specification review only; it is not product implementation testing.
 
 **Group 1 — canonical fixed parameters**
 
-| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
-|---|---|---|---|---|---|
-| QA-01 | Map every acceptance criterion to a check. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| QA-02 | Verify valid and normal/positive workflows. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| QA-04 | Test boundary values and state transitions. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| QA-05 | Verify relevant component integration and contracts. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| QA-06 | Check for regressions in related existing behavior. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| QA-07 | Record reproducible commands, environment assumptions and actual results. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| QA-08 | Record defects, severity, evidence, and retest results. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| Parameter ID | Check/action | Expected/evidence result | Status | Rationale |
+|---|---|---|---|---|
+| QA-01 | Map every acceptance criterion to a check. | Mapped ACC-001..ACC-008 to sections, source and child verification owners. | passed | Mapped ACC-001..ACC-008 to sections, source and child verification owners. |
+| QA-02 | Verify valid and normal/positive workflows. | Supported type, valid range, exact four-choice, optional absence and immutable version positives are specified. | passed | Supported type, valid range, exact four-choice, optional absence and immutable version positives are specified. |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | Invalid/missing/ambiguous/adversarial cases covered; exact malformed-token grammar stays with WP-AI-TASK-010. | passed | Invalid/missing/ambiguous/adversarial cases covered; exact malformed-token grammar stays with WP-AI-TASK-010. |
+| QA-04 | Test boundary values and state transitions. | 0/1/100/101 counts; 0/3/4/5 options; 32/33 lengths and version lifecycle covered. | passed | 0/1/100/101 counts; 0/3/4/5 options; 32/33 lengths and version lifecycle covered. |
+| QA-05 | Verify relevant component integration and contracts. | Provider/model/customer/order boundaries and children are distinguished without invented API/storage. | passed | Provider/model/customer/order boundaries and children are distinguished without invented API/storage. |
+| QA-06 | Check for regressions in related existing behavior. | No regression subject exists in this domain-only task. | not_applicable | No product code, executable component or runtime behavior changed in this domain-baseline Task. |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | Pinned sources/revision and manual method recorded; no unrun command is claimed. | passed | Pinned sources/revision and manual method recorded; no unrun command is claimed. |
+| QA-08 | Record defects, severity, evidence, and retest results. | Open rules, ownership and environment limits documented; no executable retest claimed. | passed | Open rules, ownership and environment limits documented; no executable retest claimed. |
 
 **Group 2 — task-specific parameters**
 
-| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
-|---|---|---|---|---|---|
-| QA-T01 | Map every WP-AI-TASK-001 acceptance criterion to a deterministic documentation or future executable verification method, and distinguish design review from executed product tests. | No future implementation test is reported as already executed; every acceptance criterion has a reproducible check or an explicit dependency on its child task. | Acceptance-to-verification matrix in the canonical task outputs. | pending |  |
-| QA-T02 | Specify boundary and invalid-input examples for parameter counts, required fields, supported field types, four-choice questions and keyword length/uniqueness. | The matrix covers 0, 1, 100 and 101 parameters; missing required values; 0/3/4/5 choices; 32/33-character and duplicate keywords. | Boundary/negative-case matrix with expected results. | pending |  |
-| QA-T03 | Specify prompt-reference negative cases for malformed, unknown, ambiguous, renamed and deleted keywords, plus repeated valid references. | A template cannot be published with unresolved or ambiguous references; existing published snapshots are not silently rewritten. | Prompt-reference test scenario matrix. | pending |  |
-| QA-T04 | Specify adversarial customer-input cases that attempt to override trusted instructions and record what must remain untrusted. | Acceptance distinguishes prompt-injection resistance requirements from any unimplemented runtime control or security test. | Trust-boundary negative-case matrix and Safety review. | pending |  |
+| Parameter ID | Check/action | Expected/evidence result | Status | Rationale |
+|---|---|---|---|---|
+| QA-T01 | Map every WP-AI-TASK-001 acceptance criterion to a deterministic documentation or future executable verification method, and distinguish design review from executed product tests. | All eight criteria have domain-review paths and explicit child executable-verification owners. | passed | All eight criteria have domain-review paths and explicit child executable-verification owners. |
+| QA-T02 | Specify boundary and invalid-input examples for parameter counts, required fields, supported field types, four-choice questions and keyword length/uniqueness. | 0/1/100/101; required/optional; types; 0/3/4/5 choices; 32/33 and duplicate cases documented; unresolved rules remain open. | passed | 0/1/100/101; required/optional; types; 0/3/4/5 choices; 32/33 and duplicate cases documented; unresolved rules remain open. |
+| QA-T03 | Specify prompt-reference negative cases for malformed, unknown, ambiguous, renamed and deleted keywords, plus repeated valid references. | All domain cases covered; lexical malformed-token contract belongs to WP-AI-TASK-010; snapshots immutable. | passed | All domain cases covered; lexical malformed-token contract belongs to WP-AI-TASK-010; snapshots immutable. |
+| QA-T04 | Specify adversarial customer-input cases that attempt to override trusted instructions and record what must remain untrusted. | Hostile customer text remains untrusted; stated control is not claimed implemented or runtime-tested. | passed | Hostile customer text remains untrusted; stated control is not claimed implemented or runtime-tested. |
 
+**QA hand-off:** All eight parent criteria have a deterministic documentation-review path. The zero-parameter rule and exact parser lexical rules remain open for their child owners. No product or runtime test was executed. Safety Engineer is next; Project Mapping is the final normal specialist activation.
 ### safety-engineer
 
 - State: queued
@@ -781,12 +782,39 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Activate QA Testing Engineer for one bounded review of ACC-001..ACC-008 measurability and the parameter/prompt failure matrix. Then activate Safety Engineer for prompt trust, customer-input minimization and distributed processing privacy. Project Mapping remains the final normal specialist activation; Senior Engineer will independently accept the task only after all role hand-backs and exact-main CI.",
       "previous_attempt_hash": "3b68cc1e0427386536b4e687a12e667235b97e84287439766fae149572797616",
       "attempt_hash": "393e3feaaf828dfbd6100e9801bef2e336f6d375e96c2aae1e7fe60a0c3a4bab"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-005",
+      "started_at": "2026-12-08T17:19:15.850Z",
+      "ended_at": "2026-12-08T17:19:15.877Z",
+      "result": "succeeded",
+      "summary": "QA Testing Engineer completed its single bounded normal activation: mapped all eight parent acceptance criteria to deterministic documentation/future executable verification and recorded the parameter, prompt-reference, versioning, commercial-metadata and trust-boundary boundary/negative-case matrix. No product implementation or executable product test was claimed. Safety Engineer is next; Project Mapping and independent Senior Engineer acceptance remain pending.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This append-only QA work-log and canonical Task Status checkpoint are committed together; the containing direct-main commit SHA is resolved from GitHub after registration.",
+      "related_commits": [
+        "720021911a37f88b3b6db2fb3b914cfd23f9d3a8"
+      ],
+      "device_and_host_details_redacted": "Not applicable: pinned repository snapshot/documentation review only; no physical device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Perform Safety Engineer's single normal review of trusted/untrusted prompt boundaries, customer-input minimization and distributed-compute privacy; then, only after all substantive work and required gates, run the final Project Mapping hand-back and Senior Engineer independent acceptance. Keep WP-AI-TASK-001 in_progress.",
+      "previous_attempt_hash": "393e3feaaf828dfbd6100e9801bef2e336f6d375e96c2aae1e7fe60a0c3a4bab",
+      "attempt_hash": "e07df716ef8b8c9a59ff796c40f6a0a7838a10b7b67ae06c7191713c091aab25"
     }
   ],
   "execution_summary": {
-    "attempt_count": 4,
+    "attempt_count": 5,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-004",
+    "last_attempt_id": "WP-AI-TASK-001-STEP-005",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
@@ -812,7 +840,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "python -m unittest discover -s Production/Development/tests -v",
       "python -m compileall -q Production/Development/tools Production/Development/tests",
       "python Production/Development/tools/product_build_guard.py --stage schema",
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
+      "QA role-scoped acceptance measurability and domain boundary review (manual documentation review; no executable product test run)."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -860,19 +889,28 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     },
     {
       "role_id": "qa-testing-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "QA-01",
+        "QA-02",
+        "QA-03",
+        "QA-04",
+        "QA-05",
+        "QA-06",
+        "QA-07",
+        "QA-08"
+      ],
       "task_specific_parameter_ids": [
         "QA-T01",
         "QA-T02",
         "QA-T03",
         "QA-T04"
       ],
-      "not_applicable_reason": "This parent is a domain-baseline/specification gate, not a product implementation or standalone testing task. The Execution Engineer defines verifiable acceptance and boundary scenarios; the assigned Safety role and exact-main repository CI provide the applicable reviews. Runtime/product tests belong to downstream child tasks."
+      "not_applicable_reason": null
     },
     {
       "role_id": "safety-engineer",
@@ -1596,9 +1634,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Map every acceptance criterion to a check.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Acceptance-to-verification-review",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md#ACC-001..ACC-008",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md#OUT-001"
+      ],
+      "rationale": "Mapped all eight acceptance criteria to inspectable domain-output sections, source evidence and downstream verification owners."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1607,9 +1649,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Verify valid and normal/positive workflows.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix",
+        "Production/task-decomposition/main-document.md §§6.1–6.3"
+      ],
+      "rationale": "Positive cases for supported types, in-range counts, exact four-choice input, valid same-revision references and immutable order-version binding are specified."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1618,9 +1663,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md#WP-AI-TASK-008..013"
+      ],
+      "rationale": "Relevant invalid/missing/unauthorized and adversarial cases are specified; exact malformed-token grammar remains with WP-AI-TASK-010 and is not guessed."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1629,9 +1677,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Test boundary values and state transitions.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md §§4–6,13–16"
+      ],
+      "rationale": "Parameter/choice/keyword boundaries and draft/published/paused/retired/order-version transitions are explicitly covered."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1640,9 +1691,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Verify relevant component integration and contracts.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Acceptance-to-verification-review",
+        "Production/Development/task-catalog.md#WP-AI-TASK-001",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "rationale": "Provider/model/customer/order ownership and parent-child contract boundaries are distinguished without inventing API or storage choices."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1651,9 +1706,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Check for regressions in related existing behavior.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "not_applicable",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#QA-fixed-parameter-results"
+      ],
+      "rationale": "No product source, executable component or existing runtime behavior changed in this domain-baseline Task; there is no product behavior here to regression-test."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1662,9 +1719,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Record reproducible commands, environment assumptions and actual results.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Pinned-review-baseline"
+      ],
+      "rationale": "Pinned source revision, exact inspected paths, scope and non-execution of product tests are documented; no command is misrepresented as run."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1673,9 +1732,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Record defects, severity, evidence, and retest results.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Findings-limits-and-hand-off"
+      ],
+      "rationale": "Gaps, unresolved decisions, severities/owners and retest limitations are recorded; no retest is claimed without an executable test."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1684,9 +1745,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Map every WP-AI-TASK-001 acceptance criterion to a deterministic documentation or future executable verification method, and distinguish design review from executed product tests.",
       "expected_result": "No future implementation test is reported as already executed; every acceptance criterion has a reproducible check or an explicit dependency on its child task.",
       "evidence_required": "Acceptance-to-verification matrix in the canonical task outputs.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Acceptance-to-verification-review"
+      ],
+      "rationale": "ACC-001..ACC-008 each has a deterministic documentation review path and/or explicit child executable-verification owner."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1695,9 +1758,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Specify boundary and invalid-input examples for parameter counts, required fields, supported field types, four-choice questions and keyword length/uniqueness.",
       "expected_result": "The matrix covers 0, 1, 100 and 101 parameters; missing required values; 0/3/4/5 choices; 32/33-character and duplicate keywords.",
       "evidence_required": "Boundary/negative-case matrix with expected results.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix"
+      ],
+      "rationale": "Matrix covers 0/1/100/101, required/optional, valid/unsupported types, 0/3/4/5 choices, 32/33 and duplicate keywords; unresolved zero/Unicode rules remain open."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1706,9 +1771,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Specify prompt-reference negative cases for malformed, unknown, ambiguous, renamed and deleted keywords, plus repeated valid references.",
       "expected_result": "A template cannot be published with unresolved or ambiguous references; existing published snapshots are not silently rewritten.",
       "evidence_required": "Prompt-reference test scenario matrix.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix"
+      ],
+      "rationale": "Repeated valid, unknown, ambiguous, renamed and deleted references and immutable accepted snapshots are covered; lexical grammar is assigned downstream."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1717,9 +1784,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Specify adversarial customer-input cases that attempt to override trusted instructions and record what must remain untrusted.",
       "expected_result": "Acceptance distinguishes prompt-injection resistance requirements from any unimplemented runtime control or security test.",
       "evidence_required": "Trust-boundary negative-case matrix and Safety review.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Trust-boundary",
+        "Production/task-decomposition/main-document.md §§6.2,28.2"
+      ],
+      "rationale": "Adversarial customer input remains untrusted; specified boundary is explicitly separated from deployed/runtime-tested control."
     },
     {
       "role_id": "safety-engineer",
