@@ -529,7 +529,7 @@ Task-specific Group 2 checks:
           "name": "Exact-main repository quality workflow for OUT-001 commit",
           "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
           "result": "passed",
-          "environment": "GitHub Actions",
+          "environment": "CI",
           "run_id": 48031881727,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48031881727",
           "note": "Exact commit 0babc6517b5f58ba1e8ec1ed67c0e20969942445; workflow completed success and all reported steps passed. Repository quality CI only; no Windows product Build or Runtime."
@@ -561,14 +561,52 @@ Task-specific Group 2 checks:
       "device_and_host_details_redacted": "Not applicable: no physical device or local host hardware was probed; this attempt used repository content and GitHub Actions only.",
       "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, opened, hashed or executed.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade, installation, migration or product-state transition was performed.",
-      "attempt_hash": "9123a597588a49258c43517f5a4328ab9e906dd2d6520cdb21f64fe457c7ebbd"
+      "attempt_hash": "bf8fcc9fd41c72ea8c3acd32b1a0d7b8800d6b262114cb0b668a4a38fae0a81c"
+    },
+    {
+      "attempt_id": "WP-AI-LOCAL-001-STEP-003",
+      "started_at": "2026-12-08T09:44:44.924975Z",
+      "ended_at": "2026-12-08T09:44:48.540028Z",
+      "result": "failed",
+      "summary": "The exact-main quality workflow on the Task Status checkpoint failed only during repository-root execution-record validation. 74 unit tests, compileall, Windows manifest schema and standalone graph validation passed. The root validator reported three Task Status metadata errors: tests_passed summary mismatch, derived execution-summary mismatch and a missing canonical CI environment label for the already successful run 48031881727. No product output was altered; this corrective checkpoint records the failure before normalizing the derived metadata.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow for Task Status checkpoint",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48032525358,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48032525358",
+          "note": "Exact commit ecc6b5a6308e1ecca07ab372194e716f6ab41778. Unit tests (74), compileall, manifest schema and standalone graph check passed; repository-root Graph Guard failed with PASSED_TEST_SUMMARY_MISMATCH, EXECUTION_SUMMARY_DERIVATION_MISMATCH and CI_GATE_WITHOUT_RUN_EVIDENCE."
+        }
+      ],
+      "failure_details": "Graph Guard at repository-root stage returned exactly three errors: PASSED_TEST_SUMMARY_MISMATCH, EXECUTION_SUMMARY_DERIVATION_MISMATCH and CI_GATE_WITHOUT_RUN_EVIDENCE. Root cause: execution_summary.tests_passed was manually summarized instead of derived from passed test command strings, and the GATE-003 environment label was GitHub Actions rather than the canonical CI value.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Normalize the passed-test summary from the exact history test commands, use environment=CI for the successful exact run 48031881727, retain this failed CI result, commit the corrective Task Status checkpoint and rerun exact-main CI.",
+      "commit_sha": "ecc6b5a6308e1ecca07ab372194e716f6ab41778",
+      "related_commits": [
+        "ecc6b5a6308e1ecca07ab372194e716f6ab41778"
+      ],
+      "commit_sha_reason": "This attempt records the exact-main CI workflow that evaluated Task Status commit ecc6b5a6308e1ecca07ab372194e716f6ab41778.",
+      "device_and_host_details_redacted": "Not applicable: repository CI only; no physical device or local host hardware was probed.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, opened, hashed or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no upgrade, installation, migration or product-state transition was performed.",
+      "previous_attempt_hash": "bf8fcc9fd41c72ea8c3acd32b1a0d7b8800d6b262114cb0b668a4a38fae0a81c",
+      "attempt_hash": "233393266fb8720c312649054c104d41dbad256ebf7952b7d448645b066ecb66"
     }
   ],
   "execution_summary": {
-    "attempt_count": 2,
-    "failed_attempt_count": 0,
-    "last_attempt_id": "WP-AI-LOCAL-001-STEP-002",
-    "last_attempt_result": "partial",
+    "attempt_count": 3,
+    "failed_attempt_count": 1,
+    "last_attempt_id": "WP-AI-LOCAL-001-STEP-003",
+    "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
@@ -587,14 +625,16 @@ Task-specific Group 2 checks:
     "related_commits": [
       "a280ee0876bd741c546eff72283ce3c9953451d2",
       "0babc6517b5f58ba1e8ec1ed67c0e20969942445",
-      "dc567e85510eb186d5e0da6662b23be0758ec107"
+      "dc567e85510eb186d5e0da6662b23be0758ec107",
+      "ecc6b5a6308e1ecca07ab372194e716f6ab41778"
     ],
     "tests_passed": [
       "Bootstrap Task Status JSON parse, marker uniqueness, three-field graph node, ten canonical role paths and three existing report destinations online",
-      "Exact-main GitHub Actions run 48031881727 passed on commit 0babc6517b5f58ba1e8ec1ed67c0e20969942445."
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "tests_failed": [
-      "GitHub Actions White-P task graph quality gate"
+      "GitHub Actions White-P task graph quality gate",
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
     "reopened_reason": null
