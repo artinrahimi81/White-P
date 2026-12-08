@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: Feasibility Engineer completed the versioned domain baseline v0.1.0-draft and GATE-001 passed; Safety Engineer completed the trust-boundary review and GATE-002 passed. Senior Engineer reconciled ACC-005 as passed at parent contract-baseline scope using the exact-version/artifact evidence contract; concrete model-specific assessment remains assigned to WP-MODEL-013 and policy to WP-MODEL-005/WP-MODEL-014. No model/licence or legal interpretation was approved. ACC-008 remains pending final Project Mapping; this Task remains in_progress.
+- Current task result: Feasibility Engineer completed the versioned domain baseline and GATE-001 passed; Safety Engineer completed the trust-boundary review and GATE-002 passed; ACC-005 is passed at parent contract-baseline scope only. The first STEP-012 exact-main GATE-003 run failed due two execution-record metadata defects (equal timestamps and non-canonical CI environment value), not product or graph failures. STEP-013 records the failed run and corrects those fields; Project Mapping remains queued until a fresh exact-SHA GATE-003 passes. ACC-008 remains pending; Task remains in_progress.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
@@ -885,7 +885,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     {
       "attempt_id": "WP-MODEL-001-STEP-012",
       "started_at": "2026-12-08T06:32:40.416Z",
-      "ended_at": "2026-12-08T06:32:40.416Z",
+      "ended_at": "2026-12-08T06:33:07Z",
       "result": "succeeded",
       "summary": "Completed the Senior Engineer's parent-scope acceptance reconciliation for ACC-005. The existing Feasibility-owned Section 6 contract contains the exact-revision and per-artifact evidence fields required by the parent criterion, including primary licence text/source, retrieval date and retained content/digest reference, reviewer identity/date/scope, attribution/notices/redistribution, context-specific restrictions and unresolved-term ownership. Confirmed the Catalog/EWB explicitly assign concrete model-specific evidence records to WP-MODEL-013 and licence/eligibility policy decisions to WP-MODEL-005/WP-MODEL-014. ACC-005 is therefore passed for the parent domain-baseline contract only; no model, revision, licence or legal interpretation is approved. ACC-008 remains pending final Project Mapping. WP-MODEL-001 remains in_progress.",
       "changed_files": [
@@ -915,7 +915,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
           "kind": "static_analysis",
           "name": "Exact-main repository quality workflow on current baseline HEAD",
           "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-          "environment": "GitHub Actions ubuntu-latest, Python 3.13",
+          "environment": "CI",
           "result": "passed",
           "run_id": 47993724687,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/47993724687",
@@ -932,14 +932,54 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "model_revision_and_sha256": "Not applicable: no model or revision was selected or downloaded.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime or upgrade changed.",
       "previous_attempt_hash": "bf33c4dcde9b3be16d615962e07540a7f92396972e5969f14ca78d96a03cf26e",
-      "attempt_hash": "7d42af9ebbcbbd9cc86767cd30542df481365e672fe548e792a434caa37a2b57"
+      "attempt_hash": "c1cfab0c1bc1f1aabd042aafb6b0942c8a4b07cf29d466dd368c5e2a5831cdae"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-013",
+      "started_at": "2026-12-08T06:33:18Z",
+      "ended_at": "2026-12-08T06:33:29Z",
+      "result": "failed",
+      "summary": "The exact-main repository quality workflow for the STEP-012 acceptance checkpoint failed in repository-root Graph Guard. Unit tests, compileall, product manifest schema and graph-only validation all passed; root validation exposed two Task Status record defects in the newly added STEP-012 entry: start and end timestamps were identical, and the GATE-003 test environment field did not use the required canonical value CI. The acceptance review itself remains valid; no graph, product source, architecture or licence decision was changed. STEP-012 timestamp/environment metadata are corrected in this integrity-repair checkpoint and its canonical SHA-256 hash is recomputed; the failed CI event is preserved here.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This Task Status integrity correction and failed-CI record are published in the immediately following direct-main commit; its own commit SHA cannot be embedded in the same commit.",
+      "related_commits": [
+        "08a9f69e05e1317b3fe6ae39a87cae660bac58e6"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow for STEP-012 acceptance checkpoint",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 48003182818,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48003182818",
+          "note": "Exact SHA 08a9f69e05e1317b3fe6ae39a87cae660bac58e6. Unit tests, compileall, product manifest schema, graph-only validation all passed. Repository-root Graph Guard failed with INVALID_ATTEMPT_TIME_RANGE (STEP-012 had equal start/end timestamps) and CI_GATE_WITHOUT_RUN_EVIDENCE (GATE-003 environment was not the exact canonical CI value).",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "GATE-003 run 48003182818 failed only at repository-root execution-record validation due malformed metadata in the newly added STEP-012 attempt. Root causes and failing SHA are explicitly captured in this attempt.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Publish the minimal metadata correction, preserving STEP-012's acceptance decision and its full history content; verify canonical SHA-256 hash chaining and execution_summary; run exact-main GATE-003 again on the correction commit. Do not activate Project Mapping until the latest exact-main GATE-003 is green.",
+      "device_and_host_details_redacted": "Not applicable: repository record validation only; no Windows device, model download or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model or revision was selected or downloaded.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime or upgrade changed.",
+      "previous_attempt_hash": "c1cfab0c1bc1f1aabd042aafb6b0942c8a4b07cf29d466dd368c5e2a5831cdae",
+      "attempt_hash": "24d2c6c65caac17fd3446e13f16cdc79675c6c26d41aaa5d47e0f10b6265cd5d"
     }
   ],
   "execution_summary": {
-    "attempt_count": 12,
-    "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-012",
-    "last_attempt_result": "succeeded",
+    "attempt_count": 13,
+    "failed_attempt_count": 1,
+    "last_attempt_id": "WP-MODEL-001-STEP-013",
+    "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-MODEL-001/task-status.md",
@@ -962,7 +1002,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "c24787a95c608de2a5bdad9374a4f02516178087",
       "223200aad0d255daa4e24ac862ab3960a158b8ac",
       "acdb0c2e95a199439e4459fa9f93e724b1adbc1f",
-      "5365c026e08eed9364ff64c2ad9ac68b28e80fc8"
+      "5365c026e08eed9364ff64c2ad9ac68b28e80fc8",
+      "08a9f69e05e1317b3fe6ae39a87cae660bac58e6"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
