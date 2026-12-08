@@ -10,7 +10,7 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T20:38:31.000Z
+- Last updated at: 2026-12-08T20:40:17.000Z
 - Current normal specialist turn: senior-engineer (final acceptance and graph closure completed)
 - Orchestration state: active
 
@@ -407,9 +407,9 @@ No consultations have been requested or received. Any consultation must be speci
 
 Current decision: **done**. Senior Engineer independently accepted ACC-001..ACC-008 at the domain-baseline/specification scope and verified OUT-001, OUT-002 and OUT-003. GATE-001 passed; GATE-002 passed on exact acceptance checkpoint SHA `1f6f4ae36381b26e58637b8fa2df4cbb88f69460` (GitHub Actions run 48155992185, all 11 steps); GATE-003 Safety hand-back passed; GATE-004 Project Mapping final traceability hand-back passed. Senior Engineer fixed checks SE-07 and SE-13 are passed.
 
-The three-field graph node and this canonical Task Status now both record `done`. The current direct-main closure commit triggers its own repository-quality workflow, which independently validates the closed graph and status record.
+The first closure commit `47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228` triggered run 48156361359. Unit tests, Python compilation, Manifest schema and graph-only validation passed; repository-root Graph Guard found only an invalid 63-character derived attempt hash on STEP-013. The hash field was recalculated over the canonical record (including previous_attempt_hash); the failed CI run is preserved as STEP-014 and the retry/acceptance evidence as STEP-015. No task acceptance content, output, graph dependency or product source was changed by this correction.
 
-This Task is a domain-baseline/specification gate only. It does not claim an implemented Defined Tasks UI, prompt parser, order/database runtime, deployed security control, Windows executable, Build, Publish or runtime acceptance. WP-ARCH-020/Windows Manifest remains owner-unapproved and pending_decision. FX/payment, token grammar details, retention, crypto/key lifecycle, node trust and legal/privacy decisions remain open or assigned to their owners.
+The graph and Task Status remain `done`; the next direct-main integrity-repair commit must pass its own exact-SHA repository-quality workflow. This Task is a domain-baseline/specification gate only; it does not claim an implemented UI, prompt parser, order/database runtime, deployed security control, Windows executable, Build, Publish or runtime acceptance. WP-ARCH-020/Windows Manifest remains owner-unapproved and pending_decision. FX/payment, token grammar details, retention, crypto/key lifecycle, node trust and legal/privacy decisions remain open or assigned to their owners.
 
 ## 10. Append-only change record
 
@@ -1201,13 +1201,121 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "contract_changes": [],
       "follow_up": "WP-AI-TASK-001 is done as a domain-baseline/specification gate. WP-AI-TASK-002..005 can proceed only under their graph prerequisites and retain their own implementation/test scope. Windows implementation remains governed by WP-ARCH-020 and the pending owner-approved Manifest.",
       "previous_attempt_hash": "8c9fe0b9a63ec0989cf010d9bc876ec2b68465c6e30cd2edfbb5ef19206364f4",
-      "attempt_hash": "a2cef0385243c9b94579ec969b796f4204f8e88cf2371d4bb318112ffb7b25d"
+      "attempt_hash": "bbdd4963f0fc4551d5bc7de46dd13e89eae83fea5c6836d7186c9ddb421ba4f0"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-014",
+      "started_at": "2026-12-08T20:40:14.000Z",
+      "ended_at": "2026-12-08T20:40:15.000Z",
+      "result": "failed",
+      "summary": "The exact-SHA quality workflow on closure commit 47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228 passed unit tests, Python compilation, Windows Manifest schema and graph-only validation, then repository-root Graph Guard failed with INVALID_ATTEMPT_HASH for WP-AI-TASK-001-STEP-013. The cause was a malformed 63-character derived attempt_hash; the canonical closure content and all gate evidence remained unchanged.",
+      "changed_files": [],
+      "commit_sha": "47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228",
+      "commit_sha_reason": "This attempt records the exact-SHA repository-quality workflow result for the already-published main closure commit.",
+      "related_commits": [
+        "47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository-quality CI only; no product device or host runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "name": "GATE-002 — exact-SHA repository quality workflow",
+          "command": "GitHub Actions workflow .github/workflows/quality.yml on push to main",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48156361359,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48156361359",
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "note": "Run 48156361359 executed on exact main SHA 47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228. Unit tests, compileall, Manifest schema and graph-only validation passed. Repository-root Graph Guard reported exactly one error: WP-AI-TASK-001 schema 1.3 attempt STEP-013 had an invalid 63-character attempt_hash."
+        }
+      ],
+      "failure_details": "The Graph Guard failure was solely the malformed derived hash on the newest attempt record. No failed unit tests, graph-shape errors, missing evidence-path errors, gate-result errors or product-code errors were reported.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Correct the malformed derived hash for the latest STEP-013 record without changing its semantic fields; preserve this failed exact-SHA CI attempt; append a retry record with the complete passing gate evidence; commit the repair directly on main and run exact-SHA CI on the repair commit.",
+      "previous_attempt_hash": "bbdd4963f0fc4551d5bc7de46dd13e89eae83fea5c6836d7186c9ddb421ba4f0",
+      "attempt_hash": "363eea0e3ae9eff72d714d0a75c5e1f5d1b9e391a4d10c32b2abacfa618c981a"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-015",
+      "started_at": "2026-12-08T20:40:16.000Z",
+      "ended_at": "2026-12-08T20:40:17.000Z",
+      "result": "succeeded",
+      "summary": "Senior Engineer repaired the derived attempt checksum for STEP-013, preserved the exact-SHA CI failure as STEP-014, and revalidated the complete WP-AI-TASK-001 acceptance record. ACC-001..ACC-008 remain passed at the domain-baseline/specification scope; OUT-001..OUT-003 remain verified; GATE-001 through GATE-004 have passing evidence. The exact acceptance checkpoint workflow passed on SHA 1f6f4ae36381b26e58637b8fa2df4cbb88f69460 (run 48155992185). The graph and Task Status remain done. The corrective main commit must pass its own exact-SHA quality workflow.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This integrity-repair record, failed CI history and successful acceptance-gate retry are committed atomically on main; GitHub resolves the resulting commit SHA after registration.",
+      "related_commits": [
+        "47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository-record integrity repair and repository-quality CI only; no product device or runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "name": "GATE-001 — Senior Engineer domain-baseline acceptance",
+          "command": "Manual review of OUT-001, OUT-002 and OUT-003 against source §§3, 6 and 28, Task Catalog, execution breakdown, direct prerequisites and ACC-001..ACC-008",
+          "result": "passed",
+          "environment": "Senior Engineer manual acceptance review",
+          "run_id": null,
+          "url": null,
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "note": "All eight acceptance criteria, the three verified outputs, relevant evidence and downstream work-package boundaries were independently accepted at the domain-baseline/specification scope."
+        },
+        {
+          "name": "GATE-002 — exact-SHA repository quality workflow",
+          "command": "GitHub Actions workflow .github/workflows/quality.yml on push to main",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48155992185,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48155992185",
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "note": "All 11 workflow steps passed on exact acceptance checkpoint main SHA 1f6f4ae36381b26e58637b8fa2df4cbb88f69460."
+        },
+        {
+          "name": "GATE-003 — Safety Engineer trust/privacy hand-back",
+          "command": "Manual review of OUT-002 and the Safety Engineer Work Log for instruction precedence, customer-input minimization, prompt-injection threats and distributed-compute disclosure",
+          "result": "passed",
+          "environment": "Safety specialist review",
+          "run_id": null,
+          "url": null,
+          "gate_id": "GATE-003",
+          "kind": "security",
+          "note": "Safety hand-back passed; proposed controls remain distinct from deployed controls, customer values remain untrusted, and material distributed-compute exposure is disclosed."
+        },
+        {
+          "name": "GATE-004 — Project Mapping final traceability hand-back",
+          "command": "Manual review of MAP-WP-AI-TASK-001-001 and the twelve existing canonical Project Mapping partitions",
+          "result": "passed",
+          "environment": "Project Mapping hand-back and Senior Engineer review",
+          "run_id": null,
+          "url": null,
+          "gate_id": "GATE-004",
+          "kind": "documentation",
+          "note": "Final Project Mapping hand-back passed; ten canonical partitions updated, two inspected_no_change, and end-to-end source/output/acceptance/child mapping reviewed."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify this direct-main integrity-repair commit and its exact-SHA repository-quality workflow. Do not change the graph or Task Status back to in_progress unless a substantive acceptance failure is discovered.",
+      "previous_attempt_hash": "363eea0e3ae9eff72d714d0a75c5e1f5d1b9e391a4d10c32b2abacfa618c981a",
+      "attempt_hash": "386d06b1350b05f7524e4a465ca45b735df367f4eca45f4e3e68c72148ac0592"
     }
   ],
   "execution_summary": {
-    "attempt_count": 13,
-    "failed_attempt_count": 3,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-013",
+    "attempt_count": 15,
+    "failed_attempt_count": 4,
+    "last_attempt_id": "WP-AI-TASK-001-STEP-015",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
@@ -1248,7 +1356,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "47a2f04503319f0646c34b0350cab2a097d07a0c",
       "c40376bee56c6d923797ee381f47728895fc0272",
       "8d7797f5450b6844083ab3b62e38f45953ae8429",
-      "1f6f4ae36381b26e58637b8fa2df4cbb88f69460"
+      "1f6f4ae36381b26e58637b8fa2df4cbb88f69460",
+      "47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -1263,7 +1372,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "GitHub Actions workflow run 48116920903 — repository-root Graph Guard for 5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee",
-      "GitHub Actions workflow run 48117954908 — repository-root Graph Guard for a8506d120ceae0d3992cdc11cd4e95d2e3d1be33"
+      "GitHub Actions workflow run 48117954908 — repository-root Graph Guard for a8506d120ceae0d3992cdc11cd4e95d2e3d1be33",
+      "GitHub Actions workflow .github/workflows/quality.yml on push to main"
     ],
     "blocked_reason": null,
     "reopened_reason": null

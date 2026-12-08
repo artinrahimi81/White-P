@@ -101,3 +101,13 @@
 - **Task Status:** graph_status is now `done`; all eight criteria remain passed, all three outputs remain verified, and the closure attempt STEP-013 records all four passing gates and the exact parent-checkpoint CI evidence. Prior history, failed CI attempts and hash chain were preserved.
 - **Scope boundary:** this is accepted as a domain-baseline/specification gate. No Defined Tasks UI, parser, database/order runtime, Windows executable, product Build/Publish, runtime acceptance or deployed security control is claimed. WP-ARCH-020 and the Windows Manifest remain pending owner approval; other open decisions remain with their assigned owners.
 - **Next:** downstream WP-AI-TASK-002..005 may proceed only when their own direct graph prerequisites are satisfied. This closure commit itself must pass the repository quality workflow on its exact SHA.
+
+
+## Senior Engineer — exact-SHA closure CI failure and derived attempt-hash correction — 2026-12-08T20:40:14.000Z
+
+- Exact main closure commit: `47e2275a2a9546a929ff9e4eb3ae5ffcd62cf228`; Actions run [48156361359](https://github.com/artinrahimi81/White-P/actions/runs/48156361359).
+- Unit tests, compileall, Windows Manifest schema and graph-only validation passed. Repository-root Graph Guard failed with exactly one finding: `INVALID_ATTEMPT_HASH` for `WP-AI-TASK-001-STEP-013`; the stored derived hash was 63 characters instead of the required 64.
+- Root cause: the original STEP-013 checksum was calculated without including the record's `previous_attempt_hash`, although Graph Guard hashes the complete attempt object excluding only `attempt_hash`.
+- Repair: recalculate only the derived STEP-013 `attempt_hash` using canonical sorted-key compact UTF-8 JSON with `previous_attempt_hash` included; preserve every semantic field and prior attempt. Append STEP-014 with exact run/command/result evidence and STEP-015 with the full accepted-gate evidence. The hash chain now links STEP-012 → STEP-013 → STEP-014 → STEP-015.
+- Graph and Task Status remain `done`; graph node remains exactly `id`, `depends_on`, `status`. No source requirement, graph edge, Catalog, WBS, product code, Manifest or architecture decision changed.
+- GATE-001/003/004 remain passed. GATE-002 passed on the exact acceptance checkpoint SHA `1f6f4ae36381b26e58637b8fa2df4cbb88f69460` (run 48155992185). Exact-SHA GATE-002 on this integrity-repair commit remains pending; it is the next check before declaring the closure fully validated.
