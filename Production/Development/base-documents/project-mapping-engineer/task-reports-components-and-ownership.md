@@ -220,3 +220,53 @@ The inspected tracked tree has no model catalogue, model acquisition adapter, ar
 - Local-inference eligibility is not commercial, redistribution, node-transfer, cache or download eligibility.
 - Hardware compatibility is not runtime execution proof or benchmarked performance.
 - Model Partition Map / Network Owner management does not turn the separate AI Compute Network into the Blockchain Network.
+
+
+## WP-AI-LOCAL-001 — Local execution logical component ownership — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47.  
+**Task outputs:** OUT-001 (including FE-001) in Production/Development/base-documents/project-structure-engineer/task-reports.md; OUT-002 in Production/Development/base-documents/safety-engineer/task-reports.md.  
+**Scope:** logical responsibilities and downstream ownership only. The component names below are documentation identifiers, not approved module/class names, source paths, processes or implemented services.
+
+### 1. Local execution component registry
+
+| Stable component ID | Logical component / responsibility | Inputs | Outputs / responsibilities | Owner and consumers | Current evidence/status |
+|---|---|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-COMP-001 | Host Capability Inventory and Snapshot | Windows host observations for CPU, each GPU, RAM, per-device VRAM, storage, driver and runtime; probe provenance, units, timestamps and availability | Normalized, time-bound capability snapshot; explicit unavailable/stale values; resource/device identity | WP-AI-LOCAL-002; detailed owners WP-AI-LOCAL-007 and WP-AI-LOCAL-008. Consumer: compatibility evaluation | source_defined dimensions; logical decomposition specified by OUT-001 §3 and FE-001 §14.2; no probe service or snapshot schema implementation observed |
+| MAP-WP-AI-LOCAL-001-COMP-002 | Local Compatibility Evaluator | Exact model/runtime requirement profile, current host snapshot, required non-numeric driver/runtime predicates | Compatible, Compatible with Performance Warning or Not Compatible; reasons and limiting dimensions; incomplete evidence prevents a result | WP-AI-LOCAL-003; detailed owners WP-AI-LOCAL-009 and WP-AI-LOCAL-010. Consumers: model readiness and local runtime gating | source_defined outcomes; task-level deterministic predicate specified by OUT-001 §4 and FE-001 §14.3; no executable evaluator or calibrated benchmark observed |
+| MAP-WP-AI-LOCAL-001-COMP-003 | Model Acquisition and Verified Cache Lifecycle | Exact-version model catalogue/provenance/licence evidence from WP-MODEL-001; approved source/revision, complete artifact inventory, destination storage and transfer request | Transfer/resume/cancel result; staged artifacts; integrity/authenticity/eligibility gate outcomes; atomic verified-cache activation; quarantine/failure result | WP-AI-LOCAL-004; detailed owners WP-AI-LOCAL-011, WP-AI-LOCAL-012 and WP-AI-LOCAL-013. Consumers: local runtime and selected model UI | source_defined acquisition sequence and model-domain gates; OUT-001 §5 / OUT-002 §§3–6; no downloader, verifier, cache service or artifact store implementation observed |
+| MAP-WP-AI-LOCAL-001-COMP-004 | Local Inference Runtime Adapter and Model Lifecycle | Verified, locally eligible exact model revision; compatibility evidence; approved runtime/provider and configuration; reserved host resources | Provider-neutral open/load, run/stream, stop/cancel and close/unload outcomes; model/runtime lifecycle and resource release | WP-AI-LOCAL-005; detailed owners WP-AI-LOCAL-014, WP-AI-LOCAL-015 and WP-AI-LOCAL-016. Consumer: local session coordinator | source_defined local runtime requirement; logical adapter/lifecycle specified in OUT-001 §6; exact provider, framework, adapter and process boundary remain unselected/unimplemented |
+| MAP-WP-AI-LOCAL-001-COMP-005 | Local Session, Context and Response Coordinator | User input, session identity, ordered messages, exact model revision, runtime binding and context configuration | Isolated local turn execution; context/overflow outcome; cancellation acknowledgement/failure; partial, completed or failed response state; session history boundary | WP-AI-LOCAL-006; detailed owners WP-AI-LOCAL-017 and WP-AI-LOCAL-018. Consumers: accepted AI Workspace shell and local task/history use cases | source_defined local conversation behavior; OUT-001 §7 and OUT-002 privacy review; no session store/service or inference response implementation observed |
+
+The existing AI Workspace / Run Model Locally entry is owned by the accepted application-shell baseline WP-APP-001. This parent Task consumes that entry; it does not create another UI page, navigation root or competing application shell. Model identity, publisher/source provenance and licence evidence remain owned by the model domain WP-MODEL-001; the local execution components consume those decisions and do not duplicate or supersede them.
+
+### 2. Producer/consumer and ownership relationships
+
+| Producer / owner | Produces or owns | Consumer | Relationship | Boundary |
+|---|---|---|---|---|
+| WP-MODEL-001 model-domain catalogue/provenance/licence responsibilities | Exact model identity/revision, source evidence, artifact inventory and context-specific local-use eligibility | COMP-003 and COMP-004 | supplies / gates | Local use is an independent licence context; distributed transfer, node caching, commercial service and redistribution do not inherit local permission |
+| COMP-001 / WP-AI-LOCAL-002 | Time-bound host capability snapshot and per-resource measurement provenance | COMP-002 | supplies | RAM and VRAM remain distinct; device values are not pooled without approved/runtime evidence |
+| COMP-002 / WP-AI-LOCAL-003 | Compatibility outcome and reasons | COMP-003 / COMP-004 | gates | Incomplete mandatory telemetry is not a compatibility outcome and cannot be promoted to pass |
+| COMP-003 / WP-AI-LOCAL-004 | Verified, active artifact set pinned to exact model revision | COMP-004 | supplies | Staging/partial/unverified artifacts are not loadable; cache and runtime lifecycle must protect active/pinned revisions |
+| COMP-004 / WP-AI-LOCAL-005 | Runtime/model instance, operation results and resource lifecycle | COMP-005 | executes / returns | Runtime readiness is distinct from licence eligibility and host compatibility; runtime/provider is not selected |
+| COMP-005 / WP-AI-LOCAL-006 | Local session/turn identity, context and response state | AI Workspace shell and task/history consumers | exposes / presents | Prompt, context, intermediate data and generated private output remain in the local boundary for local mode |
+| Safety Engineer / OUT-002 | Threat and trust-boundary requirements | COMP-003, COMP-004 and COMP-005 | constrains / validates | Proposed controls are not evidence of deployment or runtime effectiveness |
+| Project Mapping Engineer / OUT-003 | Requirement/component/child/evidence links | Senior Engineer and future change owners | traces / indexes | Mapping supports impact analysis; implementation and acceptance remain owned by Senior Engineer and responsible specialists |
+
+### 3. Parent/child ownership and non-conflation
+
+- WP-AI-LOCAL-002 owns the parent hardware/runtime inventory package; WP-AI-LOCAL-007 owns Windows hardware capability probe detail; WP-AI-LOCAL-008 owns normalized snapshot/provenance. The parent is a roll-up, not a duplicate implementation owner.
+- WP-AI-LOCAL-003 owns compatibility/benchmark package; WP-AI-LOCAL-009 owns decision thresholds and margin policy; WP-AI-LOCAL-010 owns repeatable benchmark protocol and calibration evidence.
+- WP-AI-LOCAL-004 owns transfer/install/cache package; WP-AI-LOCAL-011 owns transfer progress/resume/cancellation; WP-AI-LOCAL-012 owns verified installation/atomic activation; WP-AI-LOCAL-013 owns quota/cleanup/retention.
+- WP-AI-LOCAL-005 owns runtime adapter/lifecycle package; WP-AI-LOCAL-014 owns adapter interface; WP-AI-LOCAL-015 owns load/unload and resource reservation; WP-AI-LOCAL-016 owns runtime isolation/failure containment.
+- WP-AI-LOCAL-006 owns local session/context/cancellation package; WP-AI-LOCAL-017 owns session identity/context/message ordering; WP-AI-LOCAL-018 owns cancellation/retry/response presentation.
+
+No component above is a Blockchain Validator, Task Verifier, AI Compute node or Network Owner. Local model runtime execution does not imply network membership or blockchain participation. The Model Catalogue and Local Runtime are distinct responsibilities; the model-domain Model Manifest/Partition Map remains a separate management concern and is not repurposed as a local session schema.
+
+### 4. Current-versus-target classification
+
+- **Current verified product implementation:** no local inference application component, runtime, hardware inventory service, compatibility evaluator, downloader, verifier, cache, session service or Windows product source path was found in the inspected repository snapshot. The recursive Git tree contains 222 entries and no application source/project file under Production/Development outside repository validation tools/tests.
+- **Source-defined / task-specified target:** the five logical responsibility groups and their inputs/outputs above are grounded in source §§4–6, OUT-001 §§2–7, OUT-002 and the Catalog/WBS child assignments.
+- **Owner-approved implementation technology:** unknown/pending. The Windows Manifest remains pending_decision under WP-ARCH-020; no runtime/provider, framework, native library, source root, product target or process topology is approved by this Task.
+- **Implementation ownership:** the five parent/child packages are assigned in Catalog/WBS. This map does not create code ownership paths or claim any child has started or completed.
+
