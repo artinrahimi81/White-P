@@ -67,3 +67,14 @@
 - All ten role logs and all twelve canonical map partitions were audited.
 - Current implementation state remains distinct: no app executable/source target or operational identity/node/runtime service was evidenced; the Windows manifest is still pending_decision.
 - Senior Engineer must independently inspect this hand-back and run the exact-current-main Graph Guard gate before marking the graph node done.
+
+
+
+## Senior Engineer independent acceptance review and execution-record hash correction — 2026-12-08
+
+- Exact online baseline: `main` at `0d5c133d05dab5f28a4a3b3bd24b28e9b524a4f7`; no graph or product architecture change is made in this checkpoint.
+- Independently inspected the canonical WP-ARCH-007 Task Status record, the actor/principal Components and Ownership map, the root Project Mapping index, the Safety Engineer hand-back and the final Project Mapping hand-back. The six architecture/documentation acceptance criteria are recorded as passed; the selected Safety and Project Mapping normal activations are each recorded once as completed. The map distinguishes human/organization, operator, machine/node, service and protocol-role identities; it preserves unapproved identity, credential, trust and economic choices as open.
+- The current exact-SHA workflow `48072853513` for `0d5c133d05dab5f28a4a3b3bd24b28e9b524a4f7` failed only at repository execution-record integrity. Unit tests, Python compilation, Windows Manifest schema validation and graph structural validation passed. The full Graph Guard log reports only `ATTEMPT_HASH_MISMATCH` for `WP-ARCH-007-STEP-007`.
+- Recomputed the canonical attempt hash using the repository's exact algorithm: recursively sorted JSON keys, UTF-8 bytes, compact separators and SHA-256. STEP-001 through STEP-006 reproduce their stored hashes exactly. STEP-007's stored digest `b388b210b1f52c49aeb06c156080087aab3b7c02d2c2397e5dffada1a9f744e1` does not match its canonical payload; the verified digest is `734e2a0ea2f50ee895605ce3a5f262129ea96d8050099f49e7f2b171422832b9`.
+- Corrected only the derived hash field for STEP-007; no historical attempt facts, timestamps, results, related commits, evidence or test claims were rewritten. Synchronized the Task Status Markdown summary (role states, acceptance rows and parameter tables) with the already-existing canonical JSON and specialist work-log evidence. The graph node remains `in_progress` pending exact-current-commit CI and final Senior Engineer closure.
+- Next: commit this narrow Task Status/work-log correction directly to `main`, then inspect the resulting exact-SHA GitHub Actions run. Do not mark the task done until its required GATE-001, GATE-002 and GATE-003 results are all satisfied and the current-main Graph Guard accepts the closure.

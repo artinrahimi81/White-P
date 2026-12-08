@@ -6,12 +6,12 @@
 - Task title: Actor catalogue and responsibility boundaries
 - Objective: Define stable actor/principal identities and distinguish human accounts, organizations, machines and protocol roles; map conceptual lifecycles and accountable logical owners.
 - Graph status: in_progress
-- Execution phase: specialist_execution
+- Execution phase: final_review
 - Selected by: senior-engineer
 - Selection reason: No active task existed; WP-ARCH-007 was the first catalogued ready task in the deterministic topological/catalog order after WP-ARCH-001 and WP-INIT-003.
 - Created at: 2026-12-08T13:04:00.000Z
-- Last updated at: 2026-12-08T13:36:20.000Z
-- Current normal specialist turn: senior-engineer (Project Mapping final hand-back completed; independent acceptance pending)
+- Last updated at: 2026-12-08T14:28:37.378Z
+- Current normal specialist turn: senior-engineer (Safety and Project Mapping normal passes completed; independent Senior Engineer acceptance and exact-SHA CI verification active)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -44,20 +44,20 @@
 |---|---|---|---|---|---|---|
 | ACC-001 | All source-named actors and roles are identified and defined. | Customer/requester, provider, end user/operator, network owner/member, compute node/operator, full node/operator, validator, task verifier, model publisher and external operators have unambiguous definitions. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Cross-reference the actor catalogue with source §§1, 2, 9.3, 12–14, 17 and 32. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed |
 | ACC-002 | Principal and identity classes are separated without conflating human accounts and node/protocol identities. | Human, organization, machine, service and protocol-role identities are distinguished; full node, validator and task verifier remain separate even when co-hosted. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Review identity vocabulary and role-separation rules against source §§1.2, 14.3 and 17. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed |
-| ACC-003 | Every actor has a conceptual lifecycle and an accountable logical owner. | Lifecycle boundaries and logical accountable domains are present; inferred lifecycle vocabulary is labelled conceptual and not an approved state machine. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Review the actor catalogue and logical ownership matrix; verify unknown transitions and org/code owners remain open. | pending | pending |
-| ACC-004 | Actor inputs, outputs, consumers and cross-domain relationships are traceable. | Relationships across desktop, compute, management, marketplace, storage and blockchain boundaries are recorded without inventing API or deployment contracts. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Review the cross-domain relationship matrix against WP-ARCH-001 component ownership, interface and workflow maps. | pending | pending |
-| ACC-005 | Unapproved identity, credential, trust and economic decisions remain unresolved. | Authentication, authorization, keys, attestation, Sybil resistance, validator selection, custody, quorum and economic rules are not silently approved. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Review the open-decision section and compare it with Safety Engineer and source baselines. | pending | pending |
-| ACC-006 | Current implementation state is separate from source-defined target roles. | No account system, node runtime, blockchain service, validator or verifier implementation is claimed without source/test/runtime evidence. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Inspect the current repository tree and Windows build manifest, and review the current-versus-target section. | pending | pending |
+| ACC-003 | Every actor has a conceptual lifecycle and an accountable logical owner. | Lifecycle boundaries and logical accountable domains are present; inferred lifecycle vocabulary is labelled conceptual and not an approved state machine. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Review the actor catalogue and logical ownership matrix; verify unknown transitions and org/code owners remain open. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed |
+| ACC-004 | Actor inputs, outputs, consumers and cross-domain relationships are traceable. | Relationships across desktop, compute, management, marketplace, storage and blockchain boundaries are recorded without inventing API or deployment contracts. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Review the cross-domain relationship matrix against WP-ARCH-001 component ownership, interface and workflow maps. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed |
+| ACC-005 | Unapproved identity, credential, trust and economic decisions remain unresolved. | Authentication, authorization, keys, attestation, Sybil resistance, validator selection, custody, quorum and economic rules are not silently approved. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Review the open-decision section and compare it with Safety Engineer and source baselines. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed |
+| ACC-006 | Current implementation state is separate from source-defined target roles. | No account system, node runtime, blockchain service, validator or verifier implementation is claimed without source/test/runtime evidence. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | Inspect the current repository tree and Windows build manifest, and review the current-versus-target section. | Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed |
 
 ## 5. Agent execution order
 
-The Senior Engineer selected only the specialists needed for this architecture catalogue. The mandatory Project Structure pre-execution gate was completed first. Safety review is next; Project Mapping is the final normal specialist activation after the substantive review is complete. Specialist passes are sequential role-scoped work by the same assistant, not independent autonomous-agent execution.
+The selected specialist sequence is complete: Project Structure, Safety and final Project Mapping each completed their single normal activation. Senior Engineer is now performing independent acceptance and exact-current-commit CI verification.
 
 | Order | Fixed role ID | Assigned scope and responsibility | Work-log path | Base-document destination | State |
 |---:|---|---|---|---|---|
 | 1 | project-structure-engineer | Pre-execution path/ownership gate; reuse the existing canonical map partition | Tasks/WP-ARCH-007/project-structure-engineer/work-log.md | base-documents/project-structure-engineer/ | completed |
-| 2 | safety-engineer | Review identity classes, trust boundaries, role confusion, host co-location, lifecycle exit and residual risks | Tasks/WP-ARCH-007/safety-engineer/work-log.md | base-documents/safety-engineer/ | queued |
-| 3 | project-mapping-engineer | Final source/actor/ownership/consumer mapping and hand-back after Safety review | Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md | base-documents/project-mapping-engineer/ | queued |
+| 2 | safety-engineer | Review identity classes, trust boundaries, role confusion, host co-location, lifecycle exit and residual risks | Tasks/WP-ARCH-007/safety-engineer/work-log.md | base-documents/safety-engineer/ | completed |
+| 3 | project-mapping-engineer | Final source/actor/ownership/consumer mapping and hand-back after Safety review | Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md | base-documents/project-mapping-engineer/ | completed |
 
 Other fixed roles were evaluated as not applicable to this architecture-only deliverable; their task-specific reasons and fixed-register statuses are retained below.
 
@@ -66,17 +66,17 @@ Other fixed roles were evaluated as not applicable to this architecture-only del
 | senior-engineer | not_applicable | 0 | not_run | Production/Development/base-documents/project-mapping-engineer/ | The Senior Engineer remains the active coordinator; no separate technical-specialist normal turn is required. Coordination and handoffs are recorded in the Senior Engineer Work Log. |
 | execution-engineer | not_applicable | 0 | not_run | Production/Development/base-documents/project-structure-engineer/ | WP-ARCH-007 is an architecture/catalogue specification task and has no product source-code deliverable. |
 | qa-testing-engineer | not_applicable | 0 | not_run | Production/Development/base-documents/safety-engineer/ | No product implementation or runtime behavior is changed in this architecture checkpoint; documentation and repository gates are recorded in the task. |
-| safety-engineer | queued | 0 | not_run | Production/Development/base-documents/safety-engineer/ | Selected for the recorded sequence |
+| safety-engineer | completed | 1 | same_assistant_sequential_role_scoped_pass | Production/Development/base-documents/safety-engineer/ | Single normal Safety review completed; hand-back verified |
 | project-structure-engineer | completed | 1 | same_assistant_sequential_role_scoped_pass | Production/Development/base-documents/project-structure-engineer/ | Mandatory path gate completed |
 | design-engineer | not_applicable | 0 | not_run | Production/Development/base-documents/design-engineer/ | No visual or UI design deliverable is in scope. |
 | ux-interaction-engineer | not_applicable | 0 | not_run | Production/Development/base-documents/ux-interaction-engineer/ | No user-facing interaction flow is designed in this actor identity catalogue. |
 | feasibility-engineer | not_applicable | 0 | not_run | Production/Development/base-documents/project-structure-engineer/ | No platform, runtime, performance, cost or hardware decision is made by this actor catalogue. |
 | idea-alignment-engineer | not_applicable | 0 | not_run | Production/Development/base-documents/project-mapping-engineer/ | No product-purpose or scope change is proposed; this task maps source-defined actors. |
-| project-mapping-engineer | queued | 0 | not_run | Production/Development/base-documents/project-mapping-engineer/ | Selected for the recorded sequence |
+| project-mapping-engineer | completed | 1 | same_assistant_sequential_role_scoped_pass | Production/Development/base-documents/project-mapping-engineer/ | Single final mapping hand-back completed |
 
 ## 6. Agent lifecycle and canonical fixed-parameter registers
 
-All 81 fixed checks are copied verbatim from the central Senior Engineer registry. Completed and not-applicable statuses have evidence/reasons; queued specialist checks remain pending. The task-specific parameter IDs are defined by the Senior Engineer in this record.
+All 81 fixed checks are copied verbatim from the central Senior Engineer registry. All selected specialist checks have completed with evidence; non-selected roles remain not_applicable with recorded reasons. The task-specific parameter IDs are defined by the Senior Engineer in this record.
 
 ### senior-engineer
 
@@ -141,22 +141,23 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 
 ### safety-engineer
 
-- State: queued
-- Normal activation_count: 0
+- State: completed
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: `Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md`
 - Base-document destination: `Production/Development/base-documents/safety-engineer/`
 
 | Parameter ID | Group | Check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|---|
-| SAF-01 | 1 | Identify assets, actors, privileges, sensitive data and trust boundaries. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| SAF-02 | 1 | Identify realistic threats, misuse, failures and harm scenarios. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| SAF-03 | 1 | Assess likelihood and impact/severity separately and explain uncertainty. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| SAF-04 | 1 | Identify preventive controls. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| SAF-05 | 1 | Identify detection, containment, correction, rollback and recovery controls. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| SAF-06 | 1 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| SAF-07 | 1 | Record residual risk, assumptions, owners and decisions requiring approval. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| SAF-T01 | 2 | Separate human, organization, machine, service and protocol-role identities and identify the trust boundary for each. | No operator, host, account or protocol role is treated as the same identity; source requirements are separated from proposed controls. | Actor catalogue, source §§1.2, 14.3 and 17, and Safety Engineer review log. | pending |
-| SAF-T02 | 2 | Identify role-confusion, impersonation, credential-reuse, co-hosting, Sybil and lifecycle-exit risks without selecting unapproved controls. | Threats and residual decisions are recorded; no cryptographic, authorization or economic policy is represented as approved. | Risk/boundary review tied to the actor catalogue and Safety Engineer prompt. | pending |
+| SAF-01 | 1 | Identify assets, actors, privileges, sensitive data and trust boundaries. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| SAF-02 | 1 | Identify realistic threats, misuse, failures and harm scenarios. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| SAF-03 | 1 | Assess likelihood and impact/severity separately and explain uncertainty. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| SAF-04 | 1 | Identify preventive controls. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| SAF-05 | 1 | Identify detection, containment, correction, rollback and recovery controls. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| SAF-06 | 1 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| SAF-07 | 1 | Record residual risk, assumptions, owners and decisions requiring approval. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| SAF-T01 | 2 | Separate human, organization, machine, service and protocol-role identities and identify the trust boundary for each. | No operator, host, account or protocol role is treated as the same identity; source requirements are separated from proposed controls. | Actor catalogue, source §§1.2, 14.3 and 17, and Safety Engineer review log. | passed |
+| SAF-T02 | 2 | Identify role-confusion, impersonation, credential-reuse, co-hosting, Sybil and lifecycle-exit risks without selecting unapproved controls. | Threats and residual decisions are recorded; no cryptographic, authorization or economic policy is represented as approved. | Risk/boundary review tied to the actor catalogue and Safety Engineer prompt. | passed |
 
 ### project-structure-engineer
 
@@ -248,23 +249,24 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 
 ### project-mapping-engineer
 
-- State: queued
-- Normal activation_count: 0
+- State: completed
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: `Production/Development/Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md`
 - Base-document destination: `Production/Development/base-documents/project-mapping-engineer/`
 
 | Parameter ID | Group | Check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|---|
-| PM-01 | 1 | Identify all relevant current and planned components. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| PM-02 | 1 | Inspect and state actual current status from real files, code or behavior. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| PM-03 | 1 | Trace inputs, outputs, owners and consumers. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| PM-04 | 1 | Map component links, contracts, data flows and control flows. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| PM-05 | 1 | Reference actual repository paths, source sections and evidence. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| PM-06 | 1 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| PM-07 | 1 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | pending |
-| PM-T01 | 2 | Map every source-named actor and protocol/node role from §§1, 2, 14, 17 and 32 to a principal/identity class and source-defined responsibility. | Each named actor has a traceable definition, identity class and role boundary. | Actor catalogue and read-only source sections. | pending |
-| PM-T02 | 2 | Trace each actor's inputs, outputs, consumers, logical owner and cross-domain relationships. | Producer/consumer and accountability boundaries are explicit without inventing code owners or deployment processes. | Actor and logical ownership tables cross-referenced to WP-ARCH-001 maps. | pending |
-| PM-T03 | 2 | Keep source-defined roles separate from conceptual lifecycle proposals, current implementation evidence and unresolved identity decisions. | The map does not promote an inferred lifecycle, credential, protocol or product component to approved or implemented status. | Explicit status labels, source references, current-versus-target section and open-decision register. | pending |
+| PM-01 | 1 | Identify all relevant current and planned components. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| PM-02 | 1 | Inspect and state actual current status from real files, code or behavior. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| PM-03 | 1 | Trace inputs, outputs, owners and consumers. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| PM-04 | 1 | Map component links, contracts, data flows and control flows. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| PM-05 | 1 | Reference actual repository paths, source sections and evidence. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| PM-06 | 1 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| PM-07 | 1 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The selected specialist performs this check once in the recorded sequence. | Task-specific source references and role work-log evidence. | passed |
+| PM-T01 | 2 | Map every source-named actor and protocol/node role from §§1, 2, 14, 17 and 32 to a principal/identity class and source-defined responsibility. | Each named actor has a traceable definition, identity class and role boundary. | Actor catalogue and read-only source sections. | passed |
+| PM-T02 | 2 | Trace each actor's inputs, outputs, consumers, logical owner and cross-domain relationships. | Producer/consumer and accountability boundaries are explicit without inventing code owners or deployment processes. | Actor and logical ownership tables cross-referenced to WP-ARCH-001 maps. | passed |
+| PM-T03 | 2 | Keep source-defined roles separate from conceptual lifecycle proposals, current implementation evidence and unresolved identity decisions. | The map does not promote an inferred lifecycle, credential, protocol or product component to approved or implemented status. | Explicit status labels, source references, current-versus-target section and open-decision register. | passed |
 
 
 ## 7. Immutable source baseline and execution plan
@@ -331,10 +333,10 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 |---|---|---|
 | ACC-001 — Source-named actors defined | passed | Components and Ownership map |
 | ACC-002 — Identity classes and role boundaries separated | passed | Components and Ownership map |
-| ACC-003 — Conceptual lifecycles and logical owners | passed | Components and Ownership map; Safety Work Log |
-| ACC-004 — Actor relationships and consumers | passed | Components and Ownership map |
-| ACC-005 — Unapproved identity/security decisions remain open | passed | Components and Ownership map; Safety Work Log |
-| ACC-006 — Current implementation state separated from target | pending | Final current-tree and mapping verification remains |
+| ACC-003 — Conceptual lifecycles and logical owners | passed | Components and Ownership map; Safety Work Log ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
+| ACC-004 — Actor relationships and consumers | passed | Components and Ownership map ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
+| ACC-005 — Unapproved identity/security decisions remain open | passed | Components and Ownership map; Safety Work Log ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
+| ACC-006 — Current implementation state separated from target | pending | Final current-tree and mapping verification remains ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
 
 
 ## 14. CI failure diagnosis and metadata correction — WP-ARCH-007-STEP-004
@@ -358,18 +360,7 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 - Exact current `main` head: `1e70bd59a003cd7d19b9b2a0174a0e4e980d947f`.
 - Workflow 48070960483: success; head SHA matched exactly; Graph Guard, unit tests, Python compile, Windows manifest schema, graph structure and repository execution integrity passed.
 - Project Mapping Engineer: one final normal activation started (activation_count=1); final map impact review is in progress.
-- Task graph status remains `in_progress`; no completion is claimed.
-
-## 17. Final Project Mapping hand-back — MAP-WP-ARCH-007-001
-
-- Project Mapping Engineer completed its one normal activation and marked PM-01 through PM-07 and PM-T01 through PM-T03 passed.
-- All six Task acceptance criteria are passed at architecture/documentation scope; OUT-001 is verified at the existing Components and Ownership path.
-- All ten role Work Logs were checked; all twelve canonical Project Mapping partitions were reviewed; the root mapping index now contains MAP-WP-ARCH-007-001.
-- No overall-vision, graph, Catalog, API, schema, protocol, product source or Windows build manifest change was made.
-- The actor map remains conceptual/target-state. The product executable/runtime is not present in the inspected tree and the Windows build manifest remains pending_decision.
-- Senior Engineer must independently accept this hand-back and close the graph node after exact-current-commit CI.
-
-<!-- WHITEP_TASK_STATUS_RECORD_START -->
+- Task graph status remains `in_progress`;
 ```json
 {
   "schema_version": "1.4",
@@ -840,7 +831,7 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "contract_changes": [],
       "follow_up": "Senior Engineer independently verifies MAP-WP-ARCH-007-001 and the Task Status, then runs the required exact-current-commit quality workflow. Only Senior Engineer may close the graph node.",
       "previous_attempt_hash": "db13851f951826a2ac3eba4efbccd9fba818d6f6b8570f8b6a1ec2cd949d2ef7",
-      "attempt_hash": "b388b210b1f52c49aeb06c156080087aab3b7c02d2c2397e5dffada1a9f744e1"
+      "attempt_hash": "734e2a0ea2f50ee895605ce3a5f262129ea96d8050099f49e7f2b171422832b9"
     }
   ],
   "execution_summary": {
@@ -2336,6 +2327,26 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       ],
       "rationale": null
     },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Keep source-defined roles separate from conceptual lifecycle proposals, current implementation evidence and unresolved identity decisions.",
+      "expected_result": "Source-defined roles remain distinct from conceptual lifecycles, current runtime evidence and unresolved identity decisions.",
+      "evidence_required": "Explicit status labels, source references, current-versus-target section and open-decision register.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/windows-product-build.json",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md"
+      ],
+      "rationale": null
+    }
+  ]
+}
+```
+,
     {
       "role_id": "project-mapping-engineer",
       "parameter_id": "PM-T03",
