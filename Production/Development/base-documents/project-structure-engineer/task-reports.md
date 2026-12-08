@@ -515,3 +515,147 @@ No open decision is silently converted into a product requirement that selects a
 
 **OUT-001 state:** substantive draft created in this existing canonical destination. Safety review, independent Senior Engineer acceptance, the exact-main repository quality gate, and final Project Mapping hand-back remain pending. The Task remains \`in_progress\`. No Windows source code, executable, runtime, model download, hardware benchmark, product Build, Publish or Smoke Test is claimed.
 
+
+
+## WP-AI-LOCAL-001 — Feasibility Engineer assessment addendum (FE-001)
+
+**Role:** Feasibility Engineer — the single normal activation for this Task  
+**Task type:** Domain baseline / specification gate; no product feature implementation  
+**Review basis:** accepted OUT-001; read-only source §§2, 5 and 29; Task Catalog entry; 01-architecture-desktop-and-ai.md; current dependency graph; accepted WP-APP-001 and WP-MODEL-001 records; current Windows Build Manifest; recursive Git tree  
+**Assessment date:** 2026-12-08  
+**Classification:** Observed facts, source constraints, qualitative estimates and unresolved assumptions are separated below. No numerical duration, price, hardware performance or benchmark result is invented.
+
+### 14. Feasibility assessment and implementation-readiness boundary
+
+#### 14.1 Executive feasibility conclusion
+
+The **domain-baseline task is feasible as a specification activity**: the source supplies the functional constraints; WP-INIT-002, WP-APP-001 and WP-MODEL-001 are accepted direct prerequisites; the work is decomposed into bounded child packages; and canonical destinations plus repository quality CI exist.
+
+The **Windows local-inference product capability is not yet demonstrated as executable**. The current Build Manifest is **pending_decision**, with approval false, no technology, no product target, no source roots, no Restore/Build/Test/Publish/Smoke Test commands, and no executable or installer paths. The complete inspected Git tree contains no application source or project files under Production/Development (no .cs, .xaml, .csproj, .sln, .cpp, .h, .js, .ts, .html, .css, or product Python module outside repository validation tools/tests). This is an observed absence in the inspected repository snapshot, not a claim about code on other developers' machines.
+
+Therefore it is feasible to specify host inventory, deterministic compatibility, artifact acquisition, verified installation/cache, a runtime-adapter boundary, local sessions, failure behavior and privacy boundaries without choosing a technology. It is not yet possible to claim that a particular Windows host can load a selected model, that a GPU/driver/runtime combination is supported, or that the provisional 20% reserve predicts stable performance. Product implementation remains dependent on WP-ARCH-020 approval and exact-version model/source/licence evidence.
+
+#### 14.2 Resource and measurement feasibility register
+
+No physical Windows host was available for a controlled hardware probe. Actual measured values are therefore **not observed**; each row specifies evidence that later child tasks must produce.
+
+| Resource | Required observation and unit | Feasibility / evidence requirement | Current evidence |
+|---|---|---|---|
+| CPU | Processor/device identity, architecture and required runtime capabilities; core/thread data only where required | Approved host probe; record method, time, source and unavailable state. Processor name alone is not model compatibility evidence. | Not measured; exact model/runtime requirement unselected |
+| GPU | Each accelerator separately, device identity and required supported capabilities | Preserve per-device results; establish capability from an approved probe and runtime matrix. Do not pool device compute/memory without evidence. | No device inventory or supported-device matrix |
+| RAM | Total and currently available physical memory in bytes | Distinguish total from current availability and reserve OS/application/runtime needs. | Not measured |
+| VRAM | Total and currently available memory per GPU in bytes | Separate from RAM and other GPUs; record direct/runtime-reported/unavailable provenance. | Not measured |
+| Storage | Available bytes at target model/cache volume and exact bytes for artifacts, staging, verification and activation | Calculate from the immutable artifact manifest, not display name or partial transfer size; staging/retained versions depend on cache policy. | No selected model manifest, installation path or storage probe |
+| Driver | Exact device driver identity/version and required capability | Compare with an approved model/runtime compatibility matrix; version text alone is not approval. | Not measured; no driver compatibility registry |
+| Runtime/model format | Exact owner-approved runtime/provider/version, supported artifact/quantization format, device backend and required operations | Selection through WP-ARCH-020 and runtime child; unknown/unsupported combinations remain ineligible. | No runtime/provider selected or installed |
+| Model/context capacity | Exact revision, model format/quantization, required model memory and context configuration | Separate publisher claim, repository observation, estimate and measured peak memory; advertised context is not host capacity evidence. | No exact model revision or local runtime execution selected |
+| Host availability | Availability, throttling or sustained-run evidence only where required by approved benchmark | Record environment and measurement duration; distinguish short warm-load from sustained inference. | No runtime benchmark or physical host run |
+
+All numeric values require canonical units, resource/device identity, observation time, collection method, provenance class and explicit confidence/availability. Missing sensors are unavailable, not zero. Detected facts, publisher declarations, estimates and benchmark observations must remain distinct.
+
+#### 14.3 Compatibility reserve and benchmark feasibility
+
+The source-defined 20% headroom is a **provisional margin**, not a performance guarantee or calibrated safety factor. With \(M_r\) as the exact model/runtime requirement and \(H_r\) as a current, comparable host observation:
+
+- Not Compatible: any mandatory minimum is not met, or a required driver/runtime predicate is explicitly unsupported.
+- Compatible with Performance Warning: all minimums pass, but at least one resource has \(M_r \le H_r < 1.20M_r\).
+- Compatible: every mandatory numeric resource has \(H_r \ge 1.20M_r\) and all non-numeric predicates pass.
+- Incomplete evidence: a required value is absent, stale, untrusted or incomparable. This is not a fourth compatibility class and cannot pass.
+
+Exactly \(1.20M_r\) satisfies the provisional margin. Calibration requires repeatable measurements on representative Windows hardware with fixed model revision, format/quantization, runtime and driver, context configuration, workload, warm-up, repetition count and concurrency. The benchmark protocol should separately record model-load time, time-to-first-token, generation throughput, peak RAM/VRAM usage, sustained behavior and failure/resource-release outcomes where supported. Results from dissimilar revisions, quantization or host/runtime configurations are not comparable as if equivalent.
+
+WP-AI-LOCAL-009 owns the versioned threshold policy; WP-AI-LOCAL-010 owns the repeatable benchmark methodology. No margin has been calibrated here and no performance claim is made.
+
+#### 14.4 Effort, sequencing and work-size estimate
+
+A numeric elapsed-time estimate is **not defensible** because the approved Windows target, runtime/provider, exact model set, supported device matrix, team capacity, benchmark hardware availability and external-source constraints are not fixed. A calendar estimate would create false precision. The following relative sizes are qualitative planning estimates, not measured durations.
+
+| Work package | Relative work size | Main effort driver | Entry condition / sequencing consequence |
+|---|---|---|---|
+| WP-AI-LOCAL-002 — hardware/runtime inventory | Medium–Large | Windows probe coverage, permissions, per-device normalization, missing/stale sensor behavior and versioned capability data | Depends on this parent plus granular WP-AI-LOCAL-007/008; runtime-specific fields depend on WP-ARCH-020 |
+| WP-AI-LOCAL-003 — compatibility thresholds and benchmark calibration | Large | Representative hardware matrix, repeatable workloads, model/runtime combinations and calibration review | WP-AI-LOCAL-009 defines threshold policy; WP-AI-LOCAL-010 defines methodology; do not promote 20% early |
+| WP-AI-LOCAL-004 — download, install and verified cache | Large | Large-file transfer/resume, immutable revision binding, authenticity/integrity gates, atomic activation and safe eviction | Requires exact-version source/manifest and licence inputs from WP-MODEL-001 plus WP-AI-LOCAL-011/012/013 |
+| WP-AI-LOCAL-005 — runtime adapter and load/unload lifecycle | Large–Very Large | Approved runtime/provider, native dependencies, model-format support, resource reservation, isolation, crash containment and device matrix | No provider-specific implementation before WP-ARCH-020 and WP-AI-LOCAL-014/015/016 contracts |
+| WP-AI-LOCAL-006 — local sessions, context and cancellation | Medium–Large | Session isolation, context accounting, persistence/retention decisions, ordered messages, streaming and cancellation/retry | Depends on approved runtime contract plus WP-AI-LOCAL-017/018 |
+
+The parent Task is a domain-baseline/specification gate, not a request to implement these packages. These relative estimates do not substitute for child deliverables, and they do not justify opening child workspaces or marking children complete.
+
+#### 14.5 Resource, economic, skill and maintenance requirements
+
+**Hardware resources:** a representative test matrix should include CPU-only and supported accelerator paths only where exact model/runtime requirements make them eligible; different RAM/VRAM capacities; storage pressure; driver/runtime combinations; unavailable telemetry; and single-/multi-device configurations only where the approved runtime supports them. Specific machine count/models cannot be justified until the target model and runtime are approved.
+
+**Engineering skills:** Windows platform integration and diagnostics; model catalogue/provenance/licence handling; device and memory telemetry; runtime adapter/native dependency integration; secure artifact acquisition/cache; state-machine/session design; privacy/security review; reproducible benchmark engineering; Windows CI/packaging and runtime test automation. The in-house versus third-party skill split remains open.
+
+**Economic and operational cost drivers:** model-download bandwidth and storage footprint; local CPU/GPU power and thermal load; test-device acquisition/availability; Windows CI execution and artifact retention; runtime/provider support or commercial licensing if applicable; model-specific licence restrictions; driver/runtime maintenance; security review and update response. No prices, licence fees, support contracts or energy estimates are available from the repository evidence, so no cost total is presented. Local execution avoids a mandatory volunteer-compute transaction path, but it is not cost-free.
+
+**Maintenance:** exact model revision and artifact-manifest tracking; source/provenance and licence re-review on revision changes; driver/runtime support matrix maintenance; invalidation of stale hardware snapshots; benchmark refresh after material model/runtime/driver changes; cache cleanup that protects active/pinned models; and security/diagnostic policy review after changes in the approved runtime or data boundary.
+
+#### 14.6 External approvals and dependencies
+
+| Dependency or approval | Why it matters | Owner / evidence route | Current status observed |
+|---|---|---|---|
+| WP-ARCH-020 and explicit owner approval | Selects Windows technology/product target and permits a configured Windows build; runtime selection follows the approved architecture | Owner decision recorded by WP-ARCH-020 and approved windows-product-build.json | Manifest pending_decision; approval false |
+| WP-MODEL-001 exact-version identity/provenance/licence baseline | Supplies model identity, source and intended-use evidence; technical download does not grant legal permission | Model domain and exact-version review; separate local/commercial/distribution/caching contexts | Parent baseline accepted; no model-specific revision/licence selected or cleared by this Task |
+| Approved model publisher/source and artifact evidence | Required for reproducible retrieval and trusted expected integrity/authenticity evidence | Model-source child tasks and Security owner | No selected artifact manifest, source allowlist or signer trust root |
+| Windows host, OS permissions and device drivers | Determines what can be detected and which devices/runtime operations are possible | WP-AI-LOCAL-007/008 and approved platform work | No probe or supported driver matrix |
+| Runtime/provider and dependencies | Determines model-format, device backend, lifecycle, concurrency, error and isolation capabilities | WP-ARCH-020 and WP-AI-LOCAL-014/015/016 | Unselected |
+| Benchmark hardware and representative model revisions | Required to calibrate resource margin and performance statements | WP-AI-LOCAL-010 | Not available/selected in this task |
+| CI and release infrastructure | Required for reproducible Windows Restore/Build/Test/Publish/Smoke Test and installer verification | Approved Manifest and windows-product-build workflow | Workflow exists, but no product target or commands are configured |
+
+Direct prerequisites of WP-AI-LOCAL-001 remain WP-INIT-002, WP-APP-001 and WP-MODEL-001. The granular child tasks WP-AI-LOCAL-007..018 also list WP-INIT-003 alongside this parent as a prerequisite in the graph/work breakdown. Child-parent relationships are roll-up relationships; they do not change the minimal three-field graph edges. The local execution parent groups WP-AI-LOCAL-002..006, whose parent graph nodes wait for their own granular children. No graph edge is changed by this assessment.
+
+#### 14.7 Assumptions, uncertainty and evidence required
+
+| Item | Classification | Confidence | Required evidence before dependent decision or claim |
+|---|---|---|---|
+| Windows is the initial host platform | Source-defined constraint | High | Retain in platform acceptance; selected UI/runtime technology still requires WP-ARCH-020 |
+| 20% reserve is provisional | Source-defined constraint | High | WP-AI-LOCAL-010 benchmark evidence and WP-AI-LOCAL-009 approved threshold calibration |
+| Current host has compatible GPU/driver/runtime | Unknown | None | Actual host probe, exact model revision requirement, approved runtime matrix and compatibility result |
+| A specific model fits host memory/context capacity | Unknown | None | Exact model/quantization/context requirement and reproducible per-device memory observations |
+| Local download and activation can be performed securely | Target requirement, not current fact | Low until implementation | Approved source/revision, trusted manifest, integrity/authenticity checks, licence eligibility, atomic install and negative tests |
+| Local inference meets a response-time/throughput target | Unknown; no target or benchmark basis | None | Owner-approved service level and repeatable benchmark matrix |
+| Numeric development duration or total cost can be forecast | Unknown | None | Approved target/runtime, test matrix, named delivery capacity, vendor/maintenance/licence prices and CI/release plan |
+
+The assessment does not convert an unmeasured resource, unspecified model or unselected runtime into an estimated fact.
+
+#### 14.8 Alternatives and fallback assessment
+
+1. **Hardware evidence collection**
+   - Layered host/system probe plus runtime capability report may cross-check device presence and runtime support, but requires conflict-resolution and provenance rules.
+   - Runtime-only capability discovery may reflect the selected backend's actual support, but cannot alone prove current free RAM/storage or explain unavailable OS telemetry.
+   - Vendor-specific probes may expose additional device data but increase vendor coupling and maintenance scope.
+   
+   **Conclusion:** define a normalized provider-neutral snapshot and preserve probe provenance first; exact Windows APIs and vendor adapters remain a child/architecture decision. No probe technology is selected here.
+
+2. **Unknown mandatory measurement**
+   - Assumption-based pass is faster but can create an unsafe false compatibility result.
+   - Fail-closed incomplete evaluation preserves the evidence boundary and source-defined safety intent.
+   
+   **Recommendation within the approved source:** keep missing/stale mandatory measurements incomplete; never count them as compatible.
+
+3. **Insufficient local resources**
+   - Reject the selected revision as Not Compatible and explain the limiting dimension.
+   - Permit a different exact model revision/format only after separate source, licence, integrity and compatibility checks.
+   - A CPU-only or alternate-device path may be considered only when the exact model/runtime explicitly supports it and its requirements pass.
+   - Do not silently route a local session to the AI Compute Network or Blockchain Network. Joining/creating a network and distributed execution remain separate explicit operations.
+
+4. **20% headroom**
+   - Keep the source-defined initial margin testable and provisional.
+   - Do not replace it with an invented universal threshold or promote it to a calibrated guarantee without representative benchmark evidence.
+   - If later evidence shows an inadequate margin, the owning threshold task must document a change and assess affected consumers; this review does not modify the approved source.
+
+#### 14.9 Feasibility parameter results and hand-off
+
+- **FE-01 — PASS:** The domain is technically specifiable and can be implemented in bounded stages, but executable feasibility depends on WP-ARCH-020, exact model/runtime support and Windows/device evidence. No runtime is chosen.
+- **FE-02 — PASS:** Relative work size and dependency order are assessed in §14.4. No numeric duration is defensible without approved technology, model matrix, delivery capacity and hardware access; uncertainty is explicit.
+- **FE-03 — PASS:** Hardware, engineering skill, test-device, bandwidth/storage, CI, maintenance and potential licensing/cost drivers are listed in §14.5. No unsupported price or measured resource value is claimed.
+- **FE-04 — PASS:** Owner approval, model-source/licence, Windows host/driver, runtime/provider, benchmark hardware and CI dependencies are listed with current evidence and owners in §14.6.
+- **FE-05 — PASS:** Assumptions and the evidence required to validate each are listed in §14.7.
+- **FE-06 — PASS:** Confidence is high only for source-defined constraints; relative sizing is qualitative; hardware, runtime performance, calendar duration and cost remain unknown without measurements/approval.
+- **FE-07 — PASS:** Provider-neutral versus vendor-specific evidence, strict incomplete-state handling, local compatible-model fallback versus prohibited silent remote fallback, and provisional versus benchmark-calibrated headroom are compared in §14.8.
+- **FE-T01 — PASS:** CPU/GPU/RAM/VRAM/storage/driver/runtime/context inputs have explicit unit/provenance/measurement expectations and no fabricated measurements (§14.2).
+- **FE-T02 — PASS:** The 20% reserve remains provisional; deterministic boundaries and benchmark dependency are explicit (§14.3).
+- **FE-T03 — PASS:** Resource, platform, source, licensing, runtime, availability and maintenance unknowns and their decision owners are explicit (§14.5–14.7).
+
+**Feasibility conclusion:** the parent domain-baseline specification is sufficiently feasible for Senior Engineer acceptance at specification level after this addendum. Downstream implementation readiness remains conditional; WP-ARCH-020 approval, child contracts, exact model evidence, representative hardware measurements and benchmark calibration are not claimed complete. This role has not run product code, a Windows Build, a model download, an inference runtime or a physical-device benchmark.
+
