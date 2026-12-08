@@ -15,3 +15,11 @@
 - Specialist order: Project Structure (completed) → Safety (queued) → Project Mapping (queued final hand-back).
 - Current state: task initialized as in_progress. First output/checkpoint is partial; exact-commit Graph Guard and specialist reviews remain.
 - Next: resume Safety Engineer, then Project Mapping Engineer after review; do not close the task until every acceptance criterion and gate passes.
+
+
+## Post-commit verification — 2026-12-08
+
+- First task checkpoint: `c6c8536331460bdcce8af573bf14c2c3c3b12740`, directly on `main`, parent `7b320e28d981bbcb7ffacaa85f8e88becff80679`.
+- GitHub main ref and commit metadata matched.
+- Exact-SHA quality workflow 48068140974 completed successfully; Graph Guard check head SHA matched the checkpoint.
+- Task remains `in_progress`; Safety Engineer is next and Project Mapping remains the final hand-back.

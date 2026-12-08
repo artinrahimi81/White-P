@@ -304,6 +304,16 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 - Remaining: Safety Engineer review; incorporate accepted corrections; final Project Mapping activation; validate every output/acceptance criterion; exact-commit Graph Guard CI; Senior Engineer closure.
 - Product source code, Windows build, runtime, nodes, blockchain, wallet, accounts and identity credentials are not created or claimed by this architecture task.
 
+
+## 11. Post-commit online verification — WP-ARCH-007-STEP-002
+
+- Source commit: `c6c8536331460bdcce8af573bf14c2c3c3b12740`; parent: `7b320e28d981bbcb7ffacaa85f8e88becff80679`.
+- Live `main` ref matched the source commit after push.
+- Exact-SHA quality workflow: <https://github.com/artinrahimi81/White-P/actions/runs/48068140974> — completed successfully.
+- Check: `Task graph and execution-record validation`; head SHA exactly matched `c6c8536331460bdcce8af573bf14c2c3c3b12740`.
+- The graph node remains `in_progress`; no acceptance state was advanced by the CI result.
+- Next: activate Safety Engineer; Project Mapping remains the final normal specialist stage.
+
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -512,13 +522,50 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "follow_up": "Resume the queued Safety Engineer review, incorporate evidence-backed corrections, then complete the one normal Project Mapping Engineer activation and Senior Engineer acceptance before considering WP-ARCH-007 done.",
       "previous_attempt_hash": null,
       "attempt_hash": "33787d0918dd5bc288b0f42cb95a938a4c15af870df7678e15d6e0af12b2ade8"
+    },
+    {
+      "attempt_id": "WP-ARCH-007-STEP-002",
+      "started_at": "2026-12-08T13:15:17.000Z",
+      "ended_at": "2026-12-08T13:15:25.000Z",
+      "result": "succeeded",
+      "summary": "Verified the first checkpoint commit is the live main head and the exact-SHA White-P task graph quality gate completed successfully.",
+      "changed_files": [],
+      "commit_sha": null,
+      "commit_sha_reason": "This post-commit verification record is contained in the next checkpoint commit; the verified source commit is identified in related_commits.",
+      "related_commits": [
+        "c6c8536331460bdcce8af573bf14c2c3c3b12740"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository/CI verification only; no device or host experiment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit Graph Guard CI",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "GitHub Actions — White-P task graph quality gate",
+          "result": "passed",
+          "run_id": 48068140974,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48068140974",
+          "note": "Run head_sha exactly matches c6c8536331460bdcce8af573bf14c2c3c3b12740; check 'Task graph and execution-record validation' completed successfully.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Begin the queued Safety Engineer normal activation; the final Project Mapping activation remains pending.",
+      "previous_attempt_hash": "33787d0918dd5bc288b0f42cb95a938a4c15af870df7678e15d6e0af12b2ade8",
+      "attempt_hash": "4f02029f06ce49c170228c26c0dfae2da22aa1944a4b19f1d828fdc03707dcb5"
     }
   ],
   "execution_summary": {
-    "attempt_count": 1,
+    "attempt_count": 2,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-007-STEP-001",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-ARCH-007-STEP-002",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
@@ -534,9 +581,12 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "Production/Development/Tasks/WP-ARCH-007/idea-alignment-engineer/work-log.md",
       "Production/Development/Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md"
     ],
-    "related_commits": [],
+    "related_commits": [
+      "c6c8536331460bdcce8af573bf14c2c3c3b12740"
+    ],
     "tests_passed": [
-      "Review the appended WP-ARCH-007 catalogue against main-document.md §§1, 2, 14, 17 and 32 and the WP-ARCH-001 ownership map."
+      "Review the appended WP-ARCH-007 catalogue against main-document.md §§1, 2, 14, 17 and 32 and the WP-ARCH-001 ownership map.",
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "tests_failed": [],
     "blocked_reason": null,
