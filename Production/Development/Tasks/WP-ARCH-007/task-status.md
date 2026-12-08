@@ -314,6 +314,28 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 - The graph node remains `in_progress`; no acceptance state was advanced by the CI result.
 - Next: activate Safety Engineer; Project Mapping remains the final normal specialist stage.
 
+
+## 12. Safety Engineer review — WP-ARCH-007-STEP-003
+
+- SAF-01 through SAF-07 and SAF-T01/SAF-T02: passed for the documentation review.
+- Principal/account, organization, operator, machine/node, service and protocol-role trust boundaries were assessed separately.
+- Scenarios covered credential reuse, operator/node conflation, co-hosted role confusion, stale credentials on offboarding, Sybil/host correlation, publisher provenance, verifier/consensus confusion and private storage access.
+- Likelihood is unassessed because no deployed identity implementation, runtime telemetry or measured topology exists; potential impact is stated separately.
+- Preventive, detection and recovery measures are proposed requirements only; no control is claimed implemented or effective.
+- Residual identity, credential, attestation, admission, revocation, Sybil, validator, committee, custody and retention decisions remain open.
+- Safety role completed one normal activation. Project Mapping remains queued as the final specialist stage.
+
+## 13. Current acceptance status after Safety hand-back
+
+| Criterion | Current status | Evidence |
+|---|---|---|
+| ACC-001 — Source-named actors defined | passed | Components and Ownership map |
+| ACC-002 — Identity classes and role boundaries separated | passed | Components and Ownership map |
+| ACC-003 — Conceptual lifecycles and logical owners | passed | Components and Ownership map; Safety Work Log |
+| ACC-004 — Actor relationships and consumers | passed | Components and Ownership map |
+| ACC-005 — Unapproved identity/security decisions remain open | passed | Components and Ownership map; Safety Work Log |
+| ACC-006 — Current implementation state separated from target | pending | Final current-tree and mapping verification remains |
+
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -400,8 +422,11 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "description": "Every actor has a conceptual lifecycle and an accountable logical owner.",
       "expected_result": "Lifecycle boundaries and logical accountable domains are present; inferred lifecycle vocabulary is labelled conceptual and not an approved state machine.",
       "verification_method": "Review the actor catalogue and logical ownership matrix; verify unknown transitions and org/code owners remain open.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -409,8 +434,11 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "description": "Actor inputs, outputs, consumers and cross-domain relationships are traceable.",
       "expected_result": "Relationships across desktop, compute, management, marketplace, storage and blockchain boundaries are recorded without inventing API or deployment contracts.",
       "verification_method": "Review the cross-domain relationship matrix against WP-ARCH-001 component ownership, interface and workflow maps.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -418,8 +446,11 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "description": "Unapproved identity, credential, trust and economic decisions remain unresolved.",
       "expected_result": "Authentication, authorization, keys, attestation, Sybil resistance, validator selection, custody, quorum and economic rules are not silently approved.",
       "verification_method": "Review the open-decision section and compare it with Safety Engineer and source baselines.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -559,12 +590,54 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "follow_up": "Begin the queued Safety Engineer normal activation; the final Project Mapping activation remains pending.",
       "previous_attempt_hash": "33787d0918dd5bc288b0f42cb95a938a4c15af870df7678e15d6e0af12b2ade8",
       "attempt_hash": "4f02029f06ce49c170228c26c0dfae2da22aa1944a4b19f1d828fdc03707dcb5"
+    },
+    {
+      "attempt_id": "WP-ARCH-007-STEP-003",
+      "started_at": "2026-12-08T13:16:49.000Z",
+      "ended_at": "2026-12-08T13:17:30.000Z",
+      "result": "succeeded",
+      "summary": "Completed the Safety Engineer's single normal documentation review of actor identity classes, role confusion, host co-location, lifecycle exit, trust boundaries and residual decisions. No product security control is claimed implemented or tested.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-ARCH-007/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-ARCH-007/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This specialist hand-back record is included in the checkpoint commit that records it; prior source checkpoints are listed in related_commits.",
+      "related_commits": [
+        "c6c8536331460bdcce8af573bf14c2c3c3b12740",
+        "fdefdbb20e45e5f10cca8292be985e5f1aa1a94a"
+      ],
+      "device_and_host_details_redacted": "Not applicable: conceptual security review only; no host experiment or runtime assessment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "security",
+          "name": "Safety Engineer actor identity and role-separation review",
+          "command": "Review SAF-01 through SAF-07 and SAF-T01 through SAF-T02 against actor identities, host co-location, operator boundaries and open decisions.",
+          "environment": "Repository source and task snapshot",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Threats, trust boundaries, separate likelihood/impact uncertainty, proposed controls, detection/recovery requirements and residual owner decisions were documented. No control is claimed implemented/effective.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Perform the single final Project Mapping Engineer activation, inspect all required role logs and canonical map partitions, integrate any justified mapping changes, then run exact-current-commit Graph Guard before Senior Engineer closure.",
+      "previous_attempt_hash": "4f02029f06ce49c170228c26c0dfae2da22aa1944a4b19f1d828fdc03707dcb5",
+      "attempt_hash": "ddd85d1e890d3c9713e3b7f14e06a3b98f0558966ce8f769fb64c14083a91fdd"
     }
   ],
   "execution_summary": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-007-STEP-002",
+    "last_attempt_id": "WP-ARCH-007-STEP-003",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -582,11 +655,13 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "Production/Development/Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md"
     ],
     "related_commits": [
-      "c6c8536331460bdcce8af573bf14c2c3c3b12740"
+      "c6c8536331460bdcce8af573bf14c2c3c3b12740",
+      "fdefdbb20e45e5f10cca8292be985e5f1aa1a94a"
     ],
     "tests_passed": [
       "Review the appended WP-ARCH-007 catalogue against main-document.md §§1, 2, 14, 17 and 32 and the WP-ARCH-001 ownership map.",
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "Review SAF-01 through SAF-07 and SAF-T01 through SAF-T02 against actor identities, host co-location, operator boundaries and open decisions."
     ],
     "tests_failed": [],
     "blocked_reason": null,
@@ -628,12 +703,20 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
     },
     {
       "role_id": "safety-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "SAF-05",
+        "SAF-06",
+        "SAF-07"
+      ],
       "task_specific_parameter_ids": [
         "SAF-T01",
         "SAF-T02"
@@ -1273,8 +1356,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
       "expected_result": "The selected specialist performs this check once in the recorded sequence.",
       "evidence_required": "Task-specific source references and role work-log evidence.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1284,8 +1374,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Identify realistic threats, misuse, failures and harm scenarios.",
       "expected_result": "The selected specialist performs this check once in the recorded sequence.",
       "evidence_required": "Task-specific source references and role work-log evidence.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1295,8 +1392,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
       "expected_result": "The selected specialist performs this check once in the recorded sequence.",
       "evidence_required": "Task-specific source references and role work-log evidence.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1306,8 +1410,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Identify preventive controls.",
       "expected_result": "The selected specialist performs this check once in the recorded sequence.",
       "evidence_required": "Task-specific source references and role work-log evidence.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1317,8 +1428,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Identify detection, containment, correction, rollback and recovery controls.",
       "expected_result": "The selected specialist performs this check once in the recorded sequence.",
       "evidence_required": "Task-specific source references and role work-log evidence.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1328,8 +1446,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
       "expected_result": "The selected specialist performs this check once in the recorded sequence.",
       "evidence_required": "Task-specific source references and role work-log evidence.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1339,8 +1464,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
       "expected_result": "The selected specialist performs this check once in the recorded sequence.",
       "evidence_required": "Task-specific source references and role work-log evidence.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1350,8 +1482,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Separate human, organization, machine, service and protocol-role identities and identify the trust boundary for each.",
       "expected_result": "No operator, host, account or protocol role is treated as the same identity; source requirements are separated from proposed controls.",
       "evidence_required": "Actor catalogue, source §§1.2, 14.3 and 17, and Safety Engineer review log.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
@@ -1361,8 +1500,15 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "check": "Identify role-confusion, impersonation, credential-reuse, co-hosting, Sybil and lifecycle-exit risks without selecting unapproved controls.",
       "expected_result": "Threats and residual decisions are recorded; no cryptographic, authorization or economic policy is represented as approved.",
       "evidence_required": "Risk/boundary review tied to the actor catalogue and Safety Engineer prompt.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-ARCH-007/safety-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
       "rationale": null
     },
     {
