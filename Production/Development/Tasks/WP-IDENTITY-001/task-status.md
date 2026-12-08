@@ -1,0 +1,1998 @@
+# Task Status — WP-IDENTITY-001
+
+## 1. Task identity and selection
+
+- Task ID: WP-IDENTITY-001
+- Title: Node identities, roles and ownership boundaries
+- Type: domain-baseline / specification gate
+- Graph status: in_progress
+- Selected by: Senior Engineer
+- Selection reason: WP-AI-TASK-001 was closed. WP-IDENTITY-001 is the first task in current Task Catalog order among 57 graph-ready tasks after validating both direct prerequisites. Stable batch-wave plan: topological position 7, WAVE-004; scheduling remains sequential_default.
+- Primary owner: safety-engineer
+- Created and last updated: 2026-12-08T20:49:02.122Z
+- Current normal specialist turn: project-structure-engineer (queued; mandatory new-workspace path gate)
+- Orchestration state: active
+
+## 2. Source interpretation, objective and boundaries
+
+Authoritative source: `Production/task-decomposition/main-document.md`, version 1.0, §§9, 10, 14, 15, 17, 18, 19 and 28 (read-only).
+
+Objective: establish a coherent domain baseline for principal/node identity, owner linkage, role credentials, authorization, identity lifecycle, key-purpose separation, ownership assurance and Sybil/privacy boundaries.
+
+Scope: account/person/principal distinctions; Network Owner, device and network membership; AI Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node; ownership/linkage proof requirements; role/permission boundaries; credential/key-purpose separation; lifecycle and revocation requirements; threat/failure cases; privacy/data minimization; downstream identity-package acceptance.
+
+Exclusions: product feature implementation; new UI; concrete API/database/protocol choice; identity provider selection; proof/attestation technology; cryptographic algorithm/profile; key format/custody/recovery mechanism; staking/penalty parameters; Sybil algorithm; legal basis, consent policy, retention period or data residency decision; changes to read-only source, dependency edges, Catalog or WBS.
+
+Current observed state: accepted architecture/specification and task records exist; no implemented identity service, role-credential runtime, product authorization module or Windows executable is claimed by this Task.
+
+Target state: a testable domain contract for distinct principals/roles and ownership/credential boundaries, with detailed implementation and protocol choices handed to child work packages.
+
+## 3. Direct prerequisite audit
+
+| Prerequisite | Classification | Validation | Observed status | Required artifact | Evidence |
+|---|---|---|---|---|---|
+| WP-INIT-002 | hard_dependency | validated | done | Accepted product decomposition and source-to-task traceability baseline, including the identity work-package family and task IDs. | Production/Development/Tasks/WP-INIT-002/task-status.md; Production/Development/task-catalog.md; Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md |
+| WP-ARCH-001 | contract_or_interface_dependency | validated | done | Accepted architecture actor/principal taxonomy, component/ownership boundaries and logical interfaces separating AI Compute Network, management plane and Blockchain Network roles. | Production/Development/Tasks/WP-ARCH-001/task-status.md; Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md; Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md; Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md |
+
+Both direct predecessors are done. No dependency is removed, downgraded or bypassed.
+
+## 4. Deliverables and acceptance criteria
+
+| Output ID | Deliverable | Expected path | Acceptance links | Status |
+|---|---|---|---|---|
+| OUT-001 | Safety Engineer's canonical identity/principal, ownership-linkage, role/authorization, credential/key-purpose separation, lifecycle, Sybil/collusion and privacy/security domain baseline, including measurable invariants, failure cases and downstream implementation acceptance. | Production/Development/base-documents/safety-engineer/task-reports.md | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007 | pending |
+| OUT-002 | Final Project Mapping hand-back tracing source sections to requirements, identity entities/roles/owners/interfaces, OUT-001, ACC-001..ACC-008, evidence, child package ownership and unresolved identity decisions using only existing canonical partitions. | Production/Development/base-documents/project-mapping-engineer/task-reports.md | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008 | pending |
+
+| Criterion | Acceptance statement | Measurable expected result | Verification method | Status |
+|---|---|---|---|---|
+| ACC-001 | The identity/principal taxonomy separates account/person, network owner, device, AI Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node. | Each concept has a clear domain type and ownership/consumer boundary; a device is not proof of a person, owner or role credential. | Review OUT-001's principal/entity model and role-separation matrix against source §§9.3, 10, 14.3 and 17. | pending |
+| ACC-002 | Owner-to-network/node identity binding and display-alias boundaries are explicit. | Network identity, owner association, node identity and display alias are separate; an alias is never authentication, authorization or ownership proof. Proof assurance, recovery and dispute boundaries are defined without assuming an identity provider or proof technology. | Inspect the ownership/linkage contract and failure cases against source §§9.3, 10 and 28.1. | pending |
+| ACC-003 | Role-specific authorization and concurrent-role boundaries are testable. | Compute Node, Blockchain Full Node, Validator and Task Verification Node have distinct responsibilities and authorization scopes. Concurrent roles on one device do not automatically share permissions, eligibility, stake, rewards, penalties or trust. | Review the role/permission matrix and cross-role denial/conflict cases against source §§14.1–14.3 and 17–19. | pending |
+| ACC-004 | Credential and key-purpose separation is specified without selecting unapproved cryptographic or custody mechanisms. | Owner/management, compute-node, full-node, validator, task-verifier, wallet and treasury credential purposes are distinct; key reuse across roles is not assumed. Algorithms, formats, hardware protection and custody remain open unless already approved. | Inspect the credential-purpose matrix, separation invariants and residual decisions against source §§15.2, 18, 19 and 28.3. | pending |
+| ACC-005 | Identity enrollment, activation, suspension, rotation, revocation and recovery lifecycle requirements are explicit. | Lifecycle states, transition preconditions, failure handling and the difference between node admission, validator participation and task-verifier eligibility are mapped; detailed mechanisms and protocol fields remain assigned to identity children. | Review the identity lifecycle/state model against source §§10, 18.1–18.5 and 19.1–19.3. | pending |
+| ACC-006 | Ownership proof, Sybil/collusion resistance, concentration, conflict-of-interest and eligibility constraints are recorded. | The domain baseline specifies the required threat and assurance outcomes, including verifiable selection/ownership constraints where source-defined, while leaving identity-provider, proof, Sybil-control and staking rules unapproved if no authoritative decision exists. | Inspect trust/threat/eligibility requirements against source §§18, 19 and 28.5 and identify each owner-reserved decision. | pending |
+| ACC-007 | Identity data minimization, privacy, disclosure and security failure boundaries are explicit. | Only necessary identity/proof attributes are exposed to each consumer; private identity data, public role metadata and operational/security logs are distinguished. Cryptographic profile, retention period, legal basis, data residency and consent mechanism are not invented. | Review data classification, information flows and residual risks against source §§28.1–28.5. | pending |
+| ACC-008 | Downstream identity work-package ownership and current-versus-target implementation status are preserved. | WP-IDENTITY-002..006 retain detailed schema, credential/key lifecycle, authorization, enrollment/revocation and ownership/Sybil responsibilities. This parent remains a domain baseline; no product code, runtime, wallet, cryptographic control or deployed identity service is claimed. | Cross-check Task Catalog, identity WBS children, current repository evidence and final Project Mapping hand-back. | pending |
+
+A passed criterion requires actual evidence at the documented domain-baseline scope. A document does not prove a deployed identity or security control.
+
+## 5. Structural Handoff Brief — mandatory PSE-first gate
+
+- Purpose: initialize and verify the one selected Task workspace and reuse existing approved output destinations before substantive authoring.
+- Workspace: `Production/Development/Tasks/WP-IDENTITY-001/`; exactly one canonical task-status.md plus the ten fixed role work-log.md paths.
+- Planned outputs: OUT-001 reuses `Production/Development/base-documents/safety-engineer/task-reports.md`; OUT-002 reuses `Production/Development/base-documents/project-mapping-engineer/task-reports.md` and its twelve existing canonical partitions.
+- Consumers: WP-IDENTITY-002..WP-IDENTITY-006 and relevant identity/network/security/validator/verifier work packages. Their own graph prerequisites and status remain authoritative.
+- Prerequisites: WP-INIT-002 and WP-ARCH-001, both done and individually reviewed above.
+- Ownership: Senior Engineer owns Task Status and graph state; Project Structure Engineer owns the one-time structural hand-off; Safety Engineer owns OUT-001; QA Testing Engineer owns acceptance measurability; Project Mapping Engineer performs final traceability.
+- Classification: identity/security domain-planning material; no public-safe or release classification is inferred.
+- Path constraints: reuse existing directories and canonical reports; no duplicate baseline folder, new mapping partition, product source root, API/module path, rename, move, migration or deletion is authorized.
+- PSE decision: pending its one normal activation and Senior Engineer acceptance. Bootstrap Work Log is not evidence that PS checks have passed.
+
+## 6. Agent lifecycle and parameter registers
+
+The recorded specialist order is sequential: Project Structure Engineer → Safety Engineer → QA Testing Engineer → Project Mapping Engineer. Senior Engineer coordinates and independently accepts. No specialist has been activated in this workspace bootstrap commit.
+
+### senior-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`
+- Not-applicable reason: Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured. |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log. |
+
+### execution-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/execution-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`
+- Not-applicable reason: This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| EX-01 | Conform to approved requirements and the exact task scope. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work. |
+| EX-02 | Verify implementation logic and relevant state transitions. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work. |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work. |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work. |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work. |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work. |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work. |
+
+### qa-testing-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/safety-engineer`
+- Assigned order: 3 — acceptance measurability and test-boundary review
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| QA-01 | Map every acceptance criterion to a check. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| QA-02 | Verify valid and normal/positive workflows. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| QA-04 | Test boundary values and state transitions. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| QA-05 | Verify relevant component integration and contracts. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| QA-06 | Check for regressions in related existing behavior. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| QA-08 | Record defects, severity, evidence, and retest results. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| QA-T01 | Map each identity-domain acceptance criterion to an observable document section, decision boundary or downstream verification owner. | Every ACC criterion has a specific review method and traceable evidence path; no criterion relies on a generic role declaration. | Task Status acceptance register and QA Work Log. | pending | — |
+| QA-T02 | Cover positive, negative and boundary cases for role separation, aliases, owner/node binding, credential purpose, concurrent roles and lifecycle/revocation. | The review matrix identifies expected behavior and unresolved policy inputs without claiming product tests were executed. | QA Work Log boundary matrix mapped to source §§10, 14.3, 17–19 and 28. | pending | — |
+| QA-T03 | Separate documentation review from executable identity, authorization, key-lifecycle, validator and Sybil-resistance tests assigned to implementation children. | No manual review or repository CI result is presented as proof of implemented identity or authorization controls. | QA Work Log test-boundary and child-ownership matrix. | pending | — |
+
+### safety-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/safety-engineer`
+- Assigned order: 2 — primary domain owner and OUT-001
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| SAF-04 | Identify preventive controls. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| SAF-T01 | Distinguish account/principal, human owner, device, AI Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node as separate identity or role concepts. | Each concept has a clear domain type and ownership/consumer boundary; a device is not proof of a person, owner or role credential. | OUT-001 identity model and source §§9.3, 10, 14.3 and 17. | pending | — |
+| SAF-T02 | Define role-specific credential, key-purpose and authorization separation for concurrently hosted roles without selecting unapproved cryptographic or custody technology. | Wallet, owner/management, compute-node, full-node, validator and task-verifier authority remain distinct; a shared computer does not imply shared credentials, stake, privileges, rewards or penalties. | OUT-001 credential/key separation and authorization matrix; source §§15.2, 17–19 and 28.3. | pending | — |
+| SAF-T03 | Map ownership proof, enrollment/lifecycle, Sybil/collusion, conflict-of-interest and identity-data privacy requirements while preserving owner-reserved decisions. | Proof assurance and lifecycle failure boundaries are explicit; identity provider, proof technology, cryptographic profile, custody, legal basis, retention and exact Sybil controls remain open unless an authoritative source has approved them. | OUT-001 identity threat/lifecycle model, decisions register and source §§18, 19 and 28. | pending | — |
+
+### project-structure-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`
+- Assigned order: 1 — mandatory pre-execution path/ownership gate
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PS-05 | Verify links, imports, config paths and documentation references. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PS-06 | Assess reference and migration risk before any authorized move or rename. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PS-07 | Preserve existing files and verify final repository integrity. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PS-T01 | Verify the new WP-IDENTITY-001 workspace contains exactly the canonical Task Status and ten role Work Log destinations, without creating future-task workspaces or alternate role paths. | All ten canonical role logs and one Task Status are placed under Production/Development/Tasks; no duplicate or future workspace is created. | Task workspace paths and repository tree at the pinned main revision. | pending | — |
+| PS-T02 | Confirm the pre-approved OUT-001 Safety Engineer and OUT-002 Project Mapping destinations already exist and have unambiguous ownership. | Reuse the existing Safety Engineer task-reports.md and Project Mapping root index; no duplicate baseline folders or reports are created. | Existing base-document paths and the assigned role reports. | pending | — |
+| PS-T03 | Preserve all twelve canonical Project Mapping partitions and confirm this Task needs no new source root, product module or base-document path. | The twelve existing partitions are retained; no product source path, new mapping partition, rename or migration is introduced. | Existing Project Mapping report index and repository tree. | pending | — |
+
+### design-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/design-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/design-engineer`
+- Not-applicable reason: No visual design, screen layout, component styling or design-system deliverable is assigned.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| DE-01 | Maintain coherent visual identity. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+| DE-02 | Ensure shared components and patterns are consistent. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+| DE-03 | Define consistent colors, tokens, contrast and semantic states. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+| DE-04 | Specify readable typography and hierarchy. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+| DE-05 | Check layout, spacing, alignment, density and content priority. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+| DE-06 | Specify relevant loading, empty, success, warning, error, disabled, selected and focus states. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+| DE-07 | Consider Windows desktop sizes, resizing and scaling. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+| DE-08 | Provide measurable, implementation-ready specifications. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No visual design, screen layout, component styling or design-system deliverable is assigned. |
+
+### ux-interaction-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/ux-interaction-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/ux-interaction-engineer`
+- Not-applicable reason: No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| UX-01 | Map the user goal and complete interaction flow. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+| UX-02 | Ensure controls, terms, decisions and feedback are understandable. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+| UX-03 | Remove unnecessary steps and cognitive load without weakening safety. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+| UX-04 | Prevent avoidable user errors through clear constraints and feedback. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+| UX-05 | Address loading, empty, progress, success, error, cancellation and timeout states. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+| UX-06 | Provide suitable retry, resume, undo and recovery paths. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+| UX-07 | Consider keyboard use, focus, readability and accessibility. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+| UX-08 | Preserve terminology, navigation and predictable state transitions. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks. |
+
+### feasibility-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`
+- Not-applicable reason: No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| FE-01 | Assess technical feasibility and platform/architecture constraints. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized. |
+| FE-02 | Assess effort, duration and sequencing realistically. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized. |
+| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized. |
+| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized. |
+| FE-05 | List assumptions and evidence required to validate them. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized. |
+| FE-06 | State estimate confidence, uncertainty and missing information. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized. |
+| FE-07 | Compare realistic alternatives and fallbacks. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized. |
+
+### idea-alignment-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`
+- Not-applicable reason: No product purpose, target-user, value-proposition or scope change is proposed.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| IA-01 | Check alignment with the approved product purpose. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No product purpose, target-user, value-proposition or scope change is proposed. |
+| IA-02 | Preserve the intended value proposition. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No product purpose, target-user, value-proposition or scope change is proposed. |
+| IA-03 | Check fit with target users and documented needs. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No product purpose, target-user, value-proposition or scope change is proposed. |
+| IA-04 | Respect approved scope, exclusions and decisions. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No product purpose, target-user, value-proposition or scope change is proposed. |
+| IA-05 | Detect feature creep, assumption-driven changes and goal substitution. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No product purpose, target-user, value-proposition or scope change is proposed. |
+| IA-06 | Explain long-term impact and fidelity to user intent. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | not_applicable | No product purpose, target-user, value-proposition or scope change is proposed. |
+
+### project-mapping-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work Log: `Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`
+- Assigned order: 4 — final traceability hand-back
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PM-01 | Identify all relevant current and planned components. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PM-04 | Map component links, contracts, data flows and control flows. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PM-05 | Reference actual repository paths, source sections and evidence. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PM-T01 | Trace source §§9, 10, 14, 15, 17, 18, 19 and 28 to identity requirements, outputs and acceptance criteria. | Each source requirement has a unique trace to the domain baseline, acceptance evidence and downstream owner. | Project Mapping requirements/traceability and tests/acceptance partitions. | pending | — |
+| PM-T02 | Map principals, owners, devices, network nodes, roles, credential purposes, trust boundaries and logical producer/consumer interfaces. | The map separates current repository evidence from target identity design and does not invent an API, database or cryptographic mechanism. | Project Mapping context, components/ownership, domain model and interfaces partitions. | pending | — |
+| PM-T03 | Preserve WP-IDENTITY-002 through WP-IDENTITY-006 and their granular child ownership while recording unresolved identity, key, Sybil, privacy and legal decisions. | Downstream task responsibility remains explicit; no owner-reserved decision is silently approved and no future Task workspace is created. | Project Mapping child traceability, decision and change-impact partitions plus identity WBS. | pending | — |
+
+
+## 7. Consultation register
+
+No consultations have been requested or received. Any consultation must be specific and recorded before its result is relied upon.
+
+## 8. Integration and hand-off
+
+- PSE must verify the Task workspace, ten fixed role-log paths, existing Safety/Project Mapping destinations, twelve canonical mapping partitions and repository naming conventions.
+- Senior Engineer must accept the path gate before Safety Engineer starts OUT-001.
+- Safety Engineer must keep proposed controls separate from implemented controls and preserve owner-reserved decisions.
+- QA Testing reviews specification measurability and boundary/failure cases; no product test execution is implied.
+- Project Mapping is the final specialist activation and must update only relevant existing canonical partitions.
+- The selected roles are sequential role-scoped passes by this assistant; no independent external Agent processes are claimed.
+
+## 9. Verification gates and final acceptance
+
+- GATE-001: Senior Engineer domain-baseline acceptance against source §§9, 10, 14, 15, 17, 18, 19 and 28, accepted prerequisites and child boundaries.
+- GATE-002: exact-SHA repository quality workflow on the final main commit; mandatory CI.
+- GATE-003: Safety Engineer review of identity/ownership/role/credential/lifecycle/Sybil/privacy threats and unresolved decisions.
+- GATE-004: final Project Mapping traceability hand-back.
+- All gates are pending. The graph status remains in_progress until every applicable criterion and required gate passes.
+
+## 10. Execution history and resume point
+
+- STEP-001: canonical Task Status and ten fixed role Work Logs initialized; graph node set to in_progress. This is a partial workspace/bootstrap checkpoint, not a substantive identity-domain deliverable.
+- Current saved point: initial workspace committed atomically; Project Structure Engineer remains queued.
+- Next action: PSE performs one normal activation, inspects exact paths/tree and returns structural hand-off. No Safety domain drafting occurs before Senior Engineer accepts that gate.
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
+```json
+{
+  "schema_version": "1.4",
+  "task_id": "WP-IDENTITY-001",
+  "graph_status": "in_progress",
+  "source_baseline": {
+    "source_path": "Production/task-decomposition/main-document.md",
+    "source_version": "1.0",
+    "main_commit_sha": "887f3532da9f0adcb8294014218f8fcafb7c3b90",
+    "source_blob_sha": "5253d29bd2f70043719777d6335200b498c81ffb",
+    "graph_blob_sha": "b2946531634c8c3b70760ccba6d5b194809b9f85",
+    "catalog_blob_sha": "34a8805d87fc47ec4d872f7002f62a33f236413c",
+    "captured_at": "2026-12-08T20:49:02.122Z"
+  },
+  "execution_plan": {
+    "topological_order": 7,
+    "wave_id": "WAVE-004",
+    "wave_index": 4,
+    "scheduling_mode": "sequential_default",
+    "parallelism_authorized": false,
+    "parallelism_reason": "White-P defaults to one active task and sequential role execution. A readiness wave is not parallel authorization.",
+    "parallelism_evidence": []
+  },
+  "prerequisite_reviews": [
+    {
+      "task_id": "WP-INIT-002",
+      "edge_type": "blocks",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "observed_predecessor_status": "done",
+      "required_artifact": "Accepted product decomposition and source-to-task traceability baseline, including the identity work-package family and task IDs.",
+      "consumer_reason": "WP-IDENTITY-001 consumes the accepted decomposition and identity/security task ownership map; it must not redefine task identity or scope independently.",
+      "rationale": "The graph lists WP-INIT-002 as a direct prerequisite and its canonical Task Status/acceptance evidence shows it is done with accepted decomposition and traceability outputs.",
+      "evidence": [
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md"
+      ],
+      "reviewed_by": "senior-engineer",
+      "reviewed_at": "2026-12-08T20:49:02.122Z"
+    },
+    {
+      "task_id": "WP-ARCH-001",
+      "edge_type": "blocks",
+      "classification": "contract_or_interface_dependency",
+      "validation_status": "validated",
+      "observed_predecessor_status": "done",
+      "required_artifact": "Accepted architecture actor/principal taxonomy, component/ownership boundaries and logical interfaces separating AI Compute Network, management plane and Blockchain Network roles.",
+      "consumer_reason": "The identity baseline depends on the accepted architecture boundary between network owner, compute participation, blockchain full node, validator and task verifier; it must refine, not replace, that boundary.",
+      "rationale": "The graph lists WP-ARCH-001 as a direct prerequisite. Its canonical Task Status and verified mapping outputs contain the accepted actor/ownership, component, domain, interface and trust boundary model required by this Task.",
+      "evidence": [
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+      ],
+      "reviewed_by": "senior-engineer",
+      "reviewed_at": "2026-12-08T20:49:02.122Z"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ACC-001",
+      "description": "The identity/principal taxonomy separates account/person, network owner, device, AI Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node.",
+      "expected_result": "Each concept has a clear domain type and ownership/consumer boundary; a device is not proof of a person, owner or role credential.",
+      "verification_method": "Review OUT-001's principal/entity model and role-separation matrix against source §§9.3, 10, 14.3 and 17.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-002",
+      "description": "Owner-to-network/node identity binding and display-alias boundaries are explicit.",
+      "expected_result": "Network identity, owner association, node identity and display alias are separate; an alias is never authentication, authorization or ownership proof. Proof assurance, recovery and dispute boundaries are defined without assuming an identity provider or proof technology.",
+      "verification_method": "Inspect the ownership/linkage contract and failure cases against source §§9.3, 10 and 28.1.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-003",
+      "description": "Role-specific authorization and concurrent-role boundaries are testable.",
+      "expected_result": "Compute Node, Blockchain Full Node, Validator and Task Verification Node have distinct responsibilities and authorization scopes. Concurrent roles on one device do not automatically share permissions, eligibility, stake, rewards, penalties or trust.",
+      "verification_method": "Review the role/permission matrix and cross-role denial/conflict cases against source §§14.1–14.3 and 17–19.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-004",
+      "description": "Credential and key-purpose separation is specified without selecting unapproved cryptographic or custody mechanisms.",
+      "expected_result": "Owner/management, compute-node, full-node, validator, task-verifier, wallet and treasury credential purposes are distinct; key reuse across roles is not assumed. Algorithms, formats, hardware protection and custody remain open unless already approved.",
+      "verification_method": "Inspect the credential-purpose matrix, separation invariants and residual decisions against source §§15.2, 18, 19 and 28.3.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-005",
+      "description": "Identity enrollment, activation, suspension, rotation, revocation and recovery lifecycle requirements are explicit.",
+      "expected_result": "Lifecycle states, transition preconditions, failure handling and the difference between node admission, validator participation and task-verifier eligibility are mapped; detailed mechanisms and protocol fields remain assigned to identity children.",
+      "verification_method": "Review the identity lifecycle/state model against source §§10, 18.1–18.5 and 19.1–19.3.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-006",
+      "description": "Ownership proof, Sybil/collusion resistance, concentration, conflict-of-interest and eligibility constraints are recorded.",
+      "expected_result": "The domain baseline specifies the required threat and assurance outcomes, including verifiable selection/ownership constraints where source-defined, while leaving identity-provider, proof, Sybil-control and staking rules unapproved if no authoritative decision exists.",
+      "verification_method": "Inspect trust/threat/eligibility requirements against source §§18, 19 and 28.5 and identify each owner-reserved decision.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-007",
+      "description": "Identity data minimization, privacy, disclosure and security failure boundaries are explicit.",
+      "expected_result": "Only necessary identity/proof attributes are exposed to each consumer; private identity data, public role metadata and operational/security logs are distinguished. Cryptographic profile, retention period, legal basis, data residency and consent mechanism are not invented.",
+      "verification_method": "Review data classification, information flows and residual risks against source §§28.1–28.5.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-008",
+      "description": "Downstream identity work-package ownership and current-versus-target implementation status are preserved.",
+      "expected_result": "WP-IDENTITY-002..006 retain detailed schema, credential/key lifecycle, authorization, enrollment/revocation and ownership/Sybil responsibilities. This parent remains a domain baseline; no product code, runtime, wallet, cryptographic control or deployed identity service is claimed.",
+      "verification_method": "Cross-check Task Catalog, identity WBS children, current repository evidence and final Project Mapping hand-back.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ],
+  "actual_output_paths": [],
+  "evidence": [
+    "Production/task-decomposition/main-document.md",
+    "Production/Development/task-catalog.md",
+    "Production/Development/dependency-graph.json",
+    "Production/Development/Tasks/WP-INIT-002/task-status.md",
+    "Production/Development/Tasks/WP-ARCH-001/task-status.md"
+  ],
+  "execution_history": [
+    {
+      "attempt_id": "WP-IDENTITY-001-STEP-001",
+      "started_at": "2026-12-08T20:48:00.000Z",
+      "ended_at": "2026-12-08T20:49:01.000Z",
+      "result": "partial",
+      "summary": "Initialized the selected WP-IDENTITY-001 workspace on the verified main baseline. Created the canonical Task Status and all ten fixed role Work Logs under Production/Development/Tasks/WP-IDENTITY-001/. Both direct prerequisites (WP-INIT-002 and WP-ARCH-001) are done and have accepted outputs. The task is in_progress, but no substantive identity-domain output has been authored yet. Project Structure Engineer is queued as the mandatory first specialist because this task workspace is new; substantive Safety work awaits acceptance of that structural hand-off.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This initial workspace checkpoint is part of the current atomic direct-main commit. GitHub resolves the resulting commit SHA only after registration; a later append-only attempt will record the confirmed SHA in related_commits.",
+      "related_commits": [],
+      "device_and_host_details_redacted": "Not applicable: repository workspace initialization only; no product device or host runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Perform Project Structure Engineer's one normal activation: inspect the exact current task workspace, all five overall-vision files, the assigned Project Structure task report and the two pre-approved existing output destinations; append the structural findings to the PSE Work Log; complete PS-01..PS-07 and PS-T01..PS-T03; then obtain Senior Engineer acceptance of the path gate before activating Safety Engineer.",
+      "previous_attempt_hash": null,
+      "attempt_hash": "2cf36e24069222c54082457a54f721e36b4c01370ef8651d1c9438906f9d091b"
+    }
+  ],
+  "execution_summary": {
+    "attempt_count": 1,
+    "failed_attempt_count": 0,
+    "last_attempt_id": "WP-IDENTITY-001-STEP-001",
+    "last_attempt_result": "partial",
+    "changed_files": [
+      "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/execution-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/design-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/ux-interaction-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md",
+      "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+      "Production/Development/dependency-graph.json"
+    ],
+    "related_commits": [],
+    "tests_passed": [],
+    "tests_failed": [],
+    "blocked_reason": null,
+    "reopened_reason": null
+  },
+  "agent_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "execution-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/execution-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [
+        "QA-01",
+        "QA-02",
+        "QA-03",
+        "QA-04",
+        "QA-05",
+        "QA-06",
+        "QA-07",
+        "QA-08"
+      ],
+      "task_specific_parameter_ids": [
+        "QA-T01",
+        "QA-T02",
+        "QA-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "SAF-05",
+        "SAF-06",
+        "SAF-07"
+      ],
+      "task_specific_parameter_ids": [
+        "SAF-T01",
+        "SAF-T02",
+        "SAF-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/project-structure-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PS-T01",
+        "PS-T02",
+        "PS-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "design-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/design-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/design-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/ux-interaction-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/ux-interaction-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/feasibility-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No product purpose, target-user, value-proposition or scope change is proposed."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [
+        "PM-01",
+        "PM-02",
+        "PM-03",
+        "PM-04",
+        "PM-05",
+        "PM-06",
+        "PM-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PM-T01",
+        "PM-T02",
+        "PM-T03"
+      ],
+      "not_applicable_reason": null
+    }
+  ],
+  "consultations": [],
+  "requirement_change_register": [],
+  "affected_task_reconciliation": [],
+  "edge_change_log": [],
+  "contract_revalidation": {
+    "state": "not_required",
+    "triggering_contracts": [],
+    "affected_task_ids": [],
+    "review_test_evidence": [],
+    "reason": "Workspace initialization does not change a shared source requirement, API, Data Model, protocol or accepted contract. Any later approved contract change must create a CHG record and affected-task reconciliation."
+  },
+  "blocked_reason": null,
+  "deferral": null,
+  "task_definition": {
+    "task_type": "domain-baseline",
+    "implementation_contract": null,
+    "title": "Node identities, roles and ownership boundaries",
+    "section": "Production/task-decomposition/main-document.md §§9, 10, 14, 15, 17, 18, 19 and 28; identity/security workstream.",
+    "source_task_id": null,
+    "source_change_operation": null,
+    "affected_task_ids": [],
+    "description": "Produce the approved domain architecture and acceptance baseline for principal/node identity, owner linkage, role credentials, authorization, identity lifecycle and Sybil/privacy boundaries. Distinguish account/person, network owner, device, AI Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node; map identity/authority/credential purposes; define source-supported lifecycle and ownership assurance requirements; preserve AI Compute and Blockchain network separation; and hand detailed implementation/specification work to WP-IDENTITY-002 through WP-IDENTITY-006.",
+    "implementation_focus": "Domain model/specification only. No product feature implementation, new UI, identity provider, proof protocol, API/database technology, cryptographic algorithm/profile, key format/custody, attestation method, staking threshold, Sybil algorithm, legal basis, retention period or unapproved security/economic rule is authorized.",
+    "inputs": [
+      {
+        "input_id": "IN-001",
+        "description": "Accepted initial decomposition and source-to-task traceability for the identity workstream.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md",
+          "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md"
+        ],
+        "provider_task_ids": [
+          "WP-INIT-002"
+        ],
+        "required_artifact": "Accepted product decomposition and identity/security task ownership baseline, including the downstream identity work-package IDs and bounded responsibilities.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "notes": "The graph lists WP-INIT-002 as a direct prerequisite and its status/acceptance record is done. No Catalog or WBS task identity is changed."
+      },
+      {
+        "input_id": "IN-002",
+        "description": "Accepted architecture principal/actor taxonomy, role separation and network responsibility boundaries.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+        ],
+        "provider_task_ids": [
+          "WP-ARCH-001"
+        ],
+        "required_artifact": "Accepted logical ownership and component boundaries separating Network Owner, compute participants, Blockchain Full Node, Blockchain Validator and AI Task Verification Node.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+        ],
+        "notes": "The graph lists WP-ARCH-001 as a direct prerequisite. Reuse its accepted architecture and traceability outputs; do not invent physical identity or credential mechanisms."
+      },
+      {
+        "input_id": "IN-003",
+        "description": "Authoritative read-only product requirements for ownership, network participation, full-node/validator/verifier role separation and node security.",
+        "source_refs": [
+          "Production/task-decomposition/main-document.md"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Source Sections 9, 10, 14, 15, 17, 18, 19 and 28.",
+        "availability": "available",
+        "evidence": [
+          "Production/task-decomposition/main-document.md"
+        ],
+        "notes": "The source is read-only. Proposed or unresolved identity, staking, cryptographic, custody, Sybil, legal and privacy decisions remain open unless separately approved."
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "OUT-001",
+        "description": "Safety Engineer's canonical identity/principal, ownership-linkage, role/authorization, credential/key-purpose separation, lifecycle, Sybil/collusion and privacy/security domain baseline, including measurable invariants, failure cases and downstream implementation acceptance.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-002",
+        "description": "Final Project Mapping hand-back tracing source sections to requirements, identity entities/roles/owners/interfaces, OUT-001, ACC-001..ACC-008, evidence, child package ownership and unresolved identity decisions using only existing canonical partitions.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007",
+          "ACC-008"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      }
+    ],
+    "required_verification_gates": [
+      {
+        "gate_id": "GATE-001",
+        "kind": "documentation",
+        "description": "Senior Engineer independently reviews the identity domain baseline against source §§9, 10, 14, 15, 17, 18, 19 and 28, accepted prerequisites, role-separation invariants and downstream identity children.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-002",
+        "kind": "static_analysis",
+        "description": "Run the repository quality workflow on the exact final main SHA, including unit tests, Python compilation, Windows Manifest schema, graph structure and repository-root Task Status/parameter/attempt integrity.",
+        "ci_required": true
+      },
+      {
+        "gate_id": "GATE-003",
+        "kind": "security",
+        "description": "Safety Engineer completes the one normal specialist review of identity assets, ownership proof, credential/key-purpose separation, authorization, lifecycle, Sybil/collusion, privacy and residual decisions; proposed controls remain distinct from implemented controls.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-004",
+        "kind": "documentation",
+        "description": "Project Mapping Engineer performs the final source-to-requirement-to-output-to-acceptance-to-child traceability hand-back using the existing canonical mapping partitions.",
+        "ci_required": false
+      }
+    ],
+    "start_condition": "Direct graph prerequisites WP-INIT-002 and WP-ARCH-001 are both done and have validated, inspectable outputs. The canonical Task Status and ten role work logs are created under the fixed Tasks/WP-IDENTITY-001 workspace. Project Structure Engineer must complete the mandatory one-time path/ownership gate and Senior Engineer must accept it before Safety Engineer begins substantive OUT-001 authorship.",
+    "acceptance_summary": "Pending execution. All eight criteria remain pending until the identity domain baseline, Safety hand-back, final Project Mapping, Senior Engineer acceptance and exact-SHA GATE-002 are evidenced.",
+    "status_label_fa": "در حال اجرا — در انتظار پذیرش دروازهٔ ساختار",
+    "notes": [
+      "This is a parent domain-baseline/specification Task, not an implementation Task. No product code, UI, executable identity provider, authorization runtime or cryptographic control is claimed.",
+      "A computer may host multiple logical node roles, but identities, authority, credentials, eligibility, stake, rewards and penalties remain separately defined.",
+      "AI Compute Network and Blockchain Network remain distinct infrastructures with explicit boundaries; task verification is not blockchain consensus.",
+      "Display alias is not an authentication, authorization or ownership proof.",
+      "Identity provider, proof assurance technology, cryptographic profile, key formats/custody, attestation, staking thresholds, Sybil algorithm, legal basis, consent, retention and data residency remain owner-reserved unless an approved source decision is found.",
+      "WP-IDENTITY-002..006 and their granular children retain detailed schema, credential/key lifecycle, authorization, enrollment/revocation and ownership/Sybil scope."
+    ]
+  },
+  "expected_output_paths": [
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+  ],
+  "parameter_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-01",
+      "group": "fixed",
+      "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-02",
+      "group": "fixed",
+      "check": "Select or resume only a task whose genuine direct prerequisites are satisfied.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-03",
+      "group": "fixed",
+      "check": "Keep graph nodes to exactly three keys and validate true direct acyclic dependencies.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-04",
+      "group": "fixed",
+      "check": "Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-05",
+      "group": "fixed",
+      "check": "Choose relevant roles and their order, task-specific parameters and baseline destinations before activation.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-06",
+      "group": "fixed",
+      "check": "Enforce one normal activation per role and bounded consultation-only responses.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-07",
+      "group": "fixed",
+      "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-08",
+      "group": "fixed",
+      "check": "Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-09",
+      "group": "fixed",
+      "check": "Derive a deterministic topological order and conservative execution waves from the complete current graph.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-10",
+      "group": "fixed",
+      "check": "Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-11",
+      "group": "fixed",
+      "check": "Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Applied to the pinned main snapshot: the active-task slot was empty, both direct prerequisites are done, the exact three-field graph node and DAG were checked, task scope and role sequence were derived, and immutable source/graph/catalog SHAs plus deterministic WAVE-004 position were captured."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-12",
+      "group": "fixed",
+      "check": "Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-13",
+      "group": "fixed",
+      "check": "Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-14",
+      "group": "fixed",
+      "check": "Reconcile every affected historical task individually while preserving its baseline status and previous evidence.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-15",
+      "group": "fixed",
+      "check": "Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-16",
+      "group": "fixed",
+      "check": "Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-01",
+      "group": "fixed",
+      "check": "Conform to approved requirements and the exact task scope.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-02",
+      "group": "fixed",
+      "check": "Verify implementation logic and relevant state transitions.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-03",
+      "group": "fixed",
+      "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-04",
+      "group": "fixed",
+      "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-05",
+      "group": "fixed",
+      "check": "Keep changes within scope; avoid unrelated refactors and features.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-06",
+      "group": "fixed",
+      "check": "Follow existing project conventions and maintain readable, supportable code.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-07",
+      "group": "fixed",
+      "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This is a Safety-owned domain-baseline/specification gate and excludes product implementation, APIs, databases and executable runtime work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-01",
+      "group": "fixed",
+      "check": "Map every acceptance criterion to a check.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-02",
+      "group": "fixed",
+      "check": "Verify valid and normal/positive workflows.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-03",
+      "group": "fixed",
+      "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-04",
+      "group": "fixed",
+      "check": "Test boundary values and state transitions.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-05",
+      "group": "fixed",
+      "check": "Verify relevant component integration and contracts.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-06",
+      "group": "fixed",
+      "check": "Check for regressions in related existing behavior.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-07",
+      "group": "fixed",
+      "check": "Record reproducible commands, environment assumptions and actual results.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-08",
+      "group": "fixed",
+      "check": "Record defects, severity, evidence, and retest results.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-01",
+      "group": "fixed",
+      "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-02",
+      "group": "fixed",
+      "check": "Identify realistic threats, misuse, failures and harm scenarios.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-03",
+      "group": "fixed",
+      "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-04",
+      "group": "fixed",
+      "check": "Identify preventive controls.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-05",
+      "group": "fixed",
+      "check": "Identify detection, containment, correction, rollback and recovery controls.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-06",
+      "group": "fixed",
+      "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-07",
+      "group": "fixed",
+      "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-01",
+      "group": "fixed",
+      "check": "Verify every path exists at the intended location and serves a defined purpose.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-02",
+      "group": "fixed",
+      "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-03",
+      "group": "fixed",
+      "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-04",
+      "group": "fixed",
+      "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-05",
+      "group": "fixed",
+      "check": "Verify links, imports, config paths and documentation references.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-06",
+      "group": "fixed",
+      "check": "Assess reference and migration risk before any authorized move or rename.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-07",
+      "group": "fixed",
+      "check": "Preserve existing files and verify final repository integrity.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-01",
+      "group": "fixed",
+      "check": "Maintain coherent visual identity.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-02",
+      "group": "fixed",
+      "check": "Ensure shared components and patterns are consistent.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-03",
+      "group": "fixed",
+      "check": "Define consistent colors, tokens, contrast and semantic states.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-04",
+      "group": "fixed",
+      "check": "Specify readable typography and hierarchy.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-05",
+      "group": "fixed",
+      "check": "Check layout, spacing, alignment, density and content priority.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-06",
+      "group": "fixed",
+      "check": "Specify relevant loading, empty, success, warning, error, disabled, selected and focus states.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-07",
+      "group": "fixed",
+      "check": "Consider Windows desktop sizes, resizing and scaling.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-08",
+      "group": "fixed",
+      "check": "Provide measurable, implementation-ready specifications.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, screen layout, component styling or design-system deliverable is assigned."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-01",
+      "group": "fixed",
+      "check": "Map the user goal and complete interaction flow.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-02",
+      "group": "fixed",
+      "check": "Ensure controls, terms, decisions and feedback are understandable.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-03",
+      "group": "fixed",
+      "check": "Remove unnecessary steps and cognitive load without weakening safety.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-04",
+      "group": "fixed",
+      "check": "Prevent avoidable user errors through clear constraints and feedback.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-05",
+      "group": "fixed",
+      "check": "Address loading, empty, progress, success, error, cancellation and timeout states.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-06",
+      "group": "fixed",
+      "check": "Provide suitable retry, resume, undo and recovery paths.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-07",
+      "group": "fixed",
+      "check": "Consider keyboard use, focus, readability and accessibility.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-08",
+      "group": "fixed",
+      "check": "Preserve terminology, navigation and predictable state transitions.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No detailed user journey or interactive control behavior is assigned; enrollment and validator/verifier UI flows belong to downstream UX tasks."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-01",
+      "group": "fixed",
+      "check": "Assess technical feasibility and platform/architecture constraints.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-02",
+      "group": "fixed",
+      "check": "Assess effort, duration and sequencing realistically.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-03",
+      "group": "fixed",
+      "check": "Identify economic, hardware, service, skill and maintenance resources.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-04",
+      "group": "fixed",
+      "check": "Identify third-party, approval, licensing, infrastructure and availability dependencies.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-05",
+      "group": "fixed",
+      "check": "List assumptions and evidence required to validate them.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-06",
+      "group": "fixed",
+      "check": "State estimate confidence, uncertainty and missing information.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-07",
+      "group": "fixed",
+      "check": "Compare realistic alternatives and fallbacks.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, cryptographic technology, identity provider, hardware, performance, cost or resource feasibility decision is authorized."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-01",
+      "group": "fixed",
+      "check": "Check alignment with the approved product purpose.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product purpose, target-user, value-proposition or scope change is proposed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-02",
+      "group": "fixed",
+      "check": "Preserve the intended value proposition.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product purpose, target-user, value-proposition or scope change is proposed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-03",
+      "group": "fixed",
+      "check": "Check fit with target users and documented needs.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product purpose, target-user, value-proposition or scope change is proposed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-04",
+      "group": "fixed",
+      "check": "Respect approved scope, exclusions and decisions.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product purpose, target-user, value-proposition or scope change is proposed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-05",
+      "group": "fixed",
+      "check": "Detect feature creep, assumption-driven changes and goal substitution.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product purpose, target-user, value-proposition or scope change is proposed."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-06",
+      "group": "fixed",
+      "check": "Explain long-term impact and fidelity to user intent.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product purpose, target-user, value-proposition or scope change is proposed."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-01",
+      "group": "fixed",
+      "check": "Identify all relevant current and planned components.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-02",
+      "group": "fixed",
+      "check": "Inspect and state actual current status from real files, code or behavior.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-03",
+      "group": "fixed",
+      "check": "Trace inputs, outputs, owners and consumers.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-04",
+      "group": "fixed",
+      "check": "Map component links, contracts, data flows and control flows.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-05",
+      "group": "fixed",
+      "check": "Reference actual repository paths, source sections and evidence.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-06",
+      "group": "fixed",
+      "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-07",
+      "group": "fixed",
+      "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
+      "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
+      "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T01",
+      "group": "task_specific",
+      "check": "Verify the new WP-IDENTITY-001 workspace contains exactly the canonical Task Status and ten role Work Log destinations, without creating future-task workspaces or alternate role paths.",
+      "expected_result": "All ten canonical role logs and one Task Status are placed under Production/Development/Tasks; no duplicate or future workspace is created.",
+      "evidence_required": "Task workspace paths and repository tree at the pinned main revision.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T02",
+      "group": "task_specific",
+      "check": "Confirm the pre-approved OUT-001 Safety Engineer and OUT-002 Project Mapping destinations already exist and have unambiguous ownership.",
+      "expected_result": "Reuse the existing Safety Engineer task-reports.md and Project Mapping root index; no duplicate baseline folders or reports are created.",
+      "evidence_required": "Existing base-document paths and the assigned role reports.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T03",
+      "group": "task_specific",
+      "check": "Preserve all twelve canonical Project Mapping partitions and confirm this Task needs no new source root, product module or base-document path.",
+      "expected_result": "The twelve existing partitions are retained; no product source path, new mapping partition, rename or migration is introduced.",
+      "evidence_required": "Existing Project Mapping report index and repository tree.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T01",
+      "group": "task_specific",
+      "check": "Distinguish account/principal, human owner, device, AI Compute Node, Blockchain Full Node, Blockchain Validator and AI Task Verification Node as separate identity or role concepts.",
+      "expected_result": "Each concept has a clear domain type and ownership/consumer boundary; a device is not proof of a person, owner or role credential.",
+      "evidence_required": "OUT-001 identity model and source §§9.3, 10, 14.3 and 17.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T02",
+      "group": "task_specific",
+      "check": "Define role-specific credential, key-purpose and authorization separation for concurrently hosted roles without selecting unapproved cryptographic or custody technology.",
+      "expected_result": "Wallet, owner/management, compute-node, full-node, validator and task-verifier authority remain distinct; a shared computer does not imply shared credentials, stake, privileges, rewards or penalties.",
+      "evidence_required": "OUT-001 credential/key separation and authorization matrix; source §§15.2, 17–19 and 28.3.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T03",
+      "group": "task_specific",
+      "check": "Map ownership proof, enrollment/lifecycle, Sybil/collusion, conflict-of-interest and identity-data privacy requirements while preserving owner-reserved decisions.",
+      "expected_result": "Proof assurance and lifecycle failure boundaries are explicit; identity provider, proof technology, cryptographic profile, custody, legal basis, retention and exact Sybil controls remain open unless an authoritative source has approved them.",
+      "evidence_required": "OUT-001 identity threat/lifecycle model, decisions register and source §§18, 19 and 28.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T01",
+      "group": "task_specific",
+      "check": "Map each identity-domain acceptance criterion to an observable document section, decision boundary or downstream verification owner.",
+      "expected_result": "Every ACC criterion has a specific review method and traceable evidence path; no criterion relies on a generic role declaration.",
+      "evidence_required": "Task Status acceptance register and QA Work Log.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T02",
+      "group": "task_specific",
+      "check": "Cover positive, negative and boundary cases for role separation, aliases, owner/node binding, credential purpose, concurrent roles and lifecycle/revocation.",
+      "expected_result": "The review matrix identifies expected behavior and unresolved policy inputs without claiming product tests were executed.",
+      "evidence_required": "QA Work Log boundary matrix mapped to source §§10, 14.3, 17–19 and 28.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T03",
+      "group": "task_specific",
+      "check": "Separate documentation review from executable identity, authorization, key-lifecycle, validator and Sybil-resistance tests assigned to implementation children.",
+      "expected_result": "No manual review or repository CI result is presented as proof of implemented identity or authorization controls.",
+      "evidence_required": "QA Work Log test-boundary and child-ownership matrix.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T01",
+      "group": "task_specific",
+      "check": "Trace source §§9, 10, 14, 15, 17, 18, 19 and 28 to identity requirements, outputs and acceptance criteria.",
+      "expected_result": "Each source requirement has a unique trace to the domain baseline, acceptance evidence and downstream owner.",
+      "evidence_required": "Project Mapping requirements/traceability and tests/acceptance partitions.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T02",
+      "group": "task_specific",
+      "check": "Map principals, owners, devices, network nodes, roles, credential purposes, trust boundaries and logical producer/consumer interfaces.",
+      "expected_result": "The map separates current repository evidence from target identity design and does not invent an API, database or cryptographic mechanism.",
+      "evidence_required": "Project Mapping context, components/ownership, domain model and interfaces partitions.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Preserve WP-IDENTITY-002 through WP-IDENTITY-006 and their granular child ownership while recording unresolved identity, key, Sybil, privacy and legal decisions.",
+      "expected_result": "Downstream task responsibility remains explicit; no owner-reserved decision is silently approved and no future Task workspace is created.",
+      "evidence_required": "Project Mapping child traceability, decision and change-impact partitions plus identity WBS.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ]
+}
+```
+<!-- WHITEP_TASK_STATUS_RECORD_END -->
