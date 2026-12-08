@@ -205,3 +205,61 @@ URL: https://github.com/artinrahimi81/White-P/actions/runs/48011263607
 The `Task graph and execution-record validation` job completed successfully, including graph-guard unit tests, Python compile, Windows Build Manifest schema validation, standalone Graph Guard, and repository-root Task Status/decomposition/execution integrity validation. GATE-003 is now passed for the mapping commit; the earlier pending note above is historical and superseded by this exact-SHA result.
 
 This is not evidence of a Windows product Build/Publish/Smoke Test or model runtime.
+
+
+## WP-AI-LOCAL-001 — Local execution acceptance and verification evidence — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. This record indexes task acceptance evidence and exact CI scope; it does not certify local runtime or product operation.
+
+### 1. Acceptance-to-evidence register
+
+| Acceptance | Mapped evidence and coverage | Evidence result / limitation |
+|---|---|---|
+| ACC-001 — Local/system boundary and ownership | OUT-001 §§1–2, 8; OUT-002 §§2–3; source §§1–2/14; accepted WP-APP-001 and WP-MODEL-001 boundaries | Senior Engineer passed at domain-specification scope; no running Windows application or local service evidenced |
+| ACC-002 — Hardware/runtime inventory | OUT-001 §3; FE-001 §14.2; child contracts WP-AI-LOCAL-007/008 | Specification passed; no physical Windows host probe or measured hardware values |
+| ACC-003 — Three compatibility outcomes and provisional 20% margin | OUT-001 §4; FE-001 §14.3; future policy/benchmark WP-AI-LOCAL-009/010 | Specification passed; 20% remains provisional; no benchmark calibration or performance target measured |
+| ACC-004 — Exact-revision source/artifact/eligibility gates | OUT-001 §5; OUT-002 §§3–6; accepted WP-MODEL-001 baseline | Specification passed; no exact model selected/downloaded and no executable verifier or licence adjudication performed |
+| ACC-005 — Runtime adapter/lifecycle | OUT-001 §6; FE-001 §§14.1/14.6; pending Windows manifest | Specification passed; no runtime/provider approved, installed, loaded or executed |
+| ACC-006 — Local session/context/cancellation | OUT-001 §7; OUT-002 privacy boundaries; WP-AI-LOCAL-017/018 ownership | Specification passed; no session store/service or turn execution exercised |
+| ACC-007 — Failure/recovery and privacy | OUT-001 §9; OUT-002 §§3–8; Safety Engineer SAF-01..07 and SAF-T01..03 | Design-level review passed; no deployed security control, penetration test or runtime recovery test |
+| ACC-008 — Final map and hand-back | This MAP-WP-AI-LOCAL-001-001 record, all affected partitions, ten-log audit and mapper Work Log | Mapper output created; independent Senior Engineer acceptance remains required |
+
+### 2. Verification gates and exact evidence
+
+| Gate | Check | Exact evidence at mapping baseline | Result and scope |
+|---|---|---|---|
+| GATE-001 | Senior Engineer manual source/contract/child traceability and domain acceptance review | Senior Engineer Work Log; OUT-001 including FE-001; OUT-002; read-only source §§1–2, 4–6, 28–29, 31.1; Catalog/WBS; accepted WP-APP-001/WP-MODEL-001 | Passed for ACC-001..ACC-007 at specification scope; not a product runtime test |
+| GATE-002 | Safety Engineer local-data/trust-boundary and fail-closed/recovery design review | Safety Engineer OUT-002; Safety Work Log; SAF-01..SAF-07 and SAF-T01..SAF-T03 | Passed as a design review; no deployed control effectiveness or penetration-test claim |
+| GATE-003 | Exact-SHA repository quality CI | GitHub Actions run 48037672315 on exact commit eb029196804d250ceace247317ae2cd099032a47; https://github.com/artinrahimi81/White-P/actions/runs/48037672315 | Completed success. The Task graph and execution-record validation job, graph-guard unit tests, Python compile validation, Windows manifest schema, graph structure and repository-root task/decomposition/execution integrity steps all completed successfully. This CI does not build or run the Windows product. |
+| GATE-004 | Final Project Mapping hand-back and Senior review | MAP-WP-AI-LOCAL-001-001 and this Task's mapper Work Log; ten role logs; canonical map partitions and root index | Mapping content produced by this activation; Senior Engineer independent acceptance is pending. |
+
+### 3. Repository-quality command scope
+
+The repository-quality workflow's validated command set for the cited runs includes:
+
+- python -m unittest discover -s Production/Development/tests -v
+- python -m compileall -q Production/Development/tools Production/Development/tests
+- python Production/Development/tools/product_build_guard.py --stage schema
+- python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves
+- python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves
+
+The run is associated with the exact main commit listed above. The evidence is for repository tools, tests, manifest schema and task execution integrity only. It is not a Product Build Gate, Windows Publish, Runtime Smoke Test, model-download test, hardware probe, local inference test, security penetration test or legal approval.
+
+### 4. Explicitly unperformed product verification
+
+No evidence in this Task's inspected source/tree/CI shows:
+- an approved Windows product target, executable or installer;
+- an application source root or local model runtime/adapter;
+- a live model catalogue, source acquisition adapter, artifact verifier, verified cache or exact model revision;
+- a Windows hardware/driver/runtime probe or benchmark;
+- an actual local inference request, conversation/session, cancellation or resource-release run;
+- an installed/published Windows product, runtime Smoke Test or end-to-end product acceptance;
+- deployed cache permissions, runtime isolation, prompt/log redaction or egress enforcement;
+- a penetration test, independent security certification or model-specific legal/licence clearance.
+
+The Build Manifest remains pending_decision under WP-ARCH-020. The successful GATE-003 CI must not be interpreted as any of the unperformed product tests above.
+
+### 5. Regression ownership
+
+The downstream child acceptance evidence must cover hardware probe and missing/stale telemetry (WP-AI-LOCAL-007/008); 1.0x/1.2x compatibility boundaries and benchmark repeatability (WP-AI-LOCAL-009/010); interrupted/resumed/cancelled transfer, exact manifest verification, atomic activation and cache eviction/pinning (WP-AI-LOCAL-011/012/013); runtime adapter, load/unload, reservation/release, isolation/crash containment (WP-AI-LOCAL-014/015/016); and session isolation/order/context/cancellation/retry/partial-vs-final response (WP-AI-LOCAL-017/018).
+
