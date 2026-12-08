@@ -36,3 +36,18 @@
 - All PSE fixed checks PS-01..PS-07 and task-specific PS-T01..PS-T03 are individually passed with evidence. PSE did not edit a baseline file because no durable structural convention changed; that no-update decision is recorded in its work log.
 - Distribution/publication classification remains open and no artifact is marked public-approved.
 - The mandatory Project Structure gate is accepted. Execution Engineer may now perform its one normal activation and author OUT-001 at the approved existing path. QA, Safety and final Project Mapping remain sequentially queued. All eight WP-AI-TASK-001 acceptance criteria remain pending; task stays in_progress.
+
+
+## Senior Engineer — GATE-002 exact-SHA failure diagnosis and record repair — 2026-12-08T17:29:37.623Z
+
+- Exact-SHA CI failures:
+  - QA checkpoint `5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee`: workflow run `48116920903`, failed at repository-root Graph Guard with 22 errors.
+  - Safety checkpoint `a8506d120ceae0d3992cdc11cd4e95d2e3d1be33`: workflow run `48117954908`, failed at repository-root Graph Guard with 37 errors.
+- Both workflows passed the earlier unit-test, Python compile, Windows Manifest schema and dependency-graph structure steps. Failure was isolated to repository-root Task execution integrity.
+- Root causes from exact runner logs:
+  1. Evidence array items were written as paths with Markdown heading anchors or source-section notation. Graph Guard accepts each evidence item only as one exact existing repository-relative POSIX file path.
+  2. `execution_summary.related_commits` was not re-derived after new baseline references were appended to attempt history.
+  3. Manual QA/Safety documentation reviews were appended to `execution_summary.tests_passed` although they were not executable test/check objects in attempt history. The guard derives this summary exclusively from history test entries.
+- Corrective action: normalize OUT-002 and QA/Safety parameter evidence to exact file paths; keep detailed section references in Work Log/report prose; preserve both failed CI runs in execution history; derive changed files, related commits and passed/failed test summaries strictly from the complete history.
+- No graph node/status, dependency edge, Catalog, read-only source, product code or Manifest is changed. All eight WP-AI-TASK-001 acceptance criteria remain pending and the task remains in_progress.
+- This is record/quality-gate repair, not a QA/Safety role reactivation. Project Mapping remains queued until corrected exact-SHA GATE-002 succeeds.

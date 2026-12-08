@@ -10,8 +10,8 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T17:24:13.261Z
-- Current normal specialist turn: project-mapping-engineer (queued; Safety Engineer normal activation completed)
+- Last updated at: 2026-12-08T17:29:37.623Z
+- Current normal specialist turn: project-mapping-engineer (queued; awaiting corrected GATE-002 exact-SHA CI)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -839,12 +839,89 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Run the final Project Mapping Engineer normal activation for WP-AI-TASK-001 after the required exact-main repository quality gate is resolved; then Senior Engineer independently reviews all eight acceptance criteria, outputs, evidence and gates. Keep WP-AI-TASK-001 in_progress.",
       "previous_attempt_hash": "e07df716ef8b8c9a59ff796c40f6a0a7838a10b7b67ae06c7191713c091aab25",
       "attempt_hash": "fd9074b1ab5e1775f4b365ddb577b5082c20b616d687f06b4ce8f709605009c2"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-007",
+      "started_at": "2026-12-08T17:29:37.623Z",
+      "ended_at": "2026-12-08T17:29:37.624Z",
+      "result": "failed",
+      "summary": "Exact-SHA GATE-002 repository-root Graph Guard failed on the QA and Safety checkpoints. Earlier unit tests, Python compilation, Windows Manifest schema and dependency-graph structure steps passed. Repository-root validation found evidence entries encoded as Markdown anchors/section citations rather than exact repository-relative file paths, and execution_summary values that did not match history-derived values. Original CI failures are retained.",
+      "changed_files": [],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records exact-SHA GitHub Actions validation failures and diagnosis; no repository commit was made during the CI runs.",
+      "related_commits": [
+        "5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee",
+        "a8506d120ceae0d3992cdc11cd4e95d2e3d1be33"
+      ],
+      "device_and_host_details_redacted": "GitHub-hosted CI runner; no product device or runtime involved.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-SHA repository-root Graph Guard after QA checkpoint",
+          "command": "GitHub Actions workflow run 48116920903 — repository-root Graph Guard for 5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee",
+          "environment": "GitHub Actions runner",
+          "result": "failed",
+          "run_id": 48116920903,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48116920903",
+          "note": "Failed at repository-root graph_guard with 22 errors, including missing evidence file, passed-test summary mismatch and execution-summary derived-value mismatch. Earlier unit tests, compileall, Manifest schema and graph-structure steps passed.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-SHA repository-root Graph Guard after Safety checkpoint",
+          "command": "GitHub Actions workflow run 48117954908 — repository-root Graph Guard for a8506d120ceae0d3992cdc11cd4e95d2e3d1be33",
+          "environment": "GitHub Actions runner",
+          "result": "failed",
+          "run_id": 48117954908,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48117954908",
+          "note": "Failed at repository-root graph_guard with 37 errors. The same evidence-path and derived-summary defects remained, including additional OUT-002 and SAF parameter evidence entries. Earlier workflow steps passed.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "Graph Guard accepts every evidence item only as one exact existing repository-relative POSIX path. Markdown anchors and source section notation are not paths. It derives execution_summary.changed_files, related_commits, tests_passed and tests_failed from execution_history. Manual reviews had been added to tests_passed without test/check entries; new related commit references had not been added to the derived summary.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Normalize QA/Safety/output evidence arrays to exact existing file paths while preserving detailed section references in Work Log/report prose. Recompute execution_summary strictly from append-only execution_history; keep manual reviews out of tests_passed and preserve both failed workflow runs. Commit the narrow correction directly on main, then await the exact-SHA GATE-002 rerun before Project Mapping.",
+      "previous_attempt_hash": "fd9074b1ab5e1775f4b365ddb577b5082c20b616d687f06b4ce8f709605009c2",
+      "attempt_hash": "17dbf18f3ab6477b31d526ec0cfa5aaca6bd53a84cd9776231f3bb002c4005bf"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-008",
+      "started_at": "2026-12-08T17:29:37.625Z",
+      "ended_at": "2026-12-08T17:29:37.626Z",
+      "result": "succeeded",
+      "summary": "Normalize canonical Task Status evidence fields to exact repository-relative files and derive execution_summary from append-only execution history. Preserve the two failed exact-SHA CI runs, keep manual QA/Safety reviews in their Work Logs rather than misclassifying them as executable tests, and retain WP-AI-TASK-001 in_progress with all eight acceptance criteria pending.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This Task Status normalization and Senior Engineer CI-remediation log are committed together; the direct-main commit SHA is resolved from GitHub after registration.",
+      "related_commits": [
+        "a8506d120ceae0d3992cdc11cd4e95d2e3d1be33"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository record validation and CI-log diagnosis only.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify the corrected record with exact-SHA GATE-002 on the new main commit. If repository-root Graph Guard passes, proceed to Project Mapping Engineer's single final normal activation; Senior Engineer independently accepts afterward. Keep WP-AI-TASK-001 in_progress.",
+      "previous_attempt_hash": "17dbf18f3ab6477b31d526ec0cfa5aaca6bd53a84cd9776231f3bb002c4005bf",
+      "attempt_hash": "2ab36d3d81ea77d13b6d4fb7b7058537dd68e7fe482167c6be62346fa55fcc88"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
-    "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-006",
+    "attempt_count": 8,
+    "failed_attempt_count": 2,
+    "last_attempt_id": "WP-AI-TASK-001-STEP-008",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
@@ -865,18 +942,21 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777",
       "b531a8956980011a5927e6aa8964203d7bce8267",
       "6111af6c11a647e07d24b1173ed4187cef6777db",
-      "2906591b59ca864be10d8ff5f1028fa66dff494e"
+      "2906591b59ca864be10d8ff5f1028fa66dff494e",
+      "720021911a37f88b3b6db2fb3b914cfd23f9d3a8",
+      "5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee",
+      "a8506d120ceae0d3992cdc11cd4e95d2e3d1be33"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
       "python -m compileall -q Production/Development/tools Production/Development/tests",
       "python Production/Development/tools/product_build_guard.py --stage schema",
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
-      "QA role-scoped acceptance measurability and domain boundary review (manual documentation review; no executable product test run).",
-      "Safety Engineer task-scoped threat/trust/privacy review (manual documentation assessment; no executable product security test run)."
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves"
     ],
     "tests_failed": [
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "GitHub Actions workflow run 48116920903 — repository-root Graph Guard for 5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee",
+      "GitHub Actions workflow run 48117954908 — repository-root Graph Guard for a8506d120ceae0d3992cdc11cd4e95d2e3d1be33"
     ],
     "blocked_reason": null,
     "reopened_reason": null
@@ -1217,8 +1297,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
         "evidence": [
           "Production/Development/base-documents/safety-engineer/task-reports.md",
           "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
-          "Production/task-decomposition/main-document.md §§6.2,28.2,28.5",
-          "Production/Development/base-documents/project-structure-engineer/task-reports.md#OUT-001"
+          "Production/task-decomposition/main-document.md",
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md"
         ],
         "not_applicable_reason": null
       },
@@ -1683,9 +1763,9 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Acceptance-to-verification-review",
-        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md#ACC-001..ACC-008",
-        "Production/Development/base-documents/project-structure-engineer/task-reports.md#OUT-001"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
       ],
       "rationale": "Mapped all eight acceptance criteria to inspectable domain-output sections, source evidence and downstream verification owners."
     },
@@ -1698,8 +1778,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix",
-        "Production/task-decomposition/main-document.md §§6.1–6.3"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md"
       ],
       "rationale": "Positive cases for supported types, in-range counts, exact four-choice input, valid same-revision references and immutable order-version binding are specified."
     },
@@ -1712,8 +1792,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix",
-        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md#WP-AI-TASK-008..013"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
       ],
       "rationale": "Relevant invalid/missing/unauthorized and adversarial cases are specified; exact malformed-token grammar remains with WP-AI-TASK-010 and is not guessed."
     },
@@ -1726,8 +1806,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix",
-        "Production/Development/base-documents/project-structure-engineer/task-reports.md §§4–6,13–16"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
       ],
       "rationale": "Parameter/choice/keyword boundaries and draft/published/paused/retired/order-version transitions are explicitly covered."
     },
@@ -1740,8 +1820,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Acceptance-to-verification-review",
-        "Production/Development/task-catalog.md#WP-AI-TASK-001",
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
         "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
       ],
       "rationale": "Provider/model/customer/order ownership and parent-child contract boundaries are distinguished without inventing API or storage choices."
@@ -1755,7 +1835,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "not_applicable",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#QA-fixed-parameter-results"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md"
       ],
       "rationale": "No product source, executable component or existing runtime behavior changed in this domain-baseline Task; there is no product behavior here to regression-test."
     },
@@ -1768,7 +1848,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Pinned-review-baseline"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md"
       ],
       "rationale": "Pinned source revision, exact inspected paths, scope and non-execution of product tests are documented; no command is misrepresented as run."
     },
@@ -1781,7 +1861,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Findings-limits-and-hand-off"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md"
       ],
       "rationale": "Gaps, unresolved decisions, severities/owners and retest limitations are recorded; no retest is claimed without an executable test."
     },
@@ -1794,7 +1874,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Acceptance-to-verification matrix in the canonical task outputs.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Acceptance-to-verification-review"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md"
       ],
       "rationale": "ACC-001..ACC-008 each has a deterministic documentation review path and/or explicit child executable-verification owner."
     },
@@ -1807,7 +1888,9 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Boundary/negative-case matrix with expected results.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/task-decomposition/main-document.md"
       ],
       "rationale": "Matrix covers 0/1/100/101, required/optional, valid/unsupported types, 0/3/4/5 choices, 32/33 and duplicate keywords; unresolved zero/Unicode rules remain open."
     },
@@ -1820,7 +1903,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Prompt-reference test scenario matrix.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Boundary-and-negative-case-matrix"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
       ],
       "rationale": "Repeated valid, unknown, ambiguous, renamed and deleted references and immutable accepted snapshots are covered; lexical grammar is assigned downstream."
     },
@@ -1833,8 +1917,9 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Trust-boundary negative-case matrix and Safety review.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md#Trust-boundary",
-        "Production/task-decomposition/main-document.md §§6.2,28.2"
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md"
       ],
       "rationale": "Adversarial customer input remains untrusted; specified boundary is explicitly separated from deployed/runtime-tested control."
     },
@@ -1847,8 +1932,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Assets-actors-and-trust-boundaries",
-        "Production/task-decomposition/main-document.md §§6.2,28.2,28.5"
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md"
       ],
       "rationale": "Assets, actors, privileges, sensitive information and trust boundaries are identified in the specialist report."
     },
@@ -1861,8 +1946,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Threat-assessment",
-        "Production/task-decomposition/main-document.md §28.5"
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md"
       ],
       "rationale": "Task-relevant threats and misuse/failure scenarios are documented; they are not reported as observed vulnerabilities."
     },
@@ -1875,7 +1960,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Threat-assessment"
+        "Production/Development/base-documents/safety-engineer/task-reports.md"
       ],
       "rationale": "Qualitative likelihood and impact are separated and uncertainty is stated; values are not measured probabilities."
     },
@@ -1888,7 +1973,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Preventive-requirements"
+        "Production/Development/base-documents/safety-engineer/task-reports.md"
       ],
       "rationale": "Preventive requirements are documented and labelled proposed rather than implemented."
     },
@@ -1901,7 +1986,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Detection-containment-and-recovery"
+        "Production/Development/base-documents/safety-engineer/task-reports.md"
       ],
       "rationale": "Detection, containment, correction, rollback and recovery requirements are documented; operational mechanisms are not claimed deployed."
     },
@@ -1914,7 +1999,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Implemented-versus-specified-status",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
         "Production/Development/windows-product-build.json"
       ],
       "rationale": "Available repository evidence and Manifest were inspected; no product security control was tested or proven effective."
@@ -1928,7 +2013,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Residual-risks-and-decisions-requiring-owners"
+        "Production/Development/base-documents/safety-engineer/task-reports.md"
       ],
       "rationale": "Residual risks, assumptions, downstream owners and decisions requiring explicit approval are recorded."
     },
@@ -1941,8 +2026,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Safety task report and the domain baseline trust-boundary section.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Assets-actors-and-trust-boundaries",
-        "Production/task-decomposition/main-document.md §6.2"
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md"
       ],
       "rationale": "Platform/system policy, provider-authored content and customer data have distinct trust roles; substitution does not elevate customer values."
     },
@@ -1955,8 +2040,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "evidence_required": "Safety report referencing source §§28.2 and 28.5 plus the mapped output.",
       "status": "passed",
       "evidence": [
-        "Production/Development/base-documents/safety-engineer/task-reports.md#Threat-assessment",
-        "Production/task-decomposition/main-document.md §28.2"
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md"
       ],
       "rationale": "Input minimization and distributed-compute disclosure are explicit; transport encryption is not described as hiding node-visible intermediate plaintext."
     },
