@@ -251,3 +251,37 @@ The source's 20% hardware margin is provisional pending representative benchmark
 | Local Session and Inference Turn | WP-AI-LOCAL-017 / WP-AI-LOCAL-018 | Session schema/identity, ordered-message and context behavior, cancellation/retry idempotency, partial-versus-final response tests and approved retention/privacy policy |
 
 These elements are conceptual/source-defined or task-specified target concepts; they are not verified_implemented. The inspected repository contains no product data model, migration, persistence component or local runtime implementation for these concepts.
+
+## WP-AI-TASK-001 — Defined Task conceptual domain model — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; OUT-001 and WBS inspected. Conceptual domain map only; not a DB schema, ORM model, API DTO or migration.
+
+| Element ID | Concept | Domain attributes / invariant | Owner / consumer |
+|---|---|---|---|
+| MAP-DT-DOM-001 | DefinedTask | Provider-owned reusable task; stable identity, name, General Information, parameters, Main Prompt and lifecycle/version reference. | WP-AI-TASK-002; provider owns content. |
+| MAP-DT-DOM-002 | TaskRevision | Version-specific copy; published revision immutable; later edits create a new draft/revision. | WP-AI-TASK-002/006. |
+| MAP-DT-DOM-003 | TaskLifecycle | Draft/validation/publication and later pause/retire are distinct concerns. | WP-AI-TASK-002/007. |
+| MAP-DT-DOM-004 | InputParameterDefinition | Source-defined type, unique keyword max 32 chars, required/optional flag; max 100 fields. | WP-AI-TASK-003/008/009. |
+| MAP-DT-DOM-005 | ChoiceOptionSet | Single-choice field has exactly four choices. | WP-AI-TASK-003/009. |
+| MAP-DT-DOM-006 | MainPromptTemplate | Provider-authored text with `/keyword` references. | WP-AI-TASK-004/010. |
+| MAP-DT-DOM-007 | ParameterReference | Resolves to one unique parameter within the same revision; invalid/ambiguous/deleted/renamed reference is explicit. | WP-AI-TASK-004/011. |
+| MAP-DT-DOM-008 | GeneralInformation | Category, Specialty, Expected Response Time, Contact Method, USD Service Price, Accepts External Payment Yes/No. | Defined Task domain; no separate storage child asserted. |
+| MAP-DT-DOM-009 | AcceptedOrderTaskSnapshot | Identifies exact published revision, prompt and parameter definitions accepted by the order. | WP-AI-TASK-002/007; order consumer. |
+| MAP-DT-DOM-010 | CustomerParameterValue | Customer value associated with a parameter and one order/revision; remains untrusted after substitution. | WP-AI-TASK-005/012/013. |
+
+### Invariants
+
+1. A revision identifies the exact task definition used at publication/order acceptance.
+2. At most 100 parameters; only long-form response and single-choice with exactly four options are in source scope.
+3. Keywords are unique and at most 32 characters; minimum parameter count and Unicode normalization/counting are unresolved.
+4. Missing required input blocks progression; optional absence remains absent, not a fabricated default.
+5. Every prompt reference resolves within the exact same revision; invalid or ambiguous references fail explicitly.
+6. Existing published revisions and accepted order snapshots are not rewritten by later edits.
+7. Customer values never acquire platform/system instruction authority.
+8. USD price and external-payment declaration do not imply token equivalence, funds received or settlement.
+
+### Persistence boundary
+
+No data store, document format, table/column, index, serialization format, ORM, encryption-at-rest profile, retention period, backup/deletion contract or migration is selected or implemented by this Task. These elements are domain concepts only.
+
+**Evidence:** source §§6.1–6.3; OUT-001 §§1, 4–6, 13, 16; WBS WP-AI-TASK-006/007/008/009/011.

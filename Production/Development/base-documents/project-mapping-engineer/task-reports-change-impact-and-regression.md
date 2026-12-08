@@ -233,3 +233,35 @@ No product runtime or Windows application build was executed, and no model-speci
 - Four unselected role logs are present but zero-byte; their roles are not claimed to have authored QA, design, UX or idea-alignment outputs. The mapper's role review does not substitute for future child QA, implementation or product acceptance.
 
 The mapping change itself creates no product regression because no product code or runtime contract implementation changed. The regression matrix above is the mandatory downstream revalidation set when the corresponding child-owned implementation/contract changes are introduced.
+
+## WP-AI-TASK-001 — Defined Task change-impact and regression map — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; graph blob `4ac22c922bc3b80053ea14614836ad904fe89555`; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; Catalog blob `34a8805d87fc47ec4d872f7002f62a33f236413c`.  
+**Change classification:** domain-baseline documentation and traceability only. No approved product requirement, shared API, data model, protocol, schema, product source or graph status changed.
+
+| Impact ID | Area | Impact / revalidation |
+|---|---|---|
+| MAP-DT-IMP-001 | OUT-001 domain baseline | Defines provider-owned task identity, parameters, Main Prompt, General Information and immutable revision/order semantics → WP-AI-TASK-002..004 consume this baseline. Detailed contracts/implementation must be validated in owning tasks. |
+| MAP-DT-IMP-002 | QA review/boundary matrix | Makes ACC-001..008 and parameter/prompt boundary cases measurable → WP-AI-TASK-003/008/009 and WP-AI-TASK-004/010/011. Execute tests when corresponding validator/parser exists or changes. |
+| MAP-DT-IMP-003 | OUT-002 Safety review | Documents trust classes, distributed-node exposure, minimization and open controls → WP-AI-TASK-005/012/013 and AI-compute/security tasks. Security verification required when runtime/data path exists. |
+| MAP-DT-IMP-004 | OUT-003 map | Adds source→requirement→output→acceptance→consumer traceability → Senior Engineer and downstream owners. Exact destinations/evidence paths require final review. |
+| MAP-DT-IMP-005 | Graph/Catalog/source/product contracts | No change to graph, Catalog, read-only source, shared API/schema/protocol or product source. No graph/catalog contract revalidation triggered by a graph/catalog change. |
+
+### Prerequisites and downstream impact
+
+- WP-INIT-002, WP-APP-001 and WP-MODEL-001 were individually inspected at the pinned baseline and are graph `done` with recorded acceptance evidence. This Task consumes their outputs without changing them.
+- No accepted prerequisite's code, contract, output or acceptance evidence was modified or invalidated. Historical done Tasks are not reopened or broadly revalidated.
+- Direct downstream Defined Task packages remain `not_started`: WP-AI-TASK-002, WP-AI-TASK-003, WP-AI-TASK-004 and WP-AI-TASK-005.
+- Their WBS children remain separately owned and `not_started`: WP-AI-TASK-006/007; WP-AI-TASK-008/009; WP-AI-TASK-010/011; WP-AI-TASK-012/013. WBS parent-package relation is a grouping/roll-up relation; graph dependencies remain the authority for executable readiness.
+- This mapping adds no dependency edge, changes no downstream node status and creates no future Task folder.
+
+### Regression and verification disposition
+
+- Exact parent-main repository quality gate: run `48121238941` for `47a2f04503319f0646c34b0350cab2a097d07a0c` passed all 11 steps, including Unit Tests, Python compilation, Windows Manifest schema, graph structure and repository-root Graph Guard.
+- Earlier exact-SHA failures on the QA/Safety intermediate commits remain in Task Status history; they were diagnosed/corrected and not removed or converted into passing results.
+- No product code/runtime contract/binary changed. No product regression suite, order integration, prompt parser, security, distributed-compute, Windows Build/Publish, Smoke Test or Artifact verification was run.
+- Repository CI passing is evidence of repository/task-record integrity for its exact SHA, not evidence that the Defined Task product feature exists or works.
+
+### Change Register decision
+
+No `CHG-YYYYMMDD-NNN` record is warranted for this mapping-only update because no approved source requirement, shared contract, schema, API or protocol changed. `MAP-WP-AI-TASK-001-001` is a traceability/map update, not a hidden requirement or architectural change.

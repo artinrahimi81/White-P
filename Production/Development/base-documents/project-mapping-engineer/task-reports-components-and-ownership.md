@@ -396,3 +396,24 @@ Accordingly, all actors and relationships in this section are **source-defined o
 | §§29 and 32 | External dependencies, node/owner availability, private storage, operators and wider ecosystem participation | Security/privacy, operations/recovery, private delivery and settlement |
 
 **Acceptance boundary:** this section establishes a reviewable actor/principal taxonomy, source-defined responsibilities, conceptual lifecycles, logical accountable owner domains and explicit non-conflation/open-decision boundaries. It does not claim that authentication, authorization, node identities, validator selection or verifier committees have been implemented or approved.
+
+## WP-AI-TASK-001 — Defined Task logical components and ownership — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; WBS blob `db292a2cd63094fe0fe7fdacb3ae576696729235`. Component names are logical domain responsibilities, not discovered source-code modules or deployed services.
+
+| Component ID | Responsibility / data flow | Owner / consumer | Evidence status |
+|---|---|---|---|
+| MAP-DT-CMP-001 — provider authoring surface | Provider edits task name, parameters, Main Prompt and General Information → draft definition. | Provider; intended AI Workspace/Defined Tasks surface. | §6 specifies; UI source not observed. |
+| MAP-DT-CMP-002 — task domain definition | Groups provider/owner, identity, version, prompt/parameter references and General Information. | WP-AI-TASK-002; publication/order consumers. | OUT-001/WBS target; no persisted entity implementation. |
+| MAP-DT-CMP-003 — parameter definition | Type, unique keyword, required flag and four options when applicable. | WP-AI-TASK-003; validators/input consumer. | §6.1 domain contract; no validator code observed. |
+| MAP-DT-CMP-004 — prompt template | Provider-authored text with `/keyword` references. | WP-AI-TASK-004; reference resolver. | §6.2/OUT-001; no editor/parser code observed. |
+| MAP-DT-CMP-005 — General Information | Category, Specialty, response-time estimate, contact method, USD price, external-payment declaration. | WP-AI-TASK-002 domain scope; Explore/listing consumer. | §6.3; no listing API/storage observed. |
+| MAP-DT-CMP-006 — draft validation/publication | Validate parameter/reference consistency and create a new immutable published revision. | WP-AI-TASK-002/003/004; child contracts remain separate. | WBS target responsibility, not a deployed service. |
+| MAP-DT-CMP-007 — published revision snapshot | Identifies exact published definition, prompt and parameter revision accepted by an order. | WP-AI-TASK-002/006/007; order consumer. | OUT-001/WBS target; no storage format selected. |
+| MAP-DT-CMP-008 — customer/order input context | Captures submitted values for one order and accepted revision. | WP-AI-TASK-005/012/013; prompt assembly consumer. | Source §§6–7; no order input handler verified. |
+| MAP-DT-CMP-009 — trust-separated prompt assembly | Keeps platform/system instructions, provider prompt and customer values distinct. | WP-AI-TASK-005/012; eventual model runtime. | OUT-002 proposed control; not implemented/tested. |
+| MAP-DT-CMP-010 — execution/compute consumer | Consumes validated task and scoped input; may use local or authorized distributed AI compute. | Separate AI execution/network work packages. | Target consumer only; no runtime/endpoint evidenced. |
+
+Provider ownership does not confer platform instruction authority. AI-compute participation does not imply blockchain-validator authority. Exact API, storage, deployment and transactional boundaries remain unassigned/unselected in this Task.
+
+**Current observed:** OUT-001/OUT-002, QA matrix, WBS, Task Status and role records. **Target specified:** the ten logical responsibilities above. **Not claimed:** C4 containers/code components, classes, functions, API endpoints, DB migrations, deployment artifacts or product runtime.

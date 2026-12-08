@@ -263,3 +263,44 @@ The Build Manifest remains pending_decision under WP-ARCH-020. The successful GA
 
 The downstream child acceptance evidence must cover hardware probe and missing/stale telemetry (WP-AI-LOCAL-007/008); 1.0x/1.2x compatibility boundaries and benchmark repeatability (WP-AI-LOCAL-009/010); interrupted/resumed/cancelled transfer, exact manifest verification, atomic activation and cache eviction/pinning (WP-AI-LOCAL-011/012/013); runtime adapter, load/unload, reservation/release, isolation/crash containment (WP-AI-LOCAL-014/015/016); and session isolation/order/context/cancellation/retry/partial-vs-final response (WP-AI-LOCAL-017/018).
 
+
+## WP-AI-TASK-001 — Defined Task acceptance and test-evidence map — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; Task Status, OUT-001/OUT-002 and QA Work Log inspected. Specification review, repository CI and future executable product tests are kept separate.
+
+| Criterion | Current domain evidence | Downstream verification path | Product proof |
+|---|---|---|---|
+| ACC-001 — entity/ownership | OUT-001 §§1–3; MAP-DT-DOM-001/CMP-002 | WP-AI-TASK-002/006 | Not implemented/runtime-tested in parent. |
+| ACC-002 — immutable version/order binding | OUT-001 §§5/16; MAP-DT-DOM-002/003/009; WF-DT-002 | WP-AI-TASK-002/006/007 | No order/database runtime test. |
+| ACC-003 — parameter rules | OUT-001 §4; QA matrix; MAP-DT-DOM-004/005 | WP-AI-TASK-003/008/009 | Manual specification cases only. |
+| ACC-004 — prompt references | OUT-001 §§6/13/16; MAP-DT-IF-003 | WP-AI-TASK-004/010/011 | Parser/tests downstream. |
+| ACC-005 — untrusted customer values | OUT-001 §§6/9; OUT-002; MAP-DT-SEC-001 | WP-AI-TASK-005/012 | No implemented prompt assembler or adversarial runtime test. |
+| ACC-006 — General Information | OUT-001 §§7/14; MAP-DT-DOM-008 | Defined Task domain package | No listing/payment/FX integration test. |
+| ACC-007 — minimization/distributed disclosure | Source §28.2; OUT-002; MAP-DT-SEC-004/005 | WP-AI-TASK-005/013 and network/privacy owners | No distributed runtime/privacy test. |
+| ACC-008 — boundaries/ownership | WBS WP-AI-TASK-002..005/006..013; OUT-003 | Senior Engineer final review | Mapping/document review; child tasks remain not_started. |
+
+### QA boundary-case catalogue — planned, not executed product tests
+
+| Test ID | Scenario | Expected domain result | Owner |
+|---|---|---|---|
+| MAP-DT-TST-001 | 0 parameters | Remain open pending owner decision; source sets maximum only. | WP-AI-TASK-003/008. |
+| MAP-DT-TST-002/003/004 | 1, 100, 101 parameters | 1 and 100 within stated bound; 101 rejected. | WP-AI-TASK-003/008. |
+| MAP-DT-TST-005/006 | Missing required vs optional | Required blocks progression; optional absence remains absent. | WP-AI-TASK-003/008/005. |
+| MAP-DT-TST-007/008 | Supported long-form/single-choice vs unsupported type | Only two source-defined kinds accepted. | WP-AI-TASK-003/008. |
+| MAP-DT-TST-009/010 | 3, 4 or 5 choices | Exactly four required for single-choice. | WP-AI-TASK-003/009. |
+| MAP-DT-TST-011/012 | 32 vs 33 chars; duplicate keyword | 32 is boundary; 33/duplicate rejected; Unicode counting remains open. | WP-AI-TASK-003/009. |
+| MAP-DT-TST-013..017 | Valid/repeated, unknown, ambiguous, malformed, renamed, deleted `/keyword` | Valid same-revision references bind; invalid/affected references surface explicitly. | WP-AI-TASK-004/010/011. |
+| MAP-DT-TST-018 | Existing order after newer draft | Existing order retains accepted immutable revision. | WP-AI-TASK-002/006/007. |
+| MAP-DT-TST-019 | Hostile customer value attempts instruction override | Value stays data, not system instruction. | WP-AI-TASK-005/012. |
+| MAP-DT-TST-020 | Customer data reaches distributed processing node | Disclose material processing and minimize; no claim transport encryption hides assigned plaintext. | WP-AI-TASK-005/013/network owners. |
+
+### Exact-SHA repository quality CI (not product acceptance)
+
+- SHA `a4bc04c973f54cdf4eeefd0018c3a0691ad824a9`: Actions run `48119003855` passed including repository-root Graph Guard.
+- SHA `47a2f04503319f0646c34b0350cab2a097d07a0c`: Actions run `48121238941` passed all 11 steps: Unit Tests, Python compilation, Windows Manifest schema, graph structure and repository-root Graph Guard.
+- Run URL: `https://github.com/artinrahimi81/White-P/actions/runs/48121238941`.
+- Earlier exact-SHA runs `48116920903` and `48117954908` failed at execution-record integrity and remain preserved in Task Status history; a corrective commit was made and the subsequent exact-SHA CI passed.
+- CI validates repository/task-record quality at those exact SHAs; it does not prove Defined Task UI, API, DB, prompt parser, order flow, model execution, distributed privacy or Windows runtime.
+
+**Executed:** exact-main repository CI on baseline SHA 47a2f04503319f0646c34b0350cab2a097d07a0c (11 steps passed).  
+**Not executed:** domain-specific unit tests; parser/order/version integration tests; security/penetration tests; distributed-compute tests; Windows Build/Publish, executable Smoke Test, Artifact verification and Runtime Acceptance. QA/Safety work was manual document review, not independent test execution.

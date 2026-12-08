@@ -342,3 +342,31 @@ OUT-002 reports qualitative likelihood/impact by LOC-R01..LOC-R14; the risk labe
 - A design document, Task Status declaration or repository CI result does not prove an executable, operational local inference, deployed security control or model legal clearance.
 - No decision above authorizes a Windows framework, runtime, crypto primitive, source allowlist, persistence technology or operational SLO.
 
+
+## WP-AI-TASK-001 — Defined Task decisions and unresolved risks — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; OUT-001/OUT-002 and WBS inspected. No owner-reserved decision is inferred.
+
+| Decision ID | Open question | Evidence / impact | Owner path | Disposition |
+|---|---|---|---|---|
+| MAP-DT-DEC-001 | Is zero Input Parameters allowed? | §6.1 defines maximum 100 but no minimum. | Product/domain owner; WP-AI-TASK-003/008. | Open. |
+| MAP-DT-DEC-002 | Token boundaries, escaping, whitespace, case, repeats and Unicode rules? | Source uses `/keyword` but not full lexical grammar. | WP-AI-TASK-004/010/011. | Open; no grammar invented. |
+| MAP-DT-DEC-003 | How are 32-char limit and uniqueness handled for Unicode normalization/counting? | Counting/normalization profile unspecified. | Product/domain owner; WP-AI-TASK-003/009. | Open. |
+| MAP-DT-DEC-004 | Trusted FX source, freshness, fallback and USD→token display? | USD is not a token equivalent absent trusted FX. | Economic/market/payment owner. | Open; no FX selected. |
+| MAP-DT-DEC-005 | What proves external payment, reconciliation and dispute outcome? | Yes/No is provider declaration, not receipt/settlement. | Order/payment owner; economic/legal approval. | Open. |
+| MAP-DT-DEC-006 | Exact distributed-processing notice and any consent/choice? | §28.2 requires disclosure/minimization; OUT-002 flags consent detail. | Product/privacy/legal owner. | Open; wording/consent unapproved. |
+| MAP-DT-DEC-007 | Retention, deletion, backups, logs, telemetry and data residency? | Temporary storage should be minimized; exact lifecycle unresolved. | Privacy/legal and storage/operations owners. | Open. |
+| MAP-DT-DEC-008 | Cryptographic profile, key lifecycle, encryption-at-rest and confidential-compute claim? | Source gives concerns, not a cryptographic profile. | Security/architecture owner. | Open; no primitive/custody model chosen. |
+| MAP-DT-DEC-009 | Node identity, authorization, attestation, replay protection, isolation and incident response? | OUT-002 and source §§28.1/28.5. | AI-compute/network/security owners. | Open. |
+| MAP-DT-DEC-010 | Windows UI/runtime framework, Product Target and Source Root? | Manifest `pending_decision`; WP-ARCH-020 owner approval false. | WP-ARCH-020 and owner approval. | Open; no alternate target bootstrapped. |
+| MAP-DT-DEC-011 | Exact draft/publish/pause/retire/historical-access transition guards? | Detailed lifecycle is assigned to WP-AI-TASK-007. | WP-AI-TASK-002/007. | Open downstream contract. |
+
+### Residual risks
+
+- Silent or cross-version reference resolution can alter provider intent; WP-AI-TASK-010/011 must define deterministic grammar and exact-revision validation.
+- Customer data gaining instruction privilege requires controls owned by WP-AI-TASK-012.
+- Cross-order exposure, excessive logging and retention require WP-AI-TASK-013 and storage/operations owners.
+- Participating compute nodes may observe assigned intermediates; disclose/minimize and do not claim stronger confidentiality absent approved and tested controls.
+- External-payment and USD metadata must not be misrepresented as settlement/token value.
+
+All decisions remain **open** and are not blockers to accepting this bounded domain baseline; they remain blockers to downstream functionality that depends on a specific answer. No technology, law, crypto, FX provider, retention value, data residency or SLO is approved by this map.

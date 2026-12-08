@@ -270,3 +270,69 @@ This repository-quality result is not evidence of Windows product Build/Publish/
 - **Evidence:** the canonical actor/ownership partition; all ten role logs under `Tasks/WP-ARCH-007/`; all twelve canonical Project Mapping partitions; WP-ARCH-001 and WP-INIT-003 prerequisite records; current Windows manifest; and exact-SHA quality workflow [48070960483](https://github.com/artinrahimi81/White-P/actions/runs/48070960483) for source commit `1e70bd59a003cd7d19b9b2a0174a0e4e980d947f`.
 - **Overall Vision:** inspected and left unchanged; this task did not establish a new reusable mapping method or owner-approved cross-task baseline.
 - **Hand-back:** Project Mapping’s normal activation is complete. ACC-001 through ACC-006 and PM-01 through PM-07 / PM-T01 through PM-T03 are passed at the mapping/documentation scope. The mapper does not change the graph or close the Task; Senior Engineer performs independent acceptance and exact-current-commit CI before the final graph transition.
+
+
+## WP-AI-TASK-001 — Defined Tasks authoring and prompt domain — MAP-WP-AI-TASK-001-001
+
+**Task:** WP-AI-TASK-001 — Defined Tasks authoring and prompt templating  
+**Map update:** `MAP-WP-AI-TASK-001-001`  
+**Repository baseline:** `artinrahimi81/White-P`, `main` at `47a2f04503319f0646c34b0350cab2a097d07a0c`  
+**Source baseline:** `Production/task-decomposition/main-document.md` blob `5253d29bd2f70043719777d6335200b498c81ffb` (read-only); Task Catalog blob `34a8805d87fc47ec4d872f7002f62a33f236413c`; WBS blob `db292a2cd63094fe0fe7fdacb3ae576696729235`; graph blob `4ac22c922bc3b80053ea14614836ad904fe89555`.
+
+### Mapping outcome
+
+- Mapped provider/customer/system context, task entity/version, parameter and prompt definitions, General Information, order snapshot, customer values, logical interfaces, authoring/publication/input flows, trust boundaries, downstream ownership and unresolved decisions.
+- Requirement → source section → OUT-001/OUT-002 → ACC-001..ACC-008 → downstream package/child → evidence traceability is recorded in the requirements, tests and change-impact partitions.
+- Current repository evidence is explicitly separated from target design. No executable product component/API/database/prompt parser/order runtime or Windows artifact was found or claimed for this Task.
+- No approved source requirement or shared contract changed; this is a traceability map update, not a CHG record or architecture decision.
+
+### Ten canonical partition updates
+
+| Canonical partition | Result | Section / element IDs |
+|---|---|---|
+| `task-reports-system-context-and-stakeholders.md` | updated | `MAP-DT-CTX-001..003` |
+| `task-reports-requirements-and-task-traceability.md` | updated | `MAP-DT-REQ-001..008`; ACC-001..008 trace |
+| `task-reports-components-and-ownership.md` | updated | `MAP-DT-CMP-001..010` |
+| `task-reports-domain-model-data-and-persistence.md` | updated | `MAP-DT-DOM-001..010` |
+| `task-reports-interfaces-contracts-and-dependencies.md` | updated | `MAP-DT-IF-001..008` |
+| `task-reports-workflows-and-state-machines.md` | updated | `WF-DT-001..003` |
+| `task-reports-security-trust-boundaries-and-privacy.md` | updated | `MAP-DT-SEC-001..008` |
+| `task-reports-tests-and-acceptance-evidence.md` | updated | `MAP-DT-TST-001..020` |
+| `task-reports-decisions-risks-and-open-questions.md` | updated | `MAP-DT-DEC-001..011` |
+| `task-reports-change-impact-and-regression.md` | updated | `MAP-DT-IMP-001..005` |
+
+### Inspected with no change
+
+1. `task-reports-system-architecture-and-deployment.md` — no approved Windows technology/deployment topology exists; WP-ARCH-020 remains pending and this Task must not invent a target.
+2. `task-reports-operations-observability-and-recovery.md` — no runtime operational behavior, telemetry, retention, backup or recovery implementation/policy was selected in this Task.
+
+All twelve canonical map partitions were opened and reviewed at the pinned revision; only the ten relevant partitions above were appended. No duplicate/parallel map files were created.
+
+### Ten-role Work Log audit
+
+All ten existing `Production/Development/Tasks/WP-AI-TASK-001/<role>/work-log.md` files were opened and checked for presence, readability and execution history:
+
+1. `senior-engineer/work-log.md` — coordinator decisions, GATE-001 review and CI-remediation chronology.
+2. `execution-engineer/work-log.md` — OUT-001 domain-baseline creation.
+3. `qa-testing-engineer/work-log.md` — one completed normal QA activation and boundary/acceptance review.
+4. `safety-engineer/work-log.md` — one completed normal Safety activation and OUT-002.
+5. `project-structure-engineer/work-log.md` — structural hand-off and canonical path/ownership review.
+6. `design-engineer/work-log.md` — recorded not_applicable for this domain-baseline scope; no visual design output was claimed.
+7. `ux-interaction-engineer/work-log.md` — recorded not_applicable for this bounded domain task; no new UX component was claimed.
+8. `feasibility-engineer/work-log.md` — recorded not_applicable; no technology/feasibility decision was made here.
+9. `idea-alignment-engineer/work-log.md` — recorded not_applicable; no new product idea or scope divergence was introduced.
+10. `project-mapping-engineer/work-log.md` — initialization was queued; this entry records the one final normal activation.
+
+The ten role prompts and five existing overall-vision files (Safety, Project Structure, Design, UX Interaction, Project Mapping) were read at the pinned source revision. Same-assistant sequential role-scoped work is not represented as independent agent processes.
+
+### Verification, open decisions and hand-off
+
+- GATE-001 Senior domain-baseline review: passed (bounded review; not task closure).
+- GATE-002 exact-main quality: passed on baseline SHA `47a2f04503319f0646c34b0350cab2a097d07a0c`, Actions run `48121238941`, all 11 steps; the earlier failed CI runs remain preserved.
+- GATE-003 Safety normal activation: completed at specialist review boundary; controls are proposed, not implemented.
+- GATE-004 final mapping: completed at the mapping specialist boundary by this single normal activation.
+- No domain-specific executable tests, parser/order integration, security/penetration, distributed-compute, Windows Build/Publish, Smoke Test or runtime acceptance was run. Exact-SHA repository CI is not product proof.
+- Open owner decisions: zero-parameter minimum; token grammar/Unicode rules; FX/payment verification; consent/disclosure; retention/deletion/data residency; cryptography/key lifecycle/node trust; Windows runtime/technology; detailed lifecycle state transitions.
+- Child packages WP-AI-TASK-002..005 and WP-AI-TASK-006..013 retain their assigned scope/status. Three completed prerequisites remain unchanged. No graph node/status/edge changed.
+
+**Senior hand-back:** OUT-003 has been created and is ready for independent Senior Engineer audit. Senior Engineer must verify map paths, IDs, ACC coverage, all open decisions and role sequence before final acceptance. This mapping activation does not set the Task or any acceptance criterion to done.

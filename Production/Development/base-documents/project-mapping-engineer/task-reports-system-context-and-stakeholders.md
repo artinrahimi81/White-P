@@ -124,3 +124,41 @@ This first slice is acceptable as a system-context and stakeholder map when its 
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+## WP-AI-TASK-001 — Defined Task system context — MAP-WP-AI-TASK-001-001
+
+**Pinned baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; Catalog blob `34a8805d87fc47ec4d872f7002f62a33f236413c`; WBS blob `db292a2cd63094fe0fe7fdacb3ae576696729235`. All items below are source-defined or target-specified domain roles, not observed deployed components.
+
+| Actor / boundary | Responsibility and consumer | Current evidence |
+|---|---|---|
+| Provider / task author | Owns a reusable Defined Task and authors parameters, Main Prompt and General Information. | Source §6; no provider authoring UI/API verified here. |
+| Customer | Discovers a published service, reviews General Information, supplies values and places an order. | Source flow; no running Explore/order workflow verified. |
+| WHITE-P Windows app | Intended product boundary containing AI Workspace/Defined Tasks authoring and Explore discovery. | Product target remains unconfigured; no executable verified. |
+| Defined Task domain | Connects provider ownership, identity, revision, parameters, prompt and general metadata to an accepted order snapshot. | OUT-001 domain baseline; no DB/entity code verified. |
+| Local model/runtime | Eventual consumer of validated task and customer input context. | Target consumer; invocation API/runtime not defined here. |
+| AI-compute participants | May process assigned intermediate model data during distributed execution. | Source §28.2 says transport encryption alone does not hide intermediates from processing nodes. |
+| Blockchain / validators | Separate financial/consensus infrastructure; not interchangeable with AI-compute nodes. | Existing project boundary; no validator permission/integration created by this Task. |
+
+### Context flows
+
+1. Provider authors a draft → parameter/prompt validation → publication creates an immutable revision.
+2. Customer discovers an offering → reviews General Information → supplies required/optional values → order binds to the exact accepted revision.
+3. Eventual execution uses trusted task instructions separately from untrusted customer values.
+4. If distributed AI compute is used, assigned intermediate data enters the participating-node trust boundary; minimization and disclosure apply.
+
+Provider-owned content cannot override platform/system policy. Customer values remain data after substitution. A compute participant does not acquire access to other orders or validator authority.
+
+### Current versus target
+
+- **Current observed:** OUT-001, QA boundary matrix, OUT-002 Safety review, Task Status/WBS and role records exist.
+- **Not observed:** product source component, executable UI, provider authoring screen, order runtime, model runner, database, API or node data path.
+- **Target specified:** versioned provider-owned Defined Task; accepted order references exact immutable version; customer values remain untrusted; distributed processing exposure is minimized and disclosed.
+- **Not inferred:** deployment topology, API, database, consent mechanism, key management, node attestation, cryptography or Windows runtime technology.
+
+### Stable context elements
+
+- `MAP-DT-CTX-001` — actors, system context and AI-compute/blockchain boundary.
+- `MAP-DT-CTX-002` — provider→draft→validation→publication→customer order→execution consumer flow.
+- `MAP-DT-CTX-003` — current observed versus target-specified state.
+
+**Evidence:** `Production/task-decomposition/main-document.md` §§6.1–6.3, §7 and §28.2; OUT-001/OUT-002; WBS WP-AI-TASK-002..005.

@@ -375,3 +375,42 @@ The local-data set includes prompts, messages, conversation context, private use
 
 No product security control is classified verified_implemented. OUT-002 is a design-level Safety Engineer review and GATE-002 passed only at that scope. Repository-quality CI does not prove runtime isolation, file permission enforcement, egress prevention, log redaction, cryptographic trust, safe artifact promotion, penetration-test coverage or legal approval. The exact runtime sandbox, source allowlist, digest/signature algorithm, trust roots, key lifecycle, encryption-at-rest, retention and telemetry policy remain open under their owning tasks/owner decisions.
 
+
+## WP-AI-TASK-001 — Defined Task trust, security and privacy map — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; OUT-002 Safety review inspected. Threat/control requirements are mapped; no deployed security control is asserted.
+
+### Trust-class model
+
+| Class | Producer | Permitted meaning | Prohibited elevation |
+|---|---|---|---|
+| Platform/system policy | Platform-owned boundary | Highest-precedence platform constraints. | Cannot be replaced by provider or customer content. |
+| Provider-authored task instruction | Provider | Task-specific instructions, bounded by platform policy. | Cannot become platform policy or grant access to unrelated customer data. |
+| Customer parameter value | Customer | Data for one parameter, accepted revision and order. | Never becomes a system instruction, command or privileged policy after substitution. |
+| Model output | Model/runtime | Untrusted result content. | Not policy/code/action without separate validation and authorization. |
+| Distributed intermediate | Assigned execution and compute node | Data required by that node's assigned computation. | Not hidden from the processing node merely by transport encryption; not authority to other orders. |
+
+### Threat/control map
+
+| Element | Threat / exposure | Required outcome | Owner/evidence |
+|---|---|---|---|
+| MAP-DT-SEC-001 — instruction precedence | Customer input or provider template attempts to override platform instructions/extract secrets. | Keep trust classes distinct; structured assembly; platform policy retains precedence. | OUT-002; source §6.2; WP-AI-TASK-005/012. |
+| MAP-DT-SEC-002 — revision-scoped references | Unknown/ambiguous/deleted/renamed reference silently maps to another input/version. | Same-revision resolution; fail explicitly; no silent drop/empty-fill/remap. | OUT-001/002; WP-AI-TASK-004/010/011. |
+| MAP-DT-SEC-003 — order isolation | Shared context or stale session leaks one order's values to another. | Per-order isolation and authorization at every data access. | OUT-002 SAFR-04; WP-AI-TASK-005/013 and order/security owners. |
+| MAP-DT-SEC-004 — distributed visibility | Participating/compromised node sees assigned inputs/intermediate model state. | Minimize and disclose; restrict assignment scope; no stronger confidentiality claim without approved/testing mechanism. | Source §28.2; OUT-002 SAFR-05; network/security owners. |
+| MAP-DT-SEC-005 — minimization/diagnostics | Unneeded values retained or copied into logs, traces and crash reports. | Only necessary input; no unnecessary temporary storage; approved redaction/access/retention. | Source §28.2; OUT-002 SAFR-06/09; WP-AI-TASK-013. |
+| MAP-DT-SEC-006 — node identity/integrity | Impersonation, replay, collusion or tampering. | Approved identity, freshness/replay, integrity and isolation controls in owning network/security tasks. | OUT-002 SAFR-07; source §§28.1/28.5. |
+| MAP-DT-SEC-007 — safe output | Customer/model content interpreted as markup/code or trusted instruction. | Untrusted handling, safe rendering and explicit authorization. | OUT-002 SAFR-08; WP-AI-TASK-005/013. |
+| MAP-DT-SEC-008 — publication race | Revision changes between validation and order acceptance. | Bind publication and order to exact immutable revision. | OUT-002 SAFR-10; WP-AI-TASK-002/006/007. |
+
+### Privacy and distributed-compute constraints
+
+Source §28.2 states encrypted communication alone does not ensure that intermediate model data is invisible to the participating node. Therefore disclose material distributed processing; minimize submitted/intermediate data; avoid unnecessary temporary storage/raw payload logging; do not claim end-to-end confidentiality from transport encryption; keep AI-compute roles separate from blockchain validators.
+
+### Implemented versus proposed
+
+OUT-002 is threat analysis and proposed control guidance. No structured prompt assembly, cross-order isolation, node attestation, cryptographic profile, confidential compute, retention/deletion, redaction implementation, runtime sandbox or incident automation was evidenced as implemented or tested for this Task. No product security/penetration test or Windows runtime was executed. Threat likelihood/impact are qualitative, not empirical.
+
+**Owner decisions open:** consent/disclosure text, data retention/residency, legal basis, cryptographic/key lifecycle, node identity/attestation, runtime isolation and confidential-compute guarantee. No selection is made here.
+
+**Evidence:** `Production/Development/base-documents/safety-engineer/task-reports.md`; `Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md`; source §§6.2 and 28.1–28.5; WBS WP-AI-TASK-005/012/013.

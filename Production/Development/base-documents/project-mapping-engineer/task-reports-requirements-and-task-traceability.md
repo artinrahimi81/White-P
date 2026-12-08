@@ -241,3 +241,44 @@ The parent-child relationships are work-package roll-ups. Direct task prerequisi
 - Repository CI evidence indexes documentation/task-record quality only. It does not prove a product Build, Windows runtime, local inference, benchmark, penetration test or legal clearance.
 
 The map record is current for the inspected baseline only. Later child implementation, approved technology decisions, source changes or actual host/runtime evidence must create a new map update or superseding element history rather than silently changing this record.
+
+## WP-AI-TASK-001 — Defined Task requirement traceability — MAP-WP-AI-TASK-001-001
+
+**Pinned source:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; Catalog blob `34a8805d87fc47ec4d872f7002f62a33f236413c`; WBS blob `db292a2cd63094fe0fe7fdacb3ae576696729235`.
+
+| Requirement ID | Source | Required domain outcome | Deliverable / ACC | Downstream owner |
+|---|---|---|---|---|
+| MAP-DT-REQ-001 — provider-defined reusable task | §6 | Provider-owned task identity/name and authoring scope. | OUT-001; ACC-001 | WP-AI-TASK-002 / 006. |
+| MAP-DT-REQ-002 — Input Parameters | §6.1 | Max 100; long-form response or single-choice with exactly four options; required/optional; unique keyword, max 32 chars; required values gate progression. Zero-field minimum not specified. | OUT-001 + QA matrix; ACC-003 | WP-AI-TASK-003 / 008 / 009. |
+| MAP-DT-REQ-003 — Main Prompt references | §6.2 | Provider prompt uses `/keyword`; editor target distinguishes tokens/suggests keywords and reports rename/delete impact; invalid refs never silently remap. | OUT-001 + QA matrix; ACC-004 | WP-AI-TASK-004 / 010 / 011. |
+| MAP-DT-REQ-004 — customer input trust | §§6.2, 28.2 | Customer values remain untrusted data and separate from trusted/system instructions. | OUT-001, OUT-002; ACC-005/007 | WP-AI-TASK-005 / 012 / 013. |
+| MAP-DT-REQ-005 — General Information | §6.3 | Category, Specialty, Expected Response Time, Contact Method, USD Service Price, Accepts External Payment Yes/No; response time is estimate and external-payment is a declaration. | OUT-001; ACC-006 | WP-AI-TASK-002 domain package; no separate field child assigned here. |
+| MAP-DT-REQ-006 — immutable version/order binding | OUT-001 §§5/16; WBS WP-AI-TASK-002 | Publish validated immutable revision; edits create new version; accepted order retains exact version. | OUT-001; ACC-002 | WP-AI-TASK-002 / 006 / 007. |
+| MAP-DT-REQ-007 — distributed-input privacy | §28.2 and OUT-002 | Minimize customer data, disclose material distributed processing, avoid unnecessary temporary storage; transport encryption does not conceal processing data from the node. | OUT-002; ACC-007 | WP-AI-TASK-005 / 012 / 013 and network/security owners. |
+| MAP-DT-REQ-008 — ownership and target separation | Catalog/WBS WP-AI-TASK-001 | Preserve separate work-package ownership and distinguish current evidence from target behavior. | OUT-001..003; ACC-008 | WP-AI-TASK-002..005 and child packages 006..013. |
+
+### Acceptance trace
+
+- ACC-001 → OUT-001, MAP-DT-REQ-001, WP-AI-TASK-002/006.
+- ACC-002 → OUT-001, MAP-DT-REQ-006, WP-AI-TASK-002/006/007.
+- ACC-003 → OUT-001 + QA bounds, MAP-DT-REQ-002, WP-AI-TASK-003/008/009.
+- ACC-004 → OUT-001 + QA reference cases, MAP-DT-REQ-003, WP-AI-TASK-004/010/011.
+- ACC-005 → OUT-001 + OUT-002, MAP-DT-REQ-004, WP-AI-TASK-005/012.
+- ACC-006 → OUT-001, MAP-DT-REQ-005; FX and settlement policy remain unapproved.
+- ACC-007 → OUT-002 + source §28.2, MAP-DT-REQ-007, WP-AI-TASK-005/013.
+- ACC-008 → WBS, this OUT-003 and all role records, MAP-DT-REQ-008, WP-AI-TASK-002..005/006..013.
+
+### Downstream scope boundaries
+
+| Package | Parent responsibility | Decomposed child scope |
+|---|---|---|
+| WP-AI-TASK-002 | Defined Task entity/version/publication | WP-AI-TASK-006 identity/owner/version; WP-AI-TASK-007 publication/pause/retire/history. |
+| WP-AI-TASK-003 | Input parameter editor and validation | WP-AI-TASK-008 field type/bounds/required; WP-AI-TASK-009 choices/keyword uniqueness. |
+| WP-AI-TASK-004 | Prompt template and reference integrity | WP-AI-TASK-010 token grammar; WP-AI-TASK-011 exact-revision resolution. |
+| WP-AI-TASK-005 | Customer input and trust assembly | WP-AI-TASK-012 instruction/data separation; WP-AI-TASK-013 input bounds/redaction/safe display. |
+
+The WBS identifies these as distinct grouped work packages and their own decomposed children. The dependency graph remains the authority for executable readiness.
+
+### Gaps and limits
+
+The source sets no minimum parameter count; token escaping, whitespace, case and Unicode rules are not defined; external payment is not proof of receipt/settlement; USD→token conversion needs a trusted FX source. No source-code component, API/schema, database, test module or runtime behavior is traced as existing for this Task. These are target requirements and ownership mappings, not implementation claims.

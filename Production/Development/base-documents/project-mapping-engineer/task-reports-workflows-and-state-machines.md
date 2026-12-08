@@ -369,3 +369,43 @@ This lifecycle is a target specification; no executable runtime or state machine
 - ACC-008: cross-file mapping and current-versus-target hand-back — linked to this update and the other affected canonical partitions; pending Senior Engineer acceptance.
 
 All of the states and flows above are source-defined or task-specified target behavior. They are not verified_implemented. No live model download, runtime load, inference, session, cancellation, storage-pressure or crash-recovery test was executed for this Task.
+
+## WP-AI-TASK-001 — Defined Task workflow and state boundaries — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; WBS blob `db292a2cd63094fe0fe7fdacb3ae576696729235`. These are target/domain flows; no workflow engine or runtime was executed.
+
+### WF-DT-001 — Provider authoring and validation
+
+1. Provider creates/edits a draft task definition.
+2. Provider defines at most 100 parameters; only long-form response or single-choice with exactly four options; required/optional; unique keyword, maximum 32 characters.
+3. Provider authors Main Prompt with `/keyword` references; editor target distinguishes tokens, suggests existing keywords and identifies references affected by rename/delete.
+4. Validate parameter and same-revision reference integrity. Unknown, ambiguous, deleted or renamed references are explicit errors; exact malformed-token grammar belongs to WP-AI-TASK-010.
+5. Only a valid draft advances to publication. Zero-parameter behavior remains unresolved because the source defines only a maximum.
+
+**Owners:** WP-AI-TASK-002/006–007; WP-AI-TASK-003/008–009; WP-AI-TASK-004/010–011.
+
+### WF-DT-002 — Publish, revise, pause/retire and order binding
+
+1. A validated draft is eligible for publication.
+2. Publication creates a new immutable revision; it does not mutate prior published versions.
+3. Subsequent edits create a new draft/revision candidate.
+4. Pause/retire and new-order eligibility rules belong to WP-AI-TASK-007.
+5. Customer reviews General Information, continues to the defined inputs, supplies required values and may omit optional values.
+6. Accepted order binds to the exact published revision and related parameter/prompt snapshot.
+
+**Owners:** WP-AI-TASK-002/006/007; customer order workflow is a downstream consumer.
+
+### WF-DT-003 — Input substitution and execution hand-off
+
+1. Submitted customer values are associated with one order and the exact accepted revision.
+2. Each `/keyword` resolves to the corresponding parameter in that same revision; no fallback to another revision or similarly named parameter.
+3. Platform/system instruction, provider-authored task content and customer values remain separate trust classes.
+4. The execution consumer receives only task context/data necessary for the assigned operation.
+5. If distributed AI compute is used, material processing is disclosed and inputs/intermediates minimized. A participating node may see data it processes.
+6. Payments/settlement, reputation and blockchain state transitions are outside this Task.
+
+### State boundary
+
+Draft → validation → published immutable revision; edits create a new draft. Pause/retire affects future eligibility under WP-AI-TASK-007 without rewriting accepted historical order snapshots. Exact state names, transition guards, retries, cancellation and transaction semantics remain with the child/owning workflow task; none is invented here.
+
+**Evidence:** source §§6.1–6.3 and §7; OUT-001 §§5–6/13/16; OUT-002; WBS WP-AI-TASK-006..013.

@@ -242,3 +242,26 @@ Task prerequisites remain separate from these runtime/data/control relations. Th
 
 This Task and mapping do not define endpoint names, function signatures, DTO/property spelling, serialized JSON schema, database tables, cache path, transport, IPC, queue, event-bus, authentication primitive, authorization policy implementation, digest/signature algorithm, retry count, timeout number, idempotency key, thread/concurrency limit, model-specific context limit or runtime process topology. These remain unapproved or child-owned decisions. They must be specified and verified in WP-AI-LOCAL-007..018, WP-MODEL-001 descendants and WP-ARCH-020 where applicable.
 
+
+## WP-AI-TASK-001 — Defined Task logical interface map — MAP-WP-AI-TASK-001-001
+
+**Baseline:** `main` 47a2f04503319f0646c34b0350cab2a097d07a0c; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; WBS blob `db292a2cd63094fe0fe7fdacb3ae576696729235`. Logical domain contracts only: no endpoint, RPC, DTO, wire format, event schema or persistence protocol is defined here.
+
+| Contract ID | Producer → consumer | Input → output / invariant | Owner |
+|---|---|---|---|
+| MAP-DT-IF-001 — draft definition | Provider authoring → Defined Task draft | Task name, parameters, prompt and General Information → revision-scoped draft. Invalid data remains distinguishable from publishable data. | WP-AI-TASK-002/006. |
+| MAP-DT-IF-002 — parameter validation | Input editor → parameter validator/reference checks | Source-defined fields → type, requiredness, 100-field maximum, exact four-choice cardinality and unique 32-char keyword validation. | WP-AI-TASK-003/008/009. |
+| MAP-DT-IF-003 — prompt reference resolution | Main Prompt template → same-revision parameter definitions | Template and `/keyword` uses → references bound to unique same-revision parameters or explicit errors. | WP-AI-TASK-004/010/011. |
+| MAP-DT-IF-004 — publication snapshot | Validated draft → published revision/listing | Validated definition → new immutable version; prior versions remain unchanged. | WP-AI-TASK-002/006/007. |
+| MAP-DT-IF-005 — order binding | Published offering → customer order | Selected published revision + customer acceptance → order bound to exact version. | WP-AI-TASK-002/007 and order package. |
+| MAP-DT-IF-006 — customer values | Order context → prompt assembly | Submitted values mapped against accepted revision; required absence blocks, optional absence remains absent. | WP-AI-TASK-005/012/013. |
+| MAP-DT-IF-007 — prompt to execution | Trust-separated prompt assembly → local/distributed model consumer | Platform/system instructions, provider prompt and customer data retain distinct trust classes; only scoped task context is passed. | WP-AI-TASK-005/012 and AI execution package. |
+| MAP-DT-IF-008 — General Information | Defined Task domain → Explore/service detail | Approved fields are exposed; response time is an estimate and external-payment is a declaration. | WP-AI-TASK-002 domain, future Explore consumer. |
+
+### Failure/consistency semantics
+
+Unsupported type, excessive parameter count, invalid choice count, missing required value, duplicate/overlength keyword, or unresolved prompt reference must not be silently accepted. References are revision-scoped; order acceptance binds the exact published version; customer values remain untrusted. Distributed-compute transfer requires minimization/disclosure; transport encryption does not conceal processing data from the node handling it.
+
+### Unselected details
+
+No endpoint paths, HTTP/RPC methods, request/response JSON, field wire names, error-code enumeration, auth-token format, event bus, transaction boundary, storage protocol or crypto profile is specified. These require downstream contract ownership and approved architecture. No shared API/schema change or CHG is introduced by this map.
