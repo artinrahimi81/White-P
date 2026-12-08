@@ -429,3 +429,136 @@ Task-specific parameters:
 The review supports the safety/security dimensions of ACC-001, ACC-004, ACC-006 and ACC-007, and informs ACC-008 downstream mapping. Exact-version model-specific legal clearance is not granted by this report. Senior Engineer must still independently accept the Task and verify all eight acceptance criteria; Project Mapping Engineer remains the final specialist stage for OUT-003. The Task Status must remain in_progress.
 
 The output is appended to the existing canonical Safety Engineer task-reports file. The read-only product source, dependency graph, task catalog, Windows manifest and product source code are unchanged. No model was downloaded or executed, no physical hardware was probed, no runtime or Build was run, and no product security test was performed.
+
+
+## WP-AI-TASK-001 — Defined Task prompt and distributed-input safety review (OUT-002)
+
+**Task:** WP-AI-TASK-001 — Defined Tasks authoring and prompt templating  
+**Output:** OUT-002 — Safety Engineer review  
+**Pinned revision:** `main` at `5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee`  
+**Review state:** Created; final Project Mapping and independent Senior Engineer acceptance remain pending  
+**Authority:** Read-only product source §§3, 6.1–6.3, 28.2 and 28.5; Task Catalog WP-AI-TASK-001; Execution Work Breakdown WP-AI-TASK-008..013; accepted direct prerequisites; OUT-001 in `Production/Development/base-documents/project-structure-engineer/task-reports.md`.
+
+### 1. Scope and evidence limits
+
+This is a domain-level assessment of provider-authored Defined Task prompts, customer-supplied values, keyword substitution, order-version binding and distributed execution. It records threats, required design controls and unresolved decisions. It does not certify a running product or a deployed security control.
+
+The current repository evidence is documentation and task-control material. `Production/Development/windows-product-build.json` remains `pending_decision`; WP-ARCH-020 approval is false, and no technology, product target, source root, Build command or executable artifact path is configured. No prompt parser, order service, database, model runtime or Windows executable was available for security testing.
+
+Source §6.2 requires customer input to remain data separate from the main instruction so it cannot be treated as trusted system instruction. Source §28.2 states that transport encryption alone does not ensure intermediate model data is invisible to participating compute nodes. The source also requires input minimization, disclosure of distributed processing and avoidance of unnecessary temporary-data storage.
+
+### 2. Assets, actors and trust boundaries
+
+| Asset | Security interest | Principal risk |
+|---|---|---|
+| Platform/system instructions and policy constraints | Integrity and instruction precedence | Provider/customer text overriding platform restrictions. |
+| Provider-authored Main Prompt and draft | Confidentiality where private; integrity; ownership | Prompt leakage, malicious or misleading templates, unauthorized changes. |
+| Input Parameter definitions and Keyword mappings | Integrity and version consistency | Duplicate, ambiguous, stale or cross-version substitution. |
+| Published Task Version and prompt/parameter snapshot | Integrity and immutability | New drafts rewriting the version accepted by an order. |
+| Customer values and order context | Confidentiality, integrity and purpose limitation | Prompt injection, over-collection, cross-order exposure or excessive retention. |
+| Model context, intermediate tensors/activations and partial results | Confidentiality and integrity | Processing nodes may see assigned data; a malicious/compromised node may disclose or tamper with it. |
+| Model output and diagnostics | Safe handling and confidentiality | Hostile output treated as instruction/code; raw prompts or values leaking into logs. |
+| Provider, customer, order and compute-node identities | Authenticity and authorization | Impersonation, replay, incorrect ownership and cross-tenant access. |
+
+Relevant actors include the platform/system instruction owner, provider/task author, customer, order workflow, prompt/validation component, model runtime, participating AI-compute node and its operator, and platform operators. Blockchain nodes and validators remain distinct from AI-compute participants: compute participation does not imply blockchain-validator authority. No exact role/permission model, node-attestation technology or key scheme is assumed here.
+
+Trust boundaries are: (1) platform policy versus provider-authored task instructions; (2) authored prompt versus untrusted customer values; (3) keyword resolution versus the exact Task Version; (4) customer/order context versus distributed processing nodes; (5) model output versus UI, storage or any future tool/action boundary; and (6) task payloads versus temporary storage, logs and diagnostics.
+
+### 3. Threat assessment
+
+Likelihood and impact are qualitative design-review judgements, not measured incident probabilities. “Not observed” means no executable implementation was available to test, not that the threat is absent.
+
+| ID | Scenario | Likelihood | Impact | Required outcome |
+|---|---|---|---|---|
+| SAFR-01 | Customer text attempts prompt injection, instruction override or data extraction. | Medium | High | Customer values remain untrusted data in a separately bounded input channel; they cannot override trusted instructions. Runtime resistance remains untested. |
+| SAFR-02 | Provider template attempts to bypass platform policy, expose secrets or misuse customer data. | Medium | High | Provider-authored content is bounded task instruction, not platform policy; platform safety/security constraints retain precedence. |
+| SAFR-03 | Unknown, ambiguous, malformed, renamed or deleted `/keyword` resolves silently or against another revision. | Medium | High | Fail closed, identify the unresolved reference and bind resolution to one exact revision; never silently drop, empty-fill or remap. |
+| SAFR-04 | Stale context, shared session or incorrect order reference exposes one customer's values to another. | Low–Medium | Critical | Enforce per-order and per-version isolation and authorize each data access. This is a future acceptance risk, not an observed defect. |
+| SAFR-05 | A participating, compromised or malicious node observes customer data/intermediate model state assigned to it. | Medium | High | Treat processing-node visibility as a real distributed-compute exposure; minimize and disclose data. Do not promise confidentiality from a node merely because transport is encrypted. |
+| SAFR-06 | Unnecessary sensitive values are requested, transmitted, retained or copied into logs/crash reports. | Medium | High | Collect only task-required inputs, avoid unnecessary temporary storage and establish approved redaction/retention rules. |
+| SAFR-07 | Node impersonation, replay, collusion or tampering alters task context, intermediate data or results. | Low–Medium | High | Require verified node identity, freshness/replay controls, integrity and accountable task-to-node records in the owning network/security tasks. |
+| SAFR-08 | Customer/model output is rendered as markup/code or treated as an authorized action. | Medium | High | Treat user/model content as untrusted at display and downstream boundaries; safe rendering and explicit authorization are required. |
+| SAFR-09 | Diagnostics expose private templates, customer values, intermediates or credentials. | Medium | High | Use structured, redacted, access-controlled diagnostics; do not log raw payloads by default. |
+| SAFR-10 | A Task revision changes between validation and order acceptance (time-of-check/time-of-use mismatch). | Low–Medium | High | Bind validation/publication/order acceptance to an immutable revision identity and re-check the exact revision at the order boundary. |
+
+These are threat conditions and acceptance needs; no exploitable defect in a running application is asserted.
+
+### 4. Preventive requirements — proposed, not implemented
+
+- Maintain distinct trust classes for platform/system policy, provider-authored task instructions, customer-supplied values and model-generated output. Customer data must never gain instruction privilege through string insertion, rendering or serialization.
+- Use a structured prompt/input representation in the eventual implementation. The exact message format, parser, templating engine and runtime enforcement mechanism are not selected here; they belong to WP-AI-TASK-005/012 and the prompt-parser child tasks.
+- Resolve each `/keyword` against one unique parameter definition in the same Task revision. Unknown, ambiguous, renamed or deleted references must block publication or the relevant validation step and identify the cause. Never silently substitute an empty value or similarly named field.
+- Bind published prompts, parameter definitions and accepted orders to the exact immutable Task Version. A later provider edit produces a new revision and must not mutate a snapshot already accepted by an order.
+- Validate customer input shape and ownership before use. Apply only bounds supported by an approved source or owning decision; do not invent maximum payload sizes or new field types in this parent.
+- Request only information necessary for the defined service. Explain material distributed processing before customer submission/acceptance in the relevant workflow. Do not imply ordinary transport encryption hides intermediate plaintext from processing nodes.
+- Keep each customer's order values and execution context isolated. Authorize access using the actual order/task ownership and role; obscurity of IDs or UI visibility is not access control.
+- Treat provider templates, customer values and model output as untrusted at their respective boundaries. Render them safely; do not interpret them as HTML, scripts, shell commands or privileged instructions.
+- Minimize retention of customer inputs, prompts and intermediates. Avoid raw payloads in general logs and diagnostics. Exact retention, deletion, backup, encryption-at-rest and redaction policy need explicit approval.
+- Restrict compute-node execution to the data and operation required by the approved assignment. Runtime isolation, privilege model, filesystem/network access and confidential-compute mechanisms remain unselected.
+- Keep AI-compute node identities and roles separate from blockchain nodes and validators.
+
+### 5. Detection, containment and recovery — proposed requirements
+
+Audit metadata may include Task Version ID, Order ID, parameter-definition revision, validation outcome, reference-resolution error, compute assignment/node identity, operation state, timestamp and correlation ID. Do not record raw prompts, customer values, secrets or intermediate tensors merely to make events diagnosable.
+
+Implementation tests should detect invalid parameter data; unresolved/ambiguous/stale references; mismatched Task Version/order snapshots; unauthorized cross-order access; unexpected context reuse; node identity/freshness/integrity failures; excessive retention or sensitive diagnostic output; and interrupted/cancelled execution where partial output might be mistaken for final output.
+
+Safe outcomes should include blocking publication/order progression when required validation fails, refusing unresolved or unauthorized data access, isolating a suspect execution/node, stopping affected processing, preventing partial output from being treated as final, and preserving sufficient redacted evidence for investigation. Rollback, deletion, node revocation and key rotation must follow approved operational/security policies; none is claimed to exist today.
+
+### 6. Data classification for this domain
+
+| Information class | Examples | Handling expectation |
+|---|---|---|
+| Published offering metadata | Approved Category, Specialty, USD price and listing fields | Expose only approved public fields; do not expose private prompt or customer content. |
+| Provider-private configuration | Draft prompts, unpublished parameter definitions | Restrict to provider/authorized owner and services that need to validate or publish. |
+| Customer/order data | Submitted values and order-specific context | Purpose-limit, isolate by order, minimize and disclose relevant distributed processing. |
+| Distributed intermediate data | Model inputs, hidden/intermediate state, partial outputs | Assume a participating node may see material assigned to it; make no end-to-end confidentiality promise without an approved and tested mechanism. |
+| Security/operational metadata | Validation errors, node identity, Task/Version/Order IDs | Minimize and redact; protect access and retention; avoid duplicating sensitive payloads. |
+
+These labels are a design aid, not a completed legal or organizational data-classification policy.
+
+### 7. Residual risks and decisions requiring owners
+
+| Decision / residual risk | Owner/evidence path |
+|---|---|
+| Exact parser grammar, escaping, whitespace, token boundaries, case handling and Unicode rules | WP-AI-TASK-004, WP-AI-TASK-010 and WP-AI-TASK-011. |
+| Structured prompt assembly, instruction precedence, safe substitution and execution boundary | WP-AI-TASK-005 / WP-AI-TASK-012; implementation and adversarial tests must prove behavior. |
+| Payload bounds, safe rendering, redaction and input handling | WP-AI-TASK-005 / WP-AI-TASK-013 and approved field/policy owner. |
+| Customer disclosure wording and any required consent/choice for distributed processing | Product/privacy/legal owner decision; the source disclosure requirement does not by itself settle consent policy. |
+| Retention duration, deletion, backups, logs, telemetry and data residency | Explicit owner/privacy/legal decision and owning storage/operations tasks. |
+| Cryptographic profile, key lifecycle, encryption at rest and confidential-compute claims | Explicit security/architecture owner approval; no algorithm or custody system is selected here. |
+| Compute-node identity, authorization, attestation, replay protection, isolation and incident response | Owning AI-compute/network/security tasks; separate implementation and integration evidence required. |
+| Windows runtime sandbox and privilege boundaries | WP-ARCH-020 owner-approved technology decision and relevant runtime/feasibility tasks. |
+| Legal treatment of personal/sensitive data and cross-border processing | Competent legal/privacy review; this report is not a legal conclusion. |
+
+These open decisions do not authorize bypassing the stated trust requirements and do not authorize the Safety Engineer to select cryptography, a retention period, a legal basis, a consent mechanism, runtime sandbox or node-trust policy.
+
+### 8. Implemented versus specified status
+
+| Area | Evidence observed | Status |
+|---|---|---|
+| Customer values separated from trusted instructions | Source §6.2 and OUT-001 domain invariant | Specified; no prompt assembler observed or tested. |
+| Same-revision keyword/reference integrity | OUT-001 §§6 and 13–16 | Specified; parser implementation is downstream. |
+| Published version and order snapshot binding | OUT-001 §§5 and 16 | Specified; no persistence/order runtime tested. |
+| Input minimization and distributed processing disclosure | Source §28.2 and OUT-001 §9 | Required at design level; no user flow/distributed runtime verified. |
+| Node identity, replay/integrity and isolation | Source §§28.1/28.5 and open downstream work | Required concerns; no mechanism or runtime evidence reviewed for this parent. |
+| Logging, retention, redaction and deletion | Explicitly open in OUT-001 and this review | Not approved or demonstrated. |
+| Windows executable/runtime | Manifest `pending_decision`, no target or source roots | Not demonstrated. |
+
+A document, role log, Task Status declaration or passing repository-quality workflow is not evidence that a security control is deployed or effective.
+
+### 9. Safety parameter results and acceptance boundary
+
+- **SAF-01 — PASS (design-review boundary):** Assets, actors, privileges, sensitive information and trust boundaries are listed in Sections 2, 3 and 6.
+- **SAF-02 — PASS (threat analysis):** Prompt injection, malicious templates, stale references, cross-order leakage, processing-node exposure, over-collection, logging leakage, node impersonation/replay/collusion and unsafe output handling are assessed in Section 3.
+- **SAF-03 — PASS (qualitative assessment):** Likelihood and impact are recorded separately. Ratings are qualitative judgements with explicit uncertainty, not measured probabilities.
+- **SAF-04 — PASS (proposed controls):** Preventive requirements are identified in Section 4 and linked to owning tasks; they are not represented as implemented.
+- **SAF-05 — PASS (proposed requirements):** Detection, containment, correction, rollback and recovery expectations are set out in Section 5. Operational effectiveness is not claimed.
+- **SAF-06 — PASS at evidence-separation boundary only:** Available source, domain output, Manifest and task artifacts were inspected; implemented controls were separated from design requirements. No product security control was tested, penetration-tested or proven effective.
+- **SAF-07 — PASS:** Residual risks, uncertainty, downstream owners and decisions requiring approval are recorded in Section 7.
+
+Task-specific parameters:
+- **SAF-T01 — PASS:** Provider/system instruction, customer values, keyword substitution and immutable version boundaries are analysed. Customer values remain untrusted data; proposed assembly controls are separated from deployed controls.
+- **SAF-T02 — PASS:** Data minimization and distributed-compute exposure are assessed. The report states that transport encryption alone does not hide intermediate plaintext from participating compute nodes and requires material processing disclosure.
+
+**Safety hand-off:** OUT-002 is created at the assigned existing path. It supports the design/security dimensions of ACC-005 and ACC-007 and informs ACC-008; it does not complete those parent criteria alone. No product security test, code change, Build, runtime or privacy/legal approval is claimed. Project Mapping Engineer remains the final normal specialist activation, followed by independent Senior Engineer acceptance. `WP-AI-TASK-001` remains `in_progress`.

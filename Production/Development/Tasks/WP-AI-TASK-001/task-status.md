@@ -10,8 +10,8 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T17:19:15.850Z
-- Current normal specialist turn: safety-engineer (queued; QA Testing Engineer normal activation completed)
+- Last updated at: 2026-12-08T17:24:13.261Z
+- Current normal specialist turn: project-mapping-engineer (queued; Safety Engineer normal activation completed)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -220,32 +220,33 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 **QA hand-off:** All eight parent criteria have a deterministic documentation-review path. The zero-parameter rule and exact parser lexical rules remain open for their child owners. No product or runtime test was executed. Safety Engineer is next; Project Mapping is the final normal specialist activation.
 ### safety-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Execution mode: not_run
+- State: completed
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: `Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md`
-- Base-document destination: `Production/Development/base-documents/safety-engineer/`
-- Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
+- Base-document destination: `Production/Development/base-documents/safety-engineer/task-reports.md`
+- Role reason: Completed the single Safety review of customer/provider/system prompt boundaries, keyword substitution, order-version integrity and distributed-compute privacy; OUT-002 was appended at the pre-assigned existing destination.
 
 **Group 1 — canonical fixed parameters**
 
-| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
-|---|---|---|---|---|---|
-| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| SAF-04 | Identify preventive controls. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| Parameter ID | Check/action | Expected/evidence result | Status | Rationale |
+|---|---|---|---|---|
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Assets, actors, privileges, sensitive information and trust boundaries are identified in the specialist report. | passed | Assets, actors, privileges, sensitive information and trust boundaries are identified in the specialist report. |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | Task-relevant threats and misuse/failure scenarios are documented; they are not reported as observed vulnerabilities. | passed | Task-relevant threats and misuse/failure scenarios are documented; they are not reported as observed vulnerabilities. |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | Qualitative likelihood and impact are separated and uncertainty is stated; values are not measured probabilities. | passed | Qualitative likelihood and impact are separated and uncertainty is stated; values are not measured probabilities. |
+| SAF-04 | Identify preventive controls. | Preventive requirements are documented and labelled proposed rather than implemented. | passed | Preventive requirements are documented and labelled proposed rather than implemented. |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | Detection, containment, correction, rollback and recovery requirements are documented; operational mechanisms are not claimed deployed. | passed | Detection, containment, correction, rollback and recovery requirements are documented; operational mechanisms are not claimed deployed. |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Available repository evidence and Manifest were inspected; no product security control was tested or proven effective. | passed | Available repository evidence and Manifest were inspected; no product security control was tested or proven effective. |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | Residual risks, assumptions, downstream owners and decisions requiring explicit approval are recorded. | passed | Residual risks, assumptions, downstream owners and decisions requiring explicit approval are recorded. |
 
 **Group 2 — task-specific parameters**
 
-| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
-|---|---|---|---|---|---|
-| SAF-T01 | Review trusted/untrusted prompt assembly, customer values, provider templates, system instructions and keyword substitution for prompt-injection and instruction-precedence risks. | The task baseline preserves a non-overridable trusted-instruction boundary and makes proposed versus implemented controls explicit. | Safety task report and the domain baseline trust-boundary section. | pending |  |
-| SAF-T02 | Review data minimization and the privacy implications of sending customer inputs or model-intermediate data to participating distributed compute nodes. | The baseline does not promise that transport encryption hides intermediate plaintext from processing nodes; customer disclosure and data-minimization requirements remain explicit. | Safety report referencing source §§28.2 and 28.5 plus the mapped output. | pending |  |
+| Parameter ID | Check/action | Expected/evidence result | Status | Rationale |
+|---|---|---|---|---|
+| SAF-T01 | Review trusted/untrusted prompt assembly, customer values, provider templates, system instructions and keyword substitution for prompt-injection and instruction-precedence risks. | Platform/system policy, provider-authored content and customer data have distinct trust roles; substitution does not elevate customer values. | passed | Platform/system policy, provider-authored content and customer data have distinct trust roles; substitution does not elevate customer values. |
+| SAF-T02 | Review data minimization and the privacy implications of sending customer inputs or model-intermediate data to participating distributed compute nodes. | Input minimization and distributed-compute disclosure are explicit; transport encryption is not described as hiding node-visible intermediate plaintext. | passed | Input minimization and distributed-compute disclosure are explicit; transport encryption is not described as hiding node-visible intermediate plaintext. |
 
+**Safety hand-off:** OUT-002 created. Risk ratings are qualitative; controls are requirements, not evidence of deployment. No product security test, penetration test or runtime assessment was run. Project Mapping Engineer is next for the final normal specialist hand-back.
 ### project-structure-engineer
 
 - State: completed
@@ -575,7 +576,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     }
   ],
   "actual_output_paths": [
-    "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md"
   ],
   "evidence": [
     "Production/Development/base-documents/project-structure-engineer/task-reports.md",
@@ -809,12 +811,40 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Perform Safety Engineer's single normal review of trusted/untrusted prompt boundaries, customer-input minimization and distributed-compute privacy; then, only after all substantive work and required gates, run the final Project Mapping hand-back and Senior Engineer independent acceptance. Keep WP-AI-TASK-001 in_progress.",
       "previous_attempt_hash": "393e3feaaf828dfbd6100e9801bef2e336f6d375e96c2aae1e7fe60a0c3a4bab",
       "attempt_hash": "e07df716ef8b8c9a59ff796c40f6a0a7838a10b7b67ae06c7191713c091aab25"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-006",
+      "started_at": "2026-12-08T17:24:13.261Z",
+      "ended_at": "2026-12-08T17:24:13.262Z",
+      "result": "succeeded",
+      "summary": "Safety Engineer completed its single normal activation and appended OUT-002, a task-scoped trust-boundary/privacy review covering assets, actors, data flows, qualitative threats, proposed prevention/detection/recovery requirements, implemented-versus-specified status, residual risks and owner decisions. No running product control or security test was claimed. Project Mapping is next; Senior Engineer acceptance remains pending.",
+      "changed_files": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This OUT-002 report, append-only Safety Work Log and canonical Task Status update are committed together; the direct-main commit SHA is resolved from GitHub after registration.",
+      "related_commits": [
+        "5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee"
+      ],
+      "device_and_host_details_redacted": "Not applicable: pinned repository/documentation review only; no physical device, participating compute node or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Run the final Project Mapping Engineer normal activation for WP-AI-TASK-001 after the required exact-main repository quality gate is resolved; then Senior Engineer independently reviews all eight acceptance criteria, outputs, evidence and gates. Keep WP-AI-TASK-001 in_progress.",
+      "previous_attempt_hash": "e07df716ef8b8c9a59ff796c40f6a0a7838a10b7b67ae06c7191713c091aab25",
+      "attempt_hash": "fd9074b1ab5e1775f4b365ddb577b5082c20b616d687f06b4ce8f709605009c2"
     }
   ],
   "execution_summary": {
-    "attempt_count": 5,
+    "attempt_count": 6,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-005",
+    "last_attempt_id": "WP-AI-TASK-001-STEP-006",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
@@ -828,7 +858,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
       "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
       "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md",
-      "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+      "Production/Development/base-documents/safety-engineer/task-reports.md"
     ],
     "related_commits": [
       "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777",
@@ -841,7 +872,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "python -m compileall -q Production/Development/tools Production/Development/tests",
       "python Production/Development/tools/product_build_guard.py --stage schema",
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
-      "QA role-scoped acceptance measurability and domain boundary review (manual documentation review; no executable product test run)."
+      "QA role-scoped acceptance measurability and domain boundary review (manual documentation review; no executable product test run).",
+      "Safety Engineer task-scoped threat/trust/privacy review (manual documentation assessment; no executable product security test run)."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -914,12 +946,20 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     },
     {
       "role_id": "safety-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "SAF-05",
+        "SAF-06",
+        "SAF-07"
+      ],
       "task_specific_parameter_ids": [
         "SAF-T01",
         "SAF-T02"
@@ -1170,9 +1210,16 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
           "ACC-007",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "created",
+        "actual_paths": [
+          "Production/Development/base-documents/safety-engineer/task-reports.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/safety-engineer/task-reports.md",
+          "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
+          "Production/task-decomposition/main-document.md §§6.2,28.2,28.5",
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md#OUT-001"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1798,9 +1845,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Assets-actors-and-trust-boundaries",
+        "Production/task-decomposition/main-document.md §§6.2,28.2,28.5"
+      ],
+      "rationale": "Assets, actors, privileges, sensitive information and trust boundaries are identified in the specialist report."
     },
     {
       "role_id": "safety-engineer",
@@ -1809,9 +1859,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Identify realistic threats, misuse, failures and harm scenarios.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Threat-assessment",
+        "Production/task-decomposition/main-document.md §28.5"
+      ],
+      "rationale": "Task-relevant threats and misuse/failure scenarios are documented; they are not reported as observed vulnerabilities."
     },
     {
       "role_id": "safety-engineer",
@@ -1820,9 +1873,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Threat-assessment"
+      ],
+      "rationale": "Qualitative likelihood and impact are separated and uncertainty is stated; values are not measured probabilities."
     },
     {
       "role_id": "safety-engineer",
@@ -1831,9 +1886,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Identify preventive controls.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Preventive-requirements"
+      ],
+      "rationale": "Preventive requirements are documented and labelled proposed rather than implemented."
     },
     {
       "role_id": "safety-engineer",
@@ -1842,9 +1899,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Identify detection, containment, correction, rollback and recovery controls.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Detection-containment-and-recovery"
+      ],
+      "rationale": "Detection, containment, correction, rollback and recovery requirements are documented; operational mechanisms are not claimed deployed."
     },
     {
       "role_id": "safety-engineer",
@@ -1853,9 +1912,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Implemented-versus-specified-status",
+        "Production/Development/windows-product-build.json"
+      ],
+      "rationale": "Available repository evidence and Manifest were inspected; no product security control was tested or proven effective."
     },
     {
       "role_id": "safety-engineer",
@@ -1864,9 +1926,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Residual-risks-and-decisions-requiring-owners"
+      ],
+      "rationale": "Residual risks, assumptions, downstream owners and decisions requiring explicit approval are recorded."
     },
     {
       "role_id": "safety-engineer",
@@ -1875,9 +1939,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Review trusted/untrusted prompt assembly, customer values, provider templates, system instructions and keyword substitution for prompt-injection and instruction-precedence risks.",
       "expected_result": "The task baseline preserves a non-overridable trusted-instruction boundary and makes proposed versus implemented controls explicit.",
       "evidence_required": "Safety task report and the domain baseline trust-boundary section.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Assets-actors-and-trust-boundaries",
+        "Production/task-decomposition/main-document.md §6.2"
+      ],
+      "rationale": "Platform/system policy, provider-authored content and customer data have distinct trust roles; substitution does not elevate customer values."
     },
     {
       "role_id": "safety-engineer",
@@ -1886,9 +1953,12 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Review data minimization and the privacy implications of sending customer inputs or model-intermediate data to participating distributed compute nodes.",
       "expected_result": "The baseline does not promise that transport encryption hides intermediate plaintext from processing nodes; customer disclosure and data-minimization requirements remain explicit.",
       "evidence_required": "Safety report referencing source §§28.2 and 28.5 plus the mapped output.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md#Threat-assessment",
+        "Production/task-decomposition/main-document.md §28.2"
+      ],
+      "rationale": "Input minimization and distributed-compute disclosure are explicit; transport encryption is not described as hiding node-visible intermediate plaintext."
     },
     {
       "role_id": "project-structure-engineer",
