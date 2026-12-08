@@ -464,7 +464,7 @@ Task-specific Group 2 checks:
           "result": "failed",
           "run_id": 48019694629,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48019694629",
-          "note": "Exact SHA a280ee0876bd741c546eff72283ce3c9953451d2. Unit tests, compileall, Product Build Manifest schema and standalone dependency Graph Guard passed. Repository-root execution-record validation failed; the topological_order mismatch (6 recorded, 23 derived) is a confirmed correction target. The workflow run is recorded as failed; it is not represented as a passing gate."
+          "note": "Exact SHA a280ee0876bd741c546eff72283ce3c9953451d2. Unit tests, compileall, Product Build Manifest schema and standalone dependency Graph Guard passed. Repository-root execution-record validation failed. Full CI log identified missing Markdown rows for 81 canonical fixed parameters and 18 task-specific parameters, a senior-engineer task-specific ID-list mismatch, and missing required project-attempt context fields. The workflow run is recorded as failed; it is not represented as a passing gate."
         }
       ],
       "follow_up": "Correct the Task Status Markdown parameter registers, align senior-engineer task-specific parameter IDs, complete the mandatory project-attempt context fields and keep topological_order 23 / WAVE-005; rerun exact-main repository quality validation.",

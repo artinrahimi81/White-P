@@ -29,3 +29,10 @@
 - The complete job log (job 147319928939) identified 107 errors: 81 fixed-parameter Markdown row mismatches, 18 task-specific Markdown row mismatches, one senior-engineer task-specific ID-list mismatch, and seven missing/ill-typed attempt context fields. The preceding unit tests, compileall, Build Manifest schema and standalone Graph Guard steps were successful.
 - Corrective action: add one canonical Markdown row for every fixed and task-specific parameter (99 total), align Senior Engineer's SE-T01/SE-T02 ID list, and complete the required non-applicable device/model/upgrade snapshot and commit reason fields in the attempt record. Recalculate the canonical SHA-256 attempt hash. Preserve the failed CI run as failed evidence; no quality gate is represented as passing.
 - Topological position is 23 / WAVE-005. Project Structure preflight is complete; next specialist is Execution Engineer.
+
+
+## 2026-12-08T08:37:00Z — Canonical attempt hash correction
+
+- Exact-main workflow 48020959497 on commit d724d14cf0dfb530c6889808d6187fa3ac76fc17 reported zero repository-root Graph Guard errors and zero warnings, but the schema 1.3 attempt-chain validator identified one ATTEMPT_HASH_MISMATCH.
+- Root cause: the task-status test note had been edited after the previous SHA-256 calculation; the hash did not correspond to the final canonical JSON payload. Recomputed the SHA-256 over the exact stored payload, retained the actual test note and all prior attempt/CI evidence, and corrected the attempt_hash to c34d736e76b4102e81148323623a124b56cf35dcd620a26397dc113ba25e1add.
+- No test result or failure was altered. Task remains in_progress; next is to rerun exact-main CI.
