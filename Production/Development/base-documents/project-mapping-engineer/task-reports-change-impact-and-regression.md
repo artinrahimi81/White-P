@@ -181,3 +181,55 @@ No CHG record is created because no product requirement or shared executable con
 The exact-main mapping commit `63b821f4475cdd347d5b7d7c23e7673ea89e1f9c` has completed its own repository-quality workflow successfully: run `48011263607`, https://github.com/artinrahimi81/White-P/actions/runs/48011263607. The successful result covers repository tests, compile checks, manifest schema, graph validation and repository-root task/execution-record validation. GATE-003 is passed for this commit; the preceding pending statement in this report is superseded.
 
 No product runtime or Windows application build was executed, and no model-specific legal or cryptographic choice was approved.
+
+
+## WP-AI-LOCAL-001 — Local execution change impact and regression map — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. **Change classification:** domain specification, safety review and feasibility addendum only. No application source, API, serialized schema, persistence, workflow configuration, Windows Manifest, Task Catalog, dependency graph or product behavior changed in this Task's verified output set.
+
+### 1. Change classification and affected source/decisions
+
+| Impact record ID | Changed/clarified element | Change type | Source / approval boundary | Revalidation required |
+|---|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-IMPACT-001 | Host-local execution and no silent network/blockchain fallback | Specification clarification | Source §§1–2, 5 and 14; accepted WP-APP-001 shell and WP-MODEL-001 model boundary | Revalidate local-vs-distributed flow and privacy/egress boundary if application shell, network routing or session behavior changes |
+| MAP-WP-AI-LOCAL-001-IMPACT-002 | Hardware inventory, provenance and compatibility outcomes | Domain contract baseline | Source §§5.1–5.2; provisional 20% rule | Revalidate probes, units, freshness, missing sensors, RAM/VRAM separation and threshold boundary tests when WP-AI-LOCAL-007/008/009 change |
+| MAP-WP-AI-LOCAL-001-IMPACT-003 | Exact-revision acquisition, verification and cache activation | Domain/safety requirements | Source §§4.1/5.3; model provenance/licence baseline WP-MODEL-001 | Revalidate source/redirect, immutable revision, complete manifest, integrity/authenticity, context licence, interrupted transfer, atomic activation and cache safety in WP-AI-LOCAL-011/012/013 |
+| MAP-WP-AI-LOCAL-001-IMPACT-004 | Runtime adapter, model lifecycle and resource reservation | Runtime contract baseline | Source §5.3; WP-ARCH-020 owner technology decision remains pending | Revalidate adapter compatibility, load/unload, memory reservation/release, isolation, crash containment and supported formats in WP-AI-LOCAL-014/015/016 after runtime approval |
+| MAP-WP-AI-LOCAL-001-IMPACT-005 | Local session/context/cancellation/response semantics | Session behavior baseline | Source §§5–6 and privacy boundary in §28 | Revalidate session binding/isolation, ordering, context overflow, cancellation acknowledgement, retry idempotency and partial-vs-final response in WP-AI-LOCAL-017/018 |
+| MAP-WP-AI-LOCAL-001-IMPACT-006 | Local model safety threats and recovery requirements | Safety/design review | OUT-002 LOC-R01..LOC-R14; no deployed controls credited | Revalidate source/artifact supply chain, local data, diagnostics, permissions, egress and failure controls when the runtime/cache/session implementation changes |
+| MAP-WP-AI-LOCAL-001-IMPACT-007 | Feasibility, cost/resource and benchmark assumptions | Feasibility evidence refinement | FE-001 §§14.1–14.9; owner/runtime/model/hardware unknowns preserved | Revalidate effort, performance, hardware support and cost only after approved target/runtime, exact model set, representative devices and measured benchmark/vendor evidence exist |
+
+### 2. Direct and transitive consumers/producers
+
+| Producer / upstream owner | Direct consumer or child | Transitive/adjacent consumer | Change-impact relationship and required future review |
+|---|---|---|---|
+| Accepted WP-APP-001 application shell | WP-AI-LOCAL-001 and later WP-AI-LOCAL-006 session/UI use | AI Workspace page and task/history entry points | The existing Run Model Locally entry is reused; if page/navigation contract changes, review entry conditions, model selection, progress/error/cancel presentation and session history |
+| Accepted WP-MODEL-001 model identity/provenance/licence baseline | WP-AI-LOCAL-004 acquisition/cache and WP-AI-LOCAL-005 runtime eligibility | Model catalogue, verified cache, future compute-node model distribution | Exact revision, artifact identity and use-context eligibility must remain aligned; local permission cannot satisfy node-transfer/cache/redistribution requirements |
+| WP-ARCH-020 Windows target/runtime approval | WP-AI-LOCAL-005 and relevant hardware/runtime children | Product target, Windows Build/Publish/Smoke Test and runtime adapter consumers | No provider-specific implementation/build may assume a technology before approval; manifest/schema/build commands must be revalidated after approval |
+| WP-AI-LOCAL-001 domain baseline | WP-AI-LOCAL-002..006 parent work packages and WP-AI-LOCAL-007..018 granular children | Local model selection, runtime, session, diagnostics and later test/acceptance tasks | Children refine the parent; source contract changes must be reconciled with all child outputs and affected tests before acceptance |
+| Local host and verified artifact evidence | Compatibility and runtime path | Future local service/task authoring and user-visible readiness state | Model revision/host snapshot changes invalidate affected preflight decisions; do not imply distributed admission or blockchain validation |
+
+### 3. Regression and revalidation set for downstream work
+
+| Change trigger | Required affected checks |
+|---|---|
+| Host probe, unit normalization, device representation or snapshot freshness changes | CPU/GPU/RAM/VRAM/storage/driver/runtime capture; per-device identity; missing/stale/unavailable values; measurement provenance; no memory/compute pooling without support |
+| Compatibility policy or benchmark method changes | Exact 1.0x minimum and 1.2x provisional boundaries; each required non-numeric predicate; incomplete-evidence fail-closed behavior; comparable model/runtime/device workload; measured versus estimated values |
+| Source/revision, transfer or verification changes | Approved origin and redirect chain; immutable revision pinning; full artifact manifest; truncated/mixed/extra/missing items; integrity vs authenticity; exact-context licence; cancellation/resume; quarantine and atomic activation |
+| Cache quota, eviction or install concurrency changes | Active/pinned model protection; simultaneous install/cleanup; disk pressure; verified-version preservation; safe rollback/retry; no partial cache activation |
+| Runtime adapter, driver, native dependency or process isolation changes | Supported format/device matrix; load/unload and state guards; memory reservation/release; concurrency assumptions; crash/failure containment; filesystem/network permissions and diagnostic redaction |
+| Session/context/cancellation changes | Session identity isolation; message ordering; context overflow/truncation; exact model binding; cancellation acknowledgement; retry/idempotency; partial output never treated as final |
+| Privacy/logging/telemetry or routing changes | Prompt/context/output redaction; private path/secret handling; host-local data boundary; no silent distributed/blockchain/remote fallback; explicit consent/owner policy |
+| Windows target/runtime decision or product-shell change | WP-ARCH-020 decision/Manifest; Restore/Build/Test/Publish/Smoke Test; installed application/runtime tests; UI-entry flow and regression on the approved Windows target |
+
+### 4. No-change and cross-system impact findings
+
+- **No source requirement, API, data schema, database migration, event, protocol or product source code changed.** This Task adds a domain specification and safety/feasibility evidence only.
+- **No dependency-graph.json or task-catalog.md edit occurred.** The node remains the exact three-field graph record and in_progress; direct prerequisites are unchanged.
+- **No Windows Build Manifest or framework/runtime approval changed.** WP-ARCH-020 remains pending_decision.
+- **No blockchain or distributed compute protocol changed.** Local inference remains independent from volunteer-node execution and blockchain participation.
+- Existing cross-domain model provenance/licence, UI shell and project architecture maps are referenced, not duplicated or replaced.
+- System-context and system-architecture/deployment partitions are inspected_no_change for this Task: the approved map already captures the local-vs-distributed boundary and no new container, process, runtime technology or deployment unit has been selected.
+- Four unselected role logs are present but zero-byte; their roles are not claimed to have authored QA, design, UX or idea-alignment outputs. The mapper's role review does not substitute for future child QA, implementation or product acceptance.
+
+The mapping change itself creates no product regression because no product code or runtime contract implementation changed. The regression matrix above is the mandatory downstream revalidation set when the corresponding child-owned implementation/contract changes are introduced.
