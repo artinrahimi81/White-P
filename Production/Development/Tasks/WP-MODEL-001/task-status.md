@@ -11,7 +11,7 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: Feasibility Engineer completed the versioned domain baseline v0.1.0-draft and GATE-001 passed; Safety Engineer completed the task-scoped supply-chain/trust-boundary review and GATE-002 passed. The previous exact-main quality run 47993196676 succeeded on SHA acdb0c2e95a199439e4459fa9f93e724b1adbc1f. Project Mapping is now the final queued role; ACC-005 and ACC-008 remain pending; this Task remains in_progress.
+- Current task result: Feasibility Engineer completed the versioned domain baseline v0.1.0-draft and GATE-001 passed; Safety Engineer completed the trust-boundary review and GATE-002 passed. Senior Engineer reconciled ACC-005 as passed at parent contract-baseline scope using the exact-version/artifact evidence contract; concrete model-specific assessment remains assigned to WP-MODEL-013 and policy to WP-MODEL-005/WP-MODEL-014. No model/licence or legal interpretation was approved. ACC-008 remains pending final Project Mapping; this Task remains in_progress.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
@@ -43,7 +43,7 @@
 | ACC-002 | Model identity, exact revision and artifact provenance prevent collisions and silent revision substitution. | A model and each exact revision/artifact are uniquely traceable to publisher, official repository and immutable revision; unknown or mutable revision metadata is never inferred as a verified release. | Inspect the model identity/revision and provenance contract, including exact artifact inventory, source and revision binding. | passed |
 | ACC-003 | Approved-source and provenance rules distinguish official origin, publisher claims, retrieved bytes and authenticity evidence. | Only evidence-backed official/approved origins and pinned revisions are eligible; source changes and redirects are visible and fail closed until reviewed. | Review source registry policy, provenance fields and failure cases against §§2 and 4.1 and the WP-MODEL-003/WP-MODEL-009/010 boundaries. | passed |
 | ACC-004 | Artifact integrity is a separate acceptance gate from source provenance and licence review. | Digest/signature evidence is bound to the exact revision and artifact manifest; mismatches, missing trusted integrity evidence or unverifiable artifacts block activation and require quarantine/audit. | Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity. | passed |
-| ACC-005 | Licence evidence and assessment are version-specific and cover weights, code and related artifacts without unsupported legal conclusions. | Each assessment record identifies exact revision/artifact scope, licence text/source, review date/reviewer, attribution and restrictions; unknown or ambiguous terms remain unresolved and cannot silently pass. | Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013. | pending |
+| ACC-005 | Licence evidence and assessment are version-specific and cover weights, code and related artifacts without unsupported legal conclusions. | Each assessment record identifies exact revision/artifact scope, licence text/source, review date/reviewer, attribution and restrictions; unknown or ambiguous terms remain unresolved and cannot silently pass. | Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013. | passed |
 | ACC-006 | Eligibility is separately assessed for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | No permission is inferred from another usage context; local approval does not imply node distribution, redistribution or commercial use. Restricted and unknown cases remain context-specifically blocked. | Review the context matrix and the WP-MODEL-005/WP-MODEL-014 boundaries; verify that unknown evidence is not treated as approval. | passed |
 | ACC-007 | Hardware/runtime compatibility and license eligibility remain separate gates, and unapproved model/runtime choices remain open. | Capability evidence differentiates publisher-supplied, repository-observed and measured/benchmarked values; the source's 20% margin is provisional until benchmark validation; no model family, Windows framework or runtime is selected. | Cross-check §§5,9,31.1, the pending Windows product manifest and WP-MODEL-006/WP-MODEL-015/016 ownership. | passed |
 | ACC-008 | The baseline is traceable to its source, prerequisites and consuming child work packages without duplicating implementation ownership. | Outputs map to WP-MODEL-002..006 and their child contracts; current repository state is separated from target state; unresolved owner/legal decisions remain explicit. | Final Project Mapping review of the ten role logs, Task Status, relevant map partitions, catalog and exact-main evidence. | pending |
@@ -403,9 +403,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "description": "Licence evidence and assessment are version-specific and cover weights, code and related artifacts without unsupported legal conclusions.",
       "expected_result": "Each assessment record identifies exact revision/artifact scope, licence text/source, review date/reviewer, attribution and restrictions; unknown or ambiguous terms remain unresolved and cannot silently pass.",
       "verification_method": "Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": "The domain evidence framework is defined; a concrete exact-version legal/licence decision requires a selected revision and the owning governance/approval path."
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "status": "passed",
+      "rationale": "Passed at WP-MODEL-001 parent-baseline scope: Section 6 defines a complete exact-revision/artifact evidence record and fail-closed handling for ambiguous or conflicting terms. The Task Catalog and execution breakdown assign concrete model-specific assessment records to WP-MODEL-013 and licence/eligibility policy decisions to WP-MODEL-005/WP-MODEL-014 after an exact revision and competent reviewer/owner evidence exist. This parent does not approve any model, licence or legal interpretation."
     },
     {
       "id": "ACC-006",
@@ -876,12 +881,64 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime changed.",
       "previous_attempt_hash": "af3f8e7bf9b1bf081befb9e08b3bc4a2d34cd056684057722c08178e9163b509",
       "attempt_hash": "bf33c4dcde9b3be16d615962e07540a7f92396972e5969f14ca78d96a03cf26e"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-012",
+      "started_at": "2026-12-08T06:32:40.416Z",
+      "ended_at": "2026-12-08T06:32:40.416Z",
+      "result": "succeeded",
+      "summary": "Completed the Senior Engineer's parent-scope acceptance reconciliation for ACC-005. The existing Feasibility-owned Section 6 contract contains the exact-revision and per-artifact evidence fields required by the parent criterion, including primary licence text/source, retrieval date and retained content/digest reference, reviewer identity/date/scope, attribution/notices/redistribution, context-specific restrictions and unresolved-term ownership. Confirmed the Catalog/EWB explicitly assign concrete model-specific evidence records to WP-MODEL-013 and licence/eligibility policy decisions to WP-MODEL-005/WP-MODEL-014. ACC-005 is therefore passed for the parent domain-baseline contract only; no model, revision, licence or legal interpretation is approved. ACC-008 remains pending final Project Mapping. WP-MODEL-001 remains in_progress.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This acceptance checkpoint is published in the immediately following direct-main commit; its own commit SHA cannot be embedded in the same commit.",
+      "related_commits": [
+        "5365c026e08eed9364ff64c2ad9ac68b28e80fc8"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "ACC-005 parent-contract scope and downstream ownership review",
+          "command": "Manual ACC-005 contract-scope reconciliation: Model Catalogue Domain Baseline §6 against ACC-005, Task Catalog WP-MODEL-001/WP-MODEL-005/WP-MODEL-013/WP-MODEL-014, and execution-work-breakdown/01-architecture-desktop-and-ai.md; verify exact-version/artifact scope, primary licence text/source, retrieval date, reviewer/date/scope, attribution, redistribution/usage restrictions and fail-closed unknown handling.",
+          "environment": "Pinned repository snapshot at exact main SHA 5365c026e08eed9364ff64c2ad9ac68b28e80fc8; Task Catalog, Feasibility domain report and model execution breakdown reviewed.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The parent-level record contract satisfies the fields and unknown/fail-closed behavior required by ACC-005. Concrete model-specific licence evidence is assigned to WP-MODEL-013; policy and eligibility decisions are assigned to WP-MODEL-005/WP-MODEL-014. No model-specific clearance or legal conclusion was made.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow on current baseline HEAD",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "GitHub Actions ubuntu-latest, Python 3.13",
+          "result": "passed",
+          "run_id": 47993724687,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47993724687",
+          "note": "Observed successful push workflow on exact main SHA 5365c026e08eed9364ff64c2ad9ac68b28e80fc8; all unit-test, compile, manifest-schema, graph and repository-root integrity steps completed successfully. This CI result applies to the current baseline commit only; a fresh exact-commit run is required after publishing this acceptance checkpoint.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Publish this Task Status and Senior Engineer Work Log checkpoint directly on main. Require a successful repository quality workflow on the resulting exact commit before activating Project Mapping Engineer as the final normal specialist; then complete the ten-log/map traceability hand-back and Senior Engineer review. ACC-008 remains pending; keep the Task in_progress and do not claim a model-specific licence decision.",
+      "device_and_host_details_redacted": "Not applicable: parent-level documentation and repository-evidence review only; no Windows device, model download or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model or revision was selected or downloaded.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime or upgrade changed.",
+      "previous_attempt_hash": "bf33c4dcde9b3be16d615962e07540a7f92396972e5969f14ca78d96a03cf26e",
+      "attempt_hash": "7d42af9ebbcbbd9cc86767cd30542df481365e672fe548e792a434caa37a2b57"
     }
   ],
   "execution_summary": {
-    "attempt_count": 11,
+    "attempt_count": 12,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-011",
+    "last_attempt_id": "WP-MODEL-001-STEP-012",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -904,12 +961,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef",
       "c24787a95c608de2a5bdad9374a4f02516178087",
       "223200aad0d255daa4e24ac862ab3960a158b8ac",
-      "acdb0c2e95a199439e4459fa9f93e724b1adbc1f"
+      "acdb0c2e95a199439e4459fa9f93e724b1adbc1f",
+      "5365c026e08eed9364ff64c2ad9ac68b28e80fc8"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Manual source-to-domain traceability review: main-document.md §§2, 4, 4.1, 5, 9 and 31.1; Task Catalog WP-MODEL-001 and WP-MODEL-002..006; EWB WP-MODEL-007..016; Windows manifest pending decision.",
-      "Manual design-level security review: main-document.md §§1.2, 4, 4.1, 5, 9.1-9.3, 10, 14.1-14.3, 17.1-17.3, 28.1-28.5, 29 and 31.1; Feasibility Domain Baseline v0.1.0-draft; WP-MODEL-001 role parameters and child ownership."
+      "Manual design-level security review: main-document.md §§1.2, 4, 4.1, 5, 9.1-9.3, 10, 14.1-14.3, 17.1-17.3, 28.1-28.5, 29 and 31.1; Feasibility Domain Baseline v0.1.0-draft; WP-MODEL-001 role parameters and child ownership.",
+      "Manual ACC-005 contract-scope reconciliation: Model Catalogue Domain Baseline §6 against ACC-005, Task Catalog WP-MODEL-001/WP-MODEL-005/WP-MODEL-013/WP-MODEL-014, and execution-work-breakdown/01-architecture-desktop-and-ai.md; verify exact-version/artifact scope, primary licence text/source, retrieval date, reviewer/date/scope, attribution, redistribution/usage restrictions and fail-closed unknown handling."
     ],
     "tests_failed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
