@@ -154,3 +154,37 @@ This partition maps the source-defined producer/consumer boundaries, required da
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+---
+
+## WP-MODEL-001 — Model-domain interfaces and data/control flows — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Baseline:** main commit `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; §§4, 4.1, 5, 9.1–9.3 and 31.1.  
+**Assurance:** source-defined logical interfaces only. No API, transport, serialization format or product endpoint is implemented or approved by this parent mapping.
+
+### 1. Logical model-domain interface catalogue
+
+| Stable map ID | Producer → consumer | Inputs / contract data | Output / success condition | Failure / boundary |
+|---|---|---|---|---|
+| MAP-WP-MODEL-001-IF-001 | Approved-source registry / catalogue → acquisition adapter | Model identity, publisher/repository identity, immutable revision, requested URI, approved-origin evidence | Adapter receives a source/revision request tied to one immutable revision | Unknown/unapproved origin, unpinned revision or redirect outside approved origin fails closed; no silent fallback |
+| MAP-WP-MODEL-001-IF-002 | Acquisition adapter → manifest/integrity verifier | Retrieved artifact bytes, exact revision binding, artifact identity/role, expected size, manifest completeness, retrieval/redirect provenance | Per-artifact verification input bound to exact version and expected inventory | Partial, extra, missing or revision-mixed artifacts cannot be promoted |
+| MAP-WP-MODEL-001-IF-003 | Integrity/authenticity verifier → quarantine / verified-artifact boundary | Digest comparison evidence, signature/signer statement, trust-root reference and manifest result | Separate integrity and authenticity outcomes; only complete, accepted artifact may proceed | Digest match alone does not establish signer identity; missing/mismatched/untrusted evidence remains rejected or quarantined |
+| MAP-WP-MODEL-001-IF-004 | Licence evidence register / reviewer → context eligibility gate | Exact model version, artifact scope, primary licence text and terms, retrieval/review dates, reviewer/scope, attribution and restrictions | One allow/restrict/block/unknown outcome per intended use context | Unclear/conflicting terms or missing reviewer evidence block the affected context; no cross-context inheritance |
+| MAP-WP-MODEL-001-IF-005 | Source/integrity/licence gates + compatibility preflight → local model runtime | Exact version/manifest, source status, integrity/authenticity evidence, local-inference eligibility, runtime/format and host measurement evidence | Local execution may be offered only when all independent required gates pass | A compatible runtime does not cure licence/source failure; a permitted licence does not prove runtime compatibility |
+| MAP-WP-MODEL-001-IF-006 | Catalogue/model version + stage compatibility → Model Partition Manager / Network Owner | Exact Model Version, architecture, supported partition rule, smallest executable stage evidence, node capability/resource profile and distributed-use eligibility | Version-bound ordered Model Partition Map with stage descriptors and placement constraints | Unsupported granularity, unknown node suitability or missing distributed licence/cache permission blocks assignment; no Tensor Parallelism substitution |
+
+### 2. Context eligibility is an explicit input gate
+
+The six contexts are separate contract dimensions: local inference; commercial service; redistribution; transfer to compute nodes; node caching; and user download. Each decision carries its own exact-version and artifact evidence, conditions and reviewer. A local-use outcome does not satisfy the distributed transfer/cache gate. A user-download permission does not imply redistribution or commercial-service permission.
+
+### 3. Logical data/control flow and network separation
+
+Local flow: catalogue discovery → approved-origin/revision check → artifact retrieval → integrity/authenticity review → exact-version licence decision for local use → local hardware/runtime preflight → local runtime. No external compute-node membership is required.
+
+Distributed flow: catalogue/model version → distributed-use licence and cache eligibility → stage/partition suitability → Network Owner's Model Manifest/Partition Map → network coordination and scheduler → eligible compute nodes processing successive stages → final output. Pipeline Parallelism sends intermediate stage outputs to the next stage; this is not Tensor Parallelism.
+
+The Network Owner's Model Manifest and Model Partition Map are management/ownership-plane inputs under source §9.3. They are not a model's internal architecture and do not merge the AI Compute Network with the Blockchain Network. Blockchain consensus, wallet signing and order settlement are not catalogue interfaces.
+
+### 4. Contracts deliberately not invented
+
+The parent map does not define endpoint names, function signatures, schema field spelling, wire protocol, transport, database, queue, retry count, timeout, idempotency key, digest/signature algorithm or public API. The canonical schema and detailed adapter/verifier/preflight contracts are assigned to WP-MODEL-002..006 and WP-MODEL-007..016. Existing architecture interface IF-01 for Catalogue → Local Model Runtime remains the broad system-level relation; the MAP-WP-MODEL-specific IDs refine this task's data/control concerns without replacing that interface or declaring its endpoint implemented.

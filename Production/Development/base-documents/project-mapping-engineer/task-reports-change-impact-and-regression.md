@@ -143,3 +143,33 @@ These are responsibility/consumer relations, not additional prerequisite edges. 
 - Product UI regression tests are unavailable until an executable UI target and implementation exist; they remain required by the relevant implementation and acceptance tasks.
 
 Impact result: no cross-task contract change; no historical-task status transition; no blanket downstream re-review. Preserve all open decisions and execute child tasks only when their explicit graph prerequisites are met.
+
+---
+
+## WP-MODEL-001 — Model-domain change impact and regression map — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Compared baseline:** source baseline commit `2bd1bc2750bc2172e494fffe29cad3fe49c94b66`; mapping review main commit `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`; model/source Blob `5253d29bd2f70043719777d6335200b498c81ffb`.  
+**Change classification:** parent-domain documentation/map update and role hand-back. No product code, source requirement, serialized product schema, API/wire contract, Windows manifest, dependency edge or graph status was changed by this mapping activation.
+
+### 1. Affected consumers and their revalidation obligations
+
+| Impact ID | Changed/clarified map element | Owning tasks / consumers | Revalidation when the underlying contract changes |
+|---|---|---|---|
+| MAP-WP-MODEL-001-IMPACT-001 | Model identity, exact version, typed catalogue metadata | WP-MODEL-002; WP-MODEL-007/-008; WP-AI-LOCAL-001 | Revalidate identity collision resistance, field types/units, exact revision and consumers of Model Manifest |
+| MAP-WP-MODEL-001-IMPACT-002 | Source registry, provenance, immutable origin and retrieval behavior | WP-MODEL-003; WP-MODEL-009/-010; WP-SECURITY-004 | Revalidate allowlist, redirect/final origin, revision pinning, source change handling and audit history |
+| MAP-WP-MODEL-001-IMPACT-003 | Artifact inventory, integrity/authenticity and quarantine | WP-MODEL-004; WP-MODEL-011/-012; local/runtime and security consumers | Revalidate manifest completeness, per-artifact binding, digest/signature trust, partial download, quarantine and promotion tests |
+| MAP-WP-MODEL-001-IMPACT-004 | Licence evidence and independent use-context eligibility | WP-MODEL-005; WP-MODEL-013/-014; commercial/distributed consumers | Revalidate exact licence text/artifact scope and separate local, commercial, redistribution, node-transfer, cache and user-download decisions |
+| MAP-WP-MODEL-001-IMPACT-005 | Runtime/format/hardware compatibility and provisional 20% margin | WP-MODEL-006; WP-MODEL-015/-016; WP-AI-LOCAL-001 | Revalidate model/runtime matrix, RAM vs VRAM and measured/benchmark evidence; do not treat the provisional margin as proven |
+| MAP-WP-MODEL-001-IMPACT-006 | Model partition and stage-to-node placement boundary | WP-NET-CREATE-001 and compute-network stage/scheduler/recovery tasks | Revalidate exact-version stage descriptors, execution-unit compatibility, sequential Pipeline Parallelism order, node capacity and recovery from last valid state |
+
+These are producer/consumer and contract-impact relationships. Catalog parent/child grouping is not itself a graph prerequisite, and this map changes no dependency edge.
+
+### 2. Historical task and regression decision
+
+The inspected map/source/specification updates do not alter an already implemented product interface, data schema or executable path. No historical completed task is shown by the evidence inspected to have consumed a changed product contract; no completed task is reopened and no status transition is asserted. The direct and transitive scheduling closure is not treated as a blanket semantic regression list.
+
+No product regression test was run because there is no product model source/runtime path in the inspected tracked tree. The next owners must run the specific contract, implementation, negative-path and integration tests assigned to their children. The exact-main repository quality result 48003786963 applies to the pre-activation commit 42e9bf198c4bdac8360cc26bfed0c91e69ab82e7 only; the present map commit's own CI must be checked separately.
+
+### 3. Change-control result
+
+No CHG record is created because no product requirement or shared executable contract is changed. No Task Catalog entry, dependency edge, node status, owner assignment or source document is modified. This map only makes existing source/domain/child ownership and evidence relationships explicit.

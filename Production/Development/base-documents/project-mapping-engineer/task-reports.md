@@ -188,3 +188,30 @@ This mapping baseline is not a completed Windows application or release. No Wind
 - **Quality evidence:** CI run 47894404891 succeeded on exact commit 4cb75588f1a04056d781038629010a679a07ae97; repository unit tests, compileall, manifest schema, graph-only and repository-wide planning/task/log validation passed. Earlier run 47893850633 on bc134a11e9daaedb2aa5affc6a6249cc085ab031 failed on two Task Status summary-derivation mismatches; the failure was preserved in Task Status history and corrected without weakening Graph Guard. No Windows application build or UI runtime test was run.
 - **Limitations:** same-assistant sequential role-scoped work, not independent autonomous role instances or separate QA sign-off. The map indexes design and evidence; it does not prove a rendered UI, Windows executable or operational product capability.
 - **Senior Engineer hand-back:** pending final inspection of this map update, exact mapping commit/CI, Task Status and graph synchronization. Do not mark WP-APP-001 done until that hand-back is accepted.
+
+---
+
+## WP-MODEL-001 — Model catalogue, provenance and licence compliance — MAP-WP-MODEL-001-001 — 2026-12-08
+
+- **Repository / branch:** `artinrahimi81/White-P`, `main`.
+- **Mapping baseline inspected:** `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e` (final mapper activation checkpoint).
+- **Task/source baseline:** WP-MODEL-001 source baseline `2bd1bc2750bc2172e494fffe29cad3fe49c94b66`; read-only product source Blob `5253d29bd2f70043719777d6335200b498c81ffb`.
+- **Task references:** Task Status `Production/Development/Tasks/WP-MODEL-001/task-status.md`; Task Catalog `Production/Development/task-catalog.md`; model EWB `Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md`; current Windows manifest `Production/Development/windows-product-build.json`.
+- **Role prompt / fixed checks:** Project Mapping Engineer prompt `Production/Development/agents/project-mapping-engineer.md`; Senior Engineer PM-01..PM-07 registry in `Production/Development/agents/senior-engineer.md`; mapper vision in `overall-vision.md`.
+- **Ten-role Work Log audit:** all ten canonical `Tasks/WP-MODEL-001/<role>/work-log.md` files were present and readable at the inspected snapshot. Project Structure Engineer, Feasibility Engineer and Safety Engineer each had one completed normal activation. Project Mapping was queued/count 0 before its single final activation. Execution Engineer, QA Testing Engineer, Design Engineer, UX Interaction Engineer and Idea Alignment Engineer were not_applicable with task-specific scope reasons. Senior Engineer's mandatory coordinator lifecycle is not represented as a separate specialist activation. The mapper pass is same-assistant sequential role-scoped work, not an independent agent execution.
+- **Source coverage:** read-only source §§4, 4.1, 5, 9.1–9.3 and 31.1. Source requirement IDs REQ-17..REQ-22 extend, but do not replace, the existing broader REQ-03.
+- **Mapping outcome:** version-aware model identity/metadata, provenance, artifact integrity vs authenticity, version-specific licence assessment, six independent use contexts, compatibility evidence and Pipeline Parallelism partition boundary are traced to parent outputs and child consumers. Actual implementation is not evidenced.
+- **Stable map element IDs:** REQ-17..REQ-22; MAP-WP-MODEL-001-COMP-001..005; MAP-WP-MODEL-001-DOM-001..010; MAP-WP-MODEL-001-IF-001..006; MAP-WP-MODEL-001-TB-001..008; OD-21..OD-27; MAP-WP-MODEL-001-IMPACT-001..006.
+- **Canonical partitions updated (8):**
+  1. `task-reports-requirements-and-task-traceability.md` — `MAP-WP-MODEL-001-001`, REQ-17..REQ-22 and ACC-001..008 chain.
+  2. `task-reports-components-and-ownership.md` — COMP-001..005, owners and current/target state.
+  3. `task-reports-domain-model-data-and-persistence.md` — DOM-001..010 and conceptual relationships.
+  4. `task-reports-interfaces-contracts-and-dependencies.md` — IF-001..006 and local/distributed flows.
+  5. `task-reports-security-trust-boundaries-and-privacy.md` — TB-001..008 and Safety review evidence boundary.
+  6. `task-reports-decisions-risks-and-open-questions.md` — OD-21..OD-27, all still open.
+  7. `task-reports-tests-and-acceptance-evidence.md` — ACC evidence, GATE-001..004 and unperformed product tests.
+  8. `task-reports-change-impact-and-regression.md` — IMPACT-001..006 and regression/status outcome.
+- **Canonical partitions inspected with no additional section required (4):** system-context-and-stakeholders (existing context covers the external model provider and Pipeline Parallelism boundary); system-architecture-and-deployment (existing deployment context already distinguishes local inference, Network Owner and compute pipeline); workflows-and-state-machines (model-specific state machine and adapter details remain assigned to children; the parent adds no approved workflow); operations-observability-and-recovery (no current operational model runtime or telemetry exists to map). Existing content is preserved.
+- **Evidence and limits:** Feasibility parent baseline and Safety trust-boundary review are design-level artifacts. The manifest is pending_decision and the inspected tree contains no model catalogue, downloader, verifier, model runtime or product source target. No model/licence/legal or runtime approval is claimed.
+- **Exact pre-activation quality evidence:** run `48003786963` succeeded on SHA `42e9bf198c4bdac8360cc26bfed0c91e69ab82e7`. The output commit generated by this mapping update still requires its own exact-SHA GATE-003 result.
+- **Senior Engineer hand-back:** mapper's final documentation hand-back is submitted; Senior Engineer remains responsible for acceptance, graph status and task closure. No graph/catalog/edge change was made. WP-MODEL-001 remains `in_progress` pending Senior acceptance and any required exact-commit quality correction.

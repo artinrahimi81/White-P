@@ -155,3 +155,48 @@ This partition satisfies the domain/data/persistence mapping scope for ACC-004 a
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+---
+
+## WP-MODEL-001 — Model-domain conceptual map — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Evidence baseline:** main commit `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`; read-only source blob `5253d29bd2f70043719777d6335200b498c81ffb`; Feasibility baseline `Production/Development/base-documents/project-structure-engineer/task-reports.md`; Safety report `Production/Development/base-documents/safety-engineer/task-reports.md`. This is a conceptual map; the exact serialized schema belongs to WP-MODEL-002/-007/-008.
+
+### 1. Stable conceptual elements
+
+| Stable map ID | Concept | Identity / key attributes at parent-contract level | Relationships and invariants | State |
+|---|---|---|---|---|
+| MAP-WP-MODEL-001-DOM-001 | Model | Stable model identity and publisher/model name | Has one or more exact Model Versions; family identity alone is not an executable revision | `source_defined` |
+| MAP-WP-MODEL-001-DOM-002 | Model Version | Immutable revision reference, architecture and version-scoped capability metadata | Is the assessment unit for artifacts, integrity, licence and runtime compatibility; floating `latest`/branch/tag is discovery-only until pinned | `source_defined` |
+| MAP-WP-MODEL-001-DOM-003 | Model Artifact | Artifact identity/role, source reference, exact revision binding and expected size | Every artifact belongs to one exact revision/manifest item; missing, extra, truncated or mismatched items block promotion | `source_defined` |
+| MAP-WP-MODEL-001-DOM-004 | Artifact Manifest | Artifact inventory, completeness indicator and per-item evidence references | Defines expected artifact set and revision binding; manifest completeness is independently checked | `source_defined` |
+| MAP-WP-MODEL-001-DOM-005 | Provenance Evidence | Publisher-declared, repository-observed and retrieval-event evidence, requested/final URI, redirect chain and retrieval timestamp | Each statement retains its evidence origin; discovery/provenance does not itself prove integrity or authenticity | `source_defined` |
+| MAP-WP-MODEL-001-DOM-006 | Integrity / Authenticity Assessment | Digest and signature evidence references, signer/trust statement and reviewer result | Integrity (byte equality), authenticity (trusted publisher/signer) and provenance remain separate predicates; algorithm/root/rotation policy unresolved | `source_defined` |
+| MAP-WP-MODEL-001-DOM-007 | Licence Assessment | Exact version/artifact scope, primary licence text/source, retrieval date, reviewer/date/scope, notices, attribution and restrictions | Family-wide inheritance is not allowed without explicit evidence; ambiguous/conflicting/missing terms remain unresolved | `source_defined` |
+| MAP-WP-MODEL-001-DOM-008 | Usage Eligibility Decision | One intended use context, evidence, allow/restrict/block/unknown state and conditions | Independent decision per local inference, commercial service, redistribution, node transfer, node caching and user download | `source_defined` |
+| MAP-WP-MODEL-001-DOM-009 | Capability / Compatibility Evidence | Publisher requirement, repository observation, local measurement or benchmark result; units, method and timestamp | RAM and VRAM remain distinct; unknown is not zero; compatibility and licence eligibility are independent | `source_defined` |
+| MAP-WP-MODEL-001-DOM-010 | Model Partition Map | Exact Model Version, ordered stage descriptors, assignable unit and node-placement evidence | The smallest stage must be executable and independently assignable by the approved runtime; its definition and format are open | `source_defined` |
+
+### 2. Required conceptual relationships and lifecycle
+
+`Model 1 — N ModelVersion 1 — N Artifact`; each ModelVersion binds to one manifest scope. Provenance events describe discovery and retrieval of a particular revision/artifact; an Integrity/Authenticity Assessment is bound to the exact same artifact identity and expected revision. A Licence Assessment applies to an explicit version/artifact scope. Each Usage Eligibility Decision references that assessment and exactly one context. Capability/Compatibility Evidence references a model version plus a hardware/runtime/workload context. A Model Partition Map references one exact Model Version and an ordered set of executable stages.
+
+The safe model admission lifecycle is conceptual, not an implemented state machine:
+
+`Discovered → Source/Revision Reviewed → Artifacts Retrieved → Manifest/Integrity Checked → Authenticity Reviewed → Licence Context Reviewed → Hardware/Runtime Preflight → Eligible for the specific operation`.
+
+Any unknown, conflicting, stale, incomplete or failed mandatory check remains pending/rejected for the affected action. A retry must not silently switch a model revision or overwrite a verified cache with unverified partial data. The precise state enum, persisted schema, transactional boundaries and retry protocol are assigned to child tasks.
+
+### 3. Data and persistence boundaries
+
+The parent source does not specify a database, file layout, cache topology, retention period, replication strategy, encryption-key owner or migration approach. These are `unknown`, not implied by the conceptual entities. Model weights/artifacts, licence documents and manifests are distinct from public-chain settlement anchors; full model artifacts and licence text are not to be assumed on-chain.
+
+Network Owner management includes Model Manifest and Model Partition Map under source §9.3; it is a separate control/ownership record set. The map records no persistence implementation or storage provider.
+
+### 4. Ownership and schema hand-off
+
+WP-MODEL-002/-007/-008 owns canonical field names/types/enums for model metadata and provenance. WP-MODEL-003/-009/-010 owns approved source/origin and acquisition behavior. WP-MODEL-004/-011/-012 owns artifact integrity/authenticity, manifest verification and quarantine behavior. WP-MODEL-005/-013/-014 owns licence review and usage-context eligibility. WP-MODEL-006/-015/-016 owns compatibility metadata and deterministic preflight. This parent-level map establishes relationships and invariants only; no child output is implemented or absorbed.
+
+### 5. Provisional and unresolved attributes
+
+The source's 20% hardware margin is provisional pending representative benchmarks. Initial model families, supported modalities, runtime/format, exact stage granularity, maximum network node count, multi-network membership, signature algorithms/trust roots, licence interpretation and storage/retention all remain unresolved. No value is fabricated for an unknown field.

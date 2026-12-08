@@ -128,3 +128,54 @@ Existing REQ-02 already covers Windows-first desktop scope, English UI, shell an
 - Open/unapproved: framework/runtime, target/source roots, route IDs, Dashboard producers/freshness, settings defaults/persistence, exact minimum window dimensions and sensitive wallet/security interactions.
 
 A source requirement mapped to a task does not itself create a dependency edge. The graph remains the sole authority; this map adds no edge and changes no downstream status. Evidence includes source Blob 5253d29..., Design output Blob d1173fe..., current Task Status, Catalog and execution breakdown, and exact repository quality CI run 47894404891 on commit 4cb75588f1a04056d781038629010a679a07ae97. UI runtime acceptance remains downstream.
+
+---
+
+## WP-MODEL-001 — Model catalogue, provenance and licence compliance — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Inspected main revision:** `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e` (Project Mapping activation checkpoint).  
+**Read-only product source:** `Production/task-decomposition/main-document.md`, blob `5253d29bd2f70043719777d6335200b498c81ffb`; sections §§4, 4.1, 5, 9 and 31.1.  
+**Task evidence:** WP-MODEL-001 Task Status; Catalog entry; `execution-work-breakdown/01-architecture-desktop-and-ai.md`; Feasibility baseline and Safety review.  
+**Map status:** source-to-task traceability completed for the parent domain-baseline scope. This is not evidence that a catalogue/runtime has been implemented.
+
+### 1. Requirement-to-output-to-consumer traceability
+
+| Stable map ID | Source scope | Source-defined requirement / constraint | Parent output and acceptance | Downstream ownership |
+|---|---|---|---|---|
+| REQ-17 | §4 | Catalogue metadata must cover identity/version, developer, official repository, architecture, parameter count, size/type, supported tasks, minimum/recommended hardware, RAM/VRAM, download size, quantizations, inference engines, context length, licence and restrictions. | OUT-001; ACC-001/002/003 | WP-MODEL-002; schema children WP-MODEL-007 and WP-MODEL-008 |
+| REQ-18 | §§4.1, 31.1 | Exact-version licence and artifact scope must be reviewed; downloadability is not commercial-use or redistribution permission; model families/modalities remain open. | OUT-001; ACC-005/006 | WP-MODEL-005; evidence child WP-MODEL-013; context policy child WP-MODEL-014 |
+| REQ-19 | §§4, 4.1 | Official/approved source, exact immutable revision, retrieved-byte integrity and publisher authenticity are separate evidence concerns; source/redirect changes cannot silently change the selected revision. | OUT-001 and OUT-002; ACC-002/003/004 | WP-MODEL-003/-004; WP-MODEL-009/-010/-011/-012; security consumer WP-SECURITY-004 |
+| REQ-20 | §5 | Local inference requires distinct hardware/runtime compatibility evidence; the source's 20% headroom is provisional until benchmark validation. | OUT-001; ACC-007 | WP-MODEL-006; WP-MODEL-015/-016; local execution consumer WP-AI-LOCAL-001 |
+| REQ-21 | §§9.1–9.3 | Distributed execution uses model-compatible sequential stages; the Network Owner manages the Model Manifest and Model Partition Map in a separate management/ownership layer. | OUT-001; ACC-007/008 | Model/runtime/partition consumers within WP-MODEL-006 and WP-NET-CREATE-001; Network Owner control-plane ownership remains separate |
+| REQ-22 | §31.1 | Initial model families, supported modalities, smallest independently assignable execution unit, future Tensor Parallelism, maximum node count and multi-network membership remain unresolved. | OUT-001; ACC-007/008; open-decision register OD-21..OD-27 | Design/approval responsibilities remain with the named architecture, network, model and owner-decision tasks; this map makes no selection |
+
+REQ-17..REQ-22 are stable identifiers introduced by this mapping update; they are mapping identifiers, not graph Task IDs, requirement-change IDs or new prerequisites. Existing REQ-03 remains the broader WP-ARCH-001 traceability entry and is not replaced.
+
+### 2. Acceptance-to-evidence chain
+
+| Parent acceptance | Mapped evidence | Boundary |
+|---|---|---|
+| ACC-001 | Feasibility Model Catalogue Domain Baseline §3; source §4; WP-MODEL-002/-007/-008 ownership | Generic typed domain contract; the child schema task owns exact serialized field names/enums |
+| ACC-002 | Baseline §§3–5; WP-MODEL-009/-010 source/revision boundaries; artifact manifest contract | Immutable revision and artifact binding are required; no repository allowlist is approved here |
+| ACC-003 | Baseline §4; Safety review TB-01/TB-02; source §4.1 | Publisher claim, repository observation, retrieved bytes and authenticity/reviewer assessment remain distinct |
+| ACC-004 | Baseline §5; Safety review TB-03/TB-04; WP-MODEL-011/-012 | Digest integrity is not publisher authenticity; quarantine/promotion controls are required future behavior, not implemented controls |
+| ACC-005 | Baseline §6; exact-version evidence record; WP-MODEL-013/-014 | Passed only at parent evidence-contract scope; no exact model, licence clearance or legal conclusion exists |
+| ACC-006 | Baseline §7; six-context eligibility matrix | Local inference, commercial service, redistribution, node transfer, node caching and user download are independent decisions |
+| ACC-007 | Baseline §§8–10; source §§5, 9 and 31.1; Windows manifest | Hardware, runtime and licence gates are distinct; 20% headroom is provisional; open choices remain open |
+| ACC-008 | This mapping update, the root index, canonical partitions, ten role logs and Senior Engineer hand-back | Mapper hand-back is complete only at the documentation level; Senior Engineer retains independent task-acceptance and graph-closure authority |
+
+### 3. Parent/child and evidence ownership
+
+The Task Catalog and execution breakdown assign the parent outputs as shared constraints, not as implementation deliverables. The five direct child work packages retain their own ownership and acceptance:
+
+- WP-MODEL-002 — canonical model metadata schema; Project Mapping Engineer is the primary owner. Its schema-level children are WP-MODEL-007 (identity/version/provenance) and WP-MODEL-008 (hardware/task/quantization/licence metadata), also Project Mapping-owned.
+- WP-MODEL-003 — official-source registry/acquisition adapters; Execution Engineer. WP-MODEL-009 (approved origin and immutable revision) and WP-MODEL-010 (adapter behavior/failure handling) retain that ownership.
+- WP-MODEL-004 — artifact integrity/authenticity verification; Execution Engineer. WP-MODEL-011 (digest/signature verification contract) and WP-MODEL-012 (manifest consistency, interrupted transfer and quarantine) retain that ownership.
+- WP-MODEL-005 — version-specific licence assessment/eligibility; Feasibility Engineer. WP-MODEL-013 (exact-version evidence register) and WP-MODEL-014 (usage-context restrictions) retain that ownership.
+- WP-MODEL-006 — model/runtime compatibility and quantization matrix; Execution Engineer. WP-MODEL-015 (runtime/format/hardware grid) and WP-MODEL-016 (preflight outcomes) retain that ownership.
+
+The parent-to-child grouping is not itself a dependency edge. The dependency graph remains the sole source of direct executable prerequisites. This map adds no edge, changes no classification and does not create child workspaces.
+
+### 4. Mapping result and residual traceability
+
+The parent baseline provides the cross-child vocabulary and evidence boundaries; each child must produce its own detailed contract, implementation, tests and acceptance. No child is accepted by this parent map. Current implementation evidence, exact open choices and the regression boundary are detailed in the canonical components, domain, interfaces, security, decision, test and change-impact partitions.

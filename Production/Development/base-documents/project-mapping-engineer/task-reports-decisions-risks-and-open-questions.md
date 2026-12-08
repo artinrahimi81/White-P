@@ -268,3 +268,33 @@ This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceabi
 The design specification may identify where a source-defined status, balance or action belongs in the UI, but it does not choose the API, source of truth, permission rule, retention policy, custody method, error/retry semantics or runtime mechanism. Unknown data must remain distinguishable from a numeric zero, and status unknown/stale/unavailable must not be displayed as healthy.
 
 The current quality workflow's successful manifest-schema and Graph Guard steps do not approve the Windows technology or prove that an executable exists. No decision entry above changes owner approval, creates a Change ID, or changes any graph edge/status. Resolve each item only through its listed task and approval authority.
+
+---
+
+## WP-MODEL-001 — Model catalogue decisions, risks and open questions — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Inspected revision:** main `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; Task Catalog and model execution breakdown. The entries below extend the existing OD-01..OD-20 register; they are mapping references, not approvals or new Change IDs.
+
+### 1. Model-domain open-decision docket
+
+| Decision ID | Open question / evidence needed | Owner / downstream work | Status and guardrail |
+|---|---|---|---|
+| OD-21 | Initial model families, exact model versions and supported modalities for the first release | Product owner/architecture and WP-MODEL-002/-006 after the required approval | Open; do not invent a model list or claim a supported modality |
+| OD-22 | Approved model publishers/repository origins, allowlist process, redirect policy and immutable revision selection | WP-MODEL-003; WP-MODEL-009/-010; security owner approval where required | Open; discovery/source hosting is not approval; mutable `latest` is not a verified revision |
+| OD-23 | Digest/signature algorithms, signer trust roots, key distribution, rotation, revocation and authenticity attestation | WP-MODEL-004; WP-MODEL-011/-012; relevant Security/cryptographic decision and owner approval | Open; never treat a locally computed or same-channel digest as publisher authenticity |
+| OD-24 | Exact-version legal/licence clearance and conditions for local, commercial, redistribution, node transfer, caching and user download | WP-MODEL-005; WP-MODEL-013/-014; competent reviewer/authorized owner | Open; no exact model, licence, legal conclusion or family-wide permission is approved |
+| OD-25 | Windows product technology, target, source roots and inference runtime | WP-ARCH-020 and explicit owner approval; current `windows-product-build.json` | Open; manifest remains `pending_decision`, `approval.approved=false`, technology/target/roots/commands unset |
+| OD-26 | Smallest executable Pipeline Parallelism stage for each model, stage compatibility/serialization, maximum node count and multi-network membership | WP-MODEL-006; WP-NET-CREATE-001 and related network architecture tasks; owner decision for source §31.1 items | Open; do not substitute Tensor Parallelism or infer a universal layer/block partition |
+| OD-27 | Benchmark-validated hardware compatibility margin, supported CPU/GPU/memory profiles and workload performance limits | WP-MODEL-006; WP-MODEL-015/-016; benchmark evidence and architecture acceptance | Open; source 20% headroom is provisional, not validated performance or universal compatibility |
+
+### 2. Observed repository state and implementation gaps
+
+At inspected main revision `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`, the tracked tree contains the model-domain planning records and repository validation tooling, but no model catalogue service, acquisition adapter, artifact verifier, model runtime or product model-source implementation path was found. The Windows Product Build manifest is still pending owner decision, with no configured product target/source roots or build/test/publish/smoke commands. No model was selected/downloaded and no runtime was executed.
+
+The parent task's outputs are specification/evidence records. They do not prove a running product capability. Downstream implementation tasks must supply real source code, executable tests and runtime evidence before any corresponding component changes to an implemented state.
+
+### 3. Risk and evidence boundary
+
+Key unresolved risks remain: compromised or misleading publisher/source; mutable revision or cross-origin redirect; untrusted digest/signing key; incomplete/mixed model artifacts; unsafe parser/runtime input; licence mismatch across use contexts; unauthorized node transfer/cache; exposure of intermediate pipeline data; unvalidated hardware assumptions. The Safety report documents threat paths and required controls but does not establish that controls are deployed or effective.
+
+The model-domain map does not accept a residual risk, approve an external origin, select cryptography, define storage/retention, approve a runtime or authorize distributed weight use. Each decision requires evidence and the designated approval path.

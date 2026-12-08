@@ -287,3 +287,38 @@ It does **not** certify security, assign likelihood scores, approve cryptographi
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+---
+
+## WP-MODEL-001 — Model source/artifact security mapping — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Evidence baseline:** main commit `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`; source blob `5253d29bd2f70043719777d6335200b498c81ffb`; Safety report `Production/Development/base-documents/safety-engineer/task-reports.md`; Task Work Log `Tasks/WP-MODEL-001/safety-engineer/work-log.md`. This is a design-level trust-boundary map, not a penetration test or implemented security control.
+
+### 1. Model-domain trust-boundary register
+
+| Stable map ID | Boundary | Protected asset / threat | Required control outcome | Implementation evidence |
+|---|---|---|---|---|
+| MAP-WP-MODEL-001-TB-001 | Publisher / official repository → discovery and approved-source registry | Publisher identity, repository identity, version claims and licence terms may be false, stale or compromised | Discovery is not approval; origin/publisher allowlist and immutable-revision policy must be explicit | Not implemented/verified in product code |
+| MAP-WP-MODEL-001-TB-002 | Repository/CDN/redirect chain → acquisition adapter | Cross-origin redirect, substituted metadata, mutable tags and silent source fallback | Record requested/final origin and redirect chain; reject unknown origin or changed revision pending review | Not implemented/verified |
+| MAP-WP-MODEL-001-TB-003 | Download staging → manifest verifier/quarantine → verified store | Truncated, mixed, extra or malicious shards; unsafe cache promotion | Validate complete artifact inventory, per-file revision/size and integrity; use safe quarantine/atomic promotion rules | Not implemented/verified |
+| MAP-WP-MODEL-001-TB-004 | Digest evidence → publisher authenticity decision | Attacker-controlled checksum may match attacker-supplied bytes; signing key may be misbound/compromised | Distinguish byte integrity from signer authenticity; trust source/key lifecycle must be approved | Algorithms, trust roots, revocation and key rotation remain open |
+| MAP-WP-MODEL-001-TB-005 | Verified artifact boundary → parser/model runtime | Malformed configuration, tokenizer, weights, custom operator or executable model content may exploit parser/runtime | Treat verified bytes as untrusted input to the loader; sandbox/least-privilege and safe parser behavior require implementation and tests | No runtime or isolation technology selected |
+| MAP-WP-MODEL-001-TB-006 | Local Network Owner → participating compute nodes | Unauthorized transfer, retention or redistribution of model weights; node cache may persist artifacts | Require separate transfer and cache eligibility for exact version/artifact; node authorization and retention rules must be enforced | No node transfer/cache implementation evidence |
+| MAP-WP-MODEL-001-TB-007 | Licence evidence/reviewer → context-specific eligibility gate | Family-level licence assumption or local-use permission misapplied to commercial/distributed use | Require exact-version/artifact review and an independent decision for each context; unknown/conflicting terms block | No exact model or legal clearance |
+| MAP-WP-MODEL-001-TB-008 | Compute node ↔ next Pipeline Parallelism stage | Intermediate activations may expose prompt/customer content to participating nodes; messages/results may be tampered with | Minimize and disclose data transfer; authenticate nodes and protect integrity; do not claim transit encryption hides plaintext from a processing node | No distributed runtime, protocol or privacy technology tested |
+
+### 2. Safety review findings and risk boundary
+
+The Safety Engineer's single normal activation completed a design-level assessment of assets, actors/privileges, trust transitions, malicious/substituted artifacts, mutable revisions, redirects, untrusted digests, signing-key compromise, interrupted/mixed transfers, malformed loader inputs, cache/replay, licence-context mismatch and compute-node data visibility. Likelihood is not empirically estimated; potential impact is described separately in the Safety report.
+
+Required outcomes are fail-closed: unapproved source or floating revision cannot be represented as verified; incomplete/mismatched artifacts cannot be promoted; digest equality cannot be used as publisher authenticity; ambiguous licence evidence cannot authorize the affected use; model compatibility and licence eligibility remain separate; node transfer and cache require their own permission. Quarantine, trusted-key and runtime-isolation mechanisms are future work-package requirements, not implemented product controls.
+
+### 3. Security work ownership and unclosed assurance
+
+- WP-MODEL-003 / WP-MODEL-009 / WP-MODEL-010: approved sources, immutable revision and acquisition/redirect behavior.
+- WP-MODEL-004 / WP-MODEL-011 / WP-MODEL-012: integrity/authenticity, manifest verification, partial transfer and quarantine.
+- WP-MODEL-005 / WP-MODEL-013 / WP-MODEL-014: exact-version licence review and separate use-context eligibility.
+- WP-MODEL-006 / WP-MODEL-015 / WP-MODEL-016: runtime/format/hardware compatibility and preflight.
+- WP-SECURITY-004 and relevant cross-cutting security tasks: supply-chain, trust roots, execution isolation, node/privacy and revocation controls.
+
+No penetration test, parser fuzzing, malicious model-artifact test, cryptographic verification, runtime sandbox test, model download, legal review or on-device inference test was run. The successful repository quality workflow validates repository tools/records only. No residual risk is accepted or waived by this map.

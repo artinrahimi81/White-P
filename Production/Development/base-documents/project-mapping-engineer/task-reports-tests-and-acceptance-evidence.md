@@ -157,3 +157,39 @@ Repository CI proves planning/tooling integrity on its exact commit only. It is 
 - **Validator contract:** canonical JSON uses UTF-8, `ensure_ascii=False`, sorted object keys and compact separators `(",", ":")`; the hash payload excludes the `attempt_hash` field itself.
 - **Correction recorded:** STEP-005 recalculates STEP-003 without its previous attempt_hash, updates STEP-004's preceding-hash link and hash, then adds a new append-only attempt linked to the corrected STEP-004.
 - **Scope:** Only the task-history hash chain and CI diagnosis changed. Map IDs, mapping content, acceptance, graph node shape and project architecture are unchanged. Exact-commit quality CI for the correction is still pending.
+
+---
+
+## WP-MODEL-001 — Model mapping acceptance and evidence — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Inspected main revision:** `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`.  
+**Read-only source:** `main-document.md` blob `5253d29bd2f70043719777d6335200b498c81ffb`.  
+**Quality pre-activation evidence:** workflow run `48003786963`, exact SHA `42e9bf198c4bdac8360cc26bfed0c91e69ab82e7`, completed success: https://github.com/artinrahimi81/White-P/actions/runs/48003786963.  
+**Assurance:** mapping/documentation review only; the current mapping commit still requires its own quality workflow.
+
+### 1. Parent acceptance-to-map evidence
+
+| Criterion | Mapping evidence | Result / limitation |
+|---|---|---|
+| ACC-001 — source-required catalogue fields | Domain elements MAP-WP-MODEL-001-DOM-001..010; requirement REQ-17; Feasibility baseline §3 | Source-to-domain mapping reviewed; exact machine schema remains child WP-MODEL-002/-007/-008 |
+| ACC-002 — immutable model revision and artifact provenance | DOM-002..005; REQ-19; interface IF-001..003 | Exact revision/artifact association mapped; no source registry/acquisition code implemented |
+| ACC-003 — approved origin vs publisher/repository/retrieval evidence | DOM-005; COMP-001; IF-001; TB-001/TB-002 | Evidence sources separated; approved-origin policy still owned by downstream source-registry/security work |
+| ACC-004 — artifact integrity vs authenticity | DOM-003/004/006; IF-002/003; TB-003/TB-004 | Separate gates and failure semantics mapped; no digest/signature verifier or cryptographic test executed |
+| ACC-005 — exact-version licence evidence | DOM-007; IF-004; OD-24 | Parent record contract passes only at baseline scope; no exact model/licence or legal clearance |
+| ACC-006 — independent usage contexts | DOM-008; IF-004; COMP-003 | Six contexts are explicit and fail closed when unknown; no operational eligibility service |
+| ACC-007 — compatibility/runtime and open choices | DOM-009/010; COMP-004/005; OD-21..OD-27 | Source's 20% initial margin is provisional; runtime, model family/modalities and partition granularity remain open |
+| ACC-008 — source/prerequisite/consumer mapping | This map, root index, all twelve inspected partitions, ten role logs and EWB child ownership | Mapper hand-back delivered; Senior Engineer acceptance and task closure remain separate |
+
+### 2. Verification record and exact limits
+
+- **GATE-001 — documentation/source-to-domain review:** passed in the prior Feasibility Engineer role record. It covered source §§2, 4, 4.1, 5, 9 and 31.1, the Catalog and WP-MODEL-002..006 / WP-MODEL-007..016 ownership. This was a manual domain-specification review, not implementation testing.
+- **GATE-002 — design-level security review:** passed in the prior Safety Engineer role record. It covered source trust, exact revision, artifact integrity/authenticity separation, licence contexts and eight model-related trust boundaries. No penetration, fuzz, crypto, runtime or legal tests are claimed.
+- **GATE-003 — repository quality before mapper activation:** exact-main run 48003786963 succeeded on SHA 42e9bf198c4bdac8360cc26bfed0c91e69ab82e7. This established the pre-activation checkpoint only; it is not the CI result for the present mapping commit.
+- **GATE-004 — final mapping review:** completed as a same-assistant sequential role-scoped pass. The entire Task Status, all ten role logs, the source clauses, Catalog, EWB, mapper prompt/vision and twelve canonical partitions were reviewed. The mapping content is now recorded by MAP-WP-MODEL-001-001. This is not an independent-agent or independent QA claim.
+- **Mapping commit GATE-003:** pending its own exact-SHA GitHub quality workflow after this commit is created. Do not treat the pre-activation run as evidence for this different commit.
+
+### 3. Tests not performed / product assurance boundary
+
+No model was selected or downloaded; no model-specific licence was reviewed; no Windows Product Restore/Build/Test/Publish/Smoke Test ran; no model catalogue, source adapter, artifact verifier, local runtime or model loader was exercised; no local inference or multi-node Pipeline Parallelism run or benchmark was performed; no blockchain/wallet/marketplace runtime test or legal/security certification was performed.
+
+The current manifest remains `pending_decision` with `approval.approved=false`, null technology/target/build/test/publish/smoke commands and empty product source roots. The repository quality workflow validates repository records and tools; it is not a product Build or runtime test.

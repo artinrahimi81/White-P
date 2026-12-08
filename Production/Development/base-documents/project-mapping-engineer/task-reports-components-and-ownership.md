@@ -178,3 +178,45 @@ The following are stable documentation identifiers, not Task IDs or graph nodes.
 6. No component is classified verified_implemented because a design description exists. A later mapping update must cite code, tests, build and observed behavior before changing implementation status.
 
 Change-impact consumers are WP-APP-002 through WP-APP-007 and the relevant child tasks identified above. These are responsibility relations, not additional prerequisite edges.
+
+---
+
+## WP-MODEL-001 — Model catalogue logical ownership — MAP-WP-MODEL-001-001 — 2026-12-08
+
+**Mapping baseline:** main commit `1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e`; product source blob `5253d29bd2f70043719777d6335200b498c81ffb`; source §§4, 4.1, 5, 9 and 31.1.  
+**State vocabulary:** all entries below are `source_defined` logical components or contracts, not `verified_implemented` components.
+
+### 1. Model-domain component registry
+
+| Stable map ID | Logical component | Inputs | Outputs / responsibilities | Owner / consumers | Current state |
+|---|---|---|---|---|---|
+| MAP-WP-MODEL-001-COMP-001 | Model Catalogue and Provenance | Publisher-declared metadata, official repository identity, immutable revision references, artifact inventory and retrieval observations | Versioned model catalogue entry; source/revision provenance; Model Manifest input | Parent domain baseline; WP-MODEL-002/-003; consumers: Desktop AI Workspace, Local Model Runtime and Model Partition Manager | `source_defined`; no product service/source path observed |
+| MAP-WP-MODEL-001-COMP-002 | Artifact Integrity and Authenticity Gate | Exact revision, manifest item, expected size/digest evidence, trusted signer statement and retrieved bytes | Separate integrity and authenticity outcomes; rejection/quarantine evidence | WP-MODEL-004; consumers: verified model store, Local Model Runtime and network model distribution | `source_defined`; verifier not implemented |
+| MAP-WP-MODEL-001-COMP-003 | Licence Evidence and Context Eligibility | Exact model revision, weights/code/related artifact scope, primary licence text, publisher terms, reviewer evidence and intended usage context | Context-specific allow/restrict/block/unknown decision and obligations | WP-MODEL-005; consumers: local runtime, commercial service path, redistribution/node transfer, node cache and user download | `source_defined`; no legal clearance or eligibility service observed |
+| MAP-WP-MODEL-001-COMP-004 | Hardware and Runtime Compatibility Evidence | Publisher requirements, repository observations, local CPU/GPU/RAM/VRAM/storage/driver data, runtime/format and benchmark evidence | Version-scoped compatibility/preflight result; warning vs incompatible distinction | WP-MODEL-006; consumers: local inference and distributed admission/scheduler | `source_defined`; no runtime or benchmark implementation observed |
+| MAP-WP-MODEL-001-COMP-005 | Model Partition Map / stage descriptors | Exact Model Version, model architecture, supported partition rule and node capabilities | Ordered stage/block descriptors and stage-to-node placement constraints | WP-NET-CREATE-001 and distributed compute orchestration; Network Owner manages the manifest/map | `source_defined`; schema, partition algorithm and stage granularity unknown |
+
+### 2. Inputs, outputs and boundary ownership
+
+The model catalogue is a domain responsibility that supplies inputs to local inference and distributed orchestration. It does not own execution, compute-node admission, order settlement or blockchain consensus. Model Manifest and Model Partition Map are management records controlled by the Network Owner under source §9.3; that control-plane responsibility is not part of the mathematical model or the model catalogue's data schema.
+
+The local consumer chain is: catalogue entry → exact-version/source/integrity/licence assessment → host hardware/runtime compatibility → Local Model Runtime → local conversation/task history. Local inference does not require joining another user's compute network.
+
+The distributed consumer chain is: catalogue/model version → independent transfer/cache licence gate → model-stage suitability/partition map → Network Owner/network coordination → scheduler and eligible compute nodes running successive Pipeline Parallelism stages. Model permission for local execution does not authorize redistribution, transfer to nodes or caching.
+
+### 3. Ownership and current-versus-target classification
+
+The Task Catalog/EWB owns the work-package responsibilities listed in the requirements partition. This parent does not designate a named code owner, implementation repository path, process boundary, service deployment or storage engine. Those are unknown until a downstream approved task records them.
+
+The inspected tracked tree has no model catalogue, model acquisition adapter, artifact verifier, model runtime or product source component path. The current Windows manifest is `pending_decision`, with owner approval false, no technology/target/source roots and null build/test/publish/smoke commands. These target components must not be described as implemented.
+
+### 4. Non-conflation rules
+
+- Catalogue discovery is not source approval.
+- A publisher metadata claim is not an independent hardware measurement.
+- Repository observation is not proof of the later retrieved bytes.
+- Digest equality is not signer/publisher authenticity.
+- Artifact integrity is not licence permission.
+- Local-inference eligibility is not commercial, redistribution, node-transfer, cache or download eligibility.
+- Hardware compatibility is not runtime execution proof or benchmarked performance.
+- Model Partition Map / Network Owner management does not turn the separate AI Compute Network into the Blockchain Network.

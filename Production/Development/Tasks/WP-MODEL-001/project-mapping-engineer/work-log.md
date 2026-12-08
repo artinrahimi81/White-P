@@ -20,3 +20,19 @@
 - Mapping scope: source-to-task-to-domain-output/consumer traceability; Model, Model Version, Artifact and Model Manifest concepts; provenance, integrity/authenticity and version-specific licence separation; independent use contexts; Pipeline Parallelism boundary; security trust boundaries; evidence gates; exact downstream owners; open decisions and current-versus-target implementation status.
 - The model-specific mapping record is being prepared against the source baseline and the exact-main current commit. This activation entry is a lifecycle checkpoint only; it does not claim that the map update or hand-back is complete.
 - Task graph status remains in_progress; no graph node or Task Catalog entry is changed by the mapper.
+
+
+## 2026-12-08 — Final mapping hand-back completed — MAP-WP-MODEL-001-001
+
+- Task: WP-MODEL-001 — Model catalogue, provenance and licence compliance.
+- Normal activation count remains exactly 1; lifecycle completed. Execution mode: same-assistant sequential role-scoped pass. No independent-agent or independent-QA execution is claimed.
+- Inspected all ten canonical role Work Logs and the full Task Status. All ten paths were present and readable. Project Structure Engineer, Feasibility Engineer and Safety Engineer each had one completed normal activation; Project Mapping had one activation; the remaining technical roles retained documented not_applicable scope decisions; Senior Engineer remained the coordinator.
+- Reviewed the read-only source §§4, 4.1, 5, 9.1–9.3 and 31.1; Task Catalog WP-MODEL-001; model EWB; Project Mapping role prompt and overall vision; Senior Engineer PM fixed registry; Feasibility baseline; Safety report; Windows product manifest; repository tree and all twelve current canonical Project Mapping partitions.
+- Mapping ID MAP-WP-MODEL-001-001 appended to the root index and eight relevant partitions: requirements/traceability, components/ownership, domain model/data, interfaces/contracts, security/trust, decisions/risks, tests/acceptance evidence and change-impact/regression.
+- The four other partitions were inspected and preserved without changes: system context/stakeholders; system architecture/deployment; workflows/state machines; operations/observability/recovery. The parent task introduced no new operational workflow, deployment decision or system boundary requiring those partitions to change.
+- Recorded stable map elements REQ-17..REQ-22, COMP-001..005, DOM-001..010, IF-001..006, TB-001..008, OD-21..OD-27 and IMPACT-001..006. Traced parent acceptance ACC-001..008, OUT-001..003 and the retained owners of WP-MODEL-002..006 and WP-MODEL-007..016.
+- PM-01..PM-07 and PM-T01..PM-T06 passed with canonical evidence paths. ACC-008 and OUT-003 are verified at the parent mapping/documentation scope. No graph/catalog/task ID or dependency edge was added, removed or reclassified.
+- Current-versus-target review: the repository tree contains no model catalogue service, acquisition adapter, artifact verifier or model runtime. The Windows Product Build manifest remains pending_decision with approval false and no product target/source roots/build commands. No model was selected/downloaded; no exact model licence, runtime, cryptographic scheme or legal decision was approved.
+- Security review remains design-level: TB-01..TB-08 and fail-closed requirements are mapped; no deployed control, penetration/fuzz/cryptographic/runtime test or legal review is claimed.
+- Pre-activation GATE-003 evidence: run 48003786963 succeeded on exact SHA 42e9bf198c4bdac8360cc26bfed0c91e69ab82e7. This run is not evidence for the resulting mapping commit; its own exact-main GATE-003 remains pending.
+- Handoff: mapping report submitted to Senior Engineer for independent coordinator acceptance. WP-MODEL-001 remains in_progress pending exact mapping-commit quality verification and Senior Engineer closure decision.

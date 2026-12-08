@@ -11,14 +11,14 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: Feasibility Engineer completed the versioned domain baseline and GATE-001 passed; Safety Engineer completed the trust-boundary review and GATE-002 passed; ACC-005 is passed at parent contract-baseline scope only. The first STEP-012 exact-main GATE-003 run failed due two execution-record metadata defects (equal timestamps and non-canonical CI environment value), not product or graph failures. STEP-013 records the failed run and corrects those fields; Project Mapping remains queued until a fresh exact-SHA GATE-003 passes. ACC-008 remains pending; Task remains in_progress.
+- Current task result: Feasibility and Safety design/domain reviews passed; ACC-005 passed at parent evidence-contract scope only. The final Project Mapping review MAP-WP-MODEL-001-001 is complete after one normal activation; ACC-008 and OUT-003 are verified and PM-01..PM-07 / PM-T01..PM-T06 passed. Exact-main GATE-003 for the resulting mapping commit remains pending, as does Senior Engineer's independent final acceptance. The historical STEP-013 CI metadata failure is preserved and corrected; the task remains in_progress.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
 - Title: Model catalogue, provenance and licence compliance
 - Objective: Establish a source-traceable, versioned domain contract for model metadata, provenance, artifact integrity, licence evidence and deployment eligibility.
 - Task type: `domain-baseline` (Catalog Type: Domain baseline / specification gate).
-- Current normal specialist turn: `project-mapping-engineer` active as the final role (one normal activation); Feasibility Engineer and Safety Engineer each completed exactly one normal activation; Project Structure Engineer completed its single structural activation.
+- Current normal specialist turn: `project-mapping-engineer` completed as the final role (one normal activation); Feasibility Engineer and Safety Engineer each completed exactly one normal activation; Project Structure Engineer completed its single structural activation.
 - Orchestration state: `active`.
 
 ## 2. Source interpretation and boundaries
@@ -51,7 +51,7 @@
 Expected outputs:
 - OUT-001: Feasibility-owned model-domain baseline, version 0.1.0-draft: metadata fields, approved-source/provenance contract, distinct integrity/authenticity rules, exact-version licence evidence framework and usage-context eligibility matrix. — `Production/Development/base-documents/project-structure-engineer/task-reports.md` (verified output; draft awaiting Safety and final Mapping review).
 - OUT-002: Safety review of model-source trust boundaries, supply-chain and artifact threats, safe failure/quarantine requirements, licence/usage risk and unresolved security decisions. — `Production/Development/base-documents/safety-engineer/task-reports.md` (verified design-level review; no product controls claimed implemented).
-- OUT-003: Final Project Mapping hand-back and append-only updates to the canonical model-domain, interface, security, decision and requirement-traceability map partitions. — `Production/Development/base-documents/project-mapping-engineer/task-reports.md` (pending; not yet created/verified).
+- OUT-003: Final Project Mapping hand-back and append-only updates to eight relevant canonical map partitions plus the root index. — `Production/Development/base-documents/project-mapping-engineer/task-reports.md` (verified output; Senior Engineer acceptance remains pending).
 
 ## 5. Agent execution order
 | Order | Role | Assignment | Required output | Base-document destination | State |
@@ -60,12 +60,12 @@ Expected outputs:
 | 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | completed |
 | 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | completed |
 | 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | completed |
-| 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | active (single final-stage activation) |
+| 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | completed (one final-stage activation) |
 
 Not selected: execution-engineer (no implementation/code); qa-testing-engineer (specification-only, no executable product behavior); design-engineer (no visual UI output); ux-interaction-engineer (no interaction-flow output); idea-alignment-engineer (no scope expansion, source-aligned baseline).
 
 ## 6. Agent lifecycle and canonical fixed-parameter register
-Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`, `blocked`. Each selected specialist has one normal activation only. Project Mapping is active as the final normal specialist turn; its one activation is in progress.
+Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`, `blocked`. Each selected specialist has one normal activation only. Project Mapping completed its single final normal specialist activation and submitted the hand-back; Senior Engineer acceptance and exact-main GATE-003 for the mapping commit remain pending.
 
 ### senior-engineer
 - State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
@@ -239,28 +239,28 @@ Task-specific Group 2 checks:
 | IA-06 | Explain long-term impact and fidelity to user intent. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
 
 ### project-mapping-engineer
-- State: `active`; normal activation count: `1`; execution mode: `not_run`.
+- State: `completed`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
-- Assignment: Mandatory final mapping role for every task eligible to close; it will review the final task hand-back and update only the relevant canonical map partitions after specialist work and verification.
+- Assignment: Mandatory final mapping role for every task eligible to close; completed the source-to-task/component/contract/evidence mapping and final hand-back for this task.
 | Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| PM-01 | Identify all relevant current and planned components. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| PM-02 | Inspect and state actual current status from real files, code or behavior. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| PM-03 | Trace inputs, outputs, owners and consumers. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| PM-04 | Map component links, contracts, data flows and control flows. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| PM-05 | Reference actual repository paths, source sections and evidence. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| PM-01 | Identify all relevant current and planned components. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| PM-03 | Trace inputs, outputs, owners and consumers. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| PM-04 | Map component links, contracts, data flows and control flows. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| PM-05 | Reference actual repository paths, source sections and evidence. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
 Task-specific Group 2 checks:
 | Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| PM-T01 | Inspect all ten WP-MODEL-001 role work logs and the full Task Status; distinguish activated, queued and not-applicable roles. | All ten exact paths are readable; role execution claims match actual work-log entries and activation counts. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| PM-T02 | Map source §§2,4,4.1,5,9 and 31.1 to the model metadata, source/provenance, integrity, licensing and eligibility outputs. | Every accepted model-domain requirement is traceable to an output, acceptance criterion and downstream task; unresolved source questions remain open. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| PM-T03 | Update only relevant canonical Project Mapping partitions and root index; preserve unrelated partitions and existing evidence. | Domain model, interfaces/dependencies, security/trust, decisions/risks and requirement-traceability partitions reference the new baseline with exact paths and evidence. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| PM-T04 | Map outputs to consuming children WP-MODEL-002..006 and their child contracts without changing graph or catalog ownership. | Producer/consumer and prerequisite relations are explicit, and no duplicate child output or unsupported dependency is introduced. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| PM-T05 | Inspect current repository product state and distinguish proposed domain contracts from implemented behavior. | No model catalogue service, acquisition adapter, artifact verifier, runtime, product build or legal approval is represented as implemented. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| PM-T06 | Complete final mapping hand-back only after all selected specialist reviews, criteria and exact-commit quality verification are ready. | Mapping activation occurs once and last; any gap is returned to Senior Engineer without changing graph status. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| PM-T01 | Inspect all ten WP-MODEL-001 role work logs and the full Task Status; distinguish activated, queued and not-applicable roles. | All ten exact paths are readable; role execution claims match actual work-log entries and activation counts. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| PM-T02 | Map source §§2,4,4.1,5,9 and 31.1 to the model metadata, source/provenance, integrity, licensing and eligibility outputs. | Every accepted model-domain requirement is traceable to an output, acceptance criterion and downstream task; unresolved source questions remain open. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| PM-T03 | Update only relevant canonical Project Mapping partitions and root index; preserve unrelated partitions and existing evidence. | Domain model, interfaces/dependencies, security/trust, decisions/risks and requirement-traceability partitions reference the new baseline with exact paths and evidence. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| PM-T04 | Map outputs to consuming children WP-MODEL-002..006 and their child contracts without changing graph or catalog ownership. | Producer/consumer and prerequisite relations are explicit, and no duplicate child output or unsupported dependency is introduced. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| PM-T05 | Inspect current repository product state and distinguish proposed domain contracts from implemented behavior. | No model catalogue service, acquisition adapter, artifact verifier, runtime, product build or legal approval is represented as implemented. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| PM-T06 | Complete final mapping hand-back only after all selected specialist reviews, criteria and exact-commit quality verification are ready. | Mapping activation occurs once and last; any gap is returned to Senior Engineer without changing graph status. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
 
 ## 7. Structural Handoff Brief — Project Structure Engineer review completed
 - Purpose: provision only the selected WP-MODEL-001 task workspace required by the Senior Engineer canonical layout.
@@ -281,12 +281,21 @@ Task-specific Group 2 checks:
 ## 9. Verification gates and progress
 | Gate | Kind | Verification | Requirement | State |
 |---|---|---|---|---|
-| GATE-001 | documentation | Senior Engineer source-to-schema/acceptance review against exact read-only source §§2,4,4.1,5,9,31.1 and all model child boundaries. | Specialist/manual evidence | pending |
-| GATE-002 | security | Safety Engineer evidence-based model-source, artifact-integrity, trust-boundary and fail-closed review; proposed controls must be distinguished from implemented controls. | Specialist/manual evidence | pending |
-| GATE-003 | static_analysis | GitHub Actions repository quality workflow on the exact final main commit, including unit tests, compileall, product manifest schema, Graph Guard and repository-root task-record validation. | Exact SHA CI | pending |
-| GATE-004 | documentation | Final Project Mapping activation validates all ten role logs, the canonical relevant map partitions, source/task traceability and Senior Engineer hand-back. | Specialist/manual evidence | pending |
+| GATE-001 | documentation | Senior Engineer source-to-schema/acceptance review against exact read-only source §§2,4,4.1,5,9,31.1 and all model child boundaries. | Specialist/manual evidence | passed |
+| GATE-002 | security | Safety Engineer evidence-based model-source, artifact-integrity, trust-boundary and fail-closed review; proposed controls must be distinguished from implemented controls. | Specialist/manual evidence | passed |
+| GATE-003 | static_analysis | GitHub Actions repository quality workflow on the exact final main commit, including unit tests, compileall, product manifest schema, Graph Guard and repository-root task-record validation. | Exact SHA CI | pending — run required for the resulting mapping commit |
+| GATE-004 | documentation | Final Project Mapping activation validates all ten role logs, the canonical relevant map partitions, source/task traceability and Senior Engineer hand-back. | Specialist/manual evidence | passed |
 
-All initial outputs, acceptance criteria and specialist parameters are pending. No implementation, model approval, exact-version legal review, Windows Build, Runtime or product feature is claimed at task start.
+OUT-001 and OUT-002 remain verified; OUT-003 is verified. ACC-001..ACC-008 are passed within the parent domain-baseline/mapping scope. The mapper role and all 13 PM parameters are completed/passed. GATE-003 for the new mapping commit is pending; no model approval, exact-version legal clearance, Windows Build, Runtime or product feature is claimed.
+
+
+
+## 10. Final Project Mapping hand-back — MAP-WP-MODEL-001-001
+- Project Mapping Engineer completed its single normal activation in same-assistant sequential role-scoped mode; no independent agent execution is claimed.
+- All ten role Work Logs and all twelve canonical map partitions were inspected. Eight relevant partitions and the root index received append-only mapping content; four unrelated partitions were preserved and recorded as inspected_no_change.
+- Source §§4, 4.1, 5, 9.1–9.3 and 31.1 now trace through REQ-17..REQ-22, OUT-001..OUT-003, ACC-001..ACC-008, model components/domain/interfaces/trust boundaries, OD-21..OD-27 and consuming child work packages.
+- PM-01..PM-07 and PM-T01..PM-T06 passed. ACC-008 and OUT-003 are verified. See the mapper Work Log and canonical index for detailed paths/evidence.
+- **Not closed:** the new mapping commit's exact-main GATE-003 is pending; Senior Engineer must independently review the hand-back and decide graph closure. The graph status remains in_progress; no product implementation or legal/runtime approval is implied.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
@@ -396,7 +405,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
         "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
       ],
       "status": "passed",
-      "rationale": "Awaiting the independent Safety Engineer threat and trust-boundary review before final acceptance."
+      "rationale": "Passed at the parent contract/design-review scope: the Feasibility baseline separates artifact integrity evidence from source provenance and licence assessment; the completed Safety review covers TB-03/TB-04 and records fail-closed/quarantine requirements. No product verifier, cryptographic mechanism or security control is claimed implemented or tested."
     },
     {
       "id": "ACC-005",
@@ -444,14 +453,40 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "description": "The baseline is traceable to its source, prerequisites and consuming child work packages without duplicating implementation ownership.",
       "expected_result": "Outputs map to WP-MODEL-002..006 and their child contracts; current repository state is separated from target state; unresolved owner/legal decisions remain explicit.",
       "verification_method": "Final Project Mapping review of the ten role logs, Task Status, relevant map partitions, catalog and exact-main evidence.",
-      "evidence": [],
-      "status": "pending",
-      "rationale": "Awaiting the mandatory final Project Mapping review and traceability hand-back."
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md"
+      ],
+      "status": "passed",
+      "rationale": "The final mapper review recorded source-to-output/acceptance/consumer traceability, inspected all ten canonical role logs and all twelve map partitions, updated the eight relevant canonical partitions and root index, and preserved four unaffected partitions. Senior Engineer still owns independent task-acceptance and graph closure; the task remains in_progress pending that acceptance and exact-main GATE-003 for the mapping commit."
     }
   ],
   "actual_output_paths": [
     "Production/Development/base-documents/project-structure-engineer/task-reports.md",
-    "Production/Development/base-documents/safety-engineer/task-reports.md"
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -475,7 +510,16 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "Production/Development/base-documents/safety-engineer/task-reports.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
     "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
-    "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md"
+    "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+    "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md"
   ],
   "execution_history": [
     {
@@ -973,13 +1017,50 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime or upgrade changed.",
       "previous_attempt_hash": "c1cfab0c1bc1f1aabd042aafb6b0942c8a4b07cf29d466dd368c5e2a5831cdae",
       "attempt_hash": "24d2c6c65caac17fd3446e13f16cdc79675c6c26d41aaa5d47e0f10b6265cd5d"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-014",
+      "started_at": "2026-12-08T07:15:00Z",
+      "ended_at": "2026-12-08T07:15:02Z",
+      "result": "partial",
+      "summary": "Completed the single final Project Mapping activation and hand-back. Reviewed all ten role logs, full Task Status, source clauses, Catalog, EWB, role prompts/vision and all twelve canonical map partitions. Appended MAP-WP-MODEL-001-001 to eight existing canonical partitions and the root index, recorded four inspected_no_change partitions, updated the mapper Work Log and vision note, passed PM-01..PM-07 and PM-T01..PM-T06, ACC-008 and OUT-003. The map commit's exact-main GATE-003 and Senior Engineer closure acceptance remain pending; graph status remains in_progress.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This execution-history record and its mapping outputs are included in the resulting commit, so the resulting commit SHA cannot be embedded in the same commit.",
+      "related_commits": [
+        "1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e"
+      ],
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify the resulting map commit directly on main, run exact-SHA GATE-003 and inspect its run result. Then Senior Engineer must independently review this hand-back and decide whether the Task can close. Do not mark the graph node done before those checks pass.",
+      "device_and_host_details_redacted": "Not applicable: domain mapping and repository record review only; no physical device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or downloaded.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product runtime or upgrade occurred.",
+      "previous_attempt_hash": "24d2c6c65caac17fd3446e13f16cdc79675c6c26d41aaa5d47e0f10b6265cd5d",
+      "attempt_hash": "a52287493854289048a03e426f761760a94e178b532d69395327f3df1569f3f2"
     }
   ],
   "execution_summary": {
-    "attempt_count": 13,
+    "attempt_count": 14,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-MODEL-001-STEP-013",
-    "last_attempt_result": "failed",
+    "last_attempt_id": "WP-MODEL-001-STEP-014",
+    "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-MODEL-001/task-status.md",
@@ -988,7 +1069,18 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "Production/Development/base-documents/project-structure-engineer/task-reports.md",
       "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
       "Production/Development/base-documents/safety-engineer/task-reports.md",
-      "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md"
+      "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+      "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+      "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
     ],
     "related_commits": [
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
@@ -1003,7 +1095,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "223200aad0d255daa4e24ac862ab3960a158b8ac",
       "acdb0c2e95a199439e4459fa9f93e724b1adbc1f",
       "5365c026e08eed9364ff64c2ad9ac68b28e80fc8",
-      "08a9f69e05e1317b3fe6ae39a87cae660bac58e6"
+      "08a9f69e05e1317b3fe6ae39a87cae660bac58e6",
+      "1afe27ea76e6bf4754e7a502d1b11a9d7dc9891e"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
@@ -1162,7 +1255,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "active",
+      "state": "completed",
       "normal_activation_count": 1,
       "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
@@ -1373,9 +1466,31 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
           "ACC-007",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": []
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+          "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+          "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+        ]
       }
     ],
     "required_verification_gates": [
@@ -2408,9 +2523,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify all relevant current and planned components.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
+      "rationale": "Identified the five source-defined model-domain logical components and their current/target boundaries; no unobserved implementation component was invented."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2419,9 +2539,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Inspect and state actual current status from real files, code or behavior.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/windows-product-build.json",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": "Inspected the repository tree and Windows manifest: no model catalogue, acquisition adapter, artifact verifier, model runtime or configured Windows product target is evidenced."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2430,9 +2555,15 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Trace inputs, outputs, owners and consumers.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
+      "rationale": "Traced source inputs, parent outputs, exact child owners and local/distributed consumers without changing ownership."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2441,9 +2572,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Map component links, contracts, data flows and control flows.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Mapped six logical interfaces, artifact/licence/compatibility gates and local versus Pipeline Parallelism flows; no wire protocol or endpoint was invented."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2452,9 +2588,15 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Reference actual repository paths, source sections and evidence.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md"
+      ],
+      "rationale": "Recorded the exact source clauses, repository paths, source Blob, Task Status, Catalog, EWB, role logs and existing output evidence."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2463,9 +2605,17 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md"
+      ],
+      "rationale": "Recorded open decisions, absent implementation evidence, unknowns, four inspected_no_change partitions and scope boundaries."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2474,9 +2624,15 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
+      "rationale": "Added stable requirement/component/domain/interface/trust/decision/impact IDs and linked source to output, acceptance, child owner and evidence while separating source-defined target state from observed repository state."
     },
     {
       "role_id": "project-structure-engineer",
@@ -2750,9 +2906,21 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Inspect all ten WP-MODEL-001 role work logs and the full Task Status; distinguish activated, queued and not-applicable roles.",
       "expected_result": "All ten exact paths are readable; role execution claims match actual work-log entries and activation counts.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md"
+      ],
+      "rationale": "All ten exact role Work Logs and the full Task Status were read. Feasibility, Safety and Project Structure each show one completed activation; mapper was queued/count 0 then activated once; other specialist roles remain N/A for documented scope reasons; Senior Engineer remains coordinator."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2761,9 +2929,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Map source §§2,4,4.1,5,9 and 31.1 to the model metadata, source/provenance, integrity, licensing and eligibility outputs.",
       "expected_result": "Every accepted model-domain requirement is traceable to an output, acceptance criterion and downstream task; unresolved source questions remain open.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "rationale": "Source §§4, 4.1, 5, 9.1-9.3 and 31.1 are mapped to REQ-17..REQ-22, OUT-001/002/003, ACC-001..008 and consuming child tasks."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2772,9 +2945,23 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Update only relevant canonical Project Mapping partitions and root index; preserve unrelated partitions and existing evidence.",
       "expected_result": "Domain model, interfaces/dependencies, security/trust, decisions/risks and requirement-traceability partitions reference the new baseline with exact paths and evidence.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md"
+      ],
+      "rationale": "Updated eight relevant existing canonical map partitions and root index; inspected four other canonical partitions and left them unchanged with explicit rationale."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2783,9 +2970,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Map outputs to consuming children WP-MODEL-002..006 and their child contracts without changing graph or catalog ownership.",
       "expected_result": "Producer/consumer and prerequisite relations are explicit, and no duplicate child output or unsupported dependency is introduced.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
+      "rationale": "Mapped WP-MODEL-002..006 and child contracts WP-MODEL-007..016 with their assigned role owners; created no task, edge or duplicate implementation output."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2794,9 +2986,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Inspect current repository product state and distinguish proposed domain contracts from implemented behavior.",
       "expected_result": "No model catalogue service, acquisition adapter, artifact verifier, runtime, product build or legal approval is represented as implemented.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/windows-product-build.json",
+        "Production/Development/dependency-graph.json"
+      ],
+      "rationale": "Kept planned model-domain components distinct from actual source; no product model implementation, Windows Build, model runtime or legal approval is represented as operational."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2805,9 +3001,14 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Complete final mapping hand-back only after all selected specialist reviews, criteria and exact-commit quality verification are ready.",
       "expected_result": "Mapping activation occurs once and last; any gap is returned to Senior Engineer without changing graph status.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+      ],
+      "rationale": "Activation occurred once and last after selected specialists and exact-main pre-activation GATE-003 passed. Final hand-back completed; graph status remains unchanged pending Senior Engineer acceptance and mapping-commit CI."
     }
   ]
 }
