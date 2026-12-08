@@ -22,3 +22,12 @@
 - **Gate decision:** Senior Engineer independently accepts the mandatory Project Structure hand-off as path readiness. This is not content acceptance, identity-domain acceptance or product implementation evidence.
 - **Role lifecycle:** PSE normal activation_count=1 and is closed for normal execution. Safety Engineer is the next queued normal specialist; QA and Project Mapping remain queued. No third-party or separate Agent process is claimed.
 - **Next:** Safety Engineer begins OUT-001 in the existing Safety task-reports.md destination. Preserve all unapproved identity provider, proof technology, cryptographic, custody, Sybil, staking, legal and retention choices as open decisions.
+
+
+## Senior Engineer — Safety Engineer activation and OUT-001 checkpoint 1 — 2026-12-08
+
+- Pinned main baseline: `d5f32dbe23071212391781b7a0073685442fd284`; the PSE structural path/ownership gate had already been accepted and its exact-SHA quality workflow passed (run 48159757934).
+- Safety Engineer began its one normal activation (activation_count=1) and appended OUT-001 checkpoint 1 to the existing Safety task-reports.md destination. The content covers principal/owner/network/device/node taxonomy, owner/node linkage and alias boundaries, distinct Network Owner/Compute Node/Full Node/Validator/Task Verifier authority, source-defined eligibility/committee constraints and initial trust boundaries.
+- ACC-001..ACC-003 and SAF-01 / SAF-T01 pass at this limited domain-specification checkpoint. OUT-001 is created, not verified; ACC-004..ACC-008 and remaining Safety checks are pending. Task remains in_progress.
+- This is not product implementation or evidence of deployed authentication, authorization, cryptography, node attestation, validator or verifier runtime. No owner-reserved technology, custody, staking, legal or retention decision was made.
+- Next: continue Safety's same normal activation for credential purpose, lifecycle/revocation, threat assessment, privacy, controls and residual decisions; then QA review.

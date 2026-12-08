@@ -562,3 +562,111 @@ Task-specific parameters:
 - **SAF-T02 — PASS:** Data minimization and distributed-compute exposure are assessed. The report states that transport encryption alone does not hide intermediate plaintext from participating compute nodes and requires material processing disclosure.
 
 **Safety hand-off:** OUT-002 is created at the assigned existing path. It supports the design/security dimensions of ACC-005 and ACC-007 and informs ACC-008; it does not complete those parent criteria alone. No product security test, code change, Build, runtime or privacy/legal approval is claimed. Project Mapping Engineer remains the final normal specialist activation, followed by independent Senior Engineer acceptance. `WP-AI-TASK-001` remains `in_progress`.
+
+
+## WP-IDENTITY-001 — Identity principals, ownership and node-role boundaries (OUT-001, checkpoint 1)
+
+**Task type:** domain-baseline / specification gate  
+**Pinned repository revision:** `main` at `d5f32dbe23071212391781b7a0073685442fd284`  
+**Authoritative source:** `Production/task-decomposition/main-document.md` §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5  
+**Accepted prerequisites:** WP-INIT-002 and WP-ARCH-001 (both done in the pinned graph; their direct edge reviews are recorded in the canonical Task Status).
+
+### 1. Purpose and evidence boundary
+
+This checkpoint defines the principal, ownership and role separation model for WHITE-P. It is a logical domain contract, not an implemented identity provider, authentication service, authorization middleware, node-attestation system, wallet or cryptographic protocol.
+
+The product source requires a Network Owner, a technically verifiable identity for each participating node, and separate identities/responsibilities for Blockchain Full Node, Blockchain Validator and AI Task Verification Node. It also permits one computer to host more than one role while requiring the identity, stake/collateral, eligibility, rewards and penalties for those roles to remain separately recorded and managed.
+
+The accepted architecture boundary is preserved: AI Compute Network executes and coordinates distributed model work; Blockchain Network maintains ledger, transactions and consensus. Task verification of AI orders is a third, distinct responsibility. A compute participant is not automatically a blockchain node, validator, verifier or financial authority.
+
+No account-provider, proof-of-ownership technology, identity protocol, public-key format, cryptographic algorithm, key custody model, database, API or Windows runtime is selected by this Task.
+
+### 2. Logical identity and principal taxonomy
+
+| Concept | Domain meaning and ownership | Required distinction / boundary |
+|---|---|---|
+| Human / operator principal | The person using WHITE-P and, where applicable, acting as a Network Owner or participant. | The source does not define an account provider, account ID format or legal-identity verification method. A login/account credential, display name and wallet address must not be conflated. |
+| Network Owner | The user role responsible for creating and managing one compute network. The owner manages Network Identity, configuration, model manifest/partition map, Defined Tasks, reward settings, payout addresses and ownership/management records. | Owner authority is scoped to the network-management plane. It does not imply blockchain consensus, validator authority, unrestricted access to members' devices or ownership of their wallet keys. |
+| Network identity | The identity of a particular created compute network, associated with its Network ID and ownership/management record. | Network ID identifies the network, not the human owner, a device or a node role. Its format, issuance authority and recovery mechanism remain unspecified. |
+| Device / host | A physical or virtual computer on which one or more software roles may run. | A device is a hosting resource, not by itself a person, owner, node credential or proof of role eligibility. Device fingerprinting/attestation is not selected. |
+| AI Compute Node | A technically identifiable participant registered to a compute network and assigned model execution resources/partitions. | Its authority is limited to accepted compute participation and assigned work. A compute identity does not grant ledger consensus, wallet signing, order verification or network-owner privileges. |
+| Blockchain Full Node | A blockchain-network participant that receives blocks/transactions, checks them according to protocol rules, maintains ledger state and rejects invalid blocks. | Full-node operation is not the same as validator selection or consensus signing. |
+| Blockchain Validator | A blockchain-network role participating in the selected consensus mechanism. The source names Validator ID, Wallet Address, Validator Identity, Consensus Key and stake as separate registration concepts. | Validator eligibility and consensus signing authority are role-specific. A full node or compute node does not become a validator merely by running on the same host. |
+| AI Task Verification Node | A role reviewing order/contract, payment, delivery, customer feedback, Reputation and reward evidence and signing the review result. The source names Verification Node ID, Verification Identity, Wallet Address, verification stake and conflict-of-interest declaration. | Reviewing an AI order is not blockchain consensus and is not the same as executing the AI model. |
+| Wallet / treasury identity | A financial/key-management context used for holding or authorizing assets and treasury operations. | A wallet address is not a universal person, owner, node or role identity. Wallet private keys, management credentials, validator signing and task-verifier signing must remain purpose-separated. |
+| Display alias | Human-readable label for a network/member/node in the interface. | The source explicitly says a node nickname is for display only. Alias is never authentication, authorization, ownership proof, a unique credential or an eligibility signal. |
+
+The terms “principal”, “account” and “device” above are conceptual categories to keep ownership and role boundaries understandable. They do not assert that a particular account schema or identity-provider implementation already exists.
+
+### 3. Ownership and node-linkage invariants
+
+The following logical relationships are required without deciding how cryptographic or external proof is implemented:
+
+1. A Network Owner creates/manages a network identified by its Network ID. The ownership/management record must remain distinguishable from the node identities registered to that network.
+2. A participating computer is registered as a node only through the network's admission process. For joining an existing network, the source requires an invitation/ID, resource review, a join request, owner approval and node registration. A user-provided alias or knowledge of a Network ID is not sufficient proof of ownership or authorization.
+3. Each participating node needs a technically verifiable identity. The identity must be distinguishable from its human-readable alias and from the physical host on which the software runs.
+4. An owner-to-network association and a node-to-network membership are separate relationships. The owner manages the network; the node is admitted to participate. Ownership of the network does not establish that the owner personally controls every node's private keys.
+5. The same host may run several node roles, but each role must have its own attributable identity/eligibility and role records. Do not merge the host, node instance, owner and role into one identifier.
+6. Evidence of ownership or common control may be needed for network management, validator eligibility, task-verification committee selection and Sybil/concentration controls. The source does not approve an identity provider, proof strength, document collection, biometric proof, hardware attestation or external registry; these remain open decisions.
+7. Revocation or suspension of one role must not silently erase the historical identity/attribution of another role or rewrite previously signed evidence. Detailed lifecycle and signature-validity behavior is delegated to the identity child packages.
+
+**Failure boundaries:** missing or ambiguous owner linkage; an alias used as an authenticator; a node registered to the wrong network; a device mistaken for a node identity; a node's role inferred from UI visibility; stale membership after suspension/revocation; and one owner controlling more committee seats than the approved policy permits.
+
+### 4. Role responsibility and authority separation
+
+| Role / identity | Source-defined responsibility | Authority that must not be inherited implicitly |
+|---|---|---|
+| Network Owner / management | Create and administer a compute network, its configuration, model manifest/partition map, settings and ownership records. | Does not automatically control blockchain consensus, validator signing, another user's wallet, or task-verifier decisions. |
+| AI Compute Node | Execute assigned model partitions/work and participate in compute-network scheduling/coordination. | Does not automatically validate transactions, propose/approve blocks, review order settlement or sign verification outcomes. |
+| Blockchain Full Node | Maintain/check ledger and transaction state according to blockchain protocol rules. | Does not automatically hold consensus voting/signing power or AI Task Verification authority. |
+| Blockchain Validator | Participate in blockchain consensus, validator duties, block proposal/approval and protocol rewards/penalties. | Does not automatically control compute-network ownership or adjudicate an AI order's delivery/reputation. |
+| AI Task Verification Node | Review the order evidence described by the source and digitally sign its verification result. | Does not automatically participate in blockchain consensus or execute assigned AI model stages. |
+| Wallet / treasury authority | Authorize financial operations using its designated wallet/treasury key purpose. | Does not confer node admission, validator selection, task-verification eligibility or network ownership by possession of an address alone. |
+
+The source requires Validator Center and Task Verification Center to remain separate. It also requires role independence even if one computer hosts multiple roles. Therefore, a single host must not collapse role permissions, credential purpose, stake/eligibility, reward attribution, penalty attribution or conflict-of-interest review into one “node” permission.
+
+### 5. Source-defined eligibility and committee constraints
+
+The source names validator registration inputs (Validator ID, Wallet Address, Validator Identity, Consensus Key, required stake, hardware/network requirements, software version and expected availability) and a validator lifecycle including pending registration, active/standby/inactive, exiting, unbonding, suspended and slashed states.
+
+For AI Task Verification, the source names Verification Node ID, Verification Identity, Wallet Address, required verification stake, software version, availability and conflict-of-interest declaration. It requires a first 100-member committee and a separate, non-overlapping second committee of 100 nodes; if a full set of 100/200 eligible nodes is unavailable, the order must remain Pending Verification rather than display an undersized committee as complete. Selection must be verifiably random, exclude conflicts of interest, account for common ownership to resist Sybil attacks and limit over-concentration by one owner.
+
+These are source-defined requirements, not proof that the committee-selection, identity-proof or staking systems exist. The exact random-selection protocol, stake amount, ownership-proof mechanism, uniqueness assurance, concentration threshold and appeal process remain unapproved unless separately decided by the owner.
+
+### 6. Initial trust boundaries and misuse cases
+
+| Boundary / misuse | Required domain outcome | Current status |
+|---|---|---|
+| Alias or public label is treated as identity/authentication | Alias is display-only; access decisions use a separately authenticated principal and role-specific authorization evidence. | Specified; no authentication service inspected or tested. |
+| Device identity is treated as human ownership | Device/host, person/owner, network and node identity remain separate entities with explicit relationships. | Specified; proof mechanism remains open. |
+| Compute Node is treated as Validator or Full Node | Role participation and authority are explicit and separately recorded. | Specified; no role runtime inspected. |
+| Task Verification Node is treated as blockchain consensus | Order-document verification and chain consensus remain different operations with separate identities and signing authority. | Specified; no verification runtime inspected. |
+| One host runs several roles and permissions collapse | Role identity, credential purpose, eligibility, stake, rewards, penalties and audit attribution remain separate. | Specified; enforcement is a downstream requirement. |
+| Multiple nodes under common control dominate selection | Ownership-link evidence, conflict declarations, verifiable selection, Sybil resistance and concentration limits are required. | Source-required outcome; mechanism remains open. |
+| Wallet address is used as universal proof of owner/node/validator/verifier identity | Wallet/payment address is one attribute of the relevant role context, not a universal principal or credential. | Specified; wallet integration not implemented here. |
+
+Likelihood and impact ratings, detailed credential lifecycle, revocation propagation, recovery, cryptographic misuse and privacy threat assessment are intentionally reserved for the next OUT-001 checkpoint. No deployed control or tested attack resistance is claimed in this first checkpoint.
+
+### 7. Child-package ownership boundary
+
+| Child task | Detailed responsibility retained by child |
+|---|---|
+| WP-IDENTITY-002 | Principal/account/device/node entity schema and identity-proof/binding/privacy classification (including WP-IDENTITY-007/008). |
+| WP-IDENTITY-003 | Role-to-key purpose/signing authority, key generation/storage/recovery/revocation policy (WP-IDENTITY-009/010). |
+| WP-IDENTITY-004 | Role/resource/action authorization matrix, server-side enforcement, step-up and denial audit (WP-IDENTITY-011/012). |
+| WP-IDENTITY-005 | Enrollment/credential rotation/suspension lifecycle and revocation propagation/historical signature verification (WP-IDENTITY-013/014). |
+| WP-IDENTITY-006 | Ownership-link evidence/conflict model and Sybil-resistance/privacy/appeal decision package (WP-IDENTITY-015/016). |
+
+This parent sets shared identity/role invariants only. It does not mark child tasks done, create their workspaces, select their technologies or absorb their detailed outputs.
+
+### 8. Decisions intentionally left open at checkpoint 1
+
+- Identity provider/account model, principal/account identifier and account recovery.
+- Node identity format, issuance authority, proof source/assurance, owner-to-device binding and hardware attestation.
+- Cryptographic algorithm/profile, public-key format, signature domain separation, key generation/storage/custody, recovery quorum and rotation/revocation mechanism.
+- Validator stake amount, validator eligibility and any penalty/slashing thresholds.
+- Task-verifier stake, minimum operational eligibility, selection entropy source, owner-concentration threshold, Sybil resistance mechanism, appeal and conflict-of-interest evidence.
+- Public versus private identity attributes, consent/disclosure language, retention/deletion, data residency and legal basis.
+- Mapping of identities across network upgrades, device replacement, ownership transfer, role exit and historical evidence.
+
+No owner-reserved decision is approved by this checkpoint. The next Safety checkpoint will expand credential-purpose separation, lifecycle/revocation, threat assessment, privacy and proposed controls before QA review.
