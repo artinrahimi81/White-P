@@ -10,7 +10,7 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T15:43:37.653Z
+- Last updated at: 2026-12-08T15:46:56.000Z
 - Current normal specialist turn: project-structure-engineer (queued; first mandatory structural gate)
 - Orchestration state: active
 
@@ -389,7 +389,7 @@ The three direct incoming edges are recorded as blocking, validated dependencies
 
 ## 12. Task-level execution attempt ledger
 
-No task execution attempt has been recorded yet. The initial workspace and structural hand-off preparation will be followed by the first Project Structure normal activation after this control record is committed. Every subsequent completed/failed/partial attempt will be appended with a canonical SHA-256 hash and exact test/commit evidence.
+Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48097723389. Unit tests (74), compileall, Manifest schema and graph-structure checks passed; repository-root validation found two execution-record errors: the graph node remained not_started while Task Status was in_progress, and topological_order was 36 rather than Graph Guard's stable batch-wave position 24. Both errors are being corrected in a new fast-forward commit. The failed run and its evidence remain in the append-only history.
 
 ## 13. Contract revalidation and external deferral
 
@@ -415,7 +415,7 @@ No task execution attempt has been recorded yet. The initial workspace and struc
     "captured_at": "2026-12-08T15:43:37.653Z"
   },
   "execution_plan": {
-    "topological_order": 36,
+    "topological_order": 24,
     "wave_id": "WAVE-005",
     "wave_index": 5,
     "scheduling_mode": "sequential_default",
@@ -549,16 +549,133 @@ No task execution attempt has been recorded yet. The initial workspace and struc
   ],
   "actual_output_paths": [],
   "evidence": [],
-  "execution_history": [],
+  "execution_history": [
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-001",
+      "started_at": "2026-12-08T15:46:43Z",
+      "ended_at": "2026-12-08T15:46:56Z",
+      "result": "failed",
+      "summary": "The initial Task workspace checkpoint was pushed to main. Exact-SHA repository quality workflow 48097723389 passed unit tests (74), compileall, Windows Manifest schema and graph-structure validation, but repository-root Graph Guard rejected the workspace record for a stale topological position (36 instead of graph-derived 24) and a graph/Task Status state mismatch (graph node not_started versus Task Status in_progress). No structural specialist activation or substantive domain output began.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777",
+      "commit_sha_reason": "Exact online main commit containing the initial WP-AI-TASK-001 workspace and Task Status record.",
+      "related_commits": [],
+      "device_and_host_details_redacted": "Not applicable: repository workspace and GitHub Actions validation only; no physical device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "python -m unittest",
+          "command": "python -m unittest discover -s Production/Development/tests -v",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 48097723389,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48097723389",
+          "note": "Ran 74 tests in 0.226s; all passed.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "python -m compileall",
+          "command": "python -m compileall -q Production/Development/tools Production/Development/tests",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 48097723389,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48097723389",
+          "note": "Compile validation step succeeded.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "python Production/Development/tools/product_build_guard.py --stage",
+          "command": "python Production/Development/tools/product_build_guard.py --stage schema",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 48097723389,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48097723389",
+          "note": "Windows product Manifest schema check succeeded.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 48097723389,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48097723389",
+          "note": "455 tasks, 1126 direct dependency edges, 19 waves; 0 errors and 0 warnings.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 48097723389,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48097723389",
+          "note": "Exactly two errors: topological_order mismatch (36 vs 24) and graph-status mismatch (Task Status in_progress, graph node not_started).",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "Repository-root Graph Guard reported ERROR EXECUTION_WAVE_MISMATCH for execution_plan.topological_order and ERROR STATUS_GRAPH_STATE_MISMATCH for WP-AI-TASK-001. The first came from using a FIFO Kahn ordering rather than Graph Guard's stable batch-wave ordering; the second came from setting Task Status to in_progress without transitioning the minimal graph node from not_started. The workflow run failed overall.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Append a corrective commit that sets only WP-AI-TASK-001's three-field graph node status to in_progress and updates its execution_plan.topological_order to 24 while preserving WAVE-005; rerun the exact-main repository quality workflow before starting the Project Structure Engineer gate.",
+      "previous_attempt_hash": null,
+      "attempt_hash": "941dc49556168fdb71977043e407587582702b3e6fd4f42a3c90e5e3238f9ca3"
+    }
+  ],
   "execution_summary": {
-    "attempt_count": 0,
-    "failed_attempt_count": 0,
-    "last_attempt_id": null,
-    "last_attempt_result": null,
-    "changed_files": [],
-    "related_commits": [],
-    "tests_passed": [],
-    "tests_failed": [],
+    "attempt_count": 1,
+    "failed_attempt_count": 1,
+    "last_attempt_id": "WP-AI-TASK-001-STEP-001",
+    "last_attempt_result": "failed",
+    "changed_files": [
+      "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/design-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md"
+    ],
+    "related_commits": [
+      "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777"
+    ],
+    "tests_passed": [
+      "python -m unittest discover -s Production/Development/tests -v",
+      "python -m compileall -q Production/Development/tools Production/Development/tests",
+      "python Production/Development/tools/product_build_guard.py --stage schema",
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves"
+    ],
+    "tests_failed": [
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },
