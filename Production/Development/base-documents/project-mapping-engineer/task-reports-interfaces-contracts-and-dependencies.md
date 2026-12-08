@@ -188,3 +188,57 @@ The Network Owner's Model Manifest and Model Partition Map are management/owners
 ### 4. Contracts deliberately not invented
 
 The parent map does not define endpoint names, function signatures, schema field spelling, wire protocol, transport, database, queue, retry count, timeout, idempotency key, digest/signature algorithm or public API. The canonical schema and detailed adapter/verifier/preflight contracts are assigned to WP-MODEL-002..006 and WP-MODEL-007..016. Existing architecture interface IF-01 for Catalogue → Local Model Runtime remains the broad system-level relation; the MAP-WP-MODEL-specific IDs refine this task's data/control concerns without replacing that interface or declaring its endpoint implemented.
+
+
+## WP-AI-LOCAL-001 — Local execution interfaces, contracts and data/control flows — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. **Authority:** source §§1–2, 4–6, 28–29; OUT-001 §§2–8; OUT-002 §§2–6; accepted WP-APP-001 and WP-MODEL-001 boundaries; local WBS. This is a logical contract map, not an executable API or wire/schema specification.
+
+### 1. Logical interface catalogue
+
+| Stable interface ID | Producer → consumer | Inputs / evidence transferred | Expected output / postcondition | Failure and compatibility boundary | Contract owner / state |
+|---|---|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-IF-001 | Windows hardware probes (WP-AI-LOCAL-007) → normalized capability snapshot (WP-AI-LOCAL-008) | CPU/GPU identity and capability, RAM/VRAM, available storage, driver/runtime observations; units, method, device, timestamp, provenance and confidence | Per-host/per-device snapshot with explicit missing, stale or inaccessible values | Missing mandatory telemetry is unavailable, not zero; incomparable units or devices are not silently merged | WP-AI-LOCAL-002 / 007 / 008; contract to be specified and implemented by children |
+| MAP-WP-AI-LOCAL-001-IF-002 | Model requirement evidence (WP-MODEL-001) + Host Capability Snapshot (IF-001) → Compatibility Evaluator (WP-AI-LOCAL-009) | Exact model revision/format/context requirement profile; host snapshot; required driver/runtime predicates | Revision/snapshot-bound outcome and reasons: Compatible, Compatible with Performance Warning or Not Compatible | Incomplete evidence emits no compatibility pass; warning is not a performance guarantee; margin remains provisional until benchmark calibration | WP-AI-LOCAL-003 / 009 / 010; source-defined outcome, executable contract unknown |
+| MAP-WP-AI-LOCAL-001-IF-003 | WP-MODEL-001 catalogue/source/provenance/licence evidence → acquisition adapter (WP-AI-LOCAL-011) | Model ID, immutable revision, approved source/origin, exact artifact inventory, local-inference eligibility and restrictions | Acquisition request tied to one exact revision and intended local-use context | Mutable reference, unknown/unapproved origin, disallowed local use or unresolved eligibility fails closed; local-use permission is not distributed-transfer permission | WP-MODEL-001 and WP-AI-LOCAL-004 / 011; source/model gate ownership preserved |
+| MAP-WP-AI-LOCAL-001-IF-004 | Acquisition staging (WP-AI-LOCAL-011) → integrity/authenticity and eligibility gate (WP-MODEL-001 / WP-AI-LOCAL-012) → verified cache | Retrieved bytes, exact revision and artifact identity, expected size/manifest, requested/final origin and redirect evidence, verification/eligibility results | Complete accepted artifact set; atomic cache activation only after every required gate passes | Partial, mismatched, corrupt, unauthenticated, unpinned or ineligible artifacts cannot become loadable; a digest match alone is not publisher authenticity | WP-AI-LOCAL-004 / 011 / 012 / 013 plus WP-MODEL-001; algorithms, trust root and cache schema unresolved |
+| MAP-WP-AI-LOCAL-001-IF-005 | Verified cache + accepted local eligibility + compatibility result + approved runtime configuration → runtime adapter (WP-AI-LOCAL-014) | Exact model revision/artifact set, gate evidence, host snapshot reference, runtime/provider capability and resource reservation request | Runtime model instance bound to the exact revision; ready only after load and reservation succeed | A compatible host does not cure source/licence failure; a permitted model does not prove runtime compatibility; unapproved runtime remains ineligible | WP-AI-LOCAL-005 / 014 / 015 / 016; runtime/provider not selected |
+| MAP-WP-AI-LOCAL-001-IF-006 | Local session coordinator (WP-AI-LOCAL-017/018) ↔ runtime adapter (WP-AI-LOCAL-014) | Session/turn identity, exact model revision, ordered input/context, runtime operation request and cancellation request | Open/load, run, stream where supported, stop/cancel and close/unload outcomes; separate partial/completed/failed status | Only ready runtime accepts inference; cancellation must acknowledge stop or return an explicit failure/timeout; partial output is not final; retry must not duplicate a completed turn | WP-AI-LOCAL-005 / 006 and granular children; exact API signatures and streaming/cancel semantics remain child-owned |
+| MAP-WP-AI-LOCAL-001-IF-007 | Runtime/session failure and resource events → local UI/diagnostic boundary | Non-sensitive operation ID, model revision reference, status/error category, resource state and safe diagnostic context | Actionable local status and recovery guidance without private prompt/context payloads | Prompts, secrets, private outputs and sensitive file content are not ordinary diagnostic payloads; a local failure does not trigger silent remote execution | WP-AI-LOCAL-016 / 018 and Safety OUT-002; no logging/telemetry implementation observed |
+
+The existing model-domain interface MAP-WP-MODEL-001-IF-005 already connects independent source/integrity/licence gates plus compatibility preflight to the local runtime. The local IF-003/004/005 entries refine the local transfer/cache/runtime responsibilities; they do not replace or contradict that model-domain relation.
+
+### 2. Logical data and control flow
+
+**Local data flow (logical):**
+
+1. AI Workspace / Run Model Locally selects a model exposed by the existing WP-APP-001 shell boundary.
+2. Model catalogue/provenance/licence evidence from WP-MODEL-001 supplies exact revision, artifact identity and local-use eligibility.
+3. Host probes provide a time-bound capability snapshot; the compatibility evaluator compares it with the exact revision requirements and returns one of the source-defined outcomes or an incomplete-evidence condition.
+4. The acquisition adapter retrieves only the approved exact revision and complete artifact inventory.
+5. The integrity/authenticity and usage-eligibility gates evaluate the retrieved artifact set; only a complete accepted set is atomically activated in the verified cache.
+6. The approved runtime adapter loads the exact verified revision after compatibility and runtime readiness pass.
+7. The local session binds ordered messages/context to that exact revision/runtime, executes a turn, and distinguishes partial, completed, cancelled and failed outputs.
+8. The runtime/session releases its reserved resources and preserves the local-data boundary on completion, cancellation or failure.
+
+**Control flow and gate order:** exact identity/source/eligibility → current host evidence/compatibility → acquisition and artifact verification → approved runtime readiness/load → local session inference → response and release. Source, licence, integrity/authenticity, host compatibility and runtime readiness are separate gates; no one gate implies another.
+
+**Network boundary:** approved model artifact/catalogue retrieval may use a network source. Local prompts, conversation context, private files, intermediate buffers and generated private outputs are not sent to volunteer compute nodes or blockchain in local mode. No failure fallback silently selects distributed compute. Creating/joining a network is a separate user operation.
+
+### 3. Relationship semantics and dependencies
+
+The relationship types used in this map are distinct:
+- **supplies:** a producer provides evidence/data to a consumer.
+- **gates:** a decision/evidence predicate permits or rejects a subsequent operation.
+- **invokes:** a consumer requests an operation from an owner.
+- **returns:** an operation produces an outcome/status for its caller.
+- **pins:** a session/run remains bound to one exact model revision/artifact set.
+- **owns:** the named Task owns the detailed contract/implementation acceptance.
+- **traces-to:** a contract or component is linked to a source requirement and acceptance criterion.
+
+Task prerequisites remain separate from these runtime/data/control relations. The only direct prerequisites of WP-AI-LOCAL-001 in dependency-graph.json are WP-INIT-002, WP-APP-001 and WP-MODEL-001. The graph's three-field node model is not used to store any interface, map element, runtime dependency or relationship above.
+
+### 4. Contracts deliberately not invented
+
+This Task and mapping do not define endpoint names, function signatures, DTO/property spelling, serialized JSON schema, database tables, cache path, transport, IPC, queue, event-bus, authentication primitive, authorization policy implementation, digest/signature algorithm, retry count, timeout number, idempotency key, thread/concurrency limit, model-specific context limit or runtime process topology. These remain unapproved or child-owned decisions. They must be specified and verified in WP-AI-LOCAL-007..018, WP-MODEL-001 descendants and WP-ARCH-020 where applicable.
+
