@@ -11,14 +11,14 @@
 - Catalog Blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
 - Topological position / Wave: `6 / WAVE-004`
 - Scheduling: `sequential_default`; parallel execution not authorized.
-- Current task result: Project Structure Engineer completed its single structural activation; the Feasibility Engineer completed one normal activation and authored Model Catalogue Domain Baseline v0.1.0-draft. GATE-001 source-to-domain review passed. Exact-main quality run 47992576259 succeeded on parent SHA 223200aad0d255daa4e24ac862ab3960a158b8ac after the evidence-path repair. Safety review and final Project Mapping remain pending; this Task remains in_progress.
+- Current task result: Feasibility Engineer completed the versioned domain baseline v0.1.0-draft and GATE-001 passed; Safety Engineer completed the task-scoped supply-chain/trust-boundary review and GATE-002 passed. The previous exact-main quality run 47993196676 succeeded on SHA acdb0c2e95a199439e4459fa9f93e724b1adbc1f. Project Mapping is now the final queued role; ACC-005 and ACC-008 remain pending; this Task remains in_progress.
 
 ## 1. Task identity and control
 - Task ID: `WP-MODEL-001`
 - Title: Model catalogue, provenance and licence compliance
 - Objective: Establish a source-traceable, versioned domain contract for model metadata, provenance, artifact integrity, licence evidence and deployment eligibility.
 - Task type: `domain-baseline` (Catalog Type: Domain baseline / specification gate).
-- Current normal specialist turn: `safety-engineer` queued; Feasibility Engineer completed its single normal activation; Project Mapping remains the final role.
+- Current normal specialist turn: `project-mapping-engineer` queued as the final role; Feasibility Engineer and Safety Engineer each completed exactly one normal activation; Project Structure Engineer completed its single structural activation.
 - Orchestration state: `active`.
 
 ## 2. Source interpretation and boundaries
@@ -42,7 +42,7 @@
 | ACC-001 | The versioned model metadata schema covers all source-required catalogue fields and makes field type, unit, provenance and unknown-value behavior explicit. | Model identity/version, publisher/repository, architecture, parameter count, size/type, supported tasks, minimum/recommended hardware, RAM/VRAM, download size, quantization, inference compatibility, context length and licence/restrictions are represented with typed, traceable fields. | Review the versioned schema against source §4 and WP-MODEL-001 Catalog acceptance; inspect all field types, units and unknown-value semantics. | passed |
 | ACC-002 | Model identity, exact revision and artifact provenance prevent collisions and silent revision substitution. | A model and each exact revision/artifact are uniquely traceable to publisher, official repository and immutable revision; unknown or mutable revision metadata is never inferred as a verified release. | Inspect the model identity/revision and provenance contract, including exact artifact inventory, source and revision binding. | passed |
 | ACC-003 | Approved-source and provenance rules distinguish official origin, publisher claims, retrieved bytes and authenticity evidence. | Only evidence-backed official/approved origins and pinned revisions are eligible; source changes and redirects are visible and fail closed until reviewed. | Review source registry policy, provenance fields and failure cases against §§2 and 4.1 and the WP-MODEL-003/WP-MODEL-009/010 boundaries. | passed |
-| ACC-004 | Artifact integrity is a separate acceptance gate from source provenance and licence review. | Digest/signature evidence is bound to the exact revision and artifact manifest; mismatches, missing trusted integrity evidence or unverifiable artifacts block activation and require quarantine/audit. | Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity. | pending |
+| ACC-004 | Artifact integrity is a separate acceptance gate from source provenance and licence review. | Digest/signature evidence is bound to the exact revision and artifact manifest; mismatches, missing trusted integrity evidence or unverifiable artifacts block activation and require quarantine/audit. | Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity. | passed |
 | ACC-005 | Licence evidence and assessment are version-specific and cover weights, code and related artifacts without unsupported legal conclusions. | Each assessment record identifies exact revision/artifact scope, licence text/source, review date/reviewer, attribution and restrictions; unknown or ambiguous terms remain unresolved and cannot silently pass. | Inspect licence evidence-register fields and decision rules against §§2,4.1,31.1 and WP-MODEL-005/WP-MODEL-013. | pending |
 | ACC-006 | Eligibility is separately assessed for local inference, commercial service, redistribution, transfer to compute nodes, node caching and user download. | No permission is inferred from another usage context; local approval does not imply node distribution, redistribution or commercial use. Restricted and unknown cases remain context-specifically blocked. | Review the context matrix and the WP-MODEL-005/WP-MODEL-014 boundaries; verify that unknown evidence is not treated as approval. | passed |
 | ACC-007 | Hardware/runtime compatibility and license eligibility remain separate gates, and unapproved model/runtime choices remain open. | Capability evidence differentiates publisher-supplied, repository-observed and measured/benchmarked values; the source's 20% margin is provisional until benchmark validation; no model family, Windows framework or runtime is selected. | Cross-check §§5,9,31.1, the pending Windows product manifest and WP-MODEL-006/WP-MODEL-015/016 ownership. | passed |
@@ -50,7 +50,7 @@
 
 Expected outputs:
 - OUT-001: Feasibility-owned model-domain baseline, version 0.1.0-draft: metadata fields, approved-source/provenance contract, distinct integrity/authenticity rules, exact-version licence evidence framework and usage-context eligibility matrix. — `Production/Development/base-documents/project-structure-engineer/task-reports.md` (verified output; draft awaiting Safety and final Mapping review).
-- OUT-002: Safety review of model-source trust boundaries, supply-chain and artifact threats, safe failure/quarantine requirements, licence/usage risk and unresolved security decisions. — `Production/Development/base-documents/safety-engineer/task-reports.md` (pending; not yet created/verified).
+- OUT-002: Safety review of model-source trust boundaries, supply-chain and artifact threats, safe failure/quarantine requirements, licence/usage risk and unresolved security decisions. — `Production/Development/base-documents/safety-engineer/task-reports.md` (verified design-level review; no product controls claimed implemented).
 - OUT-003: Final Project Mapping hand-back and append-only updates to the canonical model-domain, interface, security, decision and requirement-traceability map partitions. — `Production/Development/base-documents/project-mapping-engineer/task-reports.md` (pending; not yet created/verified).
 
 ## 5. Agent execution order
@@ -59,7 +59,7 @@ Expected outputs:
 | 0 | senior-engineer | Mandatory coordination, task selection, prerequisite checks, scope and final independent acceptance; no separate normal specialist turn. | Task Status / coordinator work log | project-mapping-engineer | active coordinator |
 | 1 | project-structure-engineer | First structural review of selected workspace, ten role logs, output ownership and path boundaries. | Structural hand-off and path verification | project-structure-engineer | completed |
 | 2 | feasibility-engineer | Primary owner; model metadata, source/provenance, integrity, per-version licence and eligibility domain baseline. | Main model catalogue/specification report | project-structure-engineer | completed |
-| 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | queued |
+| 3 | safety-engineer | Model supply-chain trust boundaries, threats, safe failure and unresolved risk. | Evidence-based safety review | safety-engineer | completed |
 | 4 | project-mapping-engineer | Mandatory final source-to-task/component/contract/evidence map and hand-back after all preceding work and gates. | Canonical map partition updates and final hand-back | project-mapping-engineer | queued (final stage only) |
 
 Not selected: execution-engineer (no implementation/code); qa-testing-engineer (specification-only, no executable product behavior); design-engineer (no visual UI output); ux-interaction-engineer (no interaction-flow output); idea-alignment-engineer (no scope expansion, source-aligned baseline).
@@ -123,27 +123,27 @@ Role states: `not_scheduled`, `queued`, `active`, `completed`, `not_applicable`,
 | QA-08 | Record defects, severity, evidence, and retest results. | This check is not applicable to WP-MODEL-001; see the task-specific role rationale. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | not_applicable |
 
 ### safety-engineer
-- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- State: `completed`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
 - Work log: `Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md`.
 - Base-document destination: `Production/Development/base-documents/safety-engineer`.
-- Assignment: Selected because the task defines model source trust, artifact authenticity/integrity and failure/quarantine boundaries; the role will identify task-relevant threats and residual risks without approving cryptography or claiming implemented controls.
+- Assignment: Completed the scoped model-source, artifact, licence-use and distributed-data trust-boundary assessment. The report distinguishes design risks and proposed requirements from implemented controls; cryptographic, source-approval and legal decisions remain open.
 | Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| SAF-04 | Identify preventive controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
-| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | pending |
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SAF-04 | Identify preventive controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results. | A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check. | passed |
 Task-specific Group 2 checks:
 | Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| SAF-T01 | Identify assets, actors, source trust boundaries and realistic supply-chain threats in the model acquisition and update path. | Publisher, source, transport, metadata, artifact, cache and consumer trust boundaries are explicit; observed facts are separated from hypothetical threats. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| SAF-T02 | Assess tampering, malicious/replaced artifacts, compromised source metadata, redirect abuse, interrupted downloads and revision-substitution scenarios. | Threats have likelihood/impact uncertainty, prevention/detection/containment requirements and safe fail-closed outcomes; no control is described as implemented. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| SAF-T03 | Review how provenance evidence, digest evidence and authenticity/signature evidence differ and what each does not prove. | A computed digest alone is not treated as publisher authenticity; independent trust evidence is required before activation. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| SAF-T04 | Identify license/usage-policy risks arising from local, commercial, redistribution, node-transfer and caching contexts. | Unclear or conflicting evidence blocks the affected context; no legal clearance or family-wide license conclusion is claimed. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
-| SAF-T05 | Record residual risks, open cryptographic/source-approval decisions and the owners/evidence required for later closure. | All unapproved cryptographic, source-allowlist, legal and model-selection decisions remain open with explicit downstream ownership. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | pending |
+| SAF-T01 | Identify assets, actors, source trust boundaries and realistic supply-chain threats in the model acquisition and update path. | Publisher, source, transport, metadata, artifact, cache and consumer trust boundaries are explicit; observed facts are separated from hypothetical threats. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| SAF-T02 | Assess tampering, malicious/replaced artifacts, compromised source metadata, redirect abuse, interrupted downloads and revision-substitution scenarios. | Threats have likelihood/impact uncertainty, prevention/detection/containment requirements and safe fail-closed outcomes; no control is described as implemented. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| SAF-T03 | Review how provenance evidence, digest evidence and authenticity/signature evidence differ and what each does not prove. | A computed digest alone is not treated as publisher authenticity; independent trust evidence is required before activation. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| SAF-T04 | Identify license/usage-policy risks arising from local, commercial, redistribution, node-transfer and caching contexts. | Unclear or conflicting evidence blocks the affected context; no legal clearance or family-wide license conclusion is claimed. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
+| SAF-T05 | Record residual risks, open cryptographic/source-approval decisions and the owners/evidence required for later closure. | All unapproved cryptographic, source-allowlist, legal and model-selection decisions remain open with explicit downstream ownership. | Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status. | passed |
 
 ### project-structure-engineer
 - State: `completed`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
@@ -390,8 +390,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "description": "Artifact integrity is a separate acceptance gate from source provenance and licence review.",
       "expected_result": "Digest/signature evidence is bound to the exact revision and artifact manifest; mismatches, missing trusted integrity evidence or unverifiable artifacts block activation and require quarantine/audit.",
       "verification_method": "Review integrity/authenticity contract and threat assessment against WP-MODEL-004/WP-MODEL-011/012; distinguish corruption detection from publisher authenticity.",
-      "evidence": [],
-      "status": "pending",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
+      ],
+      "status": "passed",
       "rationale": "Awaiting the independent Safety Engineer threat and trust-boundary review before final acceptance."
     },
     {
@@ -441,7 +445,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     }
   ],
   "actual_output_paths": [
-    "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -464,7 +469,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     "Production/Development/base-documents/project-structure-engineer/task-reports.md",
     "Production/Development/base-documents/safety-engineer/task-reports.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
-    "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
+    "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+    "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md"
   ],
   "execution_history": [
     {
@@ -830,12 +836,52 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime changed.",
       "previous_attempt_hash": "eed88a2b1e21761007960a70d22d8070c01d9ee07e0959d991759a7dc0571cd2",
       "attempt_hash": "af3f8e7bf9b1bf081befb9e08b3bc4a2d34cd056684057722c08178e9163b509"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-011",
+      "started_at": "2026-12-08T05:20:30Z",
+      "ended_at": "2026-12-08T05:28:00Z",
+      "result": "succeeded",
+      "summary": "Completed the Safety Engineer's single normal activation and authored the task-scoped Model Source, Artifact and Licence Trust-Boundary Safety Review in the assigned canonical Safety report. Identified assets, actors, privileges and eight trust boundaries; assessed source compromise, redirects, revision substitution, artifact tampering, digest/signature trust, partial downloads, parser/runtime, metadata poisoning, licence-context violations, node cache/transfer and intermediate-data exposure. Separated likelihood from impact and stated uncertainty; documented proposed prevention, detection, containment, rollback and recovery requirements; explicitly recorded that no product controls have been implemented or effectiveness-tested. GATE-002 passed as a design-level review. ACC-004 is now supported; ACC-005 and ACC-008 remain pending. The Task stays in_progress.",
+      "changed_files": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This Safety report, role-log and Task Status checkpoint are published in the immediately following direct-main commit; the commit cannot embed its own SHA.",
+      "related_commits": [
+        "acdb0c2e95a199439e4459fa9f93e724b1adbc1f"
+      ],
+      "tests": [
+        {
+          "name": "Safety source, trust-boundary and fail-closed review",
+          "command": "Manual design-level security review: main-document.md §§1.2, 4, 4.1, 5, 9.1-9.3, 10, 14.1-14.3, 17.1-17.3, 28.1-28.5, 29 and 31.1; Feasibility Domain Baseline v0.1.0-draft; WP-MODEL-001 role parameters and child ownership.",
+          "result": "passed",
+          "environment": "Pinned repository snapshot at parent main SHA acdb0c2e95a199439e4459fa9f93e724b1adbc1f; design/source/report review only, no product runtime.",
+          "gate_id": "GATE-002",
+          "kind": "security",
+          "run_id": null,
+          "url": null,
+          "note": "The assessment records assets, actors, privileges, trust boundaries, likelihood/impact separately, preventive/detective/containment/recovery requirements and residual owners. It explicitly distinguishes proposed requirements from implemented controls; no penetration test, parser fuzzing, cryptographic verification or legal clearance was performed."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Commit the Safety report and role checkpoint directly to main; record exact-commit quality CI; then activate Project Mapping as the final normal specialist role for complete source/task/map traceability and hand-back. Keep ACC-005 open until an exact model revision and competent licence review exist.",
+      "device_and_host_details_redacted": "Not applicable: design-level security assessment only; no product device or runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime changed.",
+      "previous_attempt_hash": "af3f8e7bf9b1bf081befb9e08b3bc4a2d34cd056684057722c08178e9163b509",
+      "attempt_hash": "bf33c4dcde9b3be16d615962e07540a7f92396972e5969f14ca78d96a03cf26e"
     }
   ],
   "execution_summary": {
-    "attempt_count": 10,
+    "attempt_count": 11,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-010",
+    "last_attempt_id": "WP-MODEL-001-STEP-011",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -843,7 +889,9 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
       "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
       "Production/Development/base-documents/project-structure-engineer/task-reports.md",
-      "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
+      "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+      "Production/Development/base-documents/safety-engineer/task-reports.md",
+      "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md"
     ],
     "related_commits": [
       "1f1c13be501b2c7e9cc279334f94391aa43b8895",
@@ -855,11 +903,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "22cb5d559a7724f3f57bc5c2411b29008b762d72",
       "05c4fb4a272cd8af609ba85c2ec5e3d77590f5ef",
       "c24787a95c608de2a5bdad9374a4f02516178087",
-      "223200aad0d255daa4e24ac862ab3960a158b8ac"
+      "223200aad0d255daa4e24ac862ab3960a158b8ac",
+      "acdb0c2e95a199439e4459fa9f93e724b1adbc1f"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-      "Manual source-to-domain traceability review: main-document.md §§2, 4, 4.1, 5, 9 and 31.1; Task Catalog WP-MODEL-001 and WP-MODEL-002..006; EWB WP-MODEL-007..016; Windows manifest pending decision."
+      "Manual source-to-domain traceability review: main-document.md §§2, 4, 4.1, 5, 9 and 31.1; Task Catalog WP-MODEL-001 and WP-MODEL-002..006; EWB WP-MODEL-007..016; Windows manifest pending decision.",
+      "Manual design-level security review: main-document.md §§1.2, 4, 4.1, 5, 9.1-9.3, 10, 14.1-14.3, 17.1-17.3, 28.1-28.5, 29 and 31.1; Feasibility Domain Baseline v0.1.0-draft; WP-MODEL-001 role parameters and child ownership."
     ],
     "tests_failed": [
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -903,12 +953,20 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
     },
     {
       "role_id": "safety-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "SAF-05",
+        "SAF-06",
+        "SAF-07"
+      ],
       "task_specific_parameter_ids": [
         "SAF-T01",
         "SAF-T02",
@@ -1180,9 +1238,17 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
           "ACC-006",
           "ACC-007"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": []
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/safety-engineer/task-reports.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/safety-engineer/task-reports.md",
+          "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+          "Production/task-decomposition/main-document.md",
+          "Production/Development/base-documents/safety-engineer/overall-vision.md",
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+        ]
       },
       {
         "output_id": "OUT-003",
@@ -1609,8 +1675,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
       "rationale": null
     },
     {
@@ -1620,8 +1691,11 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify realistic threats, misuse, failures and harm scenarios.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md"
+      ],
       "rationale": null
     },
     {
@@ -1631,8 +1705,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1642,8 +1720,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify preventive controls.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1653,8 +1735,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify detection, containment, correction, rollback and recovery controls.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
       "rationale": null
     },
     {
@@ -1664,8 +1750,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1675,8 +1765,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
       "expected_result": "Review this exact fixed check against WP-MODEL-001 and record only evidence-backed results.",
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
       "rationale": null
     },
     {
@@ -2471,8 +2566,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify assets, actors, source trust boundaries and realistic supply-chain threats in the model acquisition and update path.",
       "expected_result": "Publisher, source, transport, metadata, artifact, cache and consumer trust boundaries are explicit; observed facts are separated from hypothetical threats.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
@@ -2482,8 +2581,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Assess tampering, malicious/replaced artifacts, compromised source metadata, redirect abuse, interrupted downloads and revision-substitution scenarios.",
       "expected_result": "Threats have likelihood/impact uncertainty, prevention/detection/containment requirements and safe fail-closed outcomes; no control is described as implemented.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md"
+      ],
       "rationale": null
     },
     {
@@ -2493,8 +2596,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Review how provenance evidence, digest evidence and authenticity/signature evidence differ and what each does not prove.",
       "expected_result": "A computed digest alone is not treated as publisher authenticity; independent trust evidence is required before activation.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md"
+      ],
       "rationale": null
     },
     {
@@ -2504,8 +2611,12 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Identify license/usage-policy risks arising from local, commercial, redistribution, node-transfer and caching contexts.",
       "expected_result": "Unclear or conflicting evidence blocks the affected context; no legal clearance or family-wide license conclusion is claimed.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md"
+      ],
       "rationale": null
     },
     {
@@ -2515,8 +2626,13 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "check": "Record residual risks, open cryptographic/source-approval decisions and the owners/evidence required for later closure.",
       "expected_result": "All unapproved cryptographic, source-allowlist, legal and model-selection decisions remain open with explicit downstream ownership.",
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+      ],
       "rationale": null
     },
     {
