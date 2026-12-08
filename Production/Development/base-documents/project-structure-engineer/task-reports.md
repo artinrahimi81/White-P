@@ -838,3 +838,91 @@ The Windows technology decision remains governed by WP-ARCH-020 and its owner-ap
 | ACC-008 — Child ownership and current/target separation | §§1, 8, 10 and 11 | Final Project Mapping traceability; no child implementation or product behavior is claimed. |
 
 **Checkpoint 1 completion:** the shared concepts, field ownership, parameter invariants, version immutability and parent/child boundaries have been drafted as substantive content. The Prompt grammar detail, General Information field-level validation, complete failure/edge-case matrix and cross-role refinements remain open for the next Execution Engineer checkpoint. All acceptance criteria remain pending until the full baseline and required reviews are complete.
+
+## WP-AI-TASK-001 — Defined Task domain baseline (OUT-001, checkpoint 2)
+
+### 13. Main Prompt reference integrity — domain-level rules
+
+The source-defined reference form is /keyword. The reference is meaningful only in the context of one Defined Task version and its parameter definitions.
+
+Domain-level invariants:
+- A reference resolves to one and only one Input Parameter Keyword in the same definition revision.
+- Every resolved reference is bound to the parameter definition from the exact published revision used by the order; it must not be resolved against a newer provider draft after order acceptance.
+- A missing, unknown or ambiguous reference is a validation issue. It must not be ignored, replaced with an empty value, rebound to a similarly named field, or silently rewritten.
+- When the provider types /, the authoring experience offers the available keywords for the current draft. Selecting one inserts that reference; autocomplete is a convenience for creating a valid reference, not a bypass around publication validation.
+- Renaming or deleting a keyword that is referenced by the draft is a reference-integrity event. The editor must identify affected references and the draft must be repaired or explicitly remapped before it can be published.
+- A published version and its accepted-order prompt/parameter snapshot are immutable. Renaming or deleting a keyword in a newer draft cannot rewrite an older published version or an order already bound to it.
+- Repeated use of the same valid keyword in different prompt locations may resolve to the same parameter definition; it does not create multiple customer-input fields. The exact parser behavior and allowed duplicate-token policy must be made explicit in WP-AI-TASK-004/010.
+- Provider-authored prompt text and substituted customer values remain separate trust classes. A valid reference does not make the inserted customer value trusted instruction text.
+
+The following lexical rules are deliberately left to the child parser contract rather than guessed here: whether keyword matching is case-sensitive; permitted characters and whitespace; token start/end boundaries; escaping a literal slash; behavior for malformed slash sequences; Unicode length counting; and whether a token can contain punctuation. The child contract must produce deterministic answers and test cases for each.
+
+### 14. General Information — field semantics and validation boundaries
+
+| Field | Domain meaning | Source-backed constraint | Unspecified detail that must not be assumed |
+|---|---|---|---|
+| Category | Broad classification of the provider's offering. | The field exists in General Information. | Canonical taxonomy, hierarchy, multi-select rules, requiredness and normalization. |
+| Specialty | More specific description of the service's subject or specialization. | The field exists in General Information. | Allowed vocabulary, relation to Category, uniqueness and requiredness. |
+| Expected Response Time | Provider's estimate of expected service response/delivery time. | It is an estimate, not a guaranteed commitment. | Unit, precision, maximum, calendar basis, start event and enforcement/SLA policy. |
+| Contact Method | Provider-declared way to contact or coordinate about the service. | The field exists in General Information. | Supported values, whether a contact detail is collected, visibility and privacy rules. |
+| Service Price (USD) | Provider's stated service price in USD. | Source states USD as the price denomination. | Precision, minimum/maximum, tax/fee treatment, rounding and commercial-policy approvals. |
+| Accepts External Payment | Provider's Yes/No declaration that an external-payment route is accepted. | Source explicitly defines Yes / No. | Supported payment rails, evidence, reconciliation, dispute handling and verification authority. A Yes value is not proof that payment was received. |
+
+These fields are descriptive/commercial metadata, not substitutes for the order, payment, delivery or settlement records. In particular:
+- Expected Response Time must be shown as an estimate; the domain must not turn it into an automatic guarantee.
+- Service Price (USD) is not a native-token amount. No USD/token conversion is authoritative until an approved trusted FX source and conversion rule exist.
+- Accepts External Payment = Yes records provider preference/acceptance only. Order/payment services separately determine whether an order is paid, verified, payable or settled.
+- Updating draft metadata does not change the metadata snapshot already accepted by an order if that field is part of the published revision/order terms. The detailed freeze list belongs to WP-AI-TASK-002/006.
+
+Requiredness, default values, allowed field formats, sanitization, maximum lengths, category/specialty taxonomy, contact disclosure rules, price precision, currency rounding and external-payment verification remain open for the appropriate child task and approved policy owner.
+
+### 15. Validation and failure matrix for downstream acceptance
+
+This matrix states expected domain outcomes, not executed product tests. It is an input to QA and the child implementation/testing tasks.
+
+| Scenario | Expected domain outcome | Owner / downstream hand-off |
+|---|---|---|
+| Add the 101st parameter | Reject the draft/publication; the source maximum is 100. | WP-AI-TASK-003 / WP-AI-TASK-008 |
+| Use an unsupported parameter type | Reject validation; only open-ended response and exactly-four-choice question are source-defined. | WP-AI-TASK-003 / WP-AI-TASK-008 |
+| Define a four-choice question with 3 or 5 choices | Reject validation; exactly four choices are required. | WP-AI-TASK-003 / WP-AI-TASK-009 |
+| Reuse a keyword within one definition | Reject duplicate keyword identity; references must resolve uniquely. | WP-AI-TASK-003 / WP-AI-TASK-009 |
+| Keyword exceeds 32 characters | Reject validation. The exact Unicode counting method is still a child-level rule. | WP-AI-TASK-003 / WP-AI-TASK-009 |
+| Omit a required customer value | Prevent progression to the next order step. | WP-AI-TASK-003 / WP-AI-TASK-008 |
+| Omit an optional customer value | Permit absence; do not fabricate an input or value. | WP-AI-TASK-003 / WP-AI-TASK-008 |
+| Prompt contains a keyword with no matching parameter | Block publication or prompt validation and identify the unresolved reference. | WP-AI-TASK-004 / WP-AI-TASK-011 |
+| Prompt reference matches more than one parameter | Treat as ambiguous and block publication; do not choose one implicitly. | WP-AI-TASK-004 / WP-AI-TASK-010/011 |
+| Rename/delete a keyword currently used in a draft prompt | Identify every affected reference and require deliberate repair/remapping before publish. | WP-AI-TASK-003 / WP-AI-TASK-009 and WP-AI-TASK-004 / WP-AI-TASK-011 |
+| Provider edits a definition after publication | Create a new candidate revision; do not mutate a published revision in place. | WP-AI-TASK-002 / WP-AI-TASK-006/007 |
+| New order targets a paused or retired offering | Do not accept a new order against a non-orderable state. | WP-AI-TASK-002 / WP-AI-TASK-007 |
+| Existing order references an older published version after provider edits/pauses/retires | Preserve the exact accepted-version reference; later provider changes must not rewrite the order's historical version. | WP-AI-TASK-002 / WP-AI-TASK-006/007 |
+| Customer text attempts to override provider/system instructions | Keep the value in the untrusted customer-data role; do not elevate it to trusted instruction. | WP-AI-TASK-005 / WP-AI-TASK-012; Safety review |
+| Customer input includes unnecessary sensitive data | Request/transmit only necessary information and disclose relevant distributed processing; retention/logging controls remain for Safety/child definition. | WP-AI-TASK-005 / WP-AI-TASK-013; Safety review |
+| Provider enables external payment | Display/record only the declared preference; do not infer payment receipt or settlement. | Order/payment work packages and relevant owner policy |
+| USD price is displayed without a trusted FX source | Preserve USD denomination; do not display a claimed native-token equivalent. | Marketplace/payment/FX policy owners |
+
+The zero-parameter case is deliberately not assigned an assumed pass or fail outcome: Section 6 sets a maximum, not a minimum. WP-AI-TASK-003/008 must resolve the 0-field boundary explicitly and retain its evidence. Other unspecified payload-size, character, format and commercial constraints remain pending rather than being invented here.
+
+### 16. Version-bound data flow and child package hand-off
+
+The domain flow is version-bound:
+1. Provider authors a mutable draft definition.
+2. Validation checks its owned fields, parameters and prompt references.
+3. Publication establishes a specific immutable revision.
+4. Explore exposes the current orderable published revision and its General Information.
+5. The customer selects the offering and supplies values for that revision's parameter schema.
+6. The order binds to the accepted published revision and its relevant terms/schema/prompt snapshot.
+7. The execution workflow later assembles the provider-authored prompt with the order's customer values while preserving the trusted/untrusted boundary.
+
+Child ownership remains bounded as follows:
+
+| Child package | Owns detailed output | Parent baseline handed down |
+|---|---|---|
+| WP-AI-TASK-002 | Task identity/version fields, field mutation ownership, publication validation and lifecycle, accepted-order version retention. | Entity boundaries, owner/provider, immutable revision and order-version invariants. |
+| WP-AI-TASK-003 | Input parameter editor, field type/bounds/required validation, exact four-choice behavior, keyword uniqueness and rename/delete validation. | Maximum100/type/required/keyword constraints and failure outcomes; open field/keyword conventions. |
+| WP-AI-TASK-004 | Prompt grammar/tokenization, slash autocomplete, escaping/whitespace, reference integrity and immutable prompt snapshot. | /keyword form, same-revision reference binding, no silent invalid-reference handling. |
+| WP-AI-TASK-005 | Customer-value validation, trusted/untrusted assembly contract, safe rendering/logging, data minimization and security/privacy boundaries. | Customer values remain data; provider/system instructions remain trusted separately; distributed processing implications must be disclosed. |
+
+This parent is a shared domain baseline only. It does not mark child tasks done, specify their full acceptance evidence, or absorb their implementation. Cross-task interfaces should be versioned and reconciled by the Senior Engineer only if a later child proposes an actual shared-contract change.
+
+**Checkpoint 2 completion:** OUT-001 now includes field-level General Information boundaries, prompt-reference integrity rules, a domain validation/failure matrix and more precise child hand-off. This completes the Execution Engineer's assigned domain-baseline content for the parent scope; the role's final hand-off and parameter review are recorded in the accompanying Task Status/work-log checkpoint. QA, Safety and final Project Mapping remain separate, not-yet-executed reviews. No implementation or tests are claimed.
+

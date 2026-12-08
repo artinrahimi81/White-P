@@ -10,8 +10,8 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T16:07:57.762Z
-- Current normal specialist turn: execution-engineer (active; normal activation 1)
+- Last updated at: 2026-12-08T16:15:46.330Z
+- Current normal specialist turn: qa-testing-engineer (queued; Execution Engineer normal activation completed)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -100,6 +100,13 @@ All three direct edges are classified and validated in the canonical machine rec
 - The checkpoint defines core entities and ownership, the source-defined Input Parameters limits, immutable published-version/order binding, the General Information fields, prompt-reference invariants, the untrusted customer-input boundary, distributed-processing privacy constraints and child-package ownership.
 - Output state: `created`; this is not final acceptance. The remaining deterministic token grammar, field-level metadata validation, complete failure/edge matrix and QA/Safety hand-backs remain open. No product implementation or automated task test was performed.
 
+## 4.2. Execution Engineer output checkpoint — STEP-004 (2026-12-08T16:15:46.330Z)
+
+- OUT-001 now includes deterministic domain-level /keyword reference integrity, General Information field boundaries, the validation/failure matrix and explicit child-package ownership.
+- Lexical parser choices such as escaping, case-sensitivity, Unicode counting and exact token boundaries remain delegated to WP-AI-TASK-004/010.
+- The six General Information fields are defined without inventing allowed vocabularies, requiredness, time units, pricing precision or payment rails. A Yes value for external payment is not proof of receipt; USD-to-token equivalence remains unapproved without a trusted FX source.
+- Execution Engineer normal activation 1 is completed. EX-01..EX-07 and EX-T01..EX-T06 are recorded passed with OUT-001/source/WBS/work-log evidence.
+- OUT-001 remains created until QA, Safety, final Project Mapping and Senior Engineer acceptance. All eight Task acceptance criteria remain pending. No implementation or task-specific product tests are claimed.
 ## 5. Agent execution order
 
 The normal specialist sequence is strictly sequential. Senior Engineer coordinates and performs independent final acceptance, not an autonomous specialist activation.
@@ -108,7 +115,7 @@ The normal specialist sequence is strictly sequential. Senior Engineer coordinat
 |---:|---|---|---|---|---|---|---|
 | 0 | senior-engineer | Sole coordinator, acceptance owner and graph controller | Task contract, hand-offs, independent acceptance | agents/senior-engineer.md | Tasks/WP-AI-TASK-001/senior-engineer/work-log.md | base-documents/project-mapping-engineer/ | coordinator |
 | 1 | project-structure-engineer | Mandatory pre-execution path/ownership gate and structural hand-off | Accepted path plan, reuse decision, structural log | agents/project-structure-engineer.md | Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md | base-documents/project-structure-engineer/ | completed |
-| 2 | execution-engineer | Author the domain model, version/publication, parameter, prompt and general-information baseline | OUT-001 | agents/execution-engineer.md | Tasks/WP-AI-TASK-001/execution-engineer/work-log.md | base-documents/project-structure-engineer/ | active |
+| 2 | execution-engineer | Author the domain model, version/publication, parameter, prompt and general-information baseline | OUT-001 | agents/execution-engineer.md | Tasks/WP-AI-TASK-001/execution-engineer/work-log.md | base-documents/project-structure-engineer/ | completed |
 | 3 | qa-testing-engineer | Review measurable acceptance and boundary/negative-case matrix | QA acceptance review and matrix hand-off | agents/qa-testing-engineer.md | Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md | base-documents/safety-engineer/ | queued |
 | 4 | safety-engineer | Review prompt trust boundaries, data minimization and distributed-data risk | OUT-002 | agents/safety-engineer.md | Tasks/WP-AI-TASK-001/safety-engineer/work-log.md | base-documents/safety-engineer/ | queued |
 | 5 | project-mapping-engineer | Final requirement/source/output/acceptance/child traceability hand-back | OUT-003 and relevant map partition updates | agents/project-mapping-engineer.md | Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md | base-documents/project-mapping-engineer/ | queued |
@@ -149,7 +156,7 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 
 ### execution-engineer
 
-- State: active
+- State: completed
 - Normal activation_count: 1
 - Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: `Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md`
@@ -160,24 +167,24 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 
 | Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
 |---|---|---|---|---|---|
-| EX-01 | Conform to approved requirements and the exact task scope. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| EX-02 | Verify implementation logic and relevant state transitions. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| EX-06 | Follow existing project conventions and maintain readable, supportable code. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| EX-01 | Conform to approved requirements and the exact task scope. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| EX-02 | Verify implementation logic and relevant state transitions. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
 
 **Group 2 — task-specific parameters**
 
 | Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
 |---|---|---|---|---|---|
-| EX-T01 | Define the reusable Defined Task domain entity and field ownership while preserving the source-required split between provider configuration, customer input, order and model references. | The domain baseline identifies stable task identity, owner/provider, name/title, category/specialty, model association, metadata and the owners/consumers of each field without inventing API or storage technology. | Canonical domain-baseline section in the assigned existing task-reports.md and source-to-field traceability. | pending |  |
-| EX-T02 | Specify immutable version and publication lifecycle invariants, validation boundaries and how accepted orders bind to the exact published version. | A published revision is not silently mutated; pause/retire/version replacement and historical-order behavior have explicit boundaries, while protocol/storage choices remain open. | Version/publication contract section and linked child-task hand-off. | pending |  |
-| EX-T03 | Specify the Input Parameters contract exactly against Section 6.1, including the 100-item limit, supported field types, required/optional flags, four-choice rules and unique keywords no longer than 32 characters. | Each constraint has a defined validation condition and boundary examples; no alternate field type or maximum is invented. | Input parameter contract and acceptance/boundary matrix. | pending |  |
-| EX-T04 | Specify Main Prompt variable syntax and reference integrity for /keyword, including insertion/autocomplete, unknown references and rename/delete of referenced keywords. | Valid tokens resolve deterministically; broken/ambiguous references are surfaced and never silently substituted or rewritten. | Prompt grammar/reference contract and negative-case matrix. | pending |  |
-| EX-T05 | Define the customer-input and trusted-instruction boundary, separating user values from trusted prompt instructions and preserving the source's prompt-injection warning. | Customer values remain untrusted data; no string-concatenation behavior or execution privilege is granted to customer text. | Input assembly invariants in the domain baseline and Safety hand-off. | pending |  |
-| EX-T06 | Specify General Information fields and commercial metadata boundaries without approving a final FX source, external-payment verification mechanism or economic policy. | Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment are represented; response time is an estimate and USD/native-token conversion remains unresolved without a trusted FX source. | General Information contract section and open-decision hand-off. | pending |  |
+| EX-T01 | Define the reusable Defined Task domain entity and field ownership while preserving the source-required split between provider configuration, customer input, order and model references. | The domain baseline identifies stable task identity, owner/provider, name/title, category/specialty, model association, metadata and the owners/consumers of each field without inventing API or storage technology. | Canonical domain-baseline section in the assigned existing task-reports.md and source-to-field traceability. | passed |  |
+| EX-T02 | Specify immutable version and publication lifecycle invariants, validation boundaries and how accepted orders bind to the exact published version. | A published revision is not silently mutated; pause/retire/version replacement and historical-order behavior have explicit boundaries, while protocol/storage choices remain open. | Version/publication contract section and linked child-task hand-off. | passed |  |
+| EX-T03 | Specify the Input Parameters contract exactly against Section 6.1, including the 100-item limit, supported field types, required/optional flags, four-choice rules and unique keywords no longer than 32 characters. | Each constraint has a defined validation condition and boundary examples; no alternate field type or maximum is invented. | Input parameter contract and acceptance/boundary matrix. | passed |  |
+| EX-T04 | Specify Main Prompt variable syntax and reference integrity for /keyword, including insertion/autocomplete, unknown references and rename/delete of referenced keywords. | Valid tokens resolve deterministically; broken/ambiguous references are surfaced and never silently substituted or rewritten. | Prompt grammar/reference contract and negative-case matrix. | passed |  |
+| EX-T05 | Define the customer-input and trusted-instruction boundary, separating user values from trusted prompt instructions and preserving the source's prompt-injection warning. | Customer values remain untrusted data; no string-concatenation behavior or execution privilege is granted to customer text. | Input assembly invariants in the domain baseline and Safety hand-off. | passed |  |
+| EX-T06 | Specify General Information fields and commercial metadata boundaries without approving a final FX source, external-payment verification mechanism or economic policy. | Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment are represented; response time is an estimate and USD/native-token conversion remains unresolved without a trusted FX source. | General Information contract section and open-decision hand-off. | passed |  |
 
 ### qa-testing-engineer
 
@@ -746,13 +753,41 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Continue the same Execution Engineer normal activation: refine deterministic /keyword reference integrity and General Information field semantics; add the complete validation/failure/edge-case matrix and explicit child-task hand-offs. Then finish OUT-001 and hand off to QA Testing Engineer. Do not activate QA or Safety while the Execution Engineer output remains incomplete.",
       "previous_attempt_hash": "ad0aa8b2ce8c236380faa4539a25b9b2eb53f9b939ff4092c0580d6275cb1cc6",
       "attempt_hash": "3b68cc1e0427386536b4e687a12e667235b97e84287439766fae149572797616"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-004",
+      "started_at": "2026-12-08T16:15:45.330Z",
+      "ended_at": "2026-12-08T16:15:46.330Z",
+      "result": "succeeded",
+      "summary": "Execution Engineer completed its single normal activation and the OUT-001 domain-baseline draft. The content now covers the reusable Defined Task domain and ownership model, source-constrained Input Parameters, immutable published version and order binding, /keyword reference integrity and child parser boundaries, all six General Information fields and commercial limits, customer-input trust/privacy boundaries, a failure/validation matrix, version-bound data flow and explicit ownership hand-off to WP-AI-TASK-002..005. This is a specification output, not product implementation. Independent QA, Safety, final Project Mapping and Senior Engineer acceptance remain pending.",
+      "changed_files": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "The final Execution Engineer role hand-off, Task Status update and OUT-001 checkpoint are committed together; the containing commit SHA is resolved from GitHub after registration.",
+      "related_commits": [
+        "2906591b59ca864be10d8ff5f1028fa66dff494e"
+      ],
+      "device_and_host_details_redacted": "Not applicable: domain specification only; no physical device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Activate QA Testing Engineer for one bounded review of ACC-001..ACC-008 measurability and the parameter/prompt failure matrix. Then activate Safety Engineer for prompt trust, customer-input minimization and distributed processing privacy. Project Mapping remains the final normal specialist activation; Senior Engineer will independently accept the task only after all role hand-backs and exact-main CI.",
+      "previous_attempt_hash": "3b68cc1e0427386536b4e687a12e667235b97e84287439766fae149572797616",
+      "attempt_hash": "393e3feaaf828dfbd6100e9801bef2e336f6d375e96c2aae1e7fe60a0c3a4bab"
     }
   ],
   "execution_summary": {
-    "attempt_count": 3,
+    "attempt_count": 4,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-003",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-AI-TASK-001-STEP-004",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
       "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
@@ -770,7 +805,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     "related_commits": [
       "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777",
       "b531a8956980011a5927e6aa8964203d7bce8267",
-      "6111af6c11a647e07d24b1173ed4187cef6777db"
+      "6111af6c11a647e07d24b1173ed4187cef6777db",
+      "2906591b59ca864be10d8ff5f1028fa66dff494e"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -798,12 +834,20 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     },
     {
       "role_id": "execution-engineer",
-      "state": "active",
+      "state": "completed",
       "normal_activation_count": 1,
       "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "EX-01",
+        "EX-02",
+        "EX-03",
+        "EX-04",
+        "EX-05",
+        "EX-06",
+        "EX-07"
+      ],
       "task_specific_parameter_ids": [
         "EX-T01",
         "EX-T02",
@@ -1344,8 +1388,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Conform to approved requirements and the exact task scope.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1355,8 +1404,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Verify implementation logic and relevant state transitions.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1366,8 +1420,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1377,8 +1436,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1388,8 +1452,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Keep changes within scope; avoid unrelated refactors and features.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1399,8 +1468,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Follow existing project conventions and maintain readable, supportable code.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1410,8 +1484,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1421,8 +1500,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Define the reusable Defined Task domain entity and field ownership while preserving the source-required split between provider configuration, customer input, order and model references.",
       "expected_result": "The domain baseline identifies stable task identity, owner/provider, name/title, category/specialty, model association, metadata and the owners/consumers of each field without inventing API or storage technology.",
       "evidence_required": "Canonical domain-baseline section in the assigned existing task-reports.md and source-to-field traceability.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1432,8 +1516,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Specify immutable version and publication lifecycle invariants, validation boundaries and how accepted orders bind to the exact published version.",
       "expected_result": "A published revision is not silently mutated; pause/retire/version replacement and historical-order behavior have explicit boundaries, while protocol/storage choices remain open.",
       "evidence_required": "Version/publication contract section and linked child-task hand-off.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1443,8 +1532,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Specify the Input Parameters contract exactly against Section 6.1, including the 100-item limit, supported field types, required/optional flags, four-choice rules and unique keywords no longer than 32 characters.",
       "expected_result": "Each constraint has a defined validation condition and boundary examples; no alternate field type or maximum is invented.",
       "evidence_required": "Input parameter contract and acceptance/boundary matrix.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1454,8 +1548,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Specify Main Prompt variable syntax and reference integrity for /keyword, including insertion/autocomplete, unknown references and rename/delete of referenced keywords.",
       "expected_result": "Valid tokens resolve deterministically; broken/ambiguous references are surfaced and never silently substituted or rewritten.",
       "evidence_required": "Prompt grammar/reference contract and negative-case matrix.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1465,8 +1564,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Define the customer-input and trusted-instruction boundary, separating user values from trusted prompt instructions and preserving the source's prompt-injection warning.",
       "expected_result": "Customer values remain untrusted data; no string-concatenation behavior or execution privilege is granted to customer text.",
       "evidence_required": "Input assembly invariants in the domain baseline and Safety hand-off.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1476,8 +1580,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Specify General Information fields and commercial metadata boundaries without approving a final FX source, external-payment verification mechanism or economic policy.",
       "expected_result": "Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment are represented; response time is an estimate and USD/native-token conversion remains unresolved without a trusted FX source.",
       "evidence_required": "General Information contract section and open-decision hand-off.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
