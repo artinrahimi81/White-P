@@ -11,3 +11,14 @@
 - PSE is queued first because this Task workspace is new. Safety, QA and Mapping follow sequentially after gate review.
 - No substantive identity output, product code or architecture decision is created at this bootstrap checkpoint.
 - Next: PSE normal activation; Senior Engineer accepts the path gate before Safety starts OUT-001.
+
+
+## Senior Engineer — PSE structural path/ownership gate accepted — 2026-12-08
+
+- **Pinned main revision:** `7f1de06c9daf7238ec83e71bd41d9d927109091c`. GitHub Actions exact-SHA bootstrap run 48159199513 passed on this revision.
+- **Workspace integrity:** the recursive tree contained 288 entries, was not truncated and showed the canonical Task Status plus all ten fixed role Work Logs under the exact WP-IDENTITY-001 workspace. No future/duplicate workspace or alternate role path exists.
+- **Existing output destinations:** PSE's assigned report, OUT-001 Safety task-reports.md and OUT-002 Project Mapping root index exist. All five required overall-vision documents are present. All twelve existing Project Mapping partitions are present exactly once.
+- **PSE result:** the one normal activation is complete; PS-01..PS-07 and PS-T01..PS-T03 passed with exact evidence in Task Status/PSE Work Log. No PSE baseline update was needed because no durable structural convention changed.
+- **Gate decision:** Senior Engineer independently accepts the mandatory Project Structure hand-off as path readiness. This is not content acceptance, identity-domain acceptance or product implementation evidence.
+- **Role lifecycle:** PSE normal activation_count=1 and is closed for normal execution. Safety Engineer is the next queued normal specialist; QA and Project Mapping remain queued. No third-party or separate Agent process is claimed.
+- **Next:** Safety Engineer begins OUT-001 in the existing Safety task-reports.md destination. Preserve all unapproved identity provider, proof technology, cryptographic, custody, Sybil, staking, legal and retention choices as open decisions.
