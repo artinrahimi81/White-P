@@ -299,3 +299,219 @@ The following role outcomes are recorded as evidence-backed findings:
 - **FE-07:** Safe fallbacks are defined for unapproved sources, mutable revisions, unknown licence terms, missing integrity evidence and stale hardware/runtime evidence.
 
 This is a draft hand-off, not final Task acceptance. Safety Engineer must review supply-chain threats, artifact tampering, trust boundaries, quarantine/fail-closed behavior and licence-use risk. Project Mapping Engineer remains the final role and must reconcile all role work logs, map partitions and source-to-task traceability. The overall WP-MODEL-001 status remains in_progress until all acceptance criteria and required verification gates are independently checked.
+
+
+## WP-AI-LOCAL-001 — Local execution domain baseline (OUT-001, Execution Engineer draft)
+
+**Task:** WP-AI-LOCAL-001 — Local model compatibility, installation and inference  
+**Authoring role:** Execution Engineer, normal activation 1/1; same-assistant, role-scoped execution (not an independent Agent run)  
+**Baseline revision:** source and task inputs inspected at main commit \`c2415e17c73dc1ca86275e8435c1fced7b3865d6\`  
+**Date:** 2026-12-08  
+**Status:** substantive domain draft for Safety Engineer review and final Project Mapping hand-back. This is a target specification, not evidence of implemented product behavior, a selected runtime, a completed benchmark, or final Task acceptance.
+
+### 1. Scope and governing invariants
+
+This baseline defines the local model execution boundary and the contracts that the child work packages refine. It is derived from the read-only product source, Sections 2, 5.1–5.3 and 29; the accepted application-shell baseline (WP-APP-001); the accepted model identity/provenance/licence baseline (WP-MODEL-001); the selected Catalog entry; the local execution work breakdown; and the current Windows Build Manifest.
+
+The following invariants govern every local execution path:
+
+1. **Host-local inference:** after a model is available and verified, inference runs on the user's own Windows host. It does not require joining or creating an AI Compute Network, using volunteer compute nodes, or participating in the Blockchain Network.
+2. **Infrastructure separation:** local inference, distributed Pipeline Parallelism, and blockchain/ownership operations remain distinct domains. Local inference must not silently become distributed inference or blockchain-dependent because of a missing local resource or runtime failure.
+3. **Exact model identity:** every local session is bound to an exact model revision and the exact artifact set made available to the runtime. A display name, mutable tag, or model-family name is not a sufficient identity.
+4. **Separate eligibility gates:** source/provenance, artifact integrity, publisher authenticity, licence/usage eligibility, host compatibility, and runtime readiness are separate checks. Passing one does not imply another.
+5. **Evidence before activation:** incomplete, corrupted, unauthenticated, unpinned, or locally ineligible artifacts cannot be activated. Unknown mandatory hardware/runtime evidence cannot be treated as a successful compatibility result.
+6. **No technology assumption:** no Windows UI framework, inference engine, driver stack, runtime, cryptographic algorithm, trusted signer, or product target is selected here. The Windows Manifest remains \`pending_decision\` pending WP-ARCH-020 and owner approval.
+7. **Specification versus implementation:** the components, states, rules, and controls below describe the required target behavior. They are not claims that product source code, a Windows executable, a runtime, a downloader, a verifier, or an operational security control currently exists.
+
+### 2. Logical boundary and responsibility model
+
+The local execution path is entered through the existing **AI Workspace → Run Model Locally** destination. WP-APP-001 owns the accepted application shell and navigation baseline; this Task does not redesign screens or add a competing entry point.
+
+The following are logical responsibilities, not approved source-module names or a mandated process topology:
+
+| Responsibility | Required behavior and ownership boundary |
+|---|---|
+| Local model selection | Present only model revisions whose catalogue identity and local-use eligibility can be inspected. Consume the model-domain contract from WP-MODEL-001; do not make a model-family or licence decision here. |
+| Host capability inventory | Collect and normalize CPU, GPU, RAM, VRAM, storage, driver and runtime observations with provenance, units, timestamps and explicit unavailable values. Detailed probe and snapshot contracts belong to WP-AI-LOCAL-002 / WP-AI-LOCAL-007 / WP-AI-LOCAL-008. |
+| Compatibility evaluation | Compare the exact revision's required resources and runtime constraints with a time-bound host snapshot. Apply the source-defined three outcomes deterministically. Detailed thresholds and benchmark calibration belong to WP-AI-LOCAL-003 / WP-AI-LOCAL-009 / WP-AI-LOCAL-010. |
+| Acquisition and verified cache | Retrieve the exact approved revision and its complete artifact manifest; track transfer, resume and cancellation; verify before atomic activation; protect active/pinned artifacts from unsafe cleanup. Detailed contracts belong to WP-AI-LOCAL-004 / WP-AI-LOCAL-011 / WP-AI-LOCAL-012 / WP-AI-LOCAL-013. |
+| Runtime adapter and lifecycle | Isolate application-facing model operations from provider-specific runtime details. Bind load/run/stream/stop/close to the verified revision and manage memory reservation and release. Detailed contracts belong to WP-AI-LOCAL-005 / WP-AI-LOCAL-014 / WP-AI-LOCAL-015 / WP-AI-LOCAL-016. |
+| Local session and context | Keep session identity, ordered messages, context capacity, cancellation and response state bound to the selected model revision and local runtime. Detailed contracts belong to WP-AI-LOCAL-006 / WP-AI-LOCAL-017 / WP-AI-LOCAL-018. |
+| Safety and final traceability | Review local-data trust boundaries, supply-chain threats, fail-closed behavior and diagnostic exposure; then map source requirements to components, child tasks and acceptance evidence. Safety Engineer owns OUT-002; Project Mapping Engineer owns OUT-003 and the final mapping gate. |
+
+These responsibilities may be realized by more than one implementation component later. The exact module boundaries, public interfaces, process placement and technology selection remain subject to the owning child tasks and the approved product architecture.
+
+### 3. Host hardware and runtime inventory contract
+
+A compatibility decision must use a normalized, revision-bound host snapshot. At minimum the inventory covers every source-required dimension:
+
+| Dimension | Required observation | Evidence and unknown handling |
+|---|---|---|
+| CPU | Detected processor identity and the capabilities relevant to the selected model/runtime requirement | Distinguish directly detected facts from inferred or publisher-declared support. Do not invent a CPU capability when a probe is unavailable. |
+| GPU | Each detected accelerator, device identity and only those capabilities required by the exact model/runtime combination | Represent multiple devices independently. Do not assume that memory or compute capacity can be pooled across devices unless the approved runtime and measured behavior establish that capability. |
+| RAM | Total and currently available host memory, with explicit byte units | Keep capacity and current availability distinct. Missing telemetry is unavailable, not zero. |
+| VRAM | Per-device total and currently available accelerator memory, with explicit byte units | Do not merge VRAM with RAM or silently sum devices. Record the device to which each value belongs. |
+| Storage | Available capacity at the target model/cache location and the required space for the exact artifact set and installation operation | Storage requirement must be tied to the exact artifact manifest and operation; partial download size is not the final installed footprint. |
+| GPU driver | Observed provider/device driver identity and version, when applicable | Compare against explicit compatibility evidence for the selected runtime/model. Do not assume a universal vendor or driver minimum. |
+| Runtime compatibility | Whether the selected, owner-approved runtime supports the exact host/device/model format and required operations | A missing runtime, unknown compatibility, or unapproved runtime is not a pass. WP-ARCH-020 controls the Windows technology decision; WP-AI-LOCAL-005 refines the adapter contract. |
+| Model/context capacity | Required model working memory and context-related execution capacity for the exact revision, format/quantization and requested context configuration | Separate publisher claims, repository observations, estimates and measured values. Do not invent a context limit or treat a model's advertised maximum as proof that the host can execute it. |
+
+Each collected value must retain, as applicable: value; canonical unit; device/resource identity; collection method or probe; observed time; source/provenance class; confidence or limitation; and whether it is measured, detected, publisher-declared, inferred, estimated or benchmark-derived. Unavailable and stale data must remain explicit. Child work packages own exact field names, normalization rules, probe APIs, permission behavior and snapshot invalidation.
+
+A compatibility snapshot is time-bound. Material host changes (for example, driver/runtime changes, device availability changes, or a substantial reduction in free memory/storage) require re-evaluation before a new load or other affected operation. The invalidation policy and exact trigger list are refined by the inventory and preflight children; this parent does not select operating-system APIs.
+
+### 4. Deterministic compatibility outcome
+
+The source defines exactly three compatibility outcomes. The provisional headroom rule is 20%; it is not a benchmark-validated guarantee.
+
+Let each mandatory numeric resource \(r\) have a model/runtime requirement \(M_r\) and a host observation \(H_r\), expressed in the same canonical unit and tied to the same revision, configuration and host snapshot. Let \(Q\) be the set of mandatory non-numeric compatibility predicates, such as required driver/runtime support.
+
+Before issuing an outcome, the evaluator must establish that every mandatory requirement and observation is available and current. If a mandatory input is missing, stale, incomparable or untrusted, the evaluation is **incomplete**: do not emit any of the three compatibility outcomes and do not load the model. Incomplete is an evidence/evaluation condition, not a fourth compatibility class.
+
+When the evidence is complete:
+
+- **Not Compatible:** at least one mandatory minimum is not met (\(H_r < M_r\)), or a required driver/runtime/model capability is explicitly unsupported.
+- **Compatible:** every mandatory minimum and non-numeric predicate passes, and every mandatory numeric resource has at least 20% headroom (\(H_r \geq 1.20 \times M_r\)).
+- **Compatible with Performance Warning:** every mandatory minimum and non-numeric predicate passes, but at least one mandatory numeric resource is below the provisional 20% headroom (\(M_r \leq H_r < 1.20 \times M_r\)).
+
+Equality at the 1.20 boundary satisfies the source's 20% rule. A warning is not an incompatible result, but neither result predicts latency, tokens per second or sustained performance. The source explicitly requires real benchmarking before treating the margin as calibrated. WP-AI-LOCAL-009 owns the decision parameter register and WP-AI-LOCAL-010 owns the repeatable benchmark protocol and calibration evidence.
+
+The evaluator must return the outcome together with the exact model revision, requirement profile, host snapshot reference, failed/marginal dimensions and actionable reasons. It must not collapse missing telemetry into a compatible state or hide the resource that caused a warning.
+
+### 5. Exact-revision acquisition, verification and activation
+
+The local acquisition flow consumes WP-MODEL-001's exact-version identity, provenance, artifact-integrity/authenticity and context-specific usage-eligibility evidence. The required sequence is:
+
+1. Resolve a model to an immutable revision and a complete revision-bound artifact manifest. A mutable branch, floating tag or display label may assist discovery but cannot identify the revision to be activated.
+2. Confirm that the source/origin is approved for the exact operation and that local-inference usage eligibility is separately evidenced for the relevant revision and artifact scope. Eligibility for local inference does not imply permission for commercial service, transfer to compute nodes, node caching, redistribution or user download.
+3. Preflight target storage and the exact artifact set before transfer. Report expected total bytes and available capacity using the same units; an incomplete manifest is not a complete storage estimate.
+4. Acquire artifacts from the approved source while retaining requested/final locations, redirects, exact revision binding, observed byte counts and transfer results. A redirect to an unknown/unapproved origin or a revision change must fail closed.
+5. Permit resume only for the same immutable revision and artifact identity. A partial, interrupted or cancelled transfer is never a loadable or active model.
+6. Verify completeness and exact manifest consistency. Keep byte-integrity evidence separate from publisher/source authenticity and licence eligibility. A locally calculated digest without a trusted expected value does not establish publisher authenticity. This Task does not choose a digest/signature algorithm or trust root.
+7. Stage verified artifacts separately from the active cache and promote them atomically only after every required gate passes. A partially verified set must not become visible to the runtime as an available model.
+8. Preserve a clear failure/quarantine and retry path. A retry must not silently overwrite a previously verified artifact with partial or revision-mismatched bytes.
+
+The acquisition path may need network access to retrieve approved model artifacts or current catalogue evidence. That does not change the execution boundary: prompts, conversation context and inference intermediates are not sent to volunteer compute nodes or the blockchain for local inference. Detailed transfer states, atomic installation, cache references, cleanup and retention behavior belong to WP-AI-LOCAL-004 and its children.
+
+### 6. Runtime and model lifecycle contract
+
+No runtime provider or Windows framework is selected by this parent. Once WP-ARCH-020 has an owner-approved decision and the relevant child contracts are complete, the application-facing adapter must expose the required operations without coupling application services to provider-specific internals: open/load a verified revision, execute inference, stream or return output as supported, stop/cancel work, and close/unload the model.
+
+The minimum lifecycle vocabulary is aligned with the assigned runtime child: \`unloaded\`, \`loading\`, \`ready\`, \`running\`, \`unloading\` and \`failed\`. Guarded transitions must preserve these invariants:
+
+- Loading is permitted only for an available, verified, locally eligible exact revision after a complete compatibility preflight.
+- A session is pinned to the same revision and runtime instance used to load it; a model update cannot silently replace the revision during an active session.
+- The runtime reports whether memory/resource reservation succeeded before declaring the model ready.
+- Only a ready model may accept inference work. Concurrent operations must follow an explicit runtime capability/serialization contract; unsupported concurrency is rejected rather than assumed.
+- Stop/cancel must have an observable acknowledgement or an explicit failure/timeout result. A cancelled or failed response must not be represented as a complete answer.
+- Unload and every failure path release resources that were reserved by the operation. Cleanup must not delete an artifact referenced by an active session.
+- A runtime crash or unsupported operation must be contained and reported without corrupting unrelated application state or leaking sensitive prompt/model data through diagnostics.
+
+Exact process isolation, filesystem/network permissions, concurrency policy, resource limits, error codes, retry rules and provider capability declarations are child-owned contracts. No sandbox technology or host API is selected here.
+
+### 7. Local session, context and response behavior
+
+A local conversation session must bind at least to a stable session identity, one exact model revision, the local runtime/model instance, ordered message history and the effective context configuration. The actual field schema and persistence policy belong to WP-AI-LOCAL-006 / WP-AI-LOCAL-017.
+
+The session contract must make these cases explicit:
+
+- Context capacity is derived from the exact model/runtime/configuration and actual host constraints; it is not a fixed global assumption.
+- Context overflow or truncation is explicit and reviewable. The implementation must not silently discard or reorder messages while presenting the result as complete.
+- Separate sessions cannot read or mutate each other's messages, context, cancellation state or intermediate output.
+- A model revision change creates an explicit new binding/transition; it must not rewrite the identity of an existing session.
+- Cancellation identifies the affected request/turn and has a defined acknowledgement/failure result. A retry must not duplicate a completed turn or silently reuse a cancelled request.
+- Partial streamed output, a stopped response, and a completed response are distinct states. Only a completed response may be presented as final.
+- Resource release after completion, cancellation, failure or session closure must be coordinated with the runtime lifecycle and active-session references.
+
+The precise session retention, persistence, synchronization and backup policy remains open unless an authoritative source or an owner-approved decision specifies it. This parent does not invent cloud synchronization or a retention period.
+
+### 8. Local-data and trust boundaries
+
+For local inference, the following data remains within the host's local application/runtime boundary unless a separate, explicit and approved operation establishes another destination:
+
+- user prompts, conversation messages and session context;
+- local model artifacts and verified cache content;
+- runtime inputs, local intermediate buffers and generated outputs;
+- local diagnostics and metadata that could reveal prompts, filenames or private model information.
+
+The local inference path must not forward those data to volunteer compute nodes, the AI Compute Network, or the Blockchain Network. Blockchain records are not a storage destination for prompts, model weights, private files or conversation context. Creating/joining a compute network is a separate user action and does not authorize local-session data transfer.
+
+Acquisition of public/approved model artifacts and refresh of public catalogue metadata are separate network operations. Their network use does not authorize prompt upload, cloud inference, telemetry of sensitive payloads or remote failover. A local resource or runtime failure must return a local error/recovery state; it must not silently switch to distributed execution.
+
+Diagnostics should expose actionable error codes and resource facts while redacting prompts, message content, secrets, private file contents and other sensitive payloads. Real credentials, private keys, recovery material and tokens must not be written to repository files or ordinary logs. The exact isolation controls, retention, encryption, consent and telemetry policy remain subject to Safety Engineer review and their owning security/privacy tasks. Requirements described here are not evidence of deployed enforcement.
+
+### 9. Failure and recovery requirements
+
+| Condition | Required outcome | Recovery boundary |
+|---|---|---|
+| Required hardware measurement is unavailable or stale | Compatibility evaluation remains incomplete; no compatibility pass and no load | Refresh/repair the relevant probe or request the missing measurement; never substitute zero or a guessed value |
+| Critical CPU/GPU/memory/storage minimum is unmet | Not Compatible; block model load | Explain the failed dimension and identify the requirement/observation used |
+| Driver or approved-runtime capability is explicitly unsupported | Not Compatible; reject preflight | Update only through an approved compatibility path; do not install or select an unapproved runtime |
+| Insufficient storage before/during transfer | Do not activate; stop or reject transfer safely | Recalculate from the exact manifest; cleanup only artifacts proven unused and eligible for eviction |
+| Transfer interruption or cancellation | Keep partial content non-loadable and non-active | Resume only the identical immutable artifact or discard/quarantine according to the child policy |
+| Redirect, source or revision changes unexpectedly | Reject the affected acquisition | Preserve diagnostic provenance; require approved-origin/revision review |
+| Artifact manifest is incomplete or inconsistent | Verification fails; no promotion | Re-fetch/reconcile the exact manifest; do not fill missing entries by assumption |
+| Digest mismatch or missing trusted integrity evidence | Integrity gate fails; isolate/quarantine artifact | Reacquire from the approved source and verify again; never load the rejected bytes |
+| Integrity passes but authenticity is unknown | Artifact is not eligible for activation | Obtain the required publisher/signer trust evidence; digest equality alone is insufficient |
+| Local-use licence evidence is missing, ambiguous or restrictive | Local-use eligibility remains unknown/blocked | Refer to the exact-version assessment/owner review; do not infer permission from another use context |
+| Runtime load fails or memory reservation is insufficient | Enter failed/recoverable state; release acquired reservations | Report the exact failure dimension, preserve session integrity and allow a controlled retry after preflight |
+| Runtime crashes or returns an unsupported operation | Contain the failure; do not corrupt unrelated application state | Close/reinitialize only through the defined runtime recovery path; retain redacted diagnostics |
+| User cancels inference | Stop or explicitly report inability/timeout; partial output is not final | Release operation resources and permit retry without duplicating a turn |
+| Session/context limit is exceeded | Do not silently drop or reorder context | Return an explicit capacity/overflow result and apply only an approved context policy |
+
+The exact timeout values, retry counts, backoff, quarantine retention, cache eviction policy and recovery UI are not selected here. The owning child tasks must define measurable behavior and tests before implementation acceptance.
+
+### 10. Child ownership and hand-off map
+
+| Child work package | Parent responsibility delegated to the child |
+|---|---|
+| WP-AI-LOCAL-002 | Hardware/runtime inventory boundary; WP-AI-LOCAL-007 probes and WP-AI-LOCAL-008 normalized snapshot/provenance |
+| WP-AI-LOCAL-003 | Deterministic compatibility parameters and benchmark calibration; WP-AI-LOCAL-009 thresholds and WP-AI-LOCAL-010 benchmark protocol |
+| WP-AI-LOCAL-004 | Transfer, install and verified-cache lifecycle; WP-AI-LOCAL-011 progress/resume/cancel, WP-AI-LOCAL-012 atomic activation and WP-AI-LOCAL-013 safe cache cleanup |
+| WP-AI-LOCAL-005 | Runtime adapter and model lifecycle; WP-AI-LOCAL-014 adapter, WP-AI-LOCAL-015 load/unload/memory state machine and WP-AI-LOCAL-016 isolation/failure containment |
+| WP-AI-LOCAL-006 | Local session/context/cancellation; WP-AI-LOCAL-017 identity/order/context and WP-AI-LOCAL-018 cancellation/retry/response presentation |
+
+The parent establishes shared invariants and interfaces; it does not absorb child deliverables, implement their behavior, or change their ownership. WP-MODEL-001 remains the provider of model identity/provenance/licence evidence. WP-APP-001 remains the accepted shell/navigation baseline. Safety Engineer owns the separate safety review (OUT-002); Project Mapping Engineer owns final requirement/component/interface/child traceability (OUT-003).
+
+### 11. Source risks and operational implications
+
+The source's technical risk section (Section 29) identifies network latency and heterogeneous hardware as constraints on distributed Pipeline Parallelism; node disconnection as a recovery concern; management-data centralization as a potential single point of failure; and the need for real benchmarks rather than assuming that pooled commodity computers behave like a datacenter.
+
+For this local execution baseline, these risks are applied without mixing domains:
+
+- Network latency and remote-node availability affect distributed execution, not the local inference path defined here. A local session does not depend on remote-node liveness.
+- Local hardware heterogeneity is addressed through measured host inventory and exact-revision preflight; it is not solved by assuming one universal CPU/GPU profile.
+- Benchmarks are required to calibrate performance and the provisional 20% margin. A compatibility label alone is not a performance guarantee.
+- Management data protection/backup remains a separate application-level concern. This Task does not decide a central-management replication or backup architecture.
+- Correctness of complex model output is not established by a successful load or hardware preflight; output validation and model-specific evaluation remain separate concerns.
+
+### 12. Open decisions deliberately preserved
+
+The following decisions remain open and must be resolved only by their owning task or the required owner approval:
+
+- Windows product framework, product target, Source Root and Windows build commands: WP-ARCH-020 and explicit owner approval.
+- Inference runtime/engine, provider, supported model formats and any GPU-specific runtime requirements: the approved architecture and runtime child tasks; no provider is selected here.
+- Exact probe APIs, supported device matrix, driver compatibility registry, resource reservation policy and concurrency guarantees: the relevant inventory/runtime children.
+- Benchmark workloads, representative host matrix, calibrated margin and performance service levels: WP-AI-LOCAL-010 and the required evidence/approval.
+- Digest/signature algorithms, signer trust roots, key distribution/rotation and approved-source policy: the model/security owners.
+- Model-specific legal interpretation and local/commercial/distribution eligibility: exact-version licence review and competent owner/reviewer.
+- Session persistence, retention, backup, synchronization, telemetry and local encryption policy: authoritative source and security/privacy decision owners.
+- Runtime isolation technology, filesystem/network policy, diagnostic retention and crash reporting: Safety Engineer review and the owning implementation tasks.
+
+No open decision is silently converted into a product requirement that selects a technology or grants permission.
+
+### 13. Acceptance trace for OUT-001
+
+| Parent acceptance | Evidence provided by this draft |
+|---|---|
+| ACC-001 — Local execution boundary and ownership | Sections 1–2 and 8 distinguish host-local inference from compute-network and blockchain operation and identify logical responsibilities |
+| ACC-002 — Complete hardware inventory | Section 3 covers CPU, GPU, RAM, VRAM, storage, drivers, runtime and model/context capacity with measurement/provenance expectations |
+| ACC-003 — Three compatibility outcomes | Section 4 defines the source's three outcomes, deterministic boundaries, provisional 20% margin and incomplete-evidence handling |
+| ACC-004 — Exact-revision acquisition and fail-closed verification | Section 5 separates source, revision, integrity, authenticity, licence and atomic activation |
+| ACC-005 — Runtime lifecycle without technology selection | Section 6 defines the adapter boundary and lifecycle while preserving WP-ARCH-020 approval |
+| ACC-006 — Session/context behavior | Section 7 defines model binding, ordering, context, isolation, cancellation and response state |
+| ACC-007 — Failure/recovery requirements | Sections 8–9 define local-data boundaries and explicit failure/recovery outcomes |
+| ACC-008 — Child ownership and open decisions | Sections 10–12 preserve child scope and enumerate unresolved decisions |
+
+**OUT-001 state:** substantive draft created in this existing canonical destination. Safety review, independent Senior Engineer acceptance, the exact-main repository quality gate, and final Project Mapping hand-back remain pending. The Task remains \`in_progress\`. No Windows source code, executable, runtime, model download, hardware benchmark, product Build, Publish or Smoke Test is claimed.
+
