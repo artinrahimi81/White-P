@@ -280,3 +280,92 @@ This partition is a source-traceable conceptual workflow/state map. It maps expl
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+
+## WP-AI-LOCAL-001 — Local model execution workflows and state boundaries — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. **Evidence:** source §§4–6 and 28–29; OUT-001 §§4–9; OUT-002 §§3–6; FE-001 §§14.2–14.8. The state models below capture source/task-specified behavior and intentionally leave implementation transition details to the assigned child tasks.
+
+### 1. Local model readiness and execution activity flow
+
+**Notation:** activity/decision flow (UML-style); logical stages, not executable workflow code.
+
+1. User enters the existing AI Workspace → Run Model Locally flow (entry/navigation ownership remains WP-APP-001).
+2. The model catalogue supplies a candidate exact model revision and version-specific model evidence (WP-MODEL-001).
+3. Confirm local-inference eligibility for the exact revision and intended use. A model that is merely downloadable, or eligible for another use context, is not automatically locally eligible.
+4. Obtain current host resource/runtime observations (WP-AI-LOCAL-007/008). Preserve per-device values, canonical units, provenance, time and unavailable states.
+5. Evaluate the exact model/runtime requirement profile against the host snapshot (WP-AI-LOCAL-009/010):
+   - **Not Compatible:** at least one mandatory minimum is not met or a required non-numeric predicate is explicitly unsupported.
+   - **Compatible with Performance Warning:** all minimums pass but at least one mandatory resource lacks the provisional 20% headroom.
+   - **Compatible:** all mandatory minimums and non-numeric predicates pass and each comparable mandatory numeric resource meets the provisional 1.20x threshold.
+   - If mandatory evidence is missing, stale, untrusted or incomparable, the evaluation is incomplete and no compatibility pass is emitted. Incomplete is not a fourth compatibility class.
+6. Only after the required local-use, source, artifact and compatibility gates are complete may acquisition/activation proceed.
+7. Acquire the exact immutable revision and complete artifact inventory (WP-AI-LOCAL-011); verify integrity/authenticity and eligibility and atomically activate only a complete accepted artifact set (WP-AI-LOCAL-012); enforce cache/retention protections (WP-AI-LOCAL-013).
+8. Confirm an approved runtime/provider and supported format/device capability under WP-ARCH-020 and WP-AI-LOCAL-014..016. Load the verified revision and reserve resources before reporting readiness.
+9. Bind the local conversation session to the exact model revision/runtime instance, order inputs and enforce context/session isolation (WP-AI-LOCAL-017).
+10. Execute the local inference turn; present partial output as partial, completed output as completed, and cancellation/failure as distinct outcomes (WP-AI-LOCAL-018).
+11. Release runtime resources on normal completion, cancellation, failure or unload. Do not silently route the local request to volunteer compute nodes or blockchain at any point.
+
+### 2. Compatibility decision state
+
+| Evidence condition | Result | Permitted next action |
+|---|---|---|
+| Any mandatory host/model/runtime input is absent, stale, untrusted or incomparable | Incomplete evidence/evaluation | Refresh/repair the evidence; do not emit a compatibility pass or load |
+| Any mandatory minimum is not met or a required driver/runtime predicate is explicitly unsupported | Not Compatible | Explain the limiting dimension; reject this exact configuration |
+| All minimum requirements pass, but one or more numeric resources fall below 1.20x requirement | Compatible with Performance Warning | Permit only the source-defined warning path; do not promise sustained performance |
+| All mandatory requirements pass and each mandatory numeric resource meets or exceeds 1.20x, with all non-numeric predicates supported | Compatible | Continue to separate source/licence/artifact/runtime gates |
+
+The 20% margin is provisional. The compatibility outcome is not a benchmark, latency promise or measured throughput result. WP-AI-LOCAL-009 owns the policy register; WP-AI-LOCAL-010 owns benchmark calibration evidence.
+
+### 3. Runtime/model lifecycle state machine
+
+**Notation:** UML-style state machine; states are taken from the local runtime child contract and OUT-001 §6. The implementation and event/guard definitions remain unbuilt.
+
+| State | Entry guard / meaning | Allowed next state(s) | Required behavior on failure |
+|---|---|---|---|
+| unloaded | No active model instance or reservation | loading | Refuse load if exact revision is not verified/eligible or compatibility/runtime evidence is incomplete |
+| loading | Verified exact revision selected; approved runtime capability and resource reservation are being established | ready, failed, unloading | Release any partial reservation; preserve verified artifact; do not report ready |
+| ready | Model loaded and required resources reserved; exact revision pinned | running, unloading, failed | Reject unsupported concurrency/operation rather than assuming it |
+| running | An inference turn is active | ready, unloading, failed | Cancellation/failure must have an observable result; partial output is not final |
+| unloading | Model instance is closing and resources are being released | unloaded, failed | Report failure to release; retain artifact if a live session/reference still pins it |
+| failed | Load/run/unload operation failed; error and safe cleanup state are explicit | unloading, unloaded, loading only after explicit safe recovery/retry | Do not reuse stale/corrupt state or silently switch model/runtime/network |
+
+This lifecycle is a target specification; no executable runtime or state machine has been inspected.
+
+### 4. Local session and response lifecycle
+
+**Notation:** sequence/state view; abstract operations only, not API names.
+
+- A Local Session binds to one session identity, one exact model revision and runtime/model instance, ordered messages and an effective context configuration.
+- Each Inference Turn binds to its owning session and model revision.
+- Context overflow/truncation is explicit and reviewable; message order must be preserved.
+- Cancellation applies to the specific turn and yields an acknowledgement or explicit inability/timeout result.
+- Retry must not duplicate a completed turn or silently reuse a cancelled request.
+- Output states are distinct: partial/streaming, completed, cancelled/stopped and failed. Only completed output may be represented as final.
+- Sessions cannot read or mutate each other's messages, context, intermediate output or cancellation state.
+- Session retention, persistence, synchronization and backup policy remain open; no database or cloud synchronization is inferred.
+
+### 5. Failure and recovery transitions
+
+| Trigger | Required state/result | Recovery and safety boundary | Owner |
+|---|---|---|---|
+| Missing or stale required host measurement | Compatibility evaluation incomplete | Refresh evidence; never convert unknown to compatible | WP-AI-LOCAL-007/008 |
+| Minimum resource or required driver/runtime unsupported | Not Compatible | Reject this exact model/configuration with a limiting reason | WP-AI-LOCAL-009 |
+| Transfer interrupted/cancelled | Partial transfer remains inactive/non-loadable | Resume only against the same immutable artifact; cancellation cannot leave a loadable partial artifact | WP-AI-LOCAL-011 |
+| Manifest/integrity/authenticity/eligibility failure | Artifact rejected or quarantined; no cache activation | Preserve a prior verified version; re-review exact revision/source evidence | WP-MODEL-001 / WP-AI-LOCAL-012 |
+| Cache full or cleanup conflict with active use | Activation/eviction does not proceed unsafely | Protect pinned/in-use versions; report storage requirement and permit safe retry | WP-AI-LOCAL-013 |
+| Runtime unsupported or load/reservation fails | Runtime failed; model not ready | Release partial resources; retain verified files; report actionable local error | WP-AI-LOCAL-014/015 |
+| Runtime crash or isolation breach | Runtime failed/contained | Protect unrelated application/session state; redact private payloads; do not silently remote-fallback | WP-AI-LOCAL-016 |
+| Session/context/cancellation/retry fault | Turn/session reports explicit incomplete/cancelled/failed state | Preserve message order and session isolation; partial output is not final | WP-AI-LOCAL-017/018 |
+
+### 6. Workflow-to-acceptance and implementation status
+
+- ACC-001: host-local versus network/blockchain workflow boundary — specified in OUT-001 §§1–2 and OUT-002 §2.
+- ACC-002/ACC-003: host snapshot and compatibility decision flow — specified in OUT-001 §§3–4 and FE-001 §§14.2–14.3.
+- ACC-004: exact revision, acquisition, verification and activation gates — specified in OUT-001 §5 and OUT-002 §§3–6.
+- ACC-005: runtime/model lifecycle and resource release — specified in OUT-001 §6.
+- ACC-006: session/context/response lifecycle — specified in OUT-001 §7 and OUT-002 privacy boundaries.
+- ACC-007: failure/recovery and containment — specified in OUT-001 §9 and OUT-002 §§3–6.
+- ACC-008: cross-file mapping and current-versus-target hand-back — linked to this update and the other affected canonical partitions; pending Senior Engineer acceptance.
+
+All of the states and flows above are source-defined or task-specified target behavior. They are not verified_implemented. No live model download, runtime load, inference, session, cancellation, storage-pressure or crash-recovery test was executed for this Task.
