@@ -12,3 +12,12 @@
 - Structural Handoff Brief is recorded in task-status.md. Project Structure Engineer is queued as the mandatory first specialist; no substantive output is claimed yet.
 - Initial product boundary: Windows manifest remains pending_decision under WP-ARCH-020; no Product Target or Source Root is configured.
 - Next action: activate Project Structure Engineer once bootstrap status/workspace is committed and verified online.
+
+
+## 2026-12-08T08:30:30Z — Structural gate accepted; topology correction recorded
+
+- Task: WP-AI-LOCAL-001.
+- Project Structure Engineer completed its single normal activation (PS-01..PS-05, PS-07 passed; PS-06 not_applicable; PS-T01..PS-T03 passed) after inspecting the exact main tree and all canonical paths. The selected workspace has the ten required role logs and all three existing task-report destinations; no duplicate paths, future child workspaces, source edits or product source roots were created.
+- **Correction to prior coordinator calculation:** Graph Guard's actual deterministic wave-batched topological algorithm assigns WP-AI-LOCAL-001 position 23 in WAVE-005. The bootstrap Task Status and step-1 commit message had recorded position 6; the Wave identifier was correct. Task Status is corrected to position 23 in this checkpoint. The published commit message is not rewritten.
+- Exact-SHA CI run 48019694629 on a280ee0876bd741c546eff72283ce3c9953451d2 passed unit tests, compileall, manifest schema and standalone graph validation but failed the repository-root planning/execution validation. The known topological-order mismatch is corrected; this workflow remains reported as failed until a new exact-SHA run passes.
+- Next: activate Execution Engineer as the Catalog primary owner and author OUT-001 only after the completed structural gate.

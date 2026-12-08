@@ -35,7 +35,7 @@
     "captured_at": "2026-12-08T08:25:55.859Z"
   },
   "execution_plan": {
-    "topological_order": 6,
+    "topological_order": 23,
     "wave_id": "WAVE-005",
     "wave_index": 5,
     "scheduling_mode": "sequential_default",
@@ -194,16 +194,92 @@
     "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
     "Production/Development/base-documents/project-mapping-engineer/overall-vision.md"
   ],
-  "execution_history": [],
+  "execution_history": [
+    {
+      "attempt_id": "WP-AI-LOCAL-001-STEP-001",
+      "started_at": "2026-12-08T11:58:00+03:30",
+      "ended_at": "2026-12-08T08:30:30.470Z",
+      "result": "partial",
+      "summary": "Created and published the canonical Schema 1.4 Task Status, changed only WP-AI-LOCAL-001 to in_progress in the three-field graph, and provisioned all ten canonical role Work Logs. Online tree inspection confirmed the selected workspace paths and all three existing report destinations. The exact-SHA quality workflow passed unit tests, compileall, manifest schema and standalone graph validation but failed repository-root execution-record validation; the Task Status topological_order was recorded as 6 instead of the Graph Guard-derived 23. This is corrected in the next checkpoint. No substantive domain baseline output or product implementation is claimed.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/idea-alignment-engineer/work-log.md"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Bootstrap Task Status and workspace path integrity spot check",
+          "command": "Bootstrap Task Status JSON parse, marker uniqueness, three-field graph node, ten canonical role paths and three existing report destinations online",
+          "environment": "GitHub repository inspection",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The JSON parsed, one canonical marker pair was present, graph node had exactly id/depends_on/status, all ten role paths existed online and all three report destinations existed. This is not final documentation acceptance."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow on bootstrap commit",
+          "command": "GitHub Actions White-P task graph quality gate",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 48019694629,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48019694629",
+          "note": "Exact SHA a280ee0876bd741c546eff72283ce3c9953451d2. Unit tests, compileall, Product Build Manifest schema and standalone dependency Graph Guard passed. Repository-root execution-record validation failed; the topological_order mismatch (6 recorded, 23 derived) is a confirmed correction target. The workflow run is recorded as failed; it is not represented as a passing gate."
+        }
+      ],
+      "follow_up": "Correct topological_order to 23 while retaining WAVE-005, complete the mandatory Project Structure Engineer review, and rerun exact-main repository quality validation on the corrective commit.",
+      "failure_details": "The exact-SHA repository-root Graph Guard step failed after the earlier workflow steps succeeded. The stable wave-batched Graph Guard algorithm gives WP-AI-LOCAL-001 topological_order 23 / WAVE-005; the initial bootstrap record incorrectly used 6 / WAVE-005.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "commit_sha": "a280ee0876bd741c546eff72283ce3c9953451d2",
+      "related_commits": [
+        "a280ee0876bd741c546eff72283ce3c9953451d2"
+      ],
+      "previous_attempt_hash": null,
+      "attempt_hash": "f614b720c1c419edf88819de7d546ccb42dfe3144d881f733b182134d3460047"
+    }
+  ],
   "execution_summary": {
-    "attempt_count": 0,
+    "attempt_count": 1,
     "failed_attempt_count": 0,
-    "last_attempt_id": null,
-    "last_attempt_result": null,
-    "changed_files": [],
-    "related_commits": [],
-    "tests_passed": [],
-    "tests_failed": [],
+    "last_attempt_id": "WP-AI-LOCAL-001-STEP-001",
+    "last_attempt_result": "partial",
+    "changed_files": [
+      "Production/Development/dependency-graph.json",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/execution-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/feasibility-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/safety-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/qa-testing-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/design-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/ux-interaction-engineer/work-log.md",
+      "Production/Development/Tasks/WP-AI-LOCAL-001/idea-alignment-engineer/work-log.md"
+    ],
+    "related_commits": [
+      "a280ee0876bd741c546eff72283ce3c9953451d2"
+    ],
+    "tests_passed": [
+      "Bootstrap Task Status JSON parse, marker uniqueness, three-field graph node, ten canonical role paths and three existing report destinations online"
+    ],
+    "tests_failed": [
+      "GitHub Actions White-P task graph quality gate"
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },
@@ -279,9 +355,9 @@
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
       "fixed_parameter_ids": [
@@ -675,11 +751,8 @@
       "check": "Enforce one normal activation per role and bounded consultation-only responses.",
       "expected_result": "The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed.",
       "evidence_required": "Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable.",
-      "status": "passed",
-      "evidence": [
-        "Production/Development/dependency-graph.json",
-        "Production/Development/task-catalog.md"
-      ],
+      "status": "pending",
+      "evidence": [],
       "rationale": null
     },
     {
@@ -717,9 +790,9 @@
       "status": "passed",
       "evidence": [
         "Production/Development/dependency-graph.json",
-        "Production/Development/task-catalog.md"
+        "Production/Development/tools/graph_guard.py"
       ],
-      "rationale": null
+      "rationale": "Recomputed with Graph Guard's stable wave-batched topological algorithm: WP-AI-LOCAL-001 is position 23 in WAVE-005."
     },
     {
       "role_id": "senior-engineer",
@@ -731,9 +804,9 @@
       "status": "passed",
       "evidence": [
         "Production/Development/dependency-graph.json",
-        "Production/Development/task-catalog.md"
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md"
       ],
-      "rationale": null
+      "rationale": "Corrected the Task Status record to topological_order 23, wave_id WAVE-005 and wave_index 5; no scheduling fields were added to graph nodes."
     },
     {
       "role_id": "senior-engineer",
@@ -1068,8 +1141,12 @@
       "check": "Verify every path exists at the intended location and serves a defined purpose.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
       "rationale": null
     },
     {
@@ -1079,8 +1156,12 @@
       "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
       "rationale": null
     },
     {
@@ -1090,8 +1171,11 @@
       "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1101,8 +1185,12 @@
       "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
       "rationale": null
     },
     {
@@ -1112,8 +1200,13 @@
       "check": "Verify links, imports, config paths and documentation references.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
       "rationale": null
     },
     {
@@ -1123,9 +1216,9 @@
       "check": "Assess reference and migration risk before any authorized move or rename.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
+      "status": "not_applicable",
       "evidence": [],
-      "rationale": null
+      "rationale": "No migration, move or rename operation was part of this structural preflight; all existing paths were preserved."
     },
     {
       "role_id": "project-structure-engineer",
@@ -1134,8 +1227,12 @@
       "check": "Preserve existing files and verify final repository integrity.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
       "rationale": null
     },
     {
@@ -1563,8 +1660,12 @@
       "check": "Inspect the selected Task workspace and all ten canonical role-log paths; reuse exact existing repository conventions.",
       "expected_result": "No duplicate or speculative paths; all required role logs use the exact task workspace.",
       "evidence_required": "GitHub repository tree and structural specialist Work Log.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
       "rationale": null
     },
     {
@@ -1574,8 +1675,12 @@
       "check": "Confirm the three baseline destination paths exist and have canonical ownership.",
       "expected_result": "The local baseline, Safety hand-off and Project Mapping hand-back reuse existing role task-reports.md files.",
       "evidence_required": "Repository tree and existing destination file inspection.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
       "rationale": null
     },
     {
@@ -1585,8 +1690,13 @@
       "check": "Preserve the read-only source, pending Windows manifest and avoid speculative product source/tests or child workspaces.",
       "expected_result": "No source edit, runtime choice, product-source path, extra map partition or future child workspace is created.",
       "evidence_required": "Manifest, source path, Catalog and final changed-path review.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md",
+        "Production/Development/windows-product-build.json",
+        "Production/task-decomposition/main-document.md"
+      ],
       "rationale": null
     },
     {
