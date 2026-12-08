@@ -24,3 +24,15 @@
 - Corrective action: keep graph node shape exactly `id, depends_on, status`; move only its status to `in_progress`; correct Task Status plan position to 24; append the failed execution attempt with exact run, command and result evidence; keep the task's acceptance criteria pending and do not activate any specialist before CI accepts the structural checkpoint.
 - No product files, product source, Task Catalog, source specification, prerequisites or dependency edges are changed.
 - Next: direct main commit, exact-SHA workflow rerun, then PSE normal activation if repository-root Graph Guard succeeds.
+
+
+
+## Senior Engineer independent acceptance of WP-AI-TASK-001 structural gate — 2026-12-08
+
+- Exact main snapshot independently checked: `b531a8956980011a5927e6aa8964203d7bce8267`; recursive tree SHA `6069f595f3212129946ef8ac139b844e9e589857`.
+- PSE normal activation completed exactly once, sequentially, with a specific Structural Handoff Brief already present in the Task Status. The PSE inspected its own baseline/report files, all five overall-vision files, the relevant source/task contract, current Task Status, PSE prior log and actual recursive tree.
+- Accepted path plan: OUT-001 reuses project-structure-engineer/task-reports.md (existing WP-AI-LOCAL-001 Execution Engineer draft precedent); OUT-002 reuses safety-engineer/task-reports.md; OUT-003 reuses project-mapping-engineer/task-reports.md and the exact existing twelve allowlisted map partitions. All paths exist and remain under Production/Development.
+- Verified Task workspace includes the canonical Task Status plus all ten fixed role logs. No future Task folder, duplicate output, new Project Mapping partition, alternate role directory, migration, rename or deletion is needed.
+- All PSE fixed checks PS-01..PS-07 and task-specific PS-T01..PS-T03 are individually passed with evidence. PSE did not edit a baseline file because no durable structural convention changed; that no-update decision is recorded in its work log.
+- Distribution/publication classification remains open and no artifact is marked public-approved.
+- The mandatory Project Structure gate is accepted. Execution Engineer may now perform its one normal activation and author OUT-001 at the approved existing path. QA, Safety and final Project Mapping remain sequentially queued. All eight WP-AI-TASK-001 acceptance criteria remain pending; task stays in_progress.

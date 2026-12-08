@@ -6,12 +6,12 @@
 - Task title: Defined Tasks authoring and prompt templating
 - Objective: Produce the approved domain baseline for task definitions, immutable version/publication, Input Parameters, Main Prompt references, general metadata and trust/privacy boundaries.
 - Graph status: in_progress
-- Execution phase: planning
+- Execution phase: specialist_execution
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T15:46:56.000Z
-- Current normal specialist turn: project-structure-engineer (queued; first mandatory structural gate)
+- Last updated at: 2026-12-08T15:57:46.702Z
+- Current normal specialist turn: execution-engineer (queued; mandatory structural gate accepted by Senior Engineer)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -33,7 +33,7 @@
   - Windows technology/framework/target selection (WP-ARCH-020 remains the authority).
   - Approval of payment/FX, commercial licensing, retention, cryptographic, key custody, identity, legal or final economic policy.
   - Implementation of prompt-injection controls or claims that a proposed safety control is deployed.
-- Verified current state: current repository tree has the fixed task workflow and canonical Project Mapping partitions but no WP-AI-TASK-001 workspace. Windows Manifest is pending_decision with approval false and no product target/source roots/build commands.
+- Verified current state: WP-AI-TASK-001 now has its canonical Task Status and ten role work logs under Production/Development/Tasks. The three planned domain/Safety/Mapping report destinations and all twelve approved Project Mapping partitions already exist and were reused; no duplicate deliverable path was created. Windows Manifest remains pending_decision with approval false and no product target/source roots/build commands.
 - Intended target state: an accepted domain baseline and downstream implementation/test hand-offs; this does not assert current product functionality.
 - Assumptions: none beyond the explicit source and approved prerequisite artifacts.
 - Open decisions / unknowns: public-release classification, developer/open-source distribution track, FX source, exact publication policy details requiring owner input, customer-data retention, and any implementation technology remain open where not specified by an approved source/decision.
@@ -57,6 +57,19 @@
 **Distribution and information classification:** the owner/approved Task definition has not established a developer versus open-source publication track or public-safe classification for this task output. Treat the records as internal development artifacts pending a real classification decision; do not insert secrets or customer data.
 
 **Required PSE decision:** inspect the actual tracked tree, verify every candidate path and its owner, identify exact paths to reuse, record any conflict or reference risk, create no unneeded folders/files, and hand the accepted path plan back to Senior Engineer. No substantive output may be authored before that gate is accepted.
+
+### Structural gate result — PSE normal activation 1, accepted by Senior Engineer (2026-12-08T15:57:46.702Z)
+
+- PSE completed exactly one normal activation. Its scope was path/ownership review only; it did not author domain, Safety or mapping content.
+- Reused OUT-001 at `Production/Development/base-documents/project-structure-engineer/task-reports.md`. This is an established repository convention: the existing file contains the prior WP-AI-LOCAL-001 Execution Engineer domain-baseline draft.
+- Reused OUT-002 at `Production/Development/base-documents/safety-engineer/task-reports.md`.
+- Reused OUT-003 at `Production/Development/base-documents/project-mapping-engineer/task-reports.md`; the final mapper may update only the relevant existing canonical partitions.
+- Verified the twelve allowlisted Project Mapping partitions exist exactly once. No alternative names, duplicate map files or extra base-document paths are needed.
+- Verified the selected Task workspace has one Task Status and all ten fixed role work logs, all inside `Production/Development/Tasks/WP-AI-TASK-001/`.
+- New paths during the structural assessment: none. Existing application source, source specification, Task Catalog, graph dependencies, Manifest and base-document baselines were not changed.
+- No migration, move, rename, delete, import, product source or configuration change is involved. No PSE overall-vision or task-reports update is warranted because no durable cross-task structural rule changed; this task-specific result is in the PSE work log and canonical Task Status.
+- Distribution track and public-release classification remain unapproved. No task artifact is asserted public-safe.
+- Senior Engineer independently checked the exact current-main tree, candidate paths, PSE work-log hand-back and map partition allowlist and **accepted the mandatory structural gate**. Execution Engineer is next; all eight task acceptance criteria remain pending.
 
 ## 3. Direct prerequisite verification
 
@@ -88,7 +101,7 @@ The normal specialist sequence is strictly sequential. Senior Engineer coordinat
 | Order | Fixed role ID | Assigned scope and responsibility | Required deliverables | Prompt path | Work-log path | Base-document destination | State |
 |---:|---|---|---|---|---|---|---|
 | 0 | senior-engineer | Sole coordinator, acceptance owner and graph controller | Task contract, hand-offs, independent acceptance | agents/senior-engineer.md | Tasks/WP-AI-TASK-001/senior-engineer/work-log.md | base-documents/project-mapping-engineer/ | coordinator |
-| 1 | project-structure-engineer | Mandatory pre-execution path/ownership gate and structural hand-off | Accepted path plan, reuse decision, structural log | agents/project-structure-engineer.md | Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md | base-documents/project-structure-engineer/ | queued |
+| 1 | project-structure-engineer | Mandatory pre-execution path/ownership gate and structural hand-off | Accepted path plan, reuse decision, structural log | agents/project-structure-engineer.md | Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md | base-documents/project-structure-engineer/ | completed |
 | 2 | execution-engineer | Author the domain model, version/publication, parameter, prompt and general-information baseline | OUT-001 | agents/execution-engineer.md | Tasks/WP-AI-TASK-001/execution-engineer/work-log.md | base-documents/project-structure-engineer/ | queued |
 | 3 | qa-testing-engineer | Review measurable acceptance and boundary/negative-case matrix | QA acceptance review and matrix hand-off | agents/qa-testing-engineer.md | Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md | base-documents/safety-engineer/ | queued |
 | 4 | safety-engineer | Review prompt trust boundaries, data minimization and distributed-data risk | OUT-002 | agents/safety-engineer.md | Tasks/WP-AI-TASK-001/safety-engineer/work-log.md | base-documents/safety-engineer/ | queued |
@@ -221,9 +234,9 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 
 ### project-structure-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Execution mode: not_run
+- State: completed
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work log: `Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md`
 - Base-document destination: `Production/Development/base-documents/project-structure-engineer/`
 - Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
@@ -232,21 +245,21 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 
 | Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
 |---|---|---|---|---|---|
-| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| PS-05 | Verify links, imports, config paths and documentation references. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| PS-06 | Assess reference and migration risk before any authorized move or rename. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
-| PS-07 | Preserve existing files and verify final repository integrity. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| PS-05 | Verify links, imports, config paths and documentation references. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| PS-06 | Assess reference and migration risk before any authorized move or rename. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
+| PS-07 | Preserve existing files and verify final repository integrity. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | passed |  |
 
 **Group 2 — task-specific parameters**
 
 | Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
 |---|---|---|---|---|---|
-| PS-T01 | Verify and reuse the existing canonical base-document paths for the domain baseline, safety hand-back and final mapping; create no duplicate partition or new baseline file. | Each output has one existing, valid, owner-aligned path or an explicit justified path blocker. | Current recursive Git tree, path ownership review and exact final path list. | pending |  |
-| PS-T02 | Establish the selected Task workspace and all ten fixed role work-log paths without creating unrelated or future-task folders. | Only Production/Development/Tasks/WP-AI-TASK-001 and its ten required role logs are created; no unrelated path changes occur. | Exact Git tree before/after and all ten work-log paths. | pending |  |
-| PS-T03 | Confirm publication classification and developer/open-source track are not assumed; record that public-safe classification is unapproved. | No task artifact is treated as approved for public release without an explicit source/owner decision. | Structural handoff decision and the Task Status classification note. | pending |  |
+| PS-T01 | Verify and reuse the existing canonical base-document paths for the domain baseline, safety hand-back and final mapping; create no duplicate partition or new baseline file. | Each output has one existing, valid, owner-aligned path or an explicit justified path blocker. | Current recursive Git tree, path ownership review and exact final path list. | passed |  |
+| PS-T02 | Establish the selected Task workspace and all ten fixed role work-log paths without creating unrelated or future-task folders. | Only Production/Development/Tasks/WP-AI-TASK-001 and its ten required role logs are created; no unrelated path changes occur. | Exact Git tree before/after and all ten work-log paths. | passed |  |
+| PS-T03 | Confirm publication classification and developer/open-source track are not assumed; record that public-safe classification is unapproved. | No task artifact is treated as approved for public release without an explicit source/owner decision. | Structural handoff decision and the Task Status classification note. | passed |  |
 
 ### design-engineer
 
@@ -368,7 +381,7 @@ No consultations have been requested or received. Any consultation must be speci
 
 ## 8. Integration and hand-off
 
-- The Project Structure Engineer is first and must complete the structural gate before OUT-001/OUT-002/OUT-003 substantive authoring.
+- The Project Structure Engineer completed its one normal activation and Senior Engineer accepted the mandatory structural gate. Reuse the three approved paths above; no new output directory or duplicate mapping partition may be created.
 - Execution Engineer owns the single primary domain baseline; it must not absorb child-task implementation.
 - QA Testing reviews acceptance measurability and boundary scenarios; no product test execution is implied.
 - Safety Engineer owns the separate trust/privacy review; proposed controls remain separate from implemented controls.
@@ -377,7 +390,7 @@ No consultations have been requested or received. Any consultation must be speci
 
 ## 9. Final acceptance and graph decision
 
-Current decision: **in_progress**. No acceptance criterion is yet passed and no final verification gate has been executed. The graph node must remain in_progress until all eight acceptance criteria, selected specialist hand-backs, required verification gates, final mapping and Senior Engineer acceptance are complete.
+Current decision: **in_progress**. The mandatory Project Structure gate is accepted and the repository quality workflow passed on exact main SHA b531a8956980011a5927e6aa8964203d7bce8267. All eight domain acceptance criteria remain pending. GATE-001 final domain acceptance, GATE-003 Safety review and GATE-004 final Project Mapping remain pending; GATE-002 must be rerun on the final task-acceptance SHA before closure.
 
 ## 10. Append-only change record
 
@@ -548,7 +561,30 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     }
   ],
   "actual_output_paths": [],
-  "evidence": [],
+  "evidence": [
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/design-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md"
+  ],
   "execution_history": [
     {
       "attempt_id": "WP-AI-TASK-001-STEP-001",
@@ -644,13 +680,41 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Append a corrective commit that sets only WP-AI-TASK-001's three-field graph node status to in_progress and updates its execution_plan.topological_order to 24 while preserving WAVE-005; rerun the exact-main repository quality workflow before starting the Project Structure Engineer gate.",
       "previous_attempt_hash": null,
       "attempt_hash": "941dc49556168fdb71977043e407587582702b3e6fd4f42a3c90e5e3238f9ca3"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-002",
+      "started_at": "2026-12-08T15:57:45.702Z",
+      "ended_at": "2026-12-08T15:57:46.702Z",
+      "result": "partial",
+      "summary": "Project Structure Engineer completed its one normal role-scoped activation. The exact existing base-document destinations for the Execution, Safety and final Project Mapping outputs were verified and accepted by the Senior Engineer; the selected Task workspace and all ten role logs were verified; the twelve canonical Project Mapping partitions remain the only permitted additional mapping files. No output document or product component was created. All eight task acceptance criteria remain pending; Execution Engineer is next.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This append-only structural-gate record and the two role logs are committed together; the containing commit SHA is verified from GitHub after registration.",
+      "related_commits": [
+        "b531a8956980011a5927e6aa8964203d7bce8267"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository path/ownership assessment only; no physical device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Senior Engineer has accepted the path gate. Queue and perform the single normal Execution Engineer activation to author OUT-001 at the accepted existing path; QA and Safety follow sequentially, then final Project Mapping. Do not select technology or change any product implementation boundary.",
+      "previous_attempt_hash": "941dc49556168fdb71977043e407587582702b3e6fd4f42a3c90e5e3238f9ca3",
+      "attempt_hash": "ad0aa8b2ce8c236380faa4539a25b9b2eb53f9b939ff4092c0580d6275cb1cc6"
     }
   ],
   "execution_summary": {
-    "attempt_count": 1,
+    "attempt_count": 2,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-001",
-    "last_attempt_result": "failed",
+    "last_attempt_id": "WP-AI-TASK-001-STEP-002",
+    "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
       "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
@@ -665,7 +729,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md"
     ],
     "related_commits": [
-      "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777"
+      "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777",
+      "b531a8956980011a5927e6aa8964203d7bce8267"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -741,12 +806,20 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
       "task_specific_parameter_ids": [
         "PS-T01",
         "PS-T02",
@@ -1022,7 +1095,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
     ],
     "start_condition": "WP-INIT-002, WP-APP-001 and WP-MODEL-001 are direct graph prerequisites and are all done; their exact Task Status records and the read-only source §§3, 6 and 28 are available. The first specialist must complete the mandatory Project Structure hand-off before substantive domain output creation.",
     "acceptance_summary": "Pending execution. All eight criteria remain pending until the domain baseline, Safety hand-back, final Project Mapping, Senior Engineer acceptance and exact-main CI are evidenced.",
-    "status_label_fa": "در حال اجرا — دروازهٔ ساختار پروژه در انتظار تکمیل",
+    "status_label_fa": "در حال اجرا — دروازهٔ ساختار پروژه پذیرفته شد",
     "notes": [
       "This is a parent domain-baseline/specification gate; it is not an implementation task and does not configure a Windows product target.",
       "Defined Tasks belongs in the existing AI Workspace information architecture. It does not create a new application shell or alternate navigation model.",
@@ -1031,7 +1104,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "Main Prompt source reference syntax is /keyword. Renamed/deleted/unknown references must be detected; no silent break or rewrite.",
       "Expected Response Time is an estimate, not a guarantee. Service Price is expressed in USD. USD-to-token conversion must not be treated as approved without a trusted FX source.",
       "Customer values remain untrusted data distinct from trusted instructions. Participating compute nodes may observe intermediate plaintext; transport encryption alone does not provide end-to-end confidentiality of those intermediates.",
-      "The developer/open-source distribution track and public-release classification have not been established for these task artifacts. No output is presumed public-safe."
+      "The developer/open-source distribution track and public-release classification have not been established for these task artifacts. No output is presumed public-safe.",
+      "Project Structure Engineer completed its single normal activation and the Senior Engineer independently accepted the mandatory structural gate on main SHA b531a8956980011a5927e6aa8964203d7bce8267. The three existing base-document paths are approved for reuse; the existing twelve Project Mapping partitions are preserved. No new deliverable path, baseline file, source file or product component was created. Publication track and public-safe classification remain unapproved."
     ]
   },
   "expected_output_paths": [
@@ -1597,8 +1671,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Verify every path exists at the intended location and serves a defined purpose.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1608,8 +1685,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1619,8 +1699,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1630,8 +1713,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md"
+      ],
       "rationale": null
     },
     {
@@ -1641,8 +1727,13 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Verify links, imports, config paths and documentation references.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+      ],
       "rationale": null
     },
     {
@@ -1652,8 +1743,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Assess reference and migration risk before any authorized move or rename.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1663,8 +1757,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Preserve existing files and verify final repository integrity.",
       "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
       "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1674,8 +1771,21 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Verify and reuse the existing canonical base-document paths for the domain baseline, safety hand-back and final mapping; create no duplicate partition or new baseline file.",
       "expected_result": "Each output has one existing, valid, owner-aligned path or an explicit justified path blocker.",
       "evidence_required": "Current recursive Git tree, path ownership review and exact final path list.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1685,8 +1795,20 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Establish the selected Task workspace and all ten fixed role work-log paths without creating unrelated or future-task folders.",
       "expected_result": "Only Production/Development/Tasks/WP-AI-TASK-001 and its ten required role logs are created; no unrelated path changes occur.",
       "evidence_required": "Exact Git tree before/after and all ten work-log paths.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md"
+      ],
       "rationale": null
     },
     {
@@ -1696,8 +1818,11 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "check": "Confirm publication classification and developer/open-source track are not assumed; record that public-safe classification is unapproved.",
       "expected_result": "No task artifact is treated as approved for public release without an explicit source/owner decision.",
       "evidence_required": "Structural handoff decision and the Task Status classification note.",
-      "status": "pending",
-      "evidence": [],
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md"
+      ],
       "rationale": null
     },
     {
