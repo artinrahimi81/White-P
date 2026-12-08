@@ -336,6 +336,14 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 | ACC-005 — Unapproved identity/security decisions remain open | passed | Components and Ownership map; Safety Work Log |
 | ACC-006 — Current implementation state separated from target | pending | Final current-tree and mapping verification remains |
 
+
+## 14. CI failure diagnosis and metadata correction — WP-ARCH-007-STEP-004
+
+- Workflow run 48069230405 on exact commit `5f2be26dd2eac2080d345bf65b92c4bd337056a1` failed in the repository-wide execution-record gate.
+- Unit tests, compileall, Windows manifest schema and graph structural validation passed; the Graph Guard without repository scope reported 0 errors and 0 warnings.
+- The only error was `CI_GATE_WITHOUT_RUN_EVIDENCE`: a prior successful GATE-002 record had a verbose environment label instead of the schema's exact required value `CI`.
+- The historical successful run ID 48068140974, HTTPS URL and source SHA are unchanged; only the environment metadata label was normalized to `CI`.
+- The failed run 48069230405 is retained as WP-ARCH-007-STEP-004, with the exact error and repair action. No task acceptance was falsely advanced and the Task remains `in_progress`.
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -575,11 +583,11 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
           "kind": "static_analysis",
           "name": "Exact-commit Graph Guard CI",
           "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-          "environment": "GitHub Actions — White-P task graph quality gate",
+          "environment": "CI",
           "result": "passed",
           "run_id": 48068140974,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48068140974",
-          "note": "Run head_sha exactly matches c6c8536331460bdcce8af573bf14c2c3c3b12740; check 'Task graph and execution-record validation' completed successfully.",
+          "note": "Run head_sha exactly matches c6c8536331460bdcce8af573bf14c2c3c3b12740; check 'Task graph and execution-record validation' completed successfully. Metadata normalization: this is GitHub Actions CI and the canonical schema environment value is exactly CI; run ID, URL, conclusion and head SHA remain unchanged.",
           "skipped_reason": null
         }
       ],
@@ -589,7 +597,7 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "contract_changes": [],
       "follow_up": "Begin the queued Safety Engineer normal activation; the final Project Mapping activation remains pending.",
       "previous_attempt_hash": "33787d0918dd5bc288b0f42cb95a938a4c15af870df7678e15d6e0af12b2ade8",
-      "attempt_hash": "4f02029f06ce49c170228c26c0dfae2da22aa1944a4b19f1d828fdc03707dcb5"
+      "attempt_hash": "a7f9e25276b837af1a5b2f9f7447303b465a6e54938d175974ce46366c837fd5"
     },
     {
       "attempt_id": "WP-ARCH-007-STEP-003",
@@ -630,15 +638,52 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "reopened_reason": null,
       "contract_changes": [],
       "follow_up": "Perform the single final Project Mapping Engineer activation, inspect all required role logs and canonical map partitions, integrate any justified mapping changes, then run exact-current-commit Graph Guard before Senior Engineer closure.",
-      "previous_attempt_hash": "4f02029f06ce49c170228c26c0dfae2da22aa1944a4b19f1d828fdc03707dcb5",
-      "attempt_hash": "ddd85d1e890d3c9713e3b7f14e06a3b98f0558966ce8f769fb64c14083a91fdd"
+      "previous_attempt_hash": "a7f9e25276b837af1a5b2f9f7447303b465a6e54938d175974ce46366c837fd5",
+      "attempt_hash": "107eb4dfc7b4df5bb3335bc3d0bb197524fae1347639973b3314db80f319858b"
+    },
+    {
+      "attempt_id": "WP-ARCH-007-STEP-004",
+      "started_at": "2026-12-08T13:21:19.000Z",
+      "ended_at": "2026-12-08T13:21:27.000Z",
+      "result": "failed",
+      "summary": "The exact-SHA quality workflow on the Safety checkpoint reached the repository-wide execution integrity gate. All unit tests, compile checks, manifest checks and graph structure checks passed, but the schema validator rejected the previously recorded passing GATE-002 evidence because its environment field used a descriptive label rather than the canonical value CI.",
+      "changed_files": [],
+      "commit_sha": null,
+      "commit_sha_reason": "This failed verification attempt is appended to the next corrective checkpoint; no code or task output was changed by the failed workflow.",
+      "related_commits": [
+        "5f2be26dd2eac2080d345bf65b92c4bd337056a1"
+      ],
+      "device_and_host_details_redacted": "Not applicable: GitHub Actions repository quality workflow only; no device/host experiment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit Graph Guard after Safety hand-back",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "failed",
+          "run_id": 48069230405,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48069230405",
+          "note": "Graph structure check passed with 0 errors/0 warnings; repository execution-record integrity failed only with CI_GATE_WITHOUT_RUN_EVIDENCE because the prior GATE-002 passed evidence used environment='GitHub Actions — White-P task graph quality gate' instead of the required exact 'CI'.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": "CI_GATE_WITHOUT_RUN_EVIDENCE on WP-ARCH-007 schema 1.3: GATE-002 passed CI-required evidence requires environment=CI, run_id and an HTTPS URL. The recorded run had valid run ID/URL and was successful on its exact SHA; only the environment label was non-canonical.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Normalize the historical CI environment metadata to the canonical value CI while preserving run ID/URL/result/SHA; append this failed attempt; rerun the workflow on a new repair commit.",
+      "previous_attempt_hash": "107eb4dfc7b4df5bb3335bc3d0bb197524fae1347639973b3314db80f319858b",
+      "attempt_hash": "5c1d31391609d0714267787aedfed36bb5479b4222edce4a290e38c54bd92cb4"
     }
   ],
   "execution_summary": {
-    "attempt_count": 3,
-    "failed_attempt_count": 0,
-    "last_attempt_id": "WP-ARCH-007-STEP-003",
-    "last_attempt_result": "succeeded",
+    "attempt_count": 4,
+    "failed_attempt_count": 1,
+    "last_attempt_id": "WP-ARCH-007-STEP-004",
+    "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
@@ -656,14 +701,17 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
     ],
     "related_commits": [
       "c6c8536331460bdcce8af573bf14c2c3c3b12740",
-      "fdefdbb20e45e5f10cca8292be985e5f1aa1a94a"
+      "fdefdbb20e45e5f10cca8292be985e5f1aa1a94a",
+      "5f2be26dd2eac2080d345bf65b92c4bd337056a1"
     ],
     "tests_passed": [
       "Review the appended WP-ARCH-007 catalogue against main-document.md §§1, 2, 14, 17 and 32 and the WP-ARCH-001 ownership map.",
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Review SAF-01 through SAF-07 and SAF-T01 through SAF-T02 against actor identities, host co-location, operator boundaries and open decisions."
     ],
-    "tests_failed": [],
+    "tests_failed": [
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },

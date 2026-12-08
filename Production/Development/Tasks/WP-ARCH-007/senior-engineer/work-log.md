@@ -32,3 +32,12 @@
 - Likelihood remains unassessed because no deployed identity implementation, runtime telemetry or topology exists; potential impact is recorded separately.
 - Proposed preventative, detection and recovery controls are not claimed implemented or effective.
 - Main hand-back remains: final Project Mapping activation, then exact-current-commit verification and Senior Engineer acceptance.
+
+
+## CI failure diagnosis and corrective action — 2026-12-08
+
+- Workflow 48069230405 on `5f2be26dd2eac2080d345bf65b92c4bd337056a1` completed with failure only in the repository execution-record integrity gate.
+- Unit tests, Python compile, Windows manifest schema and graph structure check passed; graph structural step reported zero errors and zero warnings.
+- Root cause: previously recorded successful GATE-002 evidence used a descriptive environment string, while Graph Guard requires the canonical exact value `CI`.
+- Corrected only that metadata label; preserved the successful run ID 48068140974, URL, result and exact SHA. Added the failed workflow as an append-only execution attempt.
+- Next: push the metadata repair directly to main and verify exact-SHA CI again before Project Mapping hand-back.
