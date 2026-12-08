@@ -21,3 +21,11 @@
 - **Correction to prior coordinator calculation:** Graph Guard's actual deterministic wave-batched topological algorithm assigns WP-AI-LOCAL-001 position 23 in WAVE-005. The bootstrap Task Status and step-1 commit message had recorded position 6; the Wave identifier was correct. Task Status is corrected to position 23 in this checkpoint. The published commit message is not rewritten.
 - Exact-SHA CI run 48019694629 on a280ee0876bd741c546eff72283ce3c9953451d2 passed unit tests, compileall, manifest schema and standalone graph validation but failed the repository-root planning/execution validation. The known topological-order mismatch is corrected; this workflow remains reported as failed until a new exact-SHA run passes.
 - Next: activate Execution Engineer as the Catalog primary owner and author OUT-001 only after the completed structural gate.
+
+
+## 2026-12-08T08:35:00Z — CI diagnosis and canonical parameter table correction
+
+- Exact-main workflow run 48020446686 on commit 5660d5f0d75786bc47232a842692fe2780781968 completed with failure at repository-root execution-record validation.
+- The complete job log (job 147319928939) identified 107 errors: 81 fixed-parameter Markdown row mismatches, 18 task-specific Markdown row mismatches, one senior-engineer task-specific ID-list mismatch, and seven missing/ill-typed attempt context fields. The preceding unit tests, compileall, Build Manifest schema and standalone Graph Guard steps were successful.
+- Corrective action: add one canonical Markdown row for every fixed and task-specific parameter (99 total), align Senior Engineer's SE-T01/SE-T02 ID list, and complete the required non-applicable device/model/upgrade snapshot and commit reason fields in the attempt record. Recalculate the canonical SHA-256 attempt hash. Preserve the failed CI run as failed evidence; no quality gate is represented as passing.
+- Topological position is 23 / WAVE-005. Project Structure preflight is complete; next specialist is Execution Engineer.

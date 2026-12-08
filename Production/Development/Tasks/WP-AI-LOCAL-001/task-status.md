@@ -19,6 +19,234 @@
 
 ## Canonical machine-readable record
 
+- Topological position / Wave: `23 / WAVE-005` (derived by Graph Guard's stable wave-batched algorithm).
+
+## Canonical role parameter registers — Group 1 and Group 2
+
+### senior-engineer
+
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
+- Not-applicable reason: Senior Engineer performs mandatory orchestration and acceptance; there is no separate normal specialist activation. Coordinator checks remain in the Group 1 parameter register and coordinator Work Log.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | pending |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | pending |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | passed |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | not_applicable |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | not_applicable |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | not_applicable |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | not_applicable |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | The coordinator check is satisfied for WP-AI-LOCAL-001 at the pinned baseline; final acceptance remains pending until all outputs and final CI are reviewed. | Exact pinned repository paths, source sections, Task Status, role prompt, prior Task acceptance record or final CI evidence as applicable. | not_applicable |
+
+Task-specific Group 2 checks:
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SE-T01 | Preserve the exact source §2/§5/§29 requirements and the Task Catalog's five-child ownership boundary. | All outputs map to source clauses and no child deliverable is absorbed into the parent. | Source sections, Catalog entry, graph and child-task identifiers. | pending |
+| SE-T02 | Confirm the three graph-listed direct edges are validated and retain sequential scheduling. | All three direct predecessor records show done and validated; one Task remains active. | Graph snapshot, predecessor records and source-baseline record. | pending |
+
+### execution-engineer
+
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/execution-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| EX-01 | Conform to approved requirements and the exact task scope. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| EX-02 | Verify implementation logic and relevant state transitions. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+
+Task-specific Group 2 checks:
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| EX-T01 | Specify local execution as host-local and independent of AI compute-node and blockchain participation. | Explicit local-only data/control boundary and component ownership; remote/distributed operation is separate. | Local execution architecture and source traceability. | pending |
+| EX-T02 | Define resource inventory and deterministic compatibility outcome semantics. | All required dimensions and all three source-defined outcomes are specified, with provisional threshold and missing-data handling. | Hardware inventory/compatibility contract and boundary cases. | pending |
+| EX-T03 | Define acquisition/verification/activation and local inference/session lifecycle states. | Exact-version evidence is consumed; unverified/partial artifacts fail closed; lifecycle and failure states are explicit. | Lifecycle/state tables and child responsibility trace. | pending |
+| EX-T04 | Keep child-task scope, approved-tech boundary and open decisions intact. | No product code, runtime choice, licence conclusion or performance guarantee is introduced. | Catalog, Manifest, open-decision map and final text review. | pending |
+
+### qa-testing-engineer
+
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/qa-testing-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/safety-engineer`.
+- Not-applicable reason: This Task produces a domain specification, not executable product behavior. Senior Engineer reviews documentation acceptance and exact-main repository CI; executable feature tests belong to implementation child tasks.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| QA-01 | Map every acceptance criterion to a check. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| QA-02 | Verify valid and normal/positive workflows. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| QA-04 | Test boundary values and state transitions. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| QA-05 | Verify relevant component integration and contracts. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| QA-06 | Check for regressions in related existing behavior. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| QA-08 | Record defects, severity, evidence, and retest results. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+
+### safety-engineer
+
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/safety-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/safety-engineer`.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| SAF-04 | Identify preventive controls. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+
+Task-specific Group 2 checks:
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SAF-T01 | Define host-local prompts, session state, model files and outputs as local data assets with an explicit no-remote-compute boundary. | Local mode does not silently transfer prompt/content to volunteer compute nodes or blockchain. | Data flow and local trust-boundary review. | pending |
+| SAF-T02 | Define trusted acquisition, exact revision binding, integrity/authenticity distinction and fail-closed activation. | No partial/unverified artifact is activated; provenance evidence is separate from digest correctness. | Threat/failure matrix and model-baseline linkage. | pending |
+| SAF-T03 | Define safe failure for download, storage, driver, runtime, memory and inference interruptions. | No secrets or sensitive prompts are exposed in logs; interrupted operations have explicit cleanup/recovery requirements. | Risk, control, residual-risk and recovery matrix. | pending |
+
+### project-structure-engineer
+
+- State: `completed`; normal activation count: `1`; execution mode: `same_assistant_sequential_role_scoped_pass`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/project-structure-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | passed |
+| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | passed |
+| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | passed |
+| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | passed |
+| PS-05 | Verify links, imports, config paths and documentation references. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | passed |
+| PS-06 | Assess reference and migration risk before any authorized move or rename. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | not_applicable |
+| PS-07 | Preserve existing files and verify final repository integrity. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | passed |
+
+Task-specific Group 2 checks:
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PS-T01 | Inspect the selected Task workspace and all ten canonical role-log paths; reuse exact existing repository conventions. | No duplicate or speculative paths; all required role logs use the exact task workspace. | GitHub repository tree and structural specialist Work Log. | passed |
+| PS-T02 | Confirm the three baseline destination paths exist and have canonical ownership. | The local baseline, Safety hand-off and Project Mapping hand-back reuse existing role task-reports.md files. | Repository tree and existing destination file inspection. | passed |
+| PS-T03 | Preserve the read-only source, pending Windows manifest and avoid speculative product source/tests or child workspaces. | No source edit, runtime choice, product-source path, extra map partition or future child workspace is created. | Manifest, source path, Catalog and final changed-path review. | passed |
+
+### design-engineer
+
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/design-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/design-engineer`.
+- Not-applicable reason: No visual design system, screen, page, or UI appearance is being changed.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| DE-01 | Maintain coherent visual identity. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| DE-02 | Ensure shared components and patterns are consistent. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| DE-03 | Define consistent colors, tokens, contrast and semantic states. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| DE-04 | Specify readable typography and hierarchy. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| DE-05 | Check layout, spacing, alignment, density and content priority. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| DE-06 | Specify relevant loading, empty, success, warning, error, disabled, selected and focus states. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| DE-07 | Consider Windows desktop sizes, resizing and scaling. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| DE-08 | Provide measurable, implementation-ready specifications. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+
+### ux-interaction-engineer
+
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/ux-interaction-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/ux-interaction-engineer`.
+- Not-applicable reason: This Task does not redefine navigation or user interaction behavior; session controls and user-facing flows remain bounded by existing requirements and downstream tasks.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| UX-01 | Map the user goal and complete interaction flow. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| UX-02 | Ensure controls, terms, decisions and feedback are understandable. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| UX-03 | Remove unnecessary steps and cognitive load without weakening safety. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| UX-04 | Prevent avoidable user errors through clear constraints and feedback. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| UX-05 | Address loading, empty, progress, success, error, cancellation and timeout states. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| UX-06 | Provide suitable retry, resume, undo and recovery paths. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| UX-07 | Consider keyboard use, focus, readability and accessibility. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| UX-08 | Preserve terminology, navigation and predictable state transitions. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+
+### feasibility-engineer
+
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/feasibility-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer`.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| FE-01 | Assess technical feasibility and platform/architecture constraints. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| FE-02 | Assess effort, duration and sequencing realistically. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| FE-05 | List assumptions and evidence required to validate them. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| FE-06 | State estimate confidence, uncertainty and missing information. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| FE-07 | Compare realistic alternatives and fallbacks. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+
+Task-specific Group 2 checks:
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| FE-T01 | Assess CPU/GPU/VRAM/RAM/storage/driver/runtime/context capacity inputs and their measurement provenance. | Every critical metric has a source/measurement expectation and uncertainty. | Hardware inventory table and feasibility review. | pending |
+| FE-T02 | Retain the 20% compatibility reserve as provisional until representative benchmarks calibrate it. | No performance claim or calibration is invented; threshold boundaries are testable. | Compatibility rule and benchmark-dependency note. | pending |
+| FE-T03 | Identify resource, platform, external-source and maintenance unknowns without selecting unapproved technologies. | Unknowns and decision owners are explicit; alternatives remain open where approval is pending. | Feasibility hand-off and open-decision list. | pending |
+
+### idea-alignment-engineer
+
+- State: `not_applicable`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/idea-alignment-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
+- Not-applicable reason: The Task preserves owner-authored local inference requirements and does not change the product purpose or value proposition.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| IA-01 | Check alignment with the approved product purpose. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| IA-02 | Preserve the intended value proposition. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| IA-03 | Check fit with target users and documented needs. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| IA-04 | Respect approved scope, exclusions and decisions. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| IA-05 | Detect feature creep, assumption-driven changes and goal substitution. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+| IA-06 | Explain long-term impact and fidelity to user intent. | The fixed check is outside the accepted scope and no normal specialist activation is assigned. | Exact Task Catalog scope and Senior Engineer role-selection rationale. | not_applicable |
+
+### project-mapping-engineer
+
+- State: `queued`; normal activation count: `0`; execution mode: `not_run`.
+- Work log: `Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md`.
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer`.
+
+| Parameter ID | Exact canonical fixed check | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PM-01 | Identify all relevant current and planned components. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| PM-04 | Map component links, contracts, data flows and control flows. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| PM-05 | Reference actual repository paths, source sections and evidence. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back. | The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check. | pending |
+
+Task-specific Group 2 checks:
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| PM-T01 | Map local execution requirements to components, contracts, outputs and the five child work packages. | Stable traceability IDs connect source clauses, component ownership, acceptance and child tasks. | Task report and relevant canonical map partitions. | pending |
+| PM-T02 | Record actual-versus-target implementation state and preserve all open decision gates. | No model runtime/product code or approved technology is claimed; missing implementation is stated as observed. | Repository tree, manifest and Task Status evidence. | pending |
+| PM-T03 | Verify all ten work logs, selected-role activation counts and evidence-to-acceptance links before hand-back. | Every canonical role log exists; role states and acceptance evidence reconcile with Task Status. | All ten work logs, Task Status, output paths and CI run. | pending |
+
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -200,7 +428,7 @@
       "started_at": "2026-12-08T11:58:00+03:30",
       "ended_at": "2026-12-08T08:30:30.470Z",
       "result": "partial",
-      "summary": "Created and published the canonical Schema 1.4 Task Status, changed only WP-AI-LOCAL-001 to in_progress in the three-field graph, and provisioned all ten canonical role Work Logs. Online tree inspection confirmed the selected workspace paths and all three existing report destinations. The exact-SHA quality workflow passed unit tests, compileall, manifest schema and standalone graph validation but failed repository-root execution-record validation; the Task Status topological_order was recorded as 6 instead of the Graph Guard-derived 23. This is corrected in the next checkpoint. No substantive domain baseline output or product implementation is claimed.",
+      "summary": "Created and published the canonical Schema 1.4 Task Status, changed only WP-AI-LOCAL-001 to in_progress in the three-field graph, and provisioned all ten canonical role Work Logs. Online tree inspection confirmed the selected workspace paths and all three existing report destinations. The exact-SHA quality workflow passed unit tests, compileall, manifest schema and standalone graph validation but failed repository-root execution-record validation. The complete CI job log identified missing Markdown parameter tables for all fixed and task-specific checks, an unlisted senior-engineer task-specific ID set, and required project-attempt device/model/snapshot detail fields. These format omissions are corrected in the next checkpoint. No substantive domain baseline output or product implementation is claimed.",
       "changed_files": [
         "Production/Development/dependency-graph.json",
         "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
@@ -239,8 +467,8 @@
           "note": "Exact SHA a280ee0876bd741c546eff72283ce3c9953451d2. Unit tests, compileall, Product Build Manifest schema and standalone dependency Graph Guard passed. Repository-root execution-record validation failed; the topological_order mismatch (6 recorded, 23 derived) is a confirmed correction target. The workflow run is recorded as failed; it is not represented as a passing gate."
         }
       ],
-      "follow_up": "Correct topological_order to 23 while retaining WAVE-005, complete the mandatory Project Structure Engineer review, and rerun exact-main repository quality validation on the corrective commit.",
-      "failure_details": "The exact-SHA repository-root Graph Guard step failed after the earlier workflow steps succeeded. The stable wave-batched Graph Guard algorithm gives WP-AI-LOCAL-001 topological_order 23 / WAVE-005; the initial bootstrap record incorrectly used 6 / WAVE-005.",
+      "follow_up": "Correct the Task Status Markdown parameter registers, align senior-engineer task-specific parameter IDs, complete the mandatory project-attempt context fields and keep topological_order 23 / WAVE-005; rerun exact-main repository quality validation.",
+      "failure_details": "The exact-SHA repository-root Graph Guard step failed after the earlier workflow steps succeeded. The job log reported 107 errors: 81 FIXED_PARAMETER_MARKDOWN_MISMATCH, 18 TASK_PARAMETER_MARKDOWN_MISMATCH, one TASK_PARAMETER_ID_SET_MISMATCH and seven missing/ill-typed project-attempt context-field findings.",
       "blocked_reason": null,
       "reopened_reason": null,
       "contract_changes": [],
@@ -249,7 +477,11 @@
         "a280ee0876bd741c546eff72283ce3c9953451d2"
       ],
       "previous_attempt_hash": null,
-      "attempt_hash": "f614b720c1c419edf88819de7d546ccb42dfe3144d881f733b182134d3460047"
+      "attempt_hash": "c34d736e76b4102e81148323623a124b56cf35dcd620a26397dc113ba25e1add",
+      "commit_sha_reason": "Not applicable: commit_sha is present and identifies the bootstrap commit that contains this checkpoint.",
+      "device_and_host_details_redacted": "Not applicable — no physical device or local host runtime was accessed; this attempt used GitHub repository metadata and Actions only.",
+      "model_revision_and_sha256": "Not applicable — no model artifact was downloaded, opened, hashed or executed during the workspace bootstrap.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable — no upgrade, installation, migration or product-state transition was performed."
     }
   ],
   "execution_summary": {
@@ -292,7 +524,10 @@
       "work_log_path": "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
       "fixed_parameter_ids": [],
-      "task_specific_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "SE-T01",
+        "SE-T02"
+      ],
       "not_applicable_reason": "Senior Engineer performs mandatory orchestration and acceptance; there is no separate normal specialist activation. Coordinator checks remain in the Group 1 parameter register and coordinator Work Log."
     },
     {
