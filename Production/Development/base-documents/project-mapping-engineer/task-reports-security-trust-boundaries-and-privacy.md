@@ -322,3 +322,56 @@ Required outcomes are fail-closed: unapproved source or floating revision cannot
 - WP-SECURITY-004 and relevant cross-cutting security tasks: supply-chain, trust roots, execution isolation, node/privacy and revocation controls.
 
 No penetration test, parser fuzzing, malicious model-artifact test, cryptographic verification, runtime sandbox test, model download, legal review or on-device inference test was run. The successful repository quality workflow validates repository tools/records only. No residual risk is accepted or waived by this map.
+
+
+## WP-AI-LOCAL-001 — Local execution trust boundaries, threats and privacy mapping — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. **Primary safety evidence:** Safety Engineer OUT-002 in Production/Development/base-documents/safety-engineer/task-reports.md; 14 threat scenarios LOC-R01..LOC-R14; source §§2, 4–5 and 28–29. This map indexes risk/control requirements; it does not assert deployed controls or security effectiveness.
+
+### 1. Assets and local trust zones
+
+| Asset / boundary ID | Asset or trust boundary | Security property / data class | Owner / consumer | Evidence and state |
+|---|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-TB-001 | Model source and revision → acquisition component | Source identity, official/approved origin, immutable revision, redirect chain and exact artifact inventory; external source data is untrusted until checked | WP-MODEL-001; WP-AI-LOCAL-011 | source_defined; no source allowlist or acquisition adapter implemented |
+| MAP-WP-AI-LOCAL-001-TB-002 | Staging transfer → manifest/integrity/authenticity gate → verified cache | Artifact bytes, expected size/digest/signature evidence, completeness and eligibility; incomplete or mismatched artifacts must not become active | WP-MODEL-001; WP-AI-LOCAL-012/013 | source-defined and OUT-002 proposed controls; no verifier/cache implementation |
+| MAP-WP-AI-LOCAL-001-TB-003 | Verified model cache → parser/runtime | Verified revision remains pinned; model metadata/weights remain untrusted input to the loader; least privilege/isolation required | WP-AI-LOCAL-014/015/016 | runtime/provider and isolation not selected; no executable loader |
+| MAP-WP-AI-LOCAL-001-TB-004 | Host probe source → compatibility decision | Device identity, CPU/GPU, RAM/VRAM, storage, driver/runtime values with units, freshness and provenance | WP-AI-LOCAL-007/008/009 | no Windows host probe or capability snapshot observed |
+| MAP-WP-AI-LOCAL-001-TB-005 | Local session/runtime → application UI and history | Prompts, messages, context, intermediate buffers and generated private outputs are confidential host-local data | WP-AI-LOCAL-017/018 and accepted WP-APP-001 shell boundary | source and OUT-002 privacy requirements; no session service or data-store enforcement observed |
+| MAP-WP-AI-LOCAL-001-TB-006 | Local application/runtime → diagnostics and support evidence | Diagnostics may contain sensitive prompts, outputs, paths or secrets; only redacted operational context is permitted | WP-AI-LOCAL-016/018 and Safety/security owners | proposed redaction requirement; no logging implementation or redaction test observed |
+| MAP-WP-AI-LOCAL-001-TB-007 | Local inference boundary ↔ AI Compute Network / Blockchain Network | Local prompts/context/intermediates do not flow to volunteer compute nodes or blockchain in local mode; network create/join is a separate explicit action | Local execution parent; network and chain tasks own their distinct interfaces | source §§1.2/5 and OUT-001 §8; no local runtime or egress test exists |
+| MAP-WP-AI-LOCAL-001-TB-008 | User-scoped local storage/cache and Windows host | File ownership, temporary-file safety, active-version pinning, local session confidentiality and residual OS/administrator trust | WP-AI-LOCAL-012/013/016/017; platform decision owner | design requirement only; Windows target/storage/permission technology not approved |
+
+### 2. Threat-to-component and control traceability
+
+The Safety Engineer OUT-002 records 14 task-scoped scenarios. Their identifiers are retained here to preserve traceability; risk labels are qualitative design-time assessments, not measured incident probabilities.
+
+| Safety threat ID | Scenario summary | Primary mapped boundary / component | Required treatment and evidence status |
+|---|---|---|---|
+| LOC-R01 | Source, mirror or redirect substitution | TB-001 / COMP-003 | Approved-origin policy, requested/final URI and redirect recording, reject unknown origin; proposed, not implemented |
+| LOC-R02 | Mutable tag/branch or display name changes the model bytes | TB-001 / COMP-003 | Immutable revision and complete artifact inventory bound across catalogue, manifest, cache and session; proposed |
+| LOC-R03 | Truncated, corrupt, incomplete or post-verification replaced artifact | TB-002 / COMP-003 | Per-artifact verification, completeness, staging/active separation, atomic promotion and quarantine; proposed |
+| LOC-R04 | Digest treated as publisher authenticity or compromised signing path | TB-001/TB-002 / WP-MODEL-001 | Keep provenance, integrity and authenticity separate; signer trust/key lifecycle requires owner/security decision; open |
+| LOC-R05 | Malformed model/configuration/parser causes unsafe runtime behavior | TB-003 / COMP-004 | Treat artifact as untrusted loader input; constrain parser/runtime privilege and test containment; runtime/isolation unselected |
+| LOC-R06 | Compromised, unpinned or incompatible runtime/native dependency | TB-003 / COMP-004 | WP-ARCH-020 approval, pinned/reviewed dependencies and supported format/device matrix; not selected |
+| LOC-R07 | Prompt/context/output/secrets leak through log, crash report, telemetry or silent remote fallback | TB-005/TB-006/TB-007 / COMP-005 | Local boundary, no silent remote failover, redact sensitive payloads; proposed, not runtime-tested |
+| LOC-R08 | Other local process/account accesses cache/session/temp data | TB-008 / COMP-003/005 | User-scoped storage permissions, safe temporary paths and explicit encryption/recovery decisions; not implemented/approved |
+| LOC-R09 | Large/malicious metadata exhausts disk/memory or causes instability | TB-002/TB-004 / COMP-001/003/004 | Bounded transfer, storage and resource preflight, quotas, cancellation and release; numerical limits remain child/benchmark-owned |
+| LOC-R10 | TOCTOU race, concurrent install, cleanup or unload alters active content | TB-002/TB-003/TB-008 / COMP-003/004 | Immutable session pinning, atomic cache activation, active reference/lease protection and guarded lifecycle; proposed |
+| LOC-R11 | Stale/inaccurate hardware or driver observations create false compatibility pass | TB-004 / COMP-001/002 | Record method/time/confidence, invalidate material changes and fail incomplete on missing mandatory input; no probes tested |
+| LOC-R12 | Failed load/cancel/crash leaves partial artifacts, reserved resources or misleading final response | TB-002/TB-003/TB-005 / COMP-003/004/005 | Safe cleanup, release reservations, preserve verified version and separate partial from completed output; no product test |
+| LOC-R13 | Model output later treated as trusted instruction by tool/file integration | TB-005/TB-006 / COMP-005 | Treat model output/metadata as untrusted data; any future tool action requires a separate authorization boundary; no tool feature claimed |
+| LOC-R14 | Downloadable/open label interpreted as permission for all use contexts | TB-001/TB-002 / WP-MODEL-001 and COMP-003 | Exact-version/artifact-scope licence assessment per local, commercial, transfer, cache, redistribution and user-download context; no legal clearance |
+
+### 3. Data-flow protection and local privacy boundary
+
+The local-data set includes prompts, messages, conversation context, private user inputs, generated private outputs, local model artifacts, runtime inputs/intermediates, session identifiers and potentially sensitive paths/hardware metadata. The map distinguishes:
+
+- **Allowed local operation:** user input → local session → approved local runtime → local output/history, with revision/session binding.
+- **Separate acquisition network operation:** approved model source/catalogue → exact-version artifacts and provenance evidence → local staging/cache. This does not authorize prompt upload or remote inference.
+- **Prohibited implicit flow:** local prompt/context/intermediate/output → volunteer compute node, AI Compute Network, blockchain, or remote fallback without a separate explicit and approved operation.
+- **Diagnostics flow:** structured error/status and non-sensitive operational evidence may flow to the UI/diagnostic record only after redaction; prompt bodies, secrets, private outputs and recovery material are not ordinary log payloads.
+
+### 4. Control implementation/effectiveness boundary
+
+No product security control is classified verified_implemented. OUT-002 is a design-level Safety Engineer review and GATE-002 passed only at that scope. Repository-quality CI does not prove runtime isolation, file permission enforcement, egress prevention, log redaction, cryptographic trust, safe artifact promotion, penetration-test coverage or legal approval. The exact runtime sandbox, source allowlist, digest/signature algorithm, trust roots, key lifecycle, encryption-at-rest, retention and telemetry policy remain open under their owning tasks/owner decisions.
+
