@@ -5,13 +5,13 @@
 - Task ID: WP-AI-TASK-001
 - Task title: Defined Tasks authoring and prompt templating
 - Objective: Produce the approved domain baseline for task definitions, immutable version/publication, Input Parameters, Main Prompt references, general metadata and trust/privacy boundaries.
-- Graph status: in_progress
+- Graph status: done
 - Execution phase: specialist_execution
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T20:35:13.961Z
-- Current normal specialist turn: senior-engineer (content acceptance complete; exact-SHA GATE-002 pending on this checkpoint commit)
+- Last updated at: 2026-12-08T20:38:31.000Z
+- Current normal specialist turn: senior-engineer (final acceptance and graph closure completed)
 - Orchestration state: active
 
 ## 2. Source interpretation and task boundaries
@@ -405,9 +405,9 @@ No consultations have been requested or received. Any consultation must be speci
 
 ## 9. Final acceptance and graph decision
 
-Current decision: **in_progress pending exact-SHA GATE-002 on the acceptance-checkpoint commit**. GATE-001 Senior Engineer domain-baseline acceptance passed; GATE-003 Safety specialist review passed at the specified trust/privacy review boundary; GATE-004 Project Mapping final traceability hand-back passed. Senior Engineer independently reviewed all eight acceptance criteria and accepted them at the domain-baseline/specification scope. OUT-001, OUT-002 and OUT-003 are verified outputs, and SE-07/SE-13 are passed.
+Current decision: **done**. Senior Engineer independently accepted ACC-001..ACC-008 at the domain-baseline/specification scope and verified OUT-001, OUT-002 and OUT-003. GATE-001 passed; GATE-002 passed on exact acceptance checkpoint SHA `1f6f4ae36381b26e58637b8fa2df4cbb88f69460` (GitHub Actions run 48155992185, all 11 steps); GATE-003 Safety hand-back passed; GATE-004 Project Mapping final traceability hand-back passed. Senior Engineer fixed checks SE-07 and SE-13 are passed.
 
-The exact-main repository-quality workflow passed all 11 steps on parent checkpoint SHA `8d7797f5450b6844083ab3b62e38f45953ae8429` (run 48154518644). This acceptance-record commit must receive its own exact-SHA GATE-002 run before graph closure. Keep the graph node `in_progress` until that run succeeds.
+The three-field graph node and this canonical Task Status now both record `done`. The current direct-main closure commit triggers its own repository-quality workflow, which independently validates the closed graph and status record.
 
 This Task is a domain-baseline/specification gate only. It does not claim an implemented Defined Tasks UI, prompt parser, order/database runtime, deployed security control, Windows executable, Build, Publish or runtime acceptance. WP-ARCH-020/Windows Manifest remains owner-unapproved and pending_decision. FX/payment, token grammar details, retention, crypto/key lifecycle, node trust and legal/privacy decisions remain open or assigned to their owners.
 
@@ -436,7 +436,7 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
 {
   "schema_version": "1.4",
   "task_id": "WP-AI-TASK-001",
-  "graph_status": "in_progress",
+  "graph_status": "done",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "not_versioned",
@@ -1129,12 +1129,85 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Verify the direct-main acceptance checkpoint commit and GATE-002 on its exact SHA. Only after that succeeds should Senior Engineer set the graph node to done in a separate closure commit; that closure commit must receive its own exact-SHA quality run.",
       "previous_attempt_hash": "88f1b3fff8680ac7bfe3a9c8bdc5bd374dc165a186e9fd6df8a67f025e95327f",
       "attempt_hash": "8c9fe0b9a63ec0989cf010d9bc876ec2b68465c6e30cd2edfbb5ef19206364f4"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-013",
+      "started_at": "2026-12-08T20:38:30.000Z",
+      "ended_at": "2026-12-08T20:38:31.000Z",
+      "result": "succeeded",
+      "summary": "Senior Engineer closed WP-AI-TASK-001 after independently accepting ACC-001..ACC-008 at the domain-baseline/specification scope, verifying OUT-001..OUT-003 and all required hand-offs, and confirming all four required verification gates. GATE-002 passed on the exact acceptance checkpoint SHA 1f6f4ae36381b26e58637b8fa2df4cbb88f69460 (run 48155992185, all 11 steps). The graph node and canonical Task Status are changed to done in this direct-main closure commit. No product implementation, Windows Build, runtime behavior, parser or deployed security control is claimed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
+        "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
+        "Production/Development/dependency-graph.json"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This closure record and graph status transition are committed atomically in the current direct-main commit; GitHub resolves the resulting commit SHA after registration.",
+      "related_commits": [
+        "1f6f4ae36381b26e58637b8fa2df4cbb88f69460"
+      ],
+      "device_and_host_details_redacted": "Not applicable: domain-baseline/documentation acceptance and repository-quality CI only; no product device or runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "name": "GATE-001 — Senior Engineer domain-baseline acceptance",
+          "command": "Manual review of OUT-001, OUT-002 and OUT-003 against source §§3, 6 and 28, Task Catalog, execution breakdown, direct prerequisites and ACC-001..ACC-008",
+          "result": "passed",
+          "environment": "Senior Engineer manual acceptance review",
+          "run_id": null,
+          "url": null,
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "note": "All eight acceptance criteria, the three verified outputs, all relevant evidence and downstream work-package boundaries were independently accepted at the domain-baseline/specification scope."
+        },
+        {
+          "name": "GATE-002 — exact-SHA repository quality workflow",
+          "command": "GitHub Actions workflow .github/workflows/quality.yml on push to main",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48155992185,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48155992185",
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "note": "All 11 workflow steps passed on exact main SHA 1f6f4ae36381b26e58637b8fa2df4cbb88f69460: unit tests, Python compileall, Windows Manifest schema, graph-only validation and repository-root Graph Guard."
+        },
+        {
+          "name": "GATE-003 — Safety Engineer trust/privacy hand-back",
+          "command": "Manual review of OUT-002 and the Safety Engineer Work Log for instruction precedence, customer-input minimization, prompt-injection threats and distributed-compute disclosure",
+          "result": "passed",
+          "environment": "Safety specialist review",
+          "run_id": null,
+          "url": null,
+          "gate_id": "GATE-003",
+          "kind": "security",
+          "note": "The Safety hand-back is complete; proposed controls remain distinct from deployed controls, customer values remain untrusted, participating-node intermediate-data visibility is disclosed, and unresolved retention/cryptography/identity/legal decisions remain unapproved."
+        },
+        {
+          "name": "GATE-004 — Project Mapping final traceability hand-back",
+          "command": "Manual review of MAP-WP-AI-TASK-001-001 and the twelve existing canonical Project Mapping partitions",
+          "result": "passed",
+          "environment": "Project Mapping hand-back and Senior Engineer review",
+          "run_id": null,
+          "url": null,
+          "gate_id": "GATE-004",
+          "kind": "documentation",
+          "note": "The Project Mapping hand-back passed; ten relevant canonical partitions were updated, two inspected_no_change, and source/requirement/output/acceptance/downstream-child traceability was independently checked."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "WP-AI-TASK-001 is done as a domain-baseline/specification gate. WP-AI-TASK-002..005 can proceed only under their graph prerequisites and retain their own implementation/test scope. Windows implementation remains governed by WP-ARCH-020 and the pending owner-approved Manifest.",
+      "previous_attempt_hash": "8c9fe0b9a63ec0989cf010d9bc876ec2b68465c6e30cd2edfbb5ef19206364f4",
+      "attempt_hash": "a2cef0385243c9b94579ec969b796f4204f8e88cf2371d4bb318112ffb7b25d"
     }
   ],
   "execution_summary": {
-    "attempt_count": 12,
+    "attempt_count": 13,
     "failed_attempt_count": 3,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-012",
+    "last_attempt_id": "WP-AI-TASK-001-STEP-013",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
@@ -1160,7 +1233,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+      "Production/Development/dependency-graph.json"
     ],
     "related_commits": [
       "78ae69d3a9e1387580ad0d2244fd66d5c9d1b777",
@@ -1173,7 +1247,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "a4bc04c973f54cdf4eeefd0018c3a0691ad824a9",
       "47a2f04503319f0646c34b0350cab2a097d07a0c",
       "c40376bee56c6d923797ee381f47728895fc0272",
-      "8d7797f5450b6844083ab3b62e38f45953ae8429"
+      "8d7797f5450b6844083ab3b62e38f45953ae8429",
+      "1f6f4ae36381b26e58637b8fa2df4cbb88f69460"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -1182,7 +1257,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
       "Manual review of OUT-001, OUT-002 and OUT-003 against source §§3, 6 and 28, Task Catalog, execution breakdown, direct prerequisites and ACC-001..ACC-008",
       "Manual review of OUT-002 and the Safety Engineer Work Log for instruction precedence, customer-input minimization, prompt-injection threats and distributed-compute disclosure",
-      "Manual review of MAP-WP-AI-TASK-001-001 and the twelve existing canonical Project Mapping partitions"
+      "Manual review of MAP-WP-AI-TASK-001-001 and the twelve existing canonical Project Mapping partitions",
+      "GitHub Actions workflow .github/workflows/quality.yml on push to main"
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
@@ -1616,8 +1692,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       }
     ],
     "start_condition": "WP-INIT-002, WP-APP-001 and WP-MODEL-001 are direct graph prerequisites and are all done; their exact Task Status records and the read-only source §§3, 6 and 28 are available. The first specialist must complete the mandatory Project Structure hand-off before substantive domain output creation.",
-    "acceptance_summary": "Senior Engineer independently accepted ACC-001..ACC-008 at the documented domain-baseline scope. OUT-001, OUT-002 and OUT-003 are verified. GATE-001, GATE-003 and GATE-004 passed; GATE-002 must pass on this acceptance-checkpoint commit before graph closure. No product implementation or runtime behavior is claimed.",
-    "status_label_fa": "پذیرش محتوایی انجام شد — در انتظار تأیید CI همین SHA",
+    "acceptance_summary": "Senior Engineer accepted ACC-001..ACC-008 at the domain-baseline/specification scope. OUT-001, OUT-002 and OUT-003 are verified. GATE-001 through GATE-004 passed, including exact-SHA GATE-002 run 48155992185 on acceptance checkpoint 1f6f4ae36381b26e58637b8fa2df4cbb88f69460. No product implementation, Windows Build/Publish, runtime behavior or deployed security control is claimed.",
+    "status_label_fa": "تکمیل و پذیرش دامنه‌ای تأیید شد",
     "notes": [
       "This is a parent domain-baseline/specification gate; it is not an implementation task and does not configure a Windows product target.",
       "Defined Tasks belongs in the existing AI Workspace information architecture. It does not create a new application shell or alternate navigation model.",
