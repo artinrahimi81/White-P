@@ -179,3 +179,65 @@ The parent-to-child grouping is not itself a dependency edge. The dependency gra
 ### 4. Mapping result and residual traceability
 
 The parent baseline provides the cross-child vocabulary and evidence boundaries; each child must produce its own detailed contract, implementation, tests and acceptance. No child is accepted by this parent map. Current implementation evidence, exact open choices and the regression boundary are detailed in the canonical components, domain, interfaces, security, decision, test and change-impact partitions.
+
+
+## WP-AI-LOCAL-001 — Local execution requirement traceability — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+- **Task:** WP-AI-LOCAL-001 — Local model compatibility, installation and inference.
+- **Map update:** MAP-WP-AI-LOCAL-001-001.
+- **Inspected baseline:** eb029196804d250ceace247317ae2cd099032a47; final-mapping activation checkpoint e39495c8a557c792076b7f7dbf60ad7adac2d2ba.
+- **Authoritative source:** Production/task-decomposition/main-document.md, blob 5253d29bd2f70043719777d6335200b498c81ffb, especially §§1–2, 4–5 (5.1–5.3), 28–29 and 31.1. The source does not assign stable REQ IDs; the existing map IDs REQ-01, REQ-03 and REQ-20 are reused rather than duplicated.
+- **Task baseline:** Catalog Production/Development/task-catalog.md blob 34a8805d87fc47ec4d872f7002f62a33f236413c; local WBS Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md blob db292a2cd63094fe0fe7fdacb3ae576696729235; graph blob fc8e49fd4c882ff539cee3dbcaa012f4242c9ad3.
+- **Task evidence:** OUT-001 (including FE-001) at Production/Development/base-documents/project-structure-engineer/task-reports.md; OUT-002 at Production/Development/base-documents/safety-engineer/task-reports.md; Task Status at Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md.
+
+### 1. Source requirement to Task and output traceability
+
+| Stable requirement | Source scope and approved meaning | Task/output mapping | Downstream ownership | Evidence state |
+|---|---|---|---|---|
+| REQ-01 (reused) | §1: support local model execution and a separate distributed AI operating mode; distributed execution uses Pipeline Parallelism, not an implicit substitution with Tensor Parallelism. §1.2 keeps AI Compute and Blockchain as separate infrastructures. | WP-AI-LOCAL-001 specifies the host-local path and prohibition on silent remote/network fallback; OUT-001 §§1–2, 8; OUT-002 §§2–4. | WP-AI-LOCAL-002..006 refine local execution; distributed compute and blockchain remain separately owned by their existing tasks. | source_defined; implementation unknown. |
+| REQ-03 (reused) | §§4–5: model catalogue metadata, official/approved source, exact version, file integrity, version-specific licence, hardware assessment, local runtime and local conversation. | OUT-001 §§3–8; OUT-002 §§2–7; FE-001 §§14.1–14.8. | WP-MODEL-001 owns model identity/provenance/licence; local child packages WP-AI-LOCAL-002..006 refine local host, acquisition, runtime and session contracts. | source_defined; model/runtime implementation unknown. |
+| REQ-20 (reused) | §5.1–5.2: CPU, GPU, RAM, VRAM, storage, GPU driver, runtime compatibility and context capacity; three compatibility outcomes; initial 20% headroom is provisional pending benchmark evidence. | OUT-001 §§3–4 and FE-001 §§14.2–14.3. | WP-AI-LOCAL-002 / 007–008 own probes/snapshot; WP-AI-LOCAL-003 / 009–010 own threshold and benchmark protocol. | source_defined; no host measurement or calibration observed. |
+| MAP-WP-AI-LOCAL-001-REQ-001 | §§5.1–5.3 require sufficient, evidence-backed local hardware/runtime eligibility before model load; unknown mandatory measurements cannot be treated as compatible. This is a task-scoped traceability refinement of REQ-20, not a new source requirement. | ACC-002, ACC-003; OUT-001 §§3–4; FE-001 §14.2–14.3. | WP-AI-LOCAL-007/008/009/010. | source_defined refinement; field schema and executable evaluator unknown. |
+| MAP-WP-AI-LOCAL-001-REQ-002 | §§4.1 and 5.3 require approved-source retrieval, exact-version integrity checking and local execution only after the required gates. §2 distinguishes downloadability from use/distribution permission. | ACC-004; OUT-001 §5; OUT-002 §§3–6. | WP-MODEL-001 model evidence and WP-AI-LOCAL-011/012/013 transfer, verification, activation and cache. | source_defined; downloader/verifier/cache implementation unknown. |
+| MAP-WP-AI-LOCAL-001-REQ-003 | §5.3 requires local model preparation/load/use in the application; runtime lifecycle and host-specific support must be explicit without silently switching execution mode. | ACC-005 and ACC-007; OUT-001 §§6 and 9; OUT-002 §§3–6. | WP-ARCH-020 owns Windows target/runtime approval; WP-AI-LOCAL-014/015/016 own adapter, lifecycle and isolation detail. | Source-defined target; runtime/provider approval pending WP-ARCH-020. |
+| MAP-WP-AI-LOCAL-001-REQ-004 | §§5–6 and 28–29 require local conversation/session behavior, context handling and protection/recovery of customer data. | ACC-006 and ACC-007; OUT-001 §§7–9; OUT-002 §§2–6. | WP-AI-LOCAL-017/018 own session identity/context/order/cancellation/retry; privacy/security policies retain their separate owners. | source_defined constraints plus task refinement; storage/retention policy unknown. |
+
+No new authoritative source requirement or CHG-* requirement change is asserted by this mapping update. MAP-scoped refinements do not alter source meaning, the Catalog or the dependency graph.
+
+### 2. Acceptance-to-evidence chain
+
+| Criterion | Required mapped capability | Canonical evidence | Status at mapping baseline |
+|---|---|---|---|
+| ACC-001 | Host-local boundary, component responsibility and separation from AI Compute/Blockchain | OUT-001 §§1–2, 8; OUT-002 §§2–3; source §§1–2, 14 | passed at domain-specification scope |
+| ACC-002 | CPU/GPU/RAM/VRAM/storage/driver/runtime/context inventory with units, provenance and unknown handling | OUT-001 §3; FE-001 §14.2 | passed at specification scope; no hardware probe |
+| ACC-003 | Reproducible three-state compatibility decision and provisional 20% margin | OUT-001 §4; FE-001 §14.3 | passed at specification scope; benchmark calibration remains a child task |
+| ACC-004 | Exact-revision source/provenance, integrity/authenticity and local-use eligibility gates | OUT-001 §5; OUT-002 §§3–6; accepted WP-MODEL-001 baseline | passed at specification scope; no selected model or live verifier |
+| ACC-005 | Runtime adapter, model lifecycle and resource release with technology approval boundary preserved | OUT-001 §6; FE-001 §§14.1, 14.6; Manifest | passed at specification scope; runtime/Windows target pending WP-ARCH-020 |
+| ACC-006 | Local session, model binding, context, message order, cancellation and output-state distinction | OUT-001 §7; OUT-002 §§2–6 | passed at specification scope; no session service |
+| ACC-007 | Fail-closed failure/recovery and privacy/security expectations | OUT-001 §9; OUT-002 §§3–8 | passed at design-review scope; no deployed control effectiveness |
+| ACC-008 | Final requirement/component/contract/child/current-target map and Senior Engineer hand-back | This map update, the ten-log audit, changed partitions and GATE-004 hand-back | pending until independent Senior Engineer review |
+
+### 3. Task and child traceability
+
+The graph node WP-AI-LOCAL-001 has exactly three direct prerequisites: WP-INIT-002, WP-APP-001 and WP-MODEL-001; all three are done in the inspected graph snapshot. The node remains in_progress. The graph continues to contain only id, depends_on and status per node.
+
+| Parent work package | Granular children | Mapped output / capability | Owner |
+|---|---|---|---|
+| WP-AI-LOCAL-002 — Windows hardware and runtime inventory | WP-AI-LOCAL-007, WP-AI-LOCAL-008 | Probe evidence and normalized host snapshot | Execution Engineer |
+| WP-AI-LOCAL-003 — Compatibility thresholds and benchmark calibration | WP-AI-LOCAL-009, WP-AI-LOCAL-010 | Deterministic threshold policy and reproducible benchmark protocol | Feasibility Engineer |
+| WP-AI-LOCAL-004 — Model download, install and verified cache lifecycle | WP-AI-LOCAL-011, WP-AI-LOCAL-012, WP-AI-LOCAL-013 | Transfer, verified atomic activation and cache retention contracts | Execution Engineer |
+| WP-AI-LOCAL-005 — Inference runtime adapter and model lifecycle | WP-AI-LOCAL-014, WP-AI-LOCAL-015, WP-AI-LOCAL-016 | Runtime adapter, model load/unload, resource reservation and isolation | Execution Engineer |
+| WP-AI-LOCAL-006 — Local conversation sessions, context and cancellation | WP-AI-LOCAL-017, WP-AI-LOCAL-018 | Session identity/context/order and cancellation/retry/response contract | Execution Engineer |
+
+The parent-child relationships are work-package roll-ups. Direct task prerequisites are read only from dependency-graph.json; this map does not add or reinterpret graph edges. The granular child nodes list WP-AI-LOCAL-001 and WP-INIT-003 as direct prerequisites in the graph/WBS.
+
+### 4. Source coverage and evidence limitations
+
+- Source clauses covered for this Task: §§1–2, 4–5.3, 28–29 and 31.1; the relevant product source remains read-only.
+- WP-APP-001 supplies the existing AI Workspace / Run Model Locally application-shell entry boundary; this Task does not create a new page or navigation system.
+- WP-MODEL-001 supplies model identity, exact revision, provenance and version-specific licence boundaries; this Task does not approve any model or licence.
+- WP-ARCH-020 remains a pending owner decision. The Windows Manifest has status=pending_decision, approval.approved=false, technology=null, product_target=null, and empty product source roots/build/publish/smoke commands.
+- The inspected recursive Git tree contains no application source/project files under Production/Development outside repository validation tools/tests. No model catalogue service, downloader, verifier, local runtime, session service, executable or hardware probe is evidenced.
+- Repository CI evidence indexes documentation/task-record quality only. It does not prove a product Build, Windows runtime, local inference, benchmark, penetration test or legal clearance.
+
+The map record is current for the inspected baseline only. Later child implementation, approved technology decisions, source changes or actual host/runtime evidence must create a new map update or superseding element history rather than silently changing this record.
