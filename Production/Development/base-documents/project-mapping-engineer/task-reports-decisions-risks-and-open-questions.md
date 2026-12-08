@@ -298,3 +298,47 @@ The parent task's outputs are specification/evidence records. They do not prove 
 Key unresolved risks remain: compromised or misleading publisher/source; mutable revision or cross-origin redirect; untrusted digest/signing key; incomplete/mixed model artifacts; unsafe parser/runtime input; licence mismatch across use contexts; unauthorized node transfer/cache; exposure of intermediate pipeline data; unvalidated hardware assumptions. The Safety report documents threat paths and required controls but does not establish that controls are deployed or effective.
 
 The model-domain map does not accept a residual risk, approve an external origin, select cryptography, define storage/retention, approve a runtime or authorize distributed weight use. Each decision requires evidence and the designated approval path.
+
+
+## WP-AI-LOCAL-001 — Local execution decisions, risks and open questions — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. This is a task-scoped evidence docket; it does not approve any technology, licensing interpretation, security primitive, economic assumption or runtime policy.
+
+### 1. Decision and open-question register
+
+| Stable decision ID | Decision / open question | Current evidence and status | Owner / required closure evidence |
+|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-DEC-001 | Which Windows UI technology, product target and compatible local inference runtime/provider are approved? | Windows Manifest status is pending_decision; approval.approved=false; technology/product_target null; source roots and Build/Publish/Smoke Test commands empty. No technology is selected by OUT-001 or FE-001. | WP-ARCH-020 and explicit owner approval; update approved Manifest only after decision |
+| MAP-WP-AI-LOCAL-001-DEC-002 | Which exact model revisions, formats/quantizations and publisher sources are supported for local inference? | WP-MODEL-001 baseline establishes exact-version/provenance/licence gates, but no concrete model revision, artifact manifest or allowlisted source was selected by this Task. | WP-MODEL-001 descendants and local runtime compatibility children; exact revision/source evidence and owner-approved support matrix |
+| MAP-WP-AI-LOCAL-001-DEC-003 | Which digest/signature method, signer trust roots, revocation and key lifecycle establish authenticity? | OUT-001/OUT-002 require integrity and authenticity to remain separate; no algorithm, key custody, trust root or signing policy was approved. | Security/cryptographic decision owner; evidence and explicit approval before implementation |
+| MAP-WP-AI-LOCAL-001-DEC-004 | How should the initial 20% hardware reserve be calibrated? | Source defines a provisional 20% rule; FE-001 provides deterministic boundaries, but no representative hardware benchmark exists. | WP-AI-LOCAL-009 threshold policy and WP-AI-LOCAL-010 benchmark protocol/results; do not promote provisional margin to guarantee |
+| MAP-WP-AI-LOCAL-001-DEC-005 | Which Windows probes, driver/runtime support matrix and snapshot freshness/invalidation rules are adopted? | Required dimensions are known; no host was probed and no Windows API/vendor adapter/support matrix was selected. | WP-AI-LOCAL-007/008 and WP-ARCH-020 where platform-specific approval is required |
+| MAP-WP-AI-LOCAL-001-DEC-006 | What are the verified-cache location, quotas, eviction, retention and model pinning/storage policy? | OUT-001 requires staged verification, atomic activation and protection of in-use revisions; exact path, quota and retention are not approved. | WP-AI-LOCAL-011/012/013 and privacy/storage owner decisions |
+| MAP-WP-AI-LOCAL-001-DEC-007 | What runtime isolation, permissions, network egress, memory limits and crash-containment technology is used? | OUT-002 records the risk and required treatment; no runtime or isolation technology is selected or implemented. | WP-AI-LOCAL-014/015/016 and Security Engineer/owner approval |
+| MAP-WP-AI-LOCAL-001-DEC-008 | What session persistence, encryption-at-rest, retention/deletion, backup/sync and telemetry policy applies? | OUT-001/OUT-002 require local-data confidentiality and safe diagnostics; no database, retention duration, telemetry destination or encryption technology is approved. | WP-AI-LOCAL-017/018 plus privacy/security owner decisions |
+| MAP-WP-AI-LOCAL-001-DEC-009 | What performance SLOs, supported hardware matrix and operational support/cost budget are acceptable? | No service level, device inventory, benchmark or vendor price/capacity data was observed; FE-001 intentionally does not invent time/cost estimates. | Owner-approved target/SLO, representative benchmark and feasibility/cost evidence |
+
+### 2. Risk register and residual uncertainty
+
+| Risk ID | Residual risk / uncertainty | Impacted map elements and child owners | Current disposition |
+|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-RISK-001 | No approved runtime/Windows target can make the current design non-executable or require a contract adjustment after WP-ARCH-020 | COMP-004; IF-005/006; WP-AI-LOCAL-014/015/016 | Open; no technology selection permitted by this Task |
+| MAP-WP-AI-LOCAL-001-RISK-002 | Source or revision substitution, incomplete artifacts, or untrusted authenticity evidence could allow unsafe activation | COMP-003; DOM-005/006; IF-003/004; TB-001/002; WP-AI-LOCAL-011/012 | Design controls specified; no implementation/effectiveness evidence |
+| MAP-WP-AI-LOCAL-001-RISK-003 | Missing/stale host telemetry or uncalibrated 20% margin could produce false compatibility or poor performance | COMP-001/002; DOM-001/002/004; WP-AI-LOCAL-007/008/009/010 | Provisional margin explicit; hardware and benchmark evidence pending |
+| MAP-WP-AI-LOCAL-001-RISK-004 | Runtime parser/dependency, cache race, resource exhaustion or crash may corrupt state or expose private data | COMP-003/004/005; TB-002/003/005/008; WP-AI-LOCAL-012/013/014/015/016 | Threats and safe outcomes specified; isolation and runtime not implemented |
+| MAP-WP-AI-LOCAL-001-RISK-005 | Prompt/session/output leakage through logs, telemetry or silent remote fallback | COMP-005; IF-006/007; TB-005/006/007; WP-AI-LOCAL-016/017/018 | Local boundary and redaction requirements specified; no runtime/egress/log test |
+| MAP-WP-AI-LOCAL-001-RISK-006 | Local-use licence/provenance may be incorrectly generalized to commercial, redistribution, node-transfer or cache contexts | WP-MODEL-001; COMP-003; IF-003/004; WP-AI-LOCAL-011/012 | Exact-version and context separation retained; no model-specific legal clearance |
+| MAP-WP-AI-LOCAL-001-RISK-007 | Persistence, cache, storage and recovery assumptions may conflict with future approved retention/backup/privacy policy | DOM-005/006/008; OPS-002/005; WP-AI-LOCAL-013/017/018 | Unknowns explicitly preserved; owner/child decisions pending |
+
+OUT-002 reports qualitative likelihood/impact by LOC-R01..LOC-R14; the risk labels above are a map-level grouping of those scenarios and do not replace the Safety Engineer's risk assessment. No risk is closed by this map. High-impact risks cannot be treated as accepted without the required owner disposition.
+
+### 3. Rejected assumptions and constraints preserved
+
+- Downloadable, open-weight or locally executable does not imply commercial, redistribution, node-transfer, node-cache or user-download permission.
+- A digest match alone does not establish publisher authenticity.
+- A detected device or total memory figure does not prove current available capacity or model/runtime compatibility.
+- The 20% margin is provisional; compatibility does not guarantee response time or sustained throughput.
+- A local-runtime error must not silently route prompts/context to distributed compute or blockchain.
+- A design document, Task Status declaration or repository CI result does not prove an executable, operational local inference, deployed security control or model legal clearance.
+- No decision above authorizes a Windows framework, runtime, crypto primitive, source allowlist, persistence technology or operational SLO.
+
