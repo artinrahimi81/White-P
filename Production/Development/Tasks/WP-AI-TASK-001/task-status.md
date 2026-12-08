@@ -1,0 +1,2072 @@
+# Task Status — WP-AI-TASK-001
+
+## 1. Task identity and control
+
+- Task ID: WP-AI-TASK-001
+- Task title: Defined Tasks authoring and prompt templating
+- Objective: Produce the approved domain baseline for task definitions, immutable version/publication, Input Parameters, Main Prompt references, general metadata and trust/privacy boundaries.
+- Graph status: in_progress
+- Execution phase: planning
+- Selected by: senior-engineer
+- Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
+- Created at: 2026-12-08T15:43:37.653Z
+- Last updated at: 2026-12-08T15:43:37.653Z
+- Current normal specialist turn: project-structure-engineer (queued; first mandatory structural gate)
+- Orchestration state: active
+
+## 2. Source interpretation and task boundaries
+
+- Authoritative source references: `Production/task-decomposition/main-document.md` §§3, 6 and 28.
+- Task Catalog type: Domain baseline / specification gate.
+- Primary owner: execution-engineer.
+- Objective and expected outcome: a source-traceable domain contract for reusable Defined Tasks that downstream editor, prompt, input-validation and security tasks can implement without reinterpreting common invariants.
+- In scope:
+  - Defined Task identity, owner/provider, title, model association and data ownership.
+  - Version immutability, validation-before-publication, pause/retire and order binding to an accepted version.
+  - Input Parameters limits, supported types, required/optional flags and keyword constraints.
+  - Main Prompt `/keyword` grammar and reference integrity.
+  - General Information fields and price/response-time boundaries.
+  - Customer input and trusted-instruction separation, data minimization and distributed-compute disclosure.
+  - Child-task interfaces, failure cases, measurable acceptance and open-decision hand-off.
+- Out of scope:
+  - Product feature/UI implementation, source code, database/API selection or runtime configuration.
+  - Windows technology/framework/target selection (WP-ARCH-020 remains the authority).
+  - Approval of payment/FX, commercial licensing, retention, cryptographic, key custody, identity, legal or final economic policy.
+  - Implementation of prompt-injection controls or claims that a proposed safety control is deployed.
+- Verified current state: current repository tree has the fixed task workflow and canonical Project Mapping partitions but no WP-AI-TASK-001 workspace. Windows Manifest is pending_decision with approval false and no product target/source roots/build commands.
+- Intended target state: an accepted domain baseline and downstream implementation/test hand-offs; this does not assert current product functionality.
+- Assumptions: none beyond the explicit source and approved prerequisite artifacts.
+- Open decisions / unknowns: public-release classification, developer/open-source distribution track, FX source, exact publication policy details requiring owner input, customer-data retention, and any implementation technology remain open where not specified by an approved source/decision.
+
+### Structural Handoff Brief — first specialist, Project Structure Engineer
+
+**Purpose and work nature:** determine the correct existing repository destinations and ownership for the WP-AI-TASK-001 domain baseline, Safety review and final mapping. This is a domain-baseline/specification task, not product code or a new runtime subsystem.
+
+**Authoritative inputs:** read-only source §§3, 6 and 28; Task Catalog WP-AI-TASK-001 and child packages WP-AI-TASK-002..005; accepted direct prerequisite artifacts WP-INIT-002, WP-APP-001 and WP-MODEL-001; current graph and current Windows Manifest.
+
+**Scope, exclusions and acceptance:** preserve the Defined Tasks location in the existing AI Workspace; define only the shared domain baseline; no new route hierarchy, product target, framework, schema implementation, API or external service. Structural acceptance requires exact path/owner confirmation, existing-path reuse where valid, no duplicate mapping partition, no future Task workspace and no public-safe assumption.
+
+**Proposed outputs and consumers (existing paths observed in the current Git tree; PSE must confirm before substantive authoring):**
+- OUT-001 — Execution Engineer domain baseline; candidate existing path `Production/Development/base-documents/project-structure-engineer/task-reports.md`; consumers are WP-AI-TASK-002..005 and the relevant granular children.
+- OUT-002 — Safety Engineer trust/privacy hand-back; candidate existing path `Production/Development/base-documents/safety-engineer/task-reports.md`.
+- OUT-003 — final Project Mapping report/index; candidate existing path `Production/Development/base-documents/project-mapping-engineer/task-reports.md`, with the existing canonical partitions for domain model, interfaces, workflows, security/privacy, requirements traceability, tests/acceptance and decisions.
+- Fixed Task workspace paths: `Production/Development/Tasks/WP-AI-TASK-001/task-status.md` and one `work-log.md` under each of the ten fixed role IDs. These are required task-control paths, not product deliverables.
+
+**Direct prerequisite artifacts:** accepted WP-INIT-002 decomposition; WP-APP-001 navigation/app-shell baseline; WP-MODEL-001 model identity/version/provenance baseline.
+
+**Distribution and information classification:** the owner/approved Task definition has not established a developer versus open-source publication track or public-safe classification for this task output. Treat the records as internal development artifacts pending a real classification decision; do not insert secrets or customer data.
+
+**Required PSE decision:** inspect the actual tracked tree, verify every candidate path and its owner, identify exact paths to reuse, record any conflict or reference risk, create no unneeded folders/files, and hand the accepted path plan back to Senior Engineer. No substantive output may be authored before that gate is accepted.
+
+## 3. Direct prerequisite verification
+
+| Prerequisite task ID | Graph status observed | Required artifact/contract | Evidence inspected | Ready |
+|---|---|---|---|---|
+| WP-INIT-002 | done | Accepted decomposition and source/task traceability baseline | Tasks/WP-INIT-002/task-status.md; task-catalog.md | yes |
+| WP-APP-001 | done | Accepted app shell/navigation and Defined Tasks location in AI Workspace | Tasks/WP-APP-001/task-status.md; Design Engineer overall-vision.md | yes |
+| WP-MODEL-001 | done | Accepted model identity/version/provenance baseline | Tasks/WP-MODEL-001/task-status.md; Project Structure task-reports.md | yes |
+
+All three direct edges are classified and validated in the canonical machine record. None is sequencing-only or disputed.
+
+## 4. Deliverables and acceptance criteria
+
+| ID | Required output / acceptance check | Expected result | Actual output path | Verification method | Evidence | Status |
+|---|---|---|---|---|---|---|
+| ACC-001 | The Defined Task domain entity and its ownership/consumer boundaries are fully specified and traceable. | The baseline distinguishes the reusable task/service definition, provider/owner, task identity/title, model reference, input schema, prompt template, general information, publication state and the order's accepted snapshot without inventing storage or API technology. | pending | Review the canonical domain-baseline output against source §§3 and 6, accepted WP-APP-001/WP-MODEL-001 baselines and the child package boundaries. | pending | pending |
+| ACC-002 | Task versioning and publication lifecycle invariants are explicit. | Validation-before-publish, immutable accepted version binding, update-as-new-version, pause/retire behavior and historical-order reference behavior are defined at the domain-contract level; detailed implementation remains assigned to WP-AI-TASK-002 and children. | pending | Inspect the version/publication contract, state-transition table, child hand-off and failure cases. | pending | pending |
+| ACC-003 | The Input Parameters contract preserves every measurable Section 6.1 constraint. | Maximum 100 parameters; supported types are open-ended response and exactly four-choice question; each has a unique keyword of at most 32 characters and required/optional status; required inputs block progression when missing. | pending | Cross-check every constraint and boundary case against source §6.1 and the WP-AI-TASK-003/008/009 ownership boundary. | pending | pending |
+| ACC-004 | Main Prompt variable grammar and reference integrity are explicitly defined. | The /keyword reference form, variable insertion/autocomplete, deterministic resolution and detection of missing, ambiguous, renamed or deleted keywords are specified; no broken reference is silently accepted or rewritten. | pending | Review the prompt grammar and reference-lifecycle contract against source §6.2 and WP-AI-TASK-004/010/011 scope. | pending | pending |
+| ACC-005 | Customer values are separated from trusted instructions in the prompt contract. | Provider/system instructions and customer-provided values have distinct trust roles; substitution cannot turn customer data into trusted instructions or permit instruction override. The task does not claim a deployed prompt-injection control. | pending | Inspect the domain baseline and Safety Engineer hand-back against source §6.2 and §28.5. | pending | pending |
+| ACC-006 | General Information fields and commercial metadata constraints are fully specified without approving open economic decisions. | Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment (Yes/No) are represented; expected response time is an estimate, and token conversion is not assumed without a trusted FX source. | pending | Compare the metadata contract with source §6.3 and record unresolved FX/payment verification decisions. | pending | pending |
+| ACC-007 | Customer-input minimization and distributed-compute privacy disclosures remain explicit. | Only necessary inputs are requested or transmitted; customers are informed of relevant distributed processing; the baseline does not imply that transport encryption hides intermediate plaintext from participating compute nodes; retention, encryption and advanced confidential-compute choices remain open where unapproved. | pending | Review the Safety hand-back and domain contract against source §28.2 and the task's open-decision register. | pending | pending |
+| ACC-008 | Downstream task ownership and current-versus-target state are preserved. | WP-AI-TASK-002..005 retain their specific child deliverables; this parent defines their shared baseline only. No UI implementation, product code, runtime, payment/FX mechanism, database, API or security control is claimed as implemented. | pending | Cross-check the current Task Catalog, execution breakdown, final Project Mapping hand-back and exact changed-path list. | pending | pending |
+
+## 5. Agent execution order
+
+The normal specialist sequence is strictly sequential. Senior Engineer coordinates and performs independent final acceptance, not an autonomous specialist activation.
+
+| Order | Fixed role ID | Assigned scope and responsibility | Required deliverables | Prompt path | Work-log path | Base-document destination | State |
+|---:|---|---|---|---|---|---|---|
+| 0 | senior-engineer | Sole coordinator, acceptance owner and graph controller | Task contract, hand-offs, independent acceptance | agents/senior-engineer.md | Tasks/WP-AI-TASK-001/senior-engineer/work-log.md | base-documents/project-mapping-engineer/ | coordinator |
+| 1 | project-structure-engineer | Mandatory pre-execution path/ownership gate and structural hand-off | Accepted path plan, reuse decision, structural log | agents/project-structure-engineer.md | Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md | base-documents/project-structure-engineer/ | queued |
+| 2 | execution-engineer | Author the domain model, version/publication, parameter, prompt and general-information baseline | OUT-001 | agents/execution-engineer.md | Tasks/WP-AI-TASK-001/execution-engineer/work-log.md | base-documents/project-structure-engineer/ | queued |
+| 3 | qa-testing-engineer | Review measurable acceptance and boundary/negative-case matrix | QA acceptance review and matrix hand-off | agents/qa-testing-engineer.md | Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md | base-documents/safety-engineer/ | queued |
+| 4 | safety-engineer | Review prompt trust boundaries, data minimization and distributed-data risk | OUT-002 | agents/safety-engineer.md | Tasks/WP-AI-TASK-001/safety-engineer/work-log.md | base-documents/safety-engineer/ | queued |
+| 5 | project-mapping-engineer | Final requirement/source/output/acceptance/child traceability hand-back | OUT-003 and relevant map partition updates | agents/project-mapping-engineer.md | Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md | base-documents/project-mapping-engineer/ | queued |
+
+The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alignment Engineer are not applicable to this parent domain-baseline scope; their complete fixed registers and reasons remain visible below. No specialist may begin substantive authoring until the Project Structure gate has been accepted.
+
+## 6. Agent lifecycle and parameter registers
+
+### senior-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer/`
+- Role reason: The Senior Engineer is the sole coordinator for this Task, not a separately activated technical specialist. Its fixed checks remain active as coordinator-audit rows.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| SE-01 | Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-02 | Select or resume only a task whose genuine direct prerequisites are satisfied. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-03 | Keep graph nodes to exactly three keys and validate true direct acyclic dependencies. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-11 | Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-12 | Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-13 | Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-14 | Reconcile every affected historical task individually while preserving its baseline status and previous evidence. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+
+### execution-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer/`
+- Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| EX-01 | Conform to approved requirements and the exact task scope. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| EX-02 | Verify implementation logic and relevant state transitions. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| EX-T01 | Define the reusable Defined Task domain entity and field ownership while preserving the source-required split between provider configuration, customer input, order and model references. | The domain baseline identifies stable task identity, owner/provider, name/title, category/specialty, model association, metadata and the owners/consumers of each field without inventing API or storage technology. | Canonical domain-baseline section in the assigned existing task-reports.md and source-to-field traceability. | pending |  |
+| EX-T02 | Specify immutable version and publication lifecycle invariants, validation boundaries and how accepted orders bind to the exact published version. | A published revision is not silently mutated; pause/retire/version replacement and historical-order behavior have explicit boundaries, while protocol/storage choices remain open. | Version/publication contract section and linked child-task hand-off. | pending |  |
+| EX-T03 | Specify the Input Parameters contract exactly against Section 6.1, including the 100-item limit, supported field types, required/optional flags, four-choice rules and unique keywords no longer than 32 characters. | Each constraint has a defined validation condition and boundary examples; no alternate field type or maximum is invented. | Input parameter contract and acceptance/boundary matrix. | pending |  |
+| EX-T04 | Specify Main Prompt variable syntax and reference integrity for /keyword, including insertion/autocomplete, unknown references and rename/delete of referenced keywords. | Valid tokens resolve deterministically; broken/ambiguous references are surfaced and never silently substituted or rewritten. | Prompt grammar/reference contract and negative-case matrix. | pending |  |
+| EX-T05 | Define the customer-input and trusted-instruction boundary, separating user values from trusted prompt instructions and preserving the source's prompt-injection warning. | Customer values remain untrusted data; no string-concatenation behavior or execution privilege is granted to customer text. | Input assembly invariants in the domain baseline and Safety hand-off. | pending |  |
+| EX-T06 | Specify General Information fields and commercial metadata boundaries without approving a final FX source, external-payment verification mechanism or economic policy. | Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment are represented; response time is an estimate and USD/native-token conversion remains unresolved without a trusted FX source. | General Information contract section and open-decision hand-off. | pending |  |
+
+### qa-testing-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/safety-engineer/`
+- Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| QA-01 | Map every acceptance criterion to a check. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| QA-02 | Verify valid and normal/positive workflows. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| QA-04 | Test boundary values and state transitions. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| QA-05 | Verify relevant component integration and contracts. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| QA-06 | Check for regressions in related existing behavior. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| QA-08 | Record defects, severity, evidence, and retest results. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| QA-T01 | Map every WP-AI-TASK-001 acceptance criterion to a deterministic documentation or future executable verification method, and distinguish design review from executed product tests. | No future implementation test is reported as already executed; every acceptance criterion has a reproducible check or an explicit dependency on its child task. | Acceptance-to-verification matrix in the canonical task outputs. | pending |  |
+| QA-T02 | Specify boundary and invalid-input examples for parameter counts, required fields, supported field types, four-choice questions and keyword length/uniqueness. | The matrix covers 0, 1, 100 and 101 parameters; missing required values; 0/3/4/5 choices; 32/33-character and duplicate keywords. | Boundary/negative-case matrix with expected results. | pending |  |
+| QA-T03 | Specify prompt-reference negative cases for malformed, unknown, ambiguous, renamed and deleted keywords, plus repeated valid references. | A template cannot be published with unresolved or ambiguous references; existing published snapshots are not silently rewritten. | Prompt-reference test scenario matrix. | pending |  |
+| QA-T04 | Specify adversarial customer-input cases that attempt to override trusted instructions and record what must remain untrusted. | Acceptance distinguishes prompt-injection resistance requirements from any unimplemented runtime control or security test. | Trust-boundary negative-case matrix and Safety review. | pending |  |
+
+### safety-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/safety-engineer/`
+- Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SAF-04 | Identify preventive controls. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| SAF-T01 | Review trusted/untrusted prompt assembly, customer values, provider templates, system instructions and keyword substitution for prompt-injection and instruction-precedence risks. | The task baseline preserves a non-overridable trusted-instruction boundary and makes proposed versus implemented controls explicit. | Safety task report and the domain baseline trust-boundary section. | pending |  |
+| SAF-T02 | Review data minimization and the privacy implications of sending customer inputs or model-intermediate data to participating distributed compute nodes. | The baseline does not promise that transport encryption hides intermediate plaintext from processing nodes; customer disclosure and data-minimization requirements remain explicit. | Safety report referencing source §§28.2 and 28.5 plus the mapped output. | pending |  |
+
+### project-structure-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer/`
+- Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PS-01 | Verify every path exists at the intended location and serves a defined purpose. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PS-02 | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PS-03 | Detect duplicate, ambiguous, shadow or misleading paths. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PS-04 | Keep structure consistent with repository conventions and the Production/Development boundary. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PS-05 | Verify links, imports, config paths and documentation references. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PS-06 | Assess reference and migration risk before any authorized move or rename. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PS-07 | Preserve existing files and verify final repository integrity. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PS-T01 | Verify and reuse the existing canonical base-document paths for the domain baseline, safety hand-back and final mapping; create no duplicate partition or new baseline file. | Each output has one existing, valid, owner-aligned path or an explicit justified path blocker. | Current recursive Git tree, path ownership review and exact final path list. | pending |  |
+| PS-T02 | Establish the selected Task workspace and all ten fixed role work-log paths without creating unrelated or future-task folders. | Only Production/Development/Tasks/WP-AI-TASK-001 and its ten required role logs are created; no unrelated path changes occur. | Exact Git tree before/after and all ten work-log paths. | pending |  |
+| PS-T03 | Confirm publication classification and developer/open-source track are not assumed; record that public-safe classification is unapproved. | No task artifact is treated as approved for public release without an explicit source/owner decision. | Structural handoff decision and the Task Status classification note. | pending |  |
+
+### design-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/design-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/design-engineer/`
+- Role reason: No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| DE-01 | Maintain coherent visual identity. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+| DE-02 | Ensure shared components and patterns are consistent. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+| DE-03 | Define consistent colors, tokens, contrast and semantic states. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+| DE-04 | Specify readable typography and hierarchy. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+| DE-05 | Check layout, spacing, alignment, density and content priority. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+| DE-06 | Specify relevant loading, empty, success, warning, error, disabled, selected and focus states. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+| DE-07 | Consider Windows desktop sizes, resizing and scaling. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+| DE-08 | Provide measurable, implementation-ready specifications. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages. |
+
+### ux-interaction-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/ux-interaction-engineer/`
+- Role reason: This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| UX-01 | Map the user goal and complete interaction flow. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+| UX-02 | Ensure controls, terms, decisions and feedback are understandable. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+| UX-03 | Remove unnecessary steps and cognitive load without weakening safety. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+| UX-04 | Prevent avoidable user errors through clear constraints and feedback. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+| UX-05 | Address loading, empty, progress, success, error, cancellation and timeout states. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+| UX-06 | Provide suitable retry, resume, undo and recovery paths. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+| UX-07 | Consider keyboard use, focus, readability and accessibility. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+| UX-08 | Preserve terminology, navigation and predictable state transitions. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages. |
+
+### feasibility-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-structure-engineer/`
+- Role reason: No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| FE-01 | Assess technical feasibility and platform/architecture constraints. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020. |
+| FE-02 | Assess effort, duration and sequencing realistically. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020. |
+| FE-03 | Identify economic, hardware, service, skill and maintenance resources. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020. |
+| FE-04 | Identify third-party, approval, licensing, infrastructure and availability dependencies. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020. |
+| FE-05 | List assumptions and evidence required to validate them. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020. |
+| FE-06 | State estimate confidence, uncertainty and missing information. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020. |
+| FE-07 | Compare realistic alternatives and fallbacks. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020. |
+
+### idea-alignment-engineer
+
+- State: not_applicable
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer/`
+- Role reason: No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| IA-01 | Check alignment with the approved product purpose. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline. |
+| IA-02 | Preserve the intended value proposition. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline. |
+| IA-03 | Check fit with target users and documented needs. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline. |
+| IA-04 | Respect approved scope, exclusions and decisions. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline. |
+| IA-05 | Detect feature creep, assumption-driven changes and goal substitution. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline. |
+| IA-06 | Explain long-term impact and fidelity to user intent. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | not_applicable | No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline. |
+
+### project-mapping-engineer
+
+- State: queued
+- Normal activation_count: 0
+- Execution mode: not_run
+- Work log: `Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md`
+- Base-document destination: `Production/Development/base-documents/project-mapping-engineer/`
+- Role reason: Selected for the recorded sequence; no normal activation has occurred yet.
+
+**Group 1 — canonical fixed parameters**
+
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PM-01 | Identify all relevant current and planned components. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PM-03 | Trace inputs, outputs, owners and consumers. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PM-04 | Map component links, contracts, data flows and control flows. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PM-05 | Reference actual repository paths, source sections and evidence. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | Fixed check reviewed within assigned scope. | Record the exact source, path, check or observed result. | pending |  |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PM-T01 | Trace every parent-baseline requirement to its exact source section, deliverable, acceptance criterion and downstream child package. | Source-to-requirement-to-output-to-acceptance-to-child traceability is complete for WP-AI-TASK-001. | Relevant canonical Project Mapping partitions and root task-reports index. | pending |  |
+| PM-T02 | Map Defined Task domain entities, owners, consumers, interfaces and publication/input/prompt workflows while preserving current-versus-target separation. | The map identifies ownership and dependencies without inventing APIs, data persistence, platform technology or operational capabilities. | Domain model, interface and workflow map partitions. | pending |  |
+| PM-T03 | Record unresolved economic, legal, privacy, FX, publication and technical decisions and verify that child tasks retain their own detailed responsibilities. | No owner-reserved decision is silently approved and WP-AI-TASK-002..005 remain distinct downstream work packages. | Decisions/open-questions partition, requirements map and final hand-back work log. | pending |  |
+
+## 7. Consultation register
+
+No consultations have been requested or received. Any consultation must be specific, recorded here before the response is relied upon, and must not reactivate a completed role.
+
+## 8. Integration and hand-off
+
+- The Project Structure Engineer is first and must complete the structural gate before OUT-001/OUT-002/OUT-003 substantive authoring.
+- Execution Engineer owns the single primary domain baseline; it must not absorb child-task implementation.
+- QA Testing reviews acceptance measurability and boundary scenarios; no product test execution is implied.
+- Safety Engineer owns the separate trust/privacy review; proposed controls remain separate from implemented controls.
+- Project Mapping is the final normal specialist activation. It updates only relevant existing canonical map partitions and returns the hand-back to Senior Engineer.
+- Senior Engineer independently reviews all required gates and alone changes the graph node to done after acceptance and exact-current-main CI.
+
+## 9. Final acceptance and graph decision
+
+Current decision: **in_progress**. No acceptance criterion is yet passed and no final verification gate has been executed. The graph node must remain in_progress until all eight acceptance criteria, selected specialist hand-backs, required verification gates, final mapping and Senior Engineer acceptance are complete.
+
+## 10. Append-only change record
+
+No requirement/source change is made by initial setup. Future changes to shared requirements or contracts must receive a unique CHG-YYYYMMDD-NNN record and individual affected-task reconciliation.
+
+## 11. Dependency-edge review register
+
+The three direct incoming edges are recorded as blocking, validated dependencies in the machine-readable record. No edge is modified, bypassed, or treated as sequencing-only.
+
+## 12. Task-level execution attempt ledger
+
+No task execution attempt has been recorded yet. The initial workspace and structural hand-off preparation will be followed by the first Project Structure normal activation after this control record is committed. Every subsequent completed/failed/partial attempt will be appended with a canonical SHA-256 hash and exact test/commit evidence.
+
+## 13. Contract revalidation and external deferral
+
+- Existing shared API/schema/protocol change: none at initial setup.
+- Contract revalidation: not_required for initial workspace setup; reassess if domain work proposes changing an existing shared contract.
+- External approvals: any FX source, payment verification policy, data-retention rule, legal conclusion, product technology or publication classification remains open and is not approved by this task.
+
+## 14. Canonical machine-readable task-status record
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
+```json
+{
+  "schema_version": "1.4",
+  "task_id": "WP-AI-TASK-001",
+  "graph_status": "in_progress",
+  "source_baseline": {
+    "source_path": "Production/task-decomposition/main-document.md",
+    "source_version": "not_versioned",
+    "main_commit_sha": "883eea5caf3be4b4c3a92edbb7225e1ae6753313",
+    "source_blob_sha": "5253d29bd2f70043719777d6335200b498c81ffb",
+    "graph_blob_sha": "1a5e8112ea87164d553840396ef10198ce35d6d1",
+    "catalog_blob_sha": "34a8805d87fc47ec4d872f7002f62a33f236413c",
+    "captured_at": "2026-12-08T15:43:37.653Z"
+  },
+  "execution_plan": {
+    "topological_order": 36,
+    "wave_id": "WAVE-005",
+    "wave_index": 5,
+    "scheduling_mode": "sequential_default",
+    "parallelism_authorized": false,
+    "parallelism_reason": "The graph wave expresses prerequisite readiness only. White-P remains sequential with one active Task and one normal specialist at a time.",
+    "parallelism_evidence": []
+  },
+  "prerequisite_reviews": [
+    {
+      "task_id": "WP-INIT-002",
+      "classification": "hard_dependency",
+      "validation_status": "validated",
+      "rationale": "WP-AI-TASK-001 depends on the accepted decomposition and source-to-task traceability baseline produced by WP-INIT-002. The prerequisite task status is done and its acceptance evidence is available.",
+      "evidence": [
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "required_artifact": "Accepted product decomposition, source/task identities and child-task boundaries.",
+      "consumer_reason": "The Defined Task domain baseline must preserve source intent and downstream child ownership rather than inventing new scope.",
+      "reviewed_by": "senior-engineer",
+      "reviewed_at": "2026-12-08T15:43:37.653Z",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done"
+    },
+    {
+      "task_id": "WP-APP-001",
+      "classification": "contract_or_interface_dependency",
+      "validation_status": "validated",
+      "rationale": "WP-AI-TASK-001 consumes the accepted Windows shell/navigation baseline to place Defined Tasks in the existing AI Workspace information architecture; it does not redesign the shell.",
+      "evidence": [
+        "Production/Development/Tasks/WP-APP-001/task-status.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md"
+      ],
+      "required_artifact": "Accepted AI Workspace destination and application information-architecture baseline.",
+      "consumer_reason": "Defined Tasks must remain within the existing application navigation and not introduce a competing page hierarchy.",
+      "reviewed_by": "senior-engineer",
+      "reviewed_at": "2026-12-08T15:43:37.653Z",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done"
+    },
+    {
+      "task_id": "WP-MODEL-001",
+      "classification": "contract_or_interface_dependency",
+      "validation_status": "validated",
+      "rationale": "The Defined Task model can reference approved model identity/provenance concepts from WP-MODEL-001 but must not choose a model, runtime or licensing outcome.",
+      "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+      ],
+      "required_artifact": "Accepted model identity/version/provenance and compatibility-boundary baseline.",
+      "consumer_reason": "A Defined Task may bind to an available model/service configuration; it must not duplicate or contradict model ownership and must keep exact-version/licence eligibility separate.",
+      "reviewed_by": "senior-engineer",
+      "reviewed_at": "2026-12-08T15:43:37.653Z",
+      "edge_type": "blocks",
+      "observed_predecessor_status": "done"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "ACC-001",
+      "description": "The Defined Task domain entity and its ownership/consumer boundaries are fully specified and traceable.",
+      "expected_result": "The baseline distinguishes the reusable task/service definition, provider/owner, task identity/title, model reference, input schema, prompt template, general information, publication state and the order's accepted snapshot without inventing storage or API technology.",
+      "verification_method": "Review the canonical domain-baseline output against source §§3 and 6, accepted WP-APP-001/WP-MODEL-001 baselines and the child package boundaries.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-002",
+      "description": "Task versioning and publication lifecycle invariants are explicit.",
+      "expected_result": "Validation-before-publish, immutable accepted version binding, update-as-new-version, pause/retire behavior and historical-order reference behavior are defined at the domain-contract level; detailed implementation remains assigned to WP-AI-TASK-002 and children.",
+      "verification_method": "Inspect the version/publication contract, state-transition table, child hand-off and failure cases.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-003",
+      "description": "The Input Parameters contract preserves every measurable Section 6.1 constraint.",
+      "expected_result": "Maximum 100 parameters; supported types are open-ended response and exactly four-choice question; each has a unique keyword of at most 32 characters and required/optional status; required inputs block progression when missing.",
+      "verification_method": "Cross-check every constraint and boundary case against source §6.1 and the WP-AI-TASK-003/008/009 ownership boundary.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-004",
+      "description": "Main Prompt variable grammar and reference integrity are explicitly defined.",
+      "expected_result": "The /keyword reference form, variable insertion/autocomplete, deterministic resolution and detection of missing, ambiguous, renamed or deleted keywords are specified; no broken reference is silently accepted or rewritten.",
+      "verification_method": "Review the prompt grammar and reference-lifecycle contract against source §6.2 and WP-AI-TASK-004/010/011 scope.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-005",
+      "description": "Customer values are separated from trusted instructions in the prompt contract.",
+      "expected_result": "Provider/system instructions and customer-provided values have distinct trust roles; substitution cannot turn customer data into trusted instructions or permit instruction override. The task does not claim a deployed prompt-injection control.",
+      "verification_method": "Inspect the domain baseline and Safety Engineer hand-back against source §6.2 and §28.5.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-006",
+      "description": "General Information fields and commercial metadata constraints are fully specified without approving open economic decisions.",
+      "expected_result": "Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment (Yes/No) are represented; expected response time is an estimate, and token conversion is not assumed without a trusted FX source.",
+      "verification_method": "Compare the metadata contract with source §6.3 and record unresolved FX/payment verification decisions.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-007",
+      "description": "Customer-input minimization and distributed-compute privacy disclosures remain explicit.",
+      "expected_result": "Only necessary inputs are requested or transmitted; customers are informed of relevant distributed processing; the baseline does not imply that transport encryption hides intermediate plaintext from participating compute nodes; retention, encryption and advanced confidential-compute choices remain open where unapproved.",
+      "verification_method": "Review the Safety hand-back and domain contract against source §28.2 and the task's open-decision register.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "id": "ACC-008",
+      "description": "Downstream task ownership and current-versus-target state are preserved.",
+      "expected_result": "WP-AI-TASK-002..005 retain their specific child deliverables; this parent defines their shared baseline only. No UI implementation, product code, runtime, payment/FX mechanism, database, API or security control is claimed as implemented.",
+      "verification_method": "Cross-check the current Task Catalog, execution breakdown, final Project Mapping hand-back and exact changed-path list.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ],
+  "actual_output_paths": [],
+  "evidence": [],
+  "execution_history": [],
+  "execution_summary": {
+    "attempt_count": 0,
+    "failed_attempt_count": 0,
+    "last_attempt_id": null,
+    "last_attempt_result": null,
+    "changed_files": [],
+    "related_commits": [],
+    "tests_passed": [],
+    "tests_failed": [],
+    "blocked_reason": null,
+    "reopened_reason": null
+  },
+  "agent_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "The Senior Engineer is the sole coordinator for this Task, not a separately activated technical specialist. Its fixed checks remain active as coordinator-audit rows."
+    },
+    {
+      "role_id": "execution-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/execution-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "EX-T01",
+        "EX-T02",
+        "EX-T03",
+        "EX-T04",
+        "EX-T05",
+        "EX-T06"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/qa-testing-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "QA-T01",
+        "QA-T02",
+        "QA-T03",
+        "QA-T04"
+      ],
+      "not_applicable_reason": "This parent is a domain-baseline/specification gate, not a product implementation or standalone testing task. The Execution Engineer defines verifiable acceptance and boundary scenarios; the assigned Safety role and exact-main repository CI provide the applicable reviews. Runtime/product tests belong to downstream child tasks."
+    },
+    {
+      "role_id": "safety-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/safety-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "SAF-T01",
+        "SAF-T02"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/project-structure-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "PS-T01",
+        "PS-T02",
+        "PS-T03"
+      ],
+      "not_applicable_reason": null
+    },
+    {
+      "role_id": "design-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/design-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/design-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/ux-interaction-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/ux-interaction-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/feasibility-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "state": "not_applicable",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/idea-alignment-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [],
+      "not_applicable_reason": "No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "state": "queued",
+      "normal_activation_count": 0,
+      "execution_mode": "not_run",
+      "work_log_path": "Production/Development/Tasks/WP-AI-TASK-001/project-mapping-engineer/work-log.md",
+      "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
+      "fixed_parameter_ids": [],
+      "task_specific_parameter_ids": [
+        "PM-T01",
+        "PM-T02",
+        "PM-T03"
+      ],
+      "not_applicable_reason": null
+    }
+  ],
+  "consultations": [],
+  "requirement_change_register": [],
+  "affected_task_reconciliation": [],
+  "edge_change_log": [],
+  "contract_revalidation": {
+    "state": "not_required",
+    "triggering_contracts": [],
+    "reason": "Initial task setup creates a task-specific domain baseline and does not modify an existing shared API, serialized schema or protocol. Any proposed shared-contract change must be separately impact-mapped and reconciled before modification."
+  },
+  "blocked_reason": null,
+  "deferral": null,
+  "task_definition": {
+    "task_type": "domain-baseline",
+    "implementation_contract": null,
+    "title": "Defined Tasks authoring and prompt templating",
+    "section": "Production/task-decomposition/main-document.md §§3, 6 and 28; Task Catalog entry WP-AI-TASK-001.",
+    "source_task_id": null,
+    "source_change_operation": null,
+    "affected_task_ids": [],
+    "description": "Produce the approved domain architecture, contract and acceptance baseline for reusable Defined Tasks, including data ownership, immutable versions and publication, parameter inputs, prompt-template references, general service metadata, failure cases, security/privacy boundaries and downstream implementation acceptance.",
+    "implementation_focus": "Architecture/domain specification only. No product feature implementation, new UI implementation, Windows technology/runtime selection, API/database technology choice, FX source approval, legal/licence conclusion, identity/key/custody decision, retention policy or unapproved economic rule is authorized by this Task.",
+    "inputs": [
+      {
+        "input_id": "IN-001",
+        "description": "Accepted product decomposition, source traceability and task/child identity baseline.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md",
+          "Production/Development/dependency-graph.json"
+        ],
+        "provider_task_ids": [
+          "WP-INIT-002"
+        ],
+        "required_artifact": "Accepted decomposition and traceability for the 32-section source and downstream task identities.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-INIT-002/task-status.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "notes": "Direct graph prerequisite WP-INIT-002 is done; its legacy schema is preserved without cosmetic migration."
+      },
+      {
+        "input_id": "IN-002",
+        "description": "Accepted Windows desktop shell and AI Workspace navigation baseline.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-APP-001/task-status.md",
+          "Production/Development/base-documents/design-engineer/overall-vision.md"
+        ],
+        "provider_task_ids": [
+          "WP-APP-001"
+        ],
+        "required_artifact": "Accepted shell/navigation and Defined Tasks location in AI Workspace.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-APP-001/task-status.md",
+          "Production/Development/base-documents/design-engineer/overall-vision.md"
+        ],
+        "notes": "The Defined Tasks feature remains within the existing AI Workspace; this task does not redesign the application shell."
+      },
+      {
+        "input_id": "IN-003",
+        "description": "Accepted model identity, exact-version provenance and licence-evidence boundary.",
+        "source_refs": [
+          "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+        ],
+        "provider_task_ids": [
+          "WP-MODEL-001"
+        ],
+        "required_artifact": "Model metadata/provenance baseline that a Defined Task may reference without assuming a specific model or licence approval.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+          "Production/Development/base-documents/project-structure-engineer/task-reports.md"
+        ],
+        "notes": "This input does not approve any model, model runtime, commercial-use licence or distribution permission."
+      },
+      {
+        "input_id": "IN-004",
+        "description": "Authoritative read-only product requirements for Defined Tasks, Input Parameters, Main Prompt and security/privacy constraints.",
+        "source_refs": [
+          "Production/task-decomposition/main-document.md#§3",
+          "Production/task-decomposition/main-document.md#§6",
+          "Production/task-decomposition/main-document.md#§28"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Source Sections 3, 6 and 28.",
+        "availability": "available",
+        "evidence": [
+          "Production/task-decomposition/main-document.md"
+        ],
+        "notes": "The source is read-only and is not modified."
+      },
+      {
+        "input_id": "IN-005",
+        "description": "Downstream work-package contracts that consume this domain baseline.",
+        "source_refs": [
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "WP-AI-TASK-002, WP-AI-TASK-003, WP-AI-TASK-004 and WP-AI-TASK-005 with their assigned responsibilities.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/execution-work-breakdown/01-architecture-desktop-and-ai.md",
+          "Production/Development/task-catalog.md"
+        ],
+        "notes": "These are downstream consumers, not direct prerequisites; no child task is marked complete by this parent."
+      },
+      {
+        "input_id": "IN-006",
+        "description": "Current Windows product approval/build boundary.",
+        "source_refs": [
+          "Production/Development/windows-product-build.json",
+          "Production/Development/task-catalog.md#WP-ARCH-020"
+        ],
+        "provider_task_ids": [],
+        "required_artifact": "Current Manifest and unapproved WP-ARCH-020 technology decision.",
+        "availability": "available",
+        "evidence": [
+          "Production/Development/windows-product-build.json"
+        ],
+        "notes": "Manifest remains pending_decision; this domain-baseline task is independent of product implementation and does not select technology."
+      }
+    ],
+    "outputs": [
+      {
+        "output_id": "OUT-001",
+        "description": "Execution Engineer's canonical Defined Task domain baseline: entity/ownership, immutable version and publication boundaries, Input Parameters, Main Prompt references and General Information metadata; includes measurable constraints and child hand-off but no product implementation.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-006",
+          "ACC-008"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-002",
+        "description": "Safety Engineer's review of trusted/untrusted prompt boundaries, customer input minimization, prompt-injection risks, distributed compute disclosure and unresolved privacy/security decisions; proposed controls remain distinct from implemented controls.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-005",
+          "ACC-007",
+          "ACC-008"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      },
+      {
+        "output_id": "OUT-003",
+        "description": "Final Project Mapping hand-back and append-only traceability for requirements, domain model, interfaces, publication/prompt workflows, security boundaries, acceptance evidence, open decisions and downstream task ownership.",
+        "output_type": "document",
+        "expected_path": "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "acceptance_criteria_ids": [
+          "ACC-001",
+          "ACC-002",
+          "ACC-003",
+          "ACC-004",
+          "ACC-005",
+          "ACC-006",
+          "ACC-007",
+          "ACC-008"
+        ],
+        "status": "pending",
+        "actual_paths": [],
+        "evidence": [],
+        "not_applicable_reason": null
+      }
+    ],
+    "required_verification_gates": [
+      {
+        "gate_id": "GATE-001",
+        "kind": "documentation",
+        "description": "Senior Engineer reviews the completed domain baseline against source §§3, 6 and 28, Task Catalog scope, accepted direct prerequisites, measurable acceptance constraints and child-task ownership.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-002",
+        "kind": "static_analysis",
+        "description": "Run the repository quality workflow on the exact final main SHA, including unit tests, Python compilation, Windows Manifest schema, graph structure and repository-root Task Status/execution integrity.",
+        "ci_required": true
+      },
+      {
+        "gate_id": "GATE-003",
+        "kind": "security",
+        "description": "Safety Engineer reviews customer input trust boundaries, prompt-injection risks, data minimization, distributed-compute disclosure and the separation between proposed and implemented controls.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-004",
+        "kind": "documentation",
+        "description": "Project Mapping Engineer performs the final requirement-to-source-to-output-to-acceptance-to-child traceability hand-back using the canonical existing map partitions.",
+        "ci_required": false
+      }
+    ],
+    "start_condition": "WP-INIT-002, WP-APP-001 and WP-MODEL-001 are direct graph prerequisites and are all done; their exact Task Status records and the read-only source §§3, 6 and 28 are available. The first specialist must complete the mandatory Project Structure hand-off before substantive domain output creation.",
+    "acceptance_summary": "Pending execution. All eight criteria remain pending until the domain baseline, Safety hand-back, final Project Mapping, Senior Engineer acceptance and exact-main CI are evidenced.",
+    "status_label_fa": "در حال اجرا — دروازهٔ ساختار پروژه در انتظار تکمیل",
+    "notes": [
+      "This is a parent domain-baseline/specification gate; it is not an implementation task and does not configure a Windows product target.",
+      "Defined Tasks belongs in the existing AI Workspace information architecture. It does not create a new application shell or alternate navigation model.",
+      "The parent establishes shared domain invariants only. Detailed child deliverables remain with WP-AI-TASK-002 through WP-AI-TASK-005 and their granular children.",
+      "Input Parameters source limits: at most 100 per task; open-ended response or exactly four-choice question; required/optional; unique keyword length at most 32 characters.",
+      "Main Prompt source reference syntax is /keyword. Renamed/deleted/unknown references must be detected; no silent break or rewrite.",
+      "Expected Response Time is an estimate, not a guarantee. Service Price is expressed in USD. USD-to-token conversion must not be treated as approved without a trusted FX source.",
+      "Customer values remain untrusted data distinct from trusted instructions. Participating compute nodes may observe intermediate plaintext; transport encryption alone does not provide end-to-end confidentiality of those intermediates.",
+      "The developer/open-source distribution track and public-release classification have not been established for these task artifacts. No output is presumed public-safe."
+    ]
+  },
+  "expected_output_paths": [
+    "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
+  ],
+  "parameter_reviews": [
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-01",
+      "group": "fixed",
+      "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-02",
+      "group": "fixed",
+      "check": "Select or resume only a task whose genuine direct prerequisites are satisfied.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-03",
+      "group": "fixed",
+      "check": "Keep graph nodes to exactly three keys and validate true direct acyclic dependencies.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-04",
+      "group": "fixed",
+      "check": "Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-05",
+      "group": "fixed",
+      "check": "Choose relevant roles and their order, task-specific parameters and baseline destinations before activation.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-06",
+      "group": "fixed",
+      "check": "Enforce one normal activation per role and bounded consultation-only responses.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-07",
+      "group": "fixed",
+      "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-08",
+      "group": "fixed",
+      "check": "Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-09",
+      "group": "fixed",
+      "check": "Derive a deterministic topological order and conservative execution waves from the complete current graph.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-10",
+      "group": "fixed",
+      "check": "Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-11",
+      "group": "fixed",
+      "check": "Distinguish wave readiness from concurrency authorization; preserve White-P's one-active-task and sequential-role rules by default.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-12",
+      "group": "fixed",
+      "check": "Version each approved requirement or shared-contract change and record exact changed requirement IDs, before/after versions, reason and evidence.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-13",
+      "group": "fixed",
+      "check": "Trace each change to directly and transitively affected tasks, interfaces, consumers and acceptance evidence.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-14",
+      "group": "fixed",
+      "check": "Reconcile every affected historical task individually while preserving its baseline status and previous evidence.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-15",
+      "group": "fixed",
+      "check": "Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "senior-engineer",
+      "parameter_id": "SE-16",
+      "group": "fixed",
+      "check": "Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-01",
+      "group": "fixed",
+      "check": "Conform to approved requirements and the exact task scope.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-02",
+      "group": "fixed",
+      "check": "Verify implementation logic and relevant state transitions.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-03",
+      "group": "fixed",
+      "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-04",
+      "group": "fixed",
+      "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-05",
+      "group": "fixed",
+      "check": "Keep changes within scope; avoid unrelated refactors and features.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-06",
+      "group": "fixed",
+      "check": "Follow existing project conventions and maintain readable, supportable code.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-07",
+      "group": "fixed",
+      "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T01",
+      "group": "task_specific",
+      "check": "Define the reusable Defined Task domain entity and field ownership while preserving the source-required split between provider configuration, customer input, order and model references.",
+      "expected_result": "The domain baseline identifies stable task identity, owner/provider, name/title, category/specialty, model association, metadata and the owners/consumers of each field without inventing API or storage technology.",
+      "evidence_required": "Canonical domain-baseline section in the assigned existing task-reports.md and source-to-field traceability.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T02",
+      "group": "task_specific",
+      "check": "Specify immutable version and publication lifecycle invariants, validation boundaries and how accepted orders bind to the exact published version.",
+      "expected_result": "A published revision is not silently mutated; pause/retire/version replacement and historical-order behavior have explicit boundaries, while protocol/storage choices remain open.",
+      "evidence_required": "Version/publication contract section and linked child-task hand-off.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T03",
+      "group": "task_specific",
+      "check": "Specify the Input Parameters contract exactly against Section 6.1, including the 100-item limit, supported field types, required/optional flags, four-choice rules and unique keywords no longer than 32 characters.",
+      "expected_result": "Each constraint has a defined validation condition and boundary examples; no alternate field type or maximum is invented.",
+      "evidence_required": "Input parameter contract and acceptance/boundary matrix.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T04",
+      "group": "task_specific",
+      "check": "Specify Main Prompt variable syntax and reference integrity for /keyword, including insertion/autocomplete, unknown references and rename/delete of referenced keywords.",
+      "expected_result": "Valid tokens resolve deterministically; broken/ambiguous references are surfaced and never silently substituted or rewritten.",
+      "evidence_required": "Prompt grammar/reference contract and negative-case matrix.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T05",
+      "group": "task_specific",
+      "check": "Define the customer-input and trusted-instruction boundary, separating user values from trusted prompt instructions and preserving the source's prompt-injection warning.",
+      "expected_result": "Customer values remain untrusted data; no string-concatenation behavior or execution privilege is granted to customer text.",
+      "evidence_required": "Input assembly invariants in the domain baseline and Safety hand-off.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T06",
+      "group": "task_specific",
+      "check": "Specify General Information fields and commercial metadata boundaries without approving a final FX source, external-payment verification mechanism or economic policy.",
+      "expected_result": "Category, Specialty, Expected Response Time, Contact Method, Service Price (USD) and Accepts External Payment are represented; response time is an estimate and USD/native-token conversion remains unresolved without a trusted FX source.",
+      "evidence_required": "General Information contract section and open-decision hand-off.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-01",
+      "group": "fixed",
+      "check": "Map every acceptance criterion to a check.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-02",
+      "group": "fixed",
+      "check": "Verify valid and normal/positive workflows.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-03",
+      "group": "fixed",
+      "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-04",
+      "group": "fixed",
+      "check": "Test boundary values and state transitions.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-05",
+      "group": "fixed",
+      "check": "Verify relevant component integration and contracts.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-06",
+      "group": "fixed",
+      "check": "Check for regressions in related existing behavior.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-07",
+      "group": "fixed",
+      "check": "Record reproducible commands, environment assumptions and actual results.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-08",
+      "group": "fixed",
+      "check": "Record defects, severity, evidence, and retest results.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T01",
+      "group": "task_specific",
+      "check": "Map every WP-AI-TASK-001 acceptance criterion to a deterministic documentation or future executable verification method, and distinguish design review from executed product tests.",
+      "expected_result": "No future implementation test is reported as already executed; every acceptance criterion has a reproducible check or an explicit dependency on its child task.",
+      "evidence_required": "Acceptance-to-verification matrix in the canonical task outputs.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T02",
+      "group": "task_specific",
+      "check": "Specify boundary and invalid-input examples for parameter counts, required fields, supported field types, four-choice questions and keyword length/uniqueness.",
+      "expected_result": "The matrix covers 0, 1, 100 and 101 parameters; missing required values; 0/3/4/5 choices; 32/33-character and duplicate keywords.",
+      "evidence_required": "Boundary/negative-case matrix with expected results.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T03",
+      "group": "task_specific",
+      "check": "Specify prompt-reference negative cases for malformed, unknown, ambiguous, renamed and deleted keywords, plus repeated valid references.",
+      "expected_result": "A template cannot be published with unresolved or ambiguous references; existing published snapshots are not silently rewritten.",
+      "evidence_required": "Prompt-reference test scenario matrix.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T04",
+      "group": "task_specific",
+      "check": "Specify adversarial customer-input cases that attempt to override trusted instructions and record what must remain untrusted.",
+      "expected_result": "Acceptance distinguishes prompt-injection resistance requirements from any unimplemented runtime control or security test.",
+      "evidence_required": "Trust-boundary negative-case matrix and Safety review.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-01",
+      "group": "fixed",
+      "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-02",
+      "group": "fixed",
+      "check": "Identify realistic threats, misuse, failures and harm scenarios.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-03",
+      "group": "fixed",
+      "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-04",
+      "group": "fixed",
+      "check": "Identify preventive controls.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-05",
+      "group": "fixed",
+      "check": "Identify detection, containment, correction, rollback and recovery controls.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-06",
+      "group": "fixed",
+      "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-07",
+      "group": "fixed",
+      "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T01",
+      "group": "task_specific",
+      "check": "Review trusted/untrusted prompt assembly, customer values, provider templates, system instructions and keyword substitution for prompt-injection and instruction-precedence risks.",
+      "expected_result": "The task baseline preserves a non-overridable trusted-instruction boundary and makes proposed versus implemented controls explicit.",
+      "evidence_required": "Safety task report and the domain baseline trust-boundary section.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T02",
+      "group": "task_specific",
+      "check": "Review data minimization and the privacy implications of sending customer inputs or model-intermediate data to participating distributed compute nodes.",
+      "expected_result": "The baseline does not promise that transport encryption hides intermediate plaintext from processing nodes; customer disclosure and data-minimization requirements remain explicit.",
+      "evidence_required": "Safety report referencing source §§28.2 and 28.5 plus the mapped output.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-01",
+      "group": "fixed",
+      "check": "Verify every path exists at the intended location and serves a defined purpose.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-02",
+      "group": "fixed",
+      "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-03",
+      "group": "fixed",
+      "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-04",
+      "group": "fixed",
+      "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-05",
+      "group": "fixed",
+      "check": "Verify links, imports, config paths and documentation references.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-06",
+      "group": "fixed",
+      "check": "Assess reference and migration risk before any authorized move or rename.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-07",
+      "group": "fixed",
+      "check": "Preserve existing files and verify final repository integrity.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T01",
+      "group": "task_specific",
+      "check": "Verify and reuse the existing canonical base-document paths for the domain baseline, safety hand-back and final mapping; create no duplicate partition or new baseline file.",
+      "expected_result": "Each output has one existing, valid, owner-aligned path or an explicit justified path blocker.",
+      "evidence_required": "Current recursive Git tree, path ownership review and exact final path list.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T02",
+      "group": "task_specific",
+      "check": "Establish the selected Task workspace and all ten fixed role work-log paths without creating unrelated or future-task folders.",
+      "expected_result": "Only Production/Development/Tasks/WP-AI-TASK-001 and its ten required role logs are created; no unrelated path changes occur.",
+      "evidence_required": "Exact Git tree before/after and all ten work-log paths.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-structure-engineer",
+      "parameter_id": "PS-T03",
+      "group": "task_specific",
+      "check": "Confirm publication classification and developer/open-source track are not assumed; record that public-safe classification is unapproved.",
+      "expected_result": "No task artifact is treated as approved for public release without an explicit source/owner decision.",
+      "evidence_required": "Structural handoff decision and the Task Status classification note.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-01",
+      "group": "fixed",
+      "check": "Maintain coherent visual identity.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-02",
+      "group": "fixed",
+      "check": "Ensure shared components and patterns are consistent.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-03",
+      "group": "fixed",
+      "check": "Define consistent colors, tokens, contrast and semantic states.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-04",
+      "group": "fixed",
+      "check": "Specify readable typography and hierarchy.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-05",
+      "group": "fixed",
+      "check": "Check layout, spacing, alignment, density and content priority.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-06",
+      "group": "fixed",
+      "check": "Specify relevant loading, empty, success, warning, error, disabled, selected and focus states.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-07",
+      "group": "fixed",
+      "check": "Consider Windows desktop sizes, resizing and scaling.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "design-engineer",
+      "parameter_id": "DE-08",
+      "group": "fixed",
+      "check": "Provide measurable, implementation-ready specifications.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No visual design, component styling or screen-layout deliverable is assigned to this parent. UI design belongs to the source-aligned application and AI task child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-01",
+      "group": "fixed",
+      "check": "Map the user goal and complete interaction flow.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-02",
+      "group": "fixed",
+      "check": "Ensure controls, terms, decisions and feedback are understandable.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-03",
+      "group": "fixed",
+      "check": "Remove unnecessary steps and cognitive load without weakening safety.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-04",
+      "group": "fixed",
+      "check": "Prevent avoidable user errors through clear constraints and feedback.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-05",
+      "group": "fixed",
+      "check": "Address loading, empty, progress, success, error, cancellation and timeout states.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-06",
+      "group": "fixed",
+      "check": "Provide suitable retry, resume, undo and recovery paths.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-07",
+      "group": "fixed",
+      "check": "Consider keyboard use, focus, readability and accessibility.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "ux-interaction-engineer",
+      "parameter_id": "UX-08",
+      "group": "fixed",
+      "check": "Preserve terminology, navigation and predictable state transitions.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "This parent establishes domain/data/prompt contracts, not detailed user journeys or interactive control behavior. Detailed Defined Tasks editor flows belong to the downstream child packages."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-01",
+      "group": "fixed",
+      "check": "Assess technical feasibility and platform/architecture constraints.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-02",
+      "group": "fixed",
+      "check": "Assess effort, duration and sequencing realistically.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-03",
+      "group": "fixed",
+      "check": "Identify economic, hardware, service, skill and maintenance resources.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-04",
+      "group": "fixed",
+      "check": "Identify third-party, approval, licensing, infrastructure and availability dependencies.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-05",
+      "group": "fixed",
+      "check": "List assumptions and evidence required to validate them.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-06",
+      "group": "fixed",
+      "check": "State estimate confidence, uncertainty and missing information.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "feasibility-engineer",
+      "parameter_id": "FE-07",
+      "group": "fixed",
+      "check": "Compare realistic alternatives and fallbacks.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No platform, runtime, hardware, performance, cost or feasibility estimate is required for this domain-baseline task. Windows technology remains gated by WP-ARCH-020."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-01",
+      "group": "fixed",
+      "check": "Check alignment with the approved product purpose.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-02",
+      "group": "fixed",
+      "check": "Preserve the intended value proposition.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-03",
+      "group": "fixed",
+      "check": "Check fit with target users and documented needs.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-04",
+      "group": "fixed",
+      "check": "Respect approved scope, exclusions and decisions.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-05",
+      "group": "fixed",
+      "check": "Detect feature creep, assumption-driven changes and goal substitution.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline."
+    },
+    {
+      "role_id": "idea-alignment-engineer",
+      "parameter_id": "IA-06",
+      "group": "fixed",
+      "check": "Explain long-term impact and fidelity to user intent.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "not_applicable",
+      "evidence": [],
+      "rationale": "No product-purpose, target-user, scope or value-proposition change is proposed; the task translates existing source requirements into a domain baseline."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-01",
+      "group": "fixed",
+      "check": "Identify all relevant current and planned components.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-02",
+      "group": "fixed",
+      "check": "Inspect and state actual current status from real files, code or behavior.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-03",
+      "group": "fixed",
+      "check": "Trace inputs, outputs, owners and consumers.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-04",
+      "group": "fixed",
+      "check": "Map component links, contracts, data flows and control flows.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-05",
+      "group": "fixed",
+      "check": "Reference actual repository paths, source sections and evidence.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-06",
+      "group": "fixed",
+      "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-07",
+      "group": "fixed",
+      "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
+      "expected_result": "The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result.",
+      "evidence_required": "Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T01",
+      "group": "task_specific",
+      "check": "Trace every parent-baseline requirement to its exact source section, deliverable, acceptance criterion and downstream child package.",
+      "expected_result": "Source-to-requirement-to-output-to-acceptance-to-child traceability is complete for WP-AI-TASK-001.",
+      "evidence_required": "Relevant canonical Project Mapping partitions and root task-reports index.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T02",
+      "group": "task_specific",
+      "check": "Map Defined Task domain entities, owners, consumers, interfaces and publication/input/prompt workflows while preserving current-versus-target separation.",
+      "expected_result": "The map identifies ownership and dependencies without inventing APIs, data persistence, platform technology or operational capabilities.",
+      "evidence_required": "Domain model, interface and workflow map partitions.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Record unresolved economic, legal, privacy, FX, publication and technical decisions and verify that child tasks retain their own detailed responsibilities.",
+      "expected_result": "No owner-reserved decision is silently approved and WP-AI-TASK-002..005 remain distinct downstream work packages.",
+      "evidence_required": "Decisions/open-questions partition, requirements map and final hand-back work log.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    }
+  ]
+}
+```
+<!-- WHITEP_TASK_STATUS_RECORD_END -->
+
+## 15. Completion and preservation rules
+
+- The source specification remains read-only.
+- The graph node retains exactly id, depends_on and status.
+- The selected Task's status record and all ten role logs are append-only.
+- No child task is marked done or opened merely because this parent is being prepared.
+- No product implementation, Windows build or runtime is claimed.
+- Every output path in the machine record is an existing candidate path to be checked by the first Project Structure gate; actual_output_paths remains empty until output files are actually changed and verified.
+
+## 16. Immutable planning baseline
+
+- Source path: `Production/task-decomposition/main-document.md`
+- Source version: not_versioned
+- Source blob: `5253d29bd2f70043719777d6335200b498c81ffb`
+- Graph blob: `1a5e8112ea87164d553840396ef10198ce35d6d1`
+- Catalog blob: `34a8805d87fc47ec4d872f7002f62a33f236413c`
+- Baseline main SHA: `883eea5caf3be4b4c3a92edbb7225e1ae6753313`
+
+## 17. Derived topological order and execution wave
+
+- Topological order: 36 of 455
+- Wave: WAVE-005 (wave index 5 of 19)
+- Scheduling mode: sequential_default
+- Parallel execution: not authorized; no concurrency collision review is applicable.
+
+## 18. Versioned requirement changes and affected-task reconciliation
+
+No approved source requirement or shared contract has been changed. Both registers remain empty.
+
+## 19. Complete task contract — project-equivalent fields outside the graph
+
+The full task contract is held in the canonical JSON block in Section 14: inputs, outputs, verification gates, scope, child ownership, acceptance criteria, open decisions and baseline data.
+
+## 20. Machine-readable parameter audit
+
+- Canonical fixed checks copied verbatim: 81/81
+- Task-specific checks defined: 18
+- Agent roles represented: 10/10
+- All selected specialists are queued; none has been activated yet.
+- Roles marked not_applicable retain their full fixed checks and a task-specific reason.
+
+## 21. Reproducible attempt and verification record
+
+No command/test run is claimed for the selected Task at this initial state. The repository graph/status structural gate will be run after the first workspace commit; the required exact-SHA workflow will be run after subsequent commits.
+
+## 22. Schema 1.4 — task-type fidelity and implementation contract
+
+- Canonical Task Catalog type: Domain baseline / specification gate.
+- Normalized schema task_type: domain-baseline.
+- implementation_contract: null (not an implementation task).
+- No Product Target, Source Root, Windows framework, Build command or Runtime command is selected.
+- The later Implementation children must obey the approved product Manifest and WP-ARCH-020 decision; this parent does not bypass that gate.
+
