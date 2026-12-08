@@ -67,3 +67,14 @@
 - **Gate decision:** GATE-001 **passed** as a bounded domain-baseline review. This is not final task acceptance and does not mark ACC-001..ACC-008 done. GATE-003 is complete at the Safety specialist review boundary. GATE-004 remains pending until Project Mapping completes the final map hand-back.
 - **Senior fixed checks:** SE-01..SE-06 and SE-08..SE-12 are passed; SE-14..SE-16 confirm no historical prerequisite task was invalidated and no change-reconciliation record is warranted. SE-07 (final overall acceptance) and SE-13 (final transitive impact hand-back) remain pending for mapping/final acceptance.
 - **Task remains** `in_progress`; all eight acceptance criteria remain pending. The mapping specialist has not been activated yet. No graph, Catalog, source, product code or Manifest was changed.
+
+
+## Senior Engineer — exact-SHA GATE-002 failure and canonical parameter-table repair — 2026-12-08T20:28:51.191Z
+
+- Live main SHA inspected before repair: `c40376bee56c6d923797ee381f47728895fc0272`; Task Status blob: `430a39c064771ffe7f0aaa27a9aea1d2058b0087`.
+- GitHub Actions run [48124853487](https://github.com/artinrahimi81/White-P/actions/runs/48124853487) executed on that exact SHA. Unit tests, compileall, Manifest schema and graph-only validation passed. Repository-root Graph Guard failed with exactly seven findings: PM-02, PM-04, PM-05 and PM-07 fixed-table mismatches; PM-T01, PM-T02 and PM-T03 task-specific-table mismatches.
+- Root cause: the Markdown parameter tables used shortened/paraphrased check text, while the machine-readable `parameter_reviews` retained the correct text and Graph Guard requires each Markdown row to contain the exact canonical check. The canonical registry in `Production/Development/agents/senior-engineer.md` is unchanged.
+- Repair: restore all seven affected entries, and all PM table entries for consistent exact-text parity, directly from the existing `parameter_reviews`; retain their existing statuses, evidence and rationales. No parameter was marked passed or made not_applicable by this repair, no acceptance criterion was changed, and the task remains `in_progress`.
+- Append-only execution history records the failed exact-SHA gate run with run ID, URL, command, environment, findings and existing commit SHA. Earlier attempt history and hash chain are preserved; the new attempt hash is computed over the canonical record.
+- Scope: only the selected Task Status parameter tables / execution record and this Senior Engineer work log. No product code, source requirement, graph, Catalog, WBS, manifest, mapping partition or architecture decision changes.
+- Next: direct-main checkpoint, verify the resulting SHA and parent, then verify exact-SHA GATE-002. Do not close the Task while any acceptance criterion or required gate remains unresolved.

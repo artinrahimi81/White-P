@@ -10,7 +10,7 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed. This is the first task in current Task Catalog order among the 50 graph-ready tasks after all three direct prerequisites were verified done.
 - Created at: 2026-12-08T15:43:37.653Z
-- Last updated at: 2026-12-08T17:59:27.019Z
+- Last updated at: 2026-12-08T20:28:52.191Z
 - Current normal specialist turn: senior-engineer (Project Mapping normal activation completed; independent final acceptance pending)
 - Orchestration state: active
 
@@ -372,23 +372,22 @@ The Design Engineer, UX Interaction Engineer, Feasibility Engineer and Idea Alig
 
 **Group 1 — canonical fixed parameters**
 
-| Parameter ID | Check/action | Expected/evidence result | Status | Rationale |
-|---|---|---|---|---|
-| PM-01 | Identify all relevant current and planned components. | Components/actors mapped with current-vs-target state. | passed | See context and component maps. |
-| PM-02 | Inspect and state actual current status from real files/code/behavior. | Existing specs/records and absent executable product implementation distinguished. | passed | No product source/runtime is claimed. |
-| PM-03 | Trace inputs, outputs, owners and consumers. | Provider/customer/input/prompt/order/compute relations mapped. | passed | See components and interfaces. |
-| PM-04 | Map component links, contracts, data and control flows. | Logical contracts and three workflows mapped without invented APIs. | passed | See interface and workflow maps. |
-| PM-05 | Reference actual paths, source sections and evidence. | Canonical paths and source references recorded. | passed | Task evidence arrays contain exact paths only. |
-| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | Open decisions and unimplemented target boundaries explicit; no duplicate map files. | passed | See decisions and impact maps. |
-| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability. | ACC-001..008 traced to source, outputs and downstream packages. | passed | See traceability and acceptance maps. |
-
+| Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PM-01 | Identify all relevant current and planned components. | The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result. | Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome. | passed | Mapped all relevant current and planned logical components and actors; explicitly marked product components as target-only where source code is absent. |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result. | Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome. | passed | Separated observed repository artifacts/CI from unimplemented product components, APIs, persistence and runtime behavior. |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result. | Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome. | passed | Traced producer/consumer, provider/customer roles, task inputs/outputs, accepted revision and work-package owners. |
+| PM-04 | Map component links, contracts, data flows and control flows. | The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result. | Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome. | passed | Mapped logical contracts, revision/data/control flows and trust boundaries without inventing endpoint or storage contracts. |
+| PM-05 | Reference actual repository paths, source sections and evidence. | The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result. | Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome. | passed | Every mapping partition cites exact repository paths, source sections and task evidence; Task Status evidence arrays contain path-only references. |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result. | Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome. | passed | Identified open grammar/zero-field/economic/privacy/technology decisions, current-vs-target unknowns and downstream ownership gaps; avoided duplicate map files. |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The canonical fixed check is applied within the assigned task scope and is supported by an inspectable repository path, source reference or observed result. | Record the exact repository path, source section, review evidence or reproducible command/result that supports the outcome. | passed | Connected source requirements to OUT-001/OUT-002, ACC-001..008, downstream tasks/children and acceptance evidence. |
 **Group 2 — task-specific parameters**
 
-| Parameter ID | Check/action | Expected/evidence result | Status | Rationale |
-|---|---|---|---|---|
-| PM-T01 | Trace every baseline requirement to source, deliverable, acceptance and downstream child. | Full source→OUT-001/002→ACC→child map. | passed | See requirements and root index. |
-| PM-T02 | Map domain entities, owners, consumers, interfaces and workflows; preserve current/target separation. | Conceptual domain, logical interfaces and flows mapped. | passed | No API, persistence or technology invented. |
-| PM-T03 | Record economic/legal/privacy/FX/publication/technical decisions and child ownership. | 11 open decisions and four work-package/child boundaries retained. | passed | See decisions, security and impact maps. |
+| Parameter ID | Task-specific check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PM-T01 | Trace every parent-baseline requirement to its exact source section, deliverable, acceptance criterion and downstream child package. | Source-to-requirement-to-output-to-acceptance-to-child traceability is complete for WP-AI-TASK-001. | Relevant canonical Project Mapping partitions and root task-reports index. | passed | All parent-baseline requirements are traced to source sections, deliverables, acceptance criteria and owning downstream packages. |
+| PM-T02 | Map Defined Task domain entities, owners, consumers, interfaces and publication/input/prompt workflows while preserving current-versus-target separation. | The map identifies ownership and dependencies without inventing APIs, data persistence, platform technology or operational capabilities. | Domain model, interface and workflow map partitions. | passed | Mapped Defined Task concepts, ownership, consumers, logical interfaces and publication/input/prompt flows while separating current from target. |
+| PM-T03 | Record unresolved economic, legal, privacy, FX, publication and technical decisions and verify that child tasks retain their own detailed responsibilities. | No owner-reserved decision is silently approved and WP-AI-TASK-002..005 remain distinct downstream work packages. | Decisions/open-questions partition, requirements map and final hand-back work log. | passed | Recorded unresolved economic/legal/privacy/FX/publication/technical decisions and preserved child-task responsibilities. |
 
 **Hand-back:** OUT-003 created; Senior Engineer independent final acceptance pending. Task remains `in_progress`; all eight acceptance criteria remain pending.
 ## 7. Consultation register
@@ -995,13 +994,49 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "follow_up": "Senior Engineer independently verifies OUT-003, all exact map destinations and IDs, ACC-001..008 coverage, role/gate sequence and child ownership. Run exact-SHA GATE-002 on this mapping commit before any Task status transition. Keep graph and acceptance pending until that review.",
       "previous_attempt_hash": "e6c165351accdfc8f5263e508610883cd4b8b532580ea2742c6a724669e22298",
       "attempt_hash": "7375bfab0a144a47a18a4db38b3de3186121441885eef4b16fcb85e198a71d5d"
+    },
+    {
+      "attempt_id": "WP-AI-TASK-001-STEP-011",
+      "started_at": "2026-12-08T20:28:51.191Z",
+      "ended_at": "2026-12-08T20:28:52.191Z",
+      "result": "failed",
+      "summary": "The exact-SHA GATE-002 workflow on main commit c40376bee56c6d923797ee381f47728895fc0272 completed the unit-test, Python compile, Windows Manifest schema and graph-structure steps successfully, then failed the repository-root Graph Guard with seven Markdown parameter-table mismatches for PM-02, PM-04, PM-05, PM-07 and PM-T01..PM-T03. Root cause: the Project Mapping table paraphrased checks rather than preserving canonical fixed/task-specific check text. No product implementation or acceptance criteria were changed.",
+      "changed_files": [],
+      "commit_sha": "c40376bee56c6d923797ee381f47728895fc0272",
+      "commit_sha_reason": "This attempt records exact-SHA GATE-002 results for the already-published main commit c40376bee56c6d923797ee381f47728895fc0272.",
+      "related_commits": [
+        "c40376bee56c6d923797ee381f47728895fc0272"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository-quality CI only; no product device or host runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "name": "Repository-root Graph Guard — WP-AI-TASK-001 canonical Project Mapping parameter tables",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "GitHub Actions ubuntu-latest",
+          "run_id": 48124853487,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48124853487",
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "note": "Workflow run 48124853487 on exact main SHA c40376bee56c6d923797ee381f47728895fc0272. Unit tests, compileall, Manifest schema and graph-only validation succeeded. Repository-root validation reported exactly seven errors: fixed markdown mismatch PM-02, PM-04, PM-05, PM-07; task-specific markdown mismatch PM-T01, PM-T02 and PM-T03."
+        }
+      ],
+      "failure_details": "Seven Graph Guard errors were caused by Markdown check text that did not contain the exact check strings already preserved in parameter_reviews and required by the Senior Engineer canonical registry. No evidence that the underlying mapping deliverables or JSON parameter status were invalid was reported by these seven findings.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Restore exact check text in the Project Mapping Engineer fixed and task-specific Markdown tables from the existing parameter_reviews and canonical registry; append the remediation record and its hash; commit both Task Status and Senior Engineer Work Log directly to main; then inspect exact-SHA GATE-002.",
+      "previous_attempt_hash": "7375bfab0a144a47a18a4db38b3de3186121441885eef4b16fcb85e198a71d5d",
+      "attempt_hash": "88f1b3fff8680ac7bfe3a9c8bdc5bd374dc165a186e9fd6df8a67f025e95327f"
     }
   ],
   "execution_summary": {
-    "attempt_count": 10,
-    "failed_attempt_count": 2,
-    "last_attempt_id": "WP-AI-TASK-001-STEP-010",
-    "last_attempt_result": "succeeded",
+    "attempt_count": 11,
+    "failed_attempt_count": 3,
+    "last_attempt_id": "WP-AI-TASK-001-STEP-011",
+    "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/Tasks/WP-AI-TASK-001/task-status.md",
       "Production/Development/Tasks/WP-AI-TASK-001/senior-engineer/work-log.md",
@@ -1037,7 +1072,8 @@ Attempt WP-AI-TASK-001-STEP-001 is recorded as failed after exact-main CI run 48
       "5dcf0a599f1b95949f6624f7c7fbc4f70b2e81ee",
       "a8506d120ceae0d3992cdc11cd4e95d2e3d1be33",
       "a4bc04c973f54cdf4eeefd0018c3a0691ad824a9",
-      "47a2f04503319f0646c34b0350cab2a097d07a0c"
+      "47a2f04503319f0646c34b0350cab2a097d07a0c",
+      "c40376bee56c6d923797ee381f47728895fc0272"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
