@@ -352,6 +352,13 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 - The previous helper did not match Python `hashlib.sha256` for the canonical compact JSON payloads; its output was not accepted as authoritative.
 - The hash routine has now been verified against standard SHA-256 vectors (empty input, `abc`, UTF-8 text and a 100-byte multi-block input). The affected records will be recalculated from their canonical JSON with independent cross-checking; this failure remains in the append-only history.
 - Task graph and acceptance remain unchanged; WP-ARCH-007 stays `in_progress`.
+
+## 16. Exact-SHA CI pass and Project Mapping activation — WP-ARCH-007-STEP-006
+
+- Exact current `main` head: `1e70bd59a003cd7d19b9b2a0174a0e4e980d947f`.
+- Workflow 48070960483: success; head SHA matched exactly; Graph Guard, unit tests, Python compile, Windows manifest schema, graph structure and repository execution integrity passed.
+- Project Mapping Engineer: one final normal activation started (activation_count=1); final map impact review is in progress.
+- Task graph status remains `in_progress`; no completion is claimed.
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -722,13 +729,53 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "follow_up": "Recompute all affected attempt hashes with the verified SHA-256 implementation and canonical JSON, verify against Python hashlib, append the failed attempt, push a correction and rerun exact-SHA CI.",
       "previous_attempt_hash": "4deabaacda6c4a4fa9d33dbdf005fb68610059c0d7c2a431c6864feaf1c3c7b0",
       "attempt_hash": "a215c6fb49063e618ff072014163a0275e4bdb78593a7d85d2955a9819d88649"
+    },
+    {
+      "attempt_id": "WP-ARCH-007-STEP-006",
+      "started_at": "2026-12-08T13:31:02.000Z",
+      "ended_at": "2026-12-08T13:31:05.000Z",
+      "result": "succeeded",
+      "summary": "Verified that the exact main commit 1e70bd59a003cd7d19b9b2a0174a0e4e980d947f passed the GitHub task graph quality gate. The canonical CI evidence is recorded, and the Project Mapping Engineer's single final normal activation is now started.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-ARCH-007/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This exact-CI verification and Project Mapping activation checkpoint is included in the commit that records it; the verified source SHA is in related_commits.",
+      "related_commits": [
+        "1e70bd59a003cd7d19b9b2a0174a0e4e980d947f"
+      ],
+      "device_and_host_details_redacted": "Not applicable: exact-commit repository CI and architecture mapping review only; no host experiment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-commit Graph Guard after verified SHA-256 chain correction",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 48070960483,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48070960483",
+          "note": "GitHub Actions workflow completed successfully; run head_sha exactly matches 1e70bd59a003cd7d19b9b2a0174a0e4e980d947f. Unit tests, compile, build-manifest schema, graph structure and repository execution integrity all passed.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Complete the final Project Mapping normal activation: verify all ten role logs, all twelve canonical map partitions and the actor/principal map; append MAP-WP-ARCH-007-001 to the map index; hand back to Senior Engineer. Do not change graph status in the mapping role.",
+      "previous_attempt_hash": "a215c6fb49063e618ff072014163a0275e4bdb78593a7d85d2955a9819d88649",
+      "attempt_hash": "db13851f951826a2ac3eba4efbccd9fba818d6f6b8570f8b6a1ec2cd949d2ef7"
     }
   ],
   "execution_summary": {
-    "attempt_count": 5,
+    "attempt_count": 6,
     "failed_attempt_count": 2,
-    "last_attempt_id": "WP-ARCH-007-STEP-005",
-    "last_attempt_result": "failed",
+    "last_attempt_id": "WP-ARCH-007-STEP-006",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
@@ -748,7 +795,8 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "c6c8536331460bdcce8af573bf14c2c3c3b12740",
       "fdefdbb20e45e5f10cca8292be985e5f1aa1a94a",
       "5f2be26dd2eac2080d345bf65b92c4bd337056a1",
-      "c84da4dadf06ce12388f1ecd46d4236f0efbce13"
+      "c84da4dadf06ce12388f1ecd46d4236f0efbce13",
+      "1e70bd59a003cd7d19b9b2a0174a0e4e980d947f"
     ],
     "tests_passed": [
       "Review the appended WP-ARCH-007 catalogue against main-document.md §§1, 2, 14, 17 and 32 and the WP-ARCH-001 ownership map.",
@@ -885,12 +933,20 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "PM-01",
+        "PM-02",
+        "PM-03",
+        "PM-04",
+        "PM-05",
+        "PM-06",
+        "PM-07"
+      ],
       "task_specific_parameter_ids": [
         "PM-T01",
         "PM-T02",

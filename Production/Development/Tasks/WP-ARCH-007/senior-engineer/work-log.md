@@ -49,3 +49,11 @@
 - Graph Guard reported ATTEMPT_HASH_MISMATCH for STEP-002 through STEP-004.
 - The earlier SHA helper was not accepted as authoritative for those canonical JSON payloads. A corrected digest routine was verified against standard SHA-256 test vectors; each affected hash will be independently cross-checked before another push.
 - The failed run is retained as WP-ARCH-007-STEP-005; no graph status or acceptance was advanced.
+
+
+## Exact-current-commit CI and final Project Mapping activation — 2026-12-08
+
+- The metadata/hash-chain repair commit `1e70bd59a003cd7d19b9b2a0174a0e4e980d947f` is the current online `main` head.
+- Exact-SHA quality workflow 48070960483 passed; task graph/execution-record validation succeeded on that head.
+- Project Mapping Engineer normal activation_count is now 1 and its final mapping pass has started, following the accepted Safety hand-back and CI gate.
+- No graph status change was made; WP-ARCH-007 remains in_progress pending mapping hand-back and Senior Engineer closure.
