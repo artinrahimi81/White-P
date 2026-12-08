@@ -235,3 +235,197 @@ The present task does not decide the legality of any particular model or the per
 The review supports ACC-003, ACC-004 and the security/privacy aspects of ACC-006. ACC-005 remains pending for concrete exact-version legal/governance evidence; no model has been selected. Final Project Mapping and overall acceptance remain outstanding. The Task Status must remain in_progress.
 
 The Project Mapping Engineer is the next and final normal specialist role. The Safety report and this role's Work Log are append-only task evidence; the read-only product source, dependency graph, task catalog, Windows manifest and product source code are unchanged.
+
+
+## WP-AI-LOCAL-001 — Local model execution security and safety review (OUT-002)
+
+**Task:** WP-AI-LOCAL-001 — Local model compatibility, installation and inference  
+**Role:** Safety Engineer — one normal role-scoped activation; same-assistant sequential review, not an independent Agent execution  
+**Review baseline:** OUT-001 local execution domain baseline at main commit 0babc6517b5f58ba1e8ec1ed67c0e20969942445; accepted WP-MODEL-001 model provenance/licence boundary; source §§2, 5.1–5.3 and 29; current Windows Build Manifest  
+**Status:** completed design-level risk assessment. This report does not claim that a security control is deployed, effective in a running application, penetration-tested, or legally approved.
+
+### 1. Review scope and evidence limits
+
+This review covers only the Windows-host-local model path: catalogue selection, source retrieval, artifact staging and verification, cache activation, hardware/runtime preflight, model loading, local inference, conversation/session handling, diagnostics, and failure recovery.
+
+The review preserves the existing domain boundaries:
+
+- Local inference is performed on the user's own Windows host. It does not need an AI Compute Network, volunteer compute nodes, or blockchain participation.
+- The AI Compute Network and Blockchain Network remain distinct systems. A local inference failure must not silently route prompts, context, intermediate data or outputs to either network.
+- Model source trust, exact-revision provenance, byte integrity, publisher authenticity, licence eligibility, host compatibility and runtime readiness are separate gates.
+- The product source and current manifest do not establish an approved Windows target or runtime. The manifest remains pending decision under WP-ARCH-020.
+- The product repository evidence reviewed for this task is specification, task records, role baselines and CI. No operational local inference service, downloader, verifier, runtime, executable or deployed isolation control has been demonstrated.
+
+This is a threat and control-requirement assessment, not a vulnerability scan or penetration test. The likelihood and impact labels below are qualitative design-time judgments, not measured incident probabilities or an approved enterprise risk score. There is no observed product exploit to report. Proposed controls are expressly distinguished from implemented controls.
+
+### 2. Assets, actors and trust boundaries
+
+#### 2.1 Assets and security interests
+
+| Asset ID | Asset | Security interest |
+|---|---|---|
+| LOC-A01 | Model identity, immutable revision and artifact manifest | Prevent substitution, ambiguity or accidental use of the wrong revision |
+| LOC-A02 | Source identity, origin, redirect history and provenance evidence | Prevent unapproved origins from being treated as trusted |
+| LOC-A03 | Retrieved model files, staging files and verified cache | Preserve integrity, authenticity evidence, availability and safe activation |
+| LOC-A04 | Licence text and exact-revision usage assessment | Prevent unsupported permission or distribution claims |
+| LOC-A05 | CPU/GPU, RAM/VRAM, storage, driver and runtime observations | Preserve correctness and freshness of compatibility decisions |
+| LOC-A06 | Runtime process/state, loaded model and reserved resources | Contain crashes, untrusted artifact behavior and resource exhaustion |
+| LOC-A07 | Prompts, messages, context, partial output and completed output | Preserve confidentiality, session isolation and accurate completion state |
+| LOC-A08 | Local session identifiers, history and user-visible model configuration | Prevent cross-session/user access and unauthorized mutation |
+| LOC-A09 | Diagnostics, crash details and operational metadata | Avoid disclosure of prompts, secrets, private paths or sensitive content |
+| LOC-A10 | Application integrity and user control over local inference | Prevent silent remote fallback, unauthorized execution or misleading security state |
+
+#### 2.2 Actors and trust assumptions
+
+Relevant actors include the local application user; the application and its future local services; the Windows operating system and hardware/driver stack; the selected inference runtime and its dependencies; model publishers and repository operators; mirrors, redirects and network intermediaries; local processes or other accounts on the same host; and a potentially malicious, compromised or malformed model artifact.
+
+The design must not assume that a publisher claim is independently verified, that a repository observation proves the bytes received, that a digest proves publisher identity, that a compatible hardware result proves model performance, or that a successful load proves licence eligibility.
+
+The Windows host and a user's local administrator/operating-system environment are outside the protection guarantees established by this parent task. Their residual risks must be stated rather than hidden behind the term “local”.
+
+#### 2.3 Trust boundaries and required data flows
+
+1. **Public or approved model source → acquisition component:** repository metadata, revision references, redirects and artifact bytes are untrusted inputs until checked against an approved-source policy.
+2. **Temporary staging → verified cache:** a strict promotion boundary. Partial, corrupt, incomplete, unauthenticated or revision-mismatched content must never become loadable.
+3. **Application services → inference runtime:** model files and runtime inputs cross a software boundary. Provider-specific parsers, native libraries and runtime behavior are not trusted merely because the package is downloadable.
+4. **Host probes → compatibility decision:** observed values must retain source, unit, time and confidence. Missing or stale measurements must not be silently converted into a pass.
+5. **Local session store/runtime → UI and diagnostics:** private prompts, context, intermediate buffers and generated output must not leak into unrelated sessions, ordinary logs, telemetry or support records.
+6. **Local inference → remote infrastructure:** there is no prompt/context/intermediate-data route to volunteer compute nodes or blockchain in local mode. Any separate network feature requires a separate, explicit and approved operation.
+7. **Model licence evidence → intended operation:** local inference, commercial service, transfer to nodes, node caching, redistribution and user download are separate usage contexts. One permission cannot be inherited by another.
+
+#### 2.4 Data classification
+
+Prompts, messages, conversation context, private user inputs, generated private outputs and any user-supplied files used by a session should be treated as confidential local data. Session identifiers, local paths, filenames, account identifiers and detailed hardware fingerprints may also be sensitive metadata. Model weights may be public or access-restricted depending on the exact source and licence; they are not automatically public merely because they are downloadable. Provenance, licence and integrity evidence must be retained without exposing credentials or private keys.
+
+### 3. Threat assessment
+
+Likelihood and impact are assessed independently. “Confidence” describes the strength of the design-time assessment, not certainty that the event has occurred.
+
+| ID | Threat scenario | Likelihood | Impact | Confidence | Required preventive and detective treatment |
+|---|---|---|---|---|---|
+| LOC-R01 | A source, mirror or redirect is substituted or leads to an unapproved origin | Medium | High | High | Require a versioned approved-origin policy; retain requested and final URIs and every redirect; reject an unknown origin; alert/audit source changes. The allowlist and adapter are child-owned; no approved list is claimed today. |
+| LOC-R02 | A mutable tag, branch, display name or publisher label silently resolves to different model bytes | Medium | High | High | Bind catalogue, manifest, cache and session to an immutable revision and exact artifact inventory; recheck revision at retrieval and activation; reject unresolved mutable references. |
+| LOC-R03 | An artifact is truncated, corrupted, incomplete, mismatched or replaced after verification | Medium | High | High | Verify each artifact against trusted revision-bound evidence; reconcile the complete manifest and byte sizes; separate staging from active cache; promote atomically; quarantine rejected material; detect mismatch before load. |
+| LOC-R04 | A digest is treated as proof of publisher authenticity, or a compromised publisher/signing path supplies malicious but internally consistent content | Low–Medium | Critical | Medium | Keep provenance, integrity and authenticity as distinct acceptance gates; define trusted signer/source evidence, key lifecycle and revocation only through approved security decisions; fail closed when trust is unknown. A local hash alone is insufficient. |
+| LOC-R05 | A malformed model/configuration or provider-specific parser triggers unsafe runtime behavior or code execution | Medium | Critical | Medium | Treat model files and metadata as untrusted; constrain parsing and runtime privileges; isolate the runtime where an approved platform permits it; restrict filesystem/network access; test malformed inputs and crash containment. Isolation technology remains undecided. |
+| LOC-R06 | A runtime or native dependency is compromised, unpinned or incompatible with the selected model/driver | Medium | High | Medium | Select only after WP-ARCH-020 owner approval; pin and review runtime/dependency versions; verify the exact supported format and driver matrix; reject unsupported combinations; provide controlled update/rollback. No runtime is selected or validated here. |
+| LOC-R07 | Prompts, context, generated output, secrets or private paths leak through logs, crash reports, telemetry or an implicit remote fallback | Medium | High | High | Keep local data on the host for local mode; do not silently fail over to network compute; redact prompts, context, secrets and private payloads from diagnostics; make any future telemetry an explicit approved policy. No deployed egress or redaction control is evidenced. |
+| LOC-R08 | Another local process/account accesses cached models, session data or temporary files through weak storage permissions or predictable paths | Medium | High | Medium | Define user-scoped storage ownership and restrictive OS access controls; avoid shared writable cache locations; protect temporary files; review path/reparse-point handling; decide encryption-at-rest and recovery policy explicitly. These controls are not yet implemented or approved. |
+| LOC-R09 | Large, malicious or misleading metadata causes disk exhaustion, memory exhaustion, excessive concurrency or unstable inference | Medium–High | High | High | Preflight available storage and memory against exact revision requirements; use bounded transfer and resource reservations; define quotas and concurrency limits; make unavailable/stale values explicit; cancel safely and release resources. Numerical limits remain child/benchmark decisions. |
+| LOC-R10 | A time-of-check/time-of-use race, concurrent install, cleanup or unload changes an artifact while a session is using it | Medium | High | Medium | Pin immutable artifact identity per session; use atomic cache activation, explicit references/leases and guarded lifecycle transitions; never evict a model referenced by an active load/session; verify consistency before and after critical transitions. |
+| LOC-R11 | Stale or inaccurate hardware/driver observations produce a false compatibility pass or a later load failure | Medium | High | High | Record probe method, value, unit, time and confidence; invalidate/recheck material changes; refuse a pass for mandatory unknown/stale data; separate minimum-resource compatibility from benchmarked performance. The source's 20% margin remains provisional. |
+| LOC-R12 | A failed load, cancellation or runtime crash leaves partial artifacts, reserved memory, inconsistent session state or a misleading final response | Medium | High | High | Specify explicit state transitions and cancellation acknowledgement; release reservations; keep partial output distinct from completed output; preserve a verified prior version; provide safe retry and quarantine. These behaviors require later implementation tests. |
+| LOC-R13 | Model or generated output is later treated as a trusted instruction by a future tool/file integration | Low–Medium | High | Medium | Treat model outputs and model-provided metadata as untrusted data; do not auto-execute generated commands/scripts or grant file/network actions without a separately designed authorization boundary and user confirmation. No tool-execution feature is claimed by this Task. |
+| LOC-R14 | A local-use permission is incorrectly inferred from “open”, downloadable, or a different usage context | Medium | High | High | Require exact-version/artifact-scoped licence assessment for local inference; preserve unknown/restricted states; do not infer commercial, redistribution, node-transfer or caching rights. Legal interpretation remains with the owning review/approval process. |
+
+The most consequential design risks are untrusted artifact/runtime handling, false source/authenticity assumptions, leakage of private local session data, and resource exhaustion. The risk ratings do not prove that these threats are present in an existing executable; they identify the controls that later implementation and acceptance must demonstrate.
+
+### 4. Preventive, detective and recovery requirements
+
+#### 4.1 Preventive requirements
+
+- Approved-source identity and immutable revision must be established before retrieval can be accepted.
+- The artifact manifest must be complete and tied to the exact revision. Every artifact requiring integrity/authenticity evidence must pass its own gate.
+- No artifact may become active while transfer, verification, licence assessment or required compatibility evidence is incomplete.
+- Staging and active cache must be separate. Activation must be atomic, and cache operations must not alter content pinned by a loaded model/session.
+- Local prompts, context, intermediates and outputs must remain on the host in local mode. A resource/runtime failure must return a local failure state, not silently use remote compute.
+- Diagnostic interfaces must use redacted, structured reasons. Prompts, private outputs, credentials, recovery material and sensitive file contents must not be copied into ordinary logs.
+- The runtime must receive only the access and resources required by the approved execution design. Exact process isolation, filesystem permissions, network policy and resource quotas remain unselected.
+- Compatibility decisions must be derived from an identified model revision and a sufficiently current host snapshot. Missing mandatory data must block a compatibility pass.
+- Each session must bind to one exact revision and must not cross-read another session's state.
+- Licence eligibility must be evaluated for the exact revision, artifact scope and intended use; it is not a side effect of a technical download or hash match.
+
+#### 4.2 Detection and audit requirements
+
+The implementation should create structured, inspectable events for origin/revision changes; manifest mismatches; failed or unavailable integrity/authenticity evidence; licence status changes; stale or unavailable hardware probes; compatibility outcome and reasons; transfer interruption/cancellation; cache promotion/quarantine/eviction; runtime load/unload/failure; cancellation acknowledgement; and session completion.
+
+Audit records must be sufficient to correlate an event with the model revision, artifact, session or operation without storing prompt bodies, secrets or private output. A log entry is not itself proof that a security control worked.
+
+#### 4.3 Containment, correction and recovery requirements
+
+- Reject and quarantine untrusted, incomplete, mismatched or corrupt artifacts; never load them as a fallback.
+- Preserve the last known verified revision while a new version is being acquired or reviewed.
+- A failed or cancelled transfer must leave no loadable partial artifact.
+- A failed load/runtime operation must release reservations and preserve unrelated application/session state.
+- Runtime recovery must not reuse stale or corrupted buffers as if they were valid output.
+- A failed or cancelled response must remain visibly distinct from a completed answer.
+- Cache cleanup must protect active sessions and pinned revisions; eviction must be auditable.
+- If trust evidence or compatibility data changes, invalidate the affected readiness result and require a new review/preflight.
+- Recovery must not silently switch to another model revision, runtime provider, repository origin, remote service or compute network.
+
+### 5. Control status: implemented versus proposed
+
+| Control area | Evidence observed for this Task | Status |
+|---|---|---|
+| Host-local versus compute/blockchain boundary | Defined in the OUT-001 domain baseline and read-only source | Specified; not runtime-tested |
+| Exact revision and origin evidence | Defined in accepted WP-MODEL-001 baseline and consumed by OUT-001 | Contract/design evidence; no live source allowlist demonstrated |
+| Artifact integrity/authenticity separation | Required by WP-MODEL-001 and OUT-001 | Specified; no verifier or trust root demonstrated |
+| Fail-closed installation/cache activation | Requirements and failure states documented in OUT-001 | Proposed; no installer/cache implementation demonstrated |
+| Hardware inventory and compatibility evidence | Dimensions and decision semantics defined in OUT-001 | Specified; no Windows probes or hardware test performed |
+| Runtime isolation and resource containment | Risk and required boundaries documented here | Proposed; no runtime or isolation control demonstrated |
+| Prompt/session confidentiality and log redaction | Local-data boundary and requirements documented here | Proposed; no running product or telemetry test demonstrated |
+| Session ordering, cancellation and output-state integrity | Lifecycle expectations documented in OUT-001 | Specified; no session service or inference runtime demonstrated |
+| Repository integrity and task record quality | Exact-main CI run 48031881727 passed on OUT-001 commit; correction validation run 48032965947 passed on its exact commit | Repository-level CI evidence only; not application security validation |
+| Windows executable, model download and inference runtime | Manifest is pending decision; no corresponding product runtime evidence was reviewed | Not demonstrated |
+
+No implemented product security control is credited based solely on a design requirement, Work Log, static report or successful repository quality workflow.
+
+### 6. Failure cases and safe outcomes
+
+| Failure case | Required safe outcome | Evidence needed from implementation children |
+|---|---|---|
+| Unknown origin or unapproved redirect | Reject retrieval; preserve source/redirect evidence | Approved-origin decision, adapter tests, redirect rejection tests |
+| Mutable or unresolved revision | Keep revision unverified; do not activate | Immutable revision and artifact identity tests |
+| Missing/inconsistent manifest item | Do not promote the artifact set | Manifest completeness and consistency tests |
+| Missing/untrusted digest or authenticity evidence | Keep artifact inactive and isolated | Exact-revision verifier tests and trust-source evidence |
+| Local-use licence unknown/restricted | Prevent the affected operation; do not imply approval | Exact-version assessment and policy enforcement evidence |
+| Missing/stale hardware input | Evaluation is incomplete; no compatibility pass | Probe freshness and unavailable-sensor tests |
+| Mandatory resource below minimum | Not Compatible; block load | Deterministic threshold tests using versioned inputs |
+| Minimum met but provisional headroom absent | Compatible with Performance Warning; no performance guarantee | Boundary tests and benchmark calibration evidence |
+| Storage/memory exhausted | Stop safely; no partial activation; release acquired resources | Disk/memory pressure and cleanup/retry tests |
+| Runtime unsupported or load fails | Fail closed; preserve session integrity and report an actionable reason | Adapter/lifecycle and failure-containment tests |
+| Cancellation or runtime interruption | Acknowledge stop or report timeout/failure; partial output is not final | Cancellation, duplicate-retry and partial-response tests |
+| Diagnostics generated after failure | Redact sensitive payloads and secrets | Automated redaction tests and reviewed crash/log examples |
+
+### 7. Residual risk and owner/child dependencies
+
+The following residual risks remain open. Their presence does not block this generic safety baseline, but they prevent a claim that the Windows product is secure or ready for release.
+
+| Residual risk or decision | Required owner/evidence path |
+|---|---|
+| Windows target, framework and product/runtime approval | WP-ARCH-020 and explicit owner approval; preserve manifest pending_decision until approved |
+| Exact source allowlist, publisher identity and acquisition adapter | WP-MODEL-003, WP-MODEL-009 and WP-MODEL-010 |
+| Digest/signature choice, signer trust roots, key lifecycle and authenticity evidence | Security/cryptographic decision owner; WP-MODEL-004 and WP-MODEL-011/012 |
+| Version-specific licence interpretation and local/commercial/distribution eligibility | WP-MODEL-005, WP-MODEL-013 and WP-MODEL-014 with competent reviewer/owner evidence |
+| Hardware probe trust, normalization and snapshot freshness | WP-AI-LOCAL-002, WP-AI-LOCAL-007 and WP-AI-LOCAL-008 |
+| Provisional 20% margin and benchmark-derived compatibility claims | WP-AI-LOCAL-003, WP-AI-LOCAL-009 and WP-AI-LOCAL-010 |
+| Transfer, verification, atomic activation, cache quota and recovery | WP-AI-LOCAL-004 and WP-AI-LOCAL-011/012/013 |
+| Runtime isolation, process permissions, memory reservation and failure containment | WP-AI-LOCAL-005 and WP-AI-LOCAL-014/015/016 |
+| Session retention, encryption-at-rest, backup, synchronization and telemetry policy | Relevant privacy/security owner decisions and WP-AI-LOCAL-006/017/018 |
+| Local administrator, compromised OS/driver or physically compromised host | Explicit residual host-trust boundary; no guarantee is claimed against a fully compromised host |
+
+No cryptographic algorithm, key custody design, source allowlist, licence conclusion, telemetry policy, data-retention duration, storage-encryption technology, sandbox technology or supported runtime is approved by this review. A decision requiring owner approval must remain open until supported by its own evidence.
+
+### 8. Task-specific safety parameter results
+
+- **SAF-01 — PASS:** Assets, actors, privileges, sensitive data and host/source/cache/runtime/session/remote trust boundaries are listed in Sections 2 and 3.
+- **SAF-02 — PASS:** Realistic source substitution, revision substitution, artifact corruption, parser/runtime, privacy leakage, local cache access, resource exhaustion, race conditions, stale hardware, failure and licence misuse scenarios are assessed in Section 3.
+- **SAF-03 — PASS:** Likelihood and impact are separately classified; confidence and uncertainty are explicit. Ratings are qualitative, not measured probabilities.
+- **SAF-04 — PASS:** Preventive requirements are identified in Section 4.1 and mapped to owning child tasks.
+- **SAF-05 — PASS:** Detection, quarantine, containment, correction, rollback and recovery requirements are identified in Sections 4.2–4.3 and 6.
+- **SAF-06 — PASS at the design-assessment boundary:** Current evidence was inspected and proposed controls were distinguished from implemented/effective controls in Section 5. No product implementation or security effectiveness is claimed; penetration tests and runtime tests were not performed.
+- **SAF-07 — PASS:** Residual risks, uncertainty, child owners and owner decisions are recorded in Section 7.
+
+Task-specific parameters:
+
+- **SAF-T01 — PASS:** Prompts, messages, session context, outputs and local model data are treated as host-local assets; local mode has no silent transfer to compute nodes or blockchain.
+- **SAF-T02 — PASS:** Approved source, immutable revision, provenance, digest/integrity and publisher authenticity are separate gates; unknown or partial artifacts fail closed and cannot be activated.
+- **SAF-T03 — PASS:** Download, storage, driver, runtime, memory, cancellation and inference failure outcomes are specified; diagnostics must not expose prompts, secrets or sensitive payloads.
+
+### 9. GATE-002 result and hand-off
+
+**GATE-002: PASS** as the task-scoped Safety Engineer design review of OUT-001 and the local execution domain. This result means the required assets, trust boundaries, threat scenarios, preventive/detective/recovery requirements, residual risks and unapproved decisions have been documented and distinguished from existing controls. It does not mean the product has implemented, deployed or proven those controls.
+
+The review supports the safety/security dimensions of ACC-001, ACC-004, ACC-006 and ACC-007, and informs ACC-008 downstream mapping. Exact-version model-specific legal clearance is not granted by this report. Senior Engineer must still independently accept the Task and verify all eight acceptance criteria; Project Mapping Engineer remains the final specialist stage for OUT-003. The Task Status must remain in_progress.
+
+The output is appended to the existing canonical Safety Engineer task-reports file. The read-only product source, dependency graph, task catalog, Windows manifest and product source code are unchanged. No model was downloaded or executed, no physical hardware was probed, no runtime or Build was run, and no product security test was performed.
