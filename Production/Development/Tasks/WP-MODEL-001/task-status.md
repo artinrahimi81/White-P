@@ -728,13 +728,50 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "follow_up": "Senior Engineer has accepted the structural hand-off. Activate Feasibility Engineer next as the primary normal specialist to author the first substantive versioned model catalogue/provenance/licence domain baseline. Safety Engineer remains queued for its subsequent trust-boundary review; Project Mapping remains the final role.",
       "previous_attempt_hash": "543645dc3fecda130f2673e1b8a8a3e632e1957b7903046506993800da247719",
       "attempt_hash": "376629406c52d1b9aad8b4ce5bcad5e78c29c067a1e96dc7771fb0e47827ce72"
+    },
+    {
+      "attempt_id": "WP-MODEL-001-STEP-009",
+      "started_at": "2026-12-08T05:11:00Z",
+      "ended_at": "2026-12-08T05:12:00Z",
+      "result": "partial",
+      "summary": "Recorded the root-cause correction for the exact-main repository quality failure. Graph Guard rejected directory-valued evidence references in the completed Project Structure Engineer review; replace those references with existing canonical files. No graph, source specification, role lifecycle, architecture or product behavior is changed. The task remains in_progress; exact-main CI rerun is pending.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This corrective checkpoint is published in the immediately following direct-main commit; the commit cannot embed its own SHA.",
+      "related_commits": [],
+      "tests": [
+        {
+          "name": "Exact-main repository quality workflow",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "GitHub Actions ubuntu-latest, Python 3.13",
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "run_id": 47910369736,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/47910369736",
+          "note": "The 74 unit tests, compileall, product manifest schema and graph-only validation all passed. Repository-root validation failed with 12 MISSING_EVIDENCE_FILE errors because six Project Structure evidence groups referenced directories instead of files."
+        }
+      ],
+      "failure_details": "Workflow run 47910369736 failed at repository-root Graph Guard with 12 MISSING_EVIDENCE_FILE findings for directory paths in WP-MODEL-001 Project Structure Engineer parameter evidence. Earlier workflow steps passed.",
+      "blocked_reason": null,
+      "reopened_reason": "The exact-main repository integrity gate exposed invalid evidence path types. A limited Task Status evidence-reference correction is required before proceeding to the Feasibility deliverable.",
+      "contract_changes": [],
+      "follow_up": "Publish the file-only evidence correction directly to main, rerun the exact-main quality workflow, then resume the queued Feasibility Engineer activation.",
+      "device_and_host_details_redacted": "Not applicable: repository evidence-path correction only; no Windows device or product runtime was used.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade or runtime changed.",
+      "previous_attempt_hash": "376629406c52d1b9aad8b4ce5bcad5e78c29c067a1e96dc7771fb0e47827ce72",
+      "attempt_hash": "eed88a2b1e21761007960a70d22d8070c01d9ee07e0959d991759a7dc0571cd2"
     }
   ],
   "execution_summary": {
-    "attempt_count": 8,
+    "attempt_count": 9,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-MODEL-001-STEP-008",
-    "last_attempt_result": "succeeded",
+    "last_attempt_id": "WP-MODEL-001-STEP-009",
+    "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-MODEL-001/task-status.md",
@@ -759,7 +796,7 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
-    "reopened_reason": null
+    "reopened_reason": "The exact-main repository integrity gate exposed invalid evidence path types. A limited Task Status evidence-reference correction is required before proceeding to the Feasibility deliverable."
   },
   "agent_reviews": [
     {
@@ -1566,8 +1603,20 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
       "status": "passed",
       "evidence": [
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
         "Production/Development/Tasks/WP-MODEL-001/task-status.md",
-        "Production/Development/Tasks/WP-MODEL-001/"
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
       ],
       "rationale": null
     },
@@ -1580,7 +1629,17 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-MODEL-001/"
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
       ],
       "rationale": null
     },
@@ -1593,10 +1652,25 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-MODEL-001/",
-        "Production/Development/base-documents/project-structure-engineer/",
-        "Production/Development/base-documents/safety-engineer/",
-        "Production/Development/base-documents/project-mapping-engineer/"
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
       ],
       "rationale": null
     },
@@ -1609,10 +1683,25 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-MODEL-001/",
-        "Production/Development/base-documents/project-structure-engineer/",
-        "Production/Development/base-documents/safety-engineer/",
-        "Production/Development/base-documents/project-mapping-engineer/",
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
         "Production/task-decomposition/main-document.md"
       ],
       "rationale": null
@@ -1655,7 +1744,8 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "evidence_required": "A traceable source, current Task Status, role work log, canonical baseline or verification result appropriate to this check.",
       "status": "not_applicable",
       "evidence": [
-        "Production/Development/Tasks/WP-MODEL-001/"
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md"
       ],
       "rationale": "No migration operation exists in this hand-off. The migration-risk safeguard is not applicable; no file is moved or renamed."
     },
@@ -2078,8 +2168,25 @@ All initial outputs, acceptance criteria and specialist parameters are pending. 
       "evidence_required": "Exact path, source excerpt, review finding or verification result recorded in the relevant role work log and Task Status.",
       "status": "passed",
       "evidence": [
-        "Production/Development/Tasks/WP-MODEL-001/",
-        "Production/Development/Tasks/WP-MODEL-001/task-status.md"
+        "Production/Development/Tasks/WP-MODEL-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md"
       ],
       "rationale": null
     },

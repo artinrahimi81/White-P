@@ -54,3 +54,13 @@
 - All four previous WP-MODEL-001 attempt hashes and predecessor links independently validate. The canonical ten-role workspace and Schema 1.4 Task Status remain intact.
 - STEP-005 records the resume checkpoint and successful exact-main CI evidence. The task is `in_progress`, no role has activated yet, and Project Structure Engineer remains the first queued normal activation.
 - Next: perform the one normal Project Structure Engineer activation, inspect the task-specific canonical paths/logs/vision baselines, and deliver its structural hand-off before Feasibility authors the model-domain baseline.
+
+
+## 2026-12-08 — Root-cause correction for exact-main repository gate
+
+- Exact failed push workflow: run **47910369736** on `ac6ca79580d0dd2fd50c5bdf88a9e66c2a89e1a4`: https://github.com/artinrahimi81/White-P/actions/runs/47910369736.
+- The 74 unit tests, Python compile step, Windows product manifest schema and graph-only validation passed. The repository-root Graph Guard then reported 12 `MISSING_EVIDENCE_FILE` findings, all from Project Structure evidence entries that pointed to directories rather than files.
+- Root cause was evidence-path type, not missing task workspace or missing role/report paths: the guard explicitly requires each repository evidence reference to resolve to an existing file.
+- Replaced directory-valued evidence references for PS-01, PS-02, PS-03, PS-04, PS-06 and PS-T01 with actual canonical Task Status, role work-log, vision and report files. Existing Project Structure parameter status/rationale and all prior history remain unchanged.
+- No dependency graph, task catalog, source specification, role lifecycle, architecture, product source, build manifest or acceptance threshold was changed. The completed Project Structure Engineer activation was not repeated; Feasibility remains queued.
+- STEP-009 records the observed failed exact-main run and the corrective evidence checkpoint. A fresh exact-main quality run is pending after this correction is published.
