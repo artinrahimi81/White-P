@@ -78,3 +78,13 @@
 - Recomputed the canonical attempt hash using the repository's exact algorithm: recursively sorted JSON keys, UTF-8 bytes, compact separators and SHA-256. STEP-001 through STEP-006 reproduce their stored hashes exactly. STEP-007's stored digest `b388b210b1f52c49aeb06c156080087aab3b7c02d2c2397e5dffada1a9f744e1` does not match its canonical payload; the verified digest is `734e2a0ea2f50ee895605ce3a5f262129ea96d8050099f49e7f2b171422832b9`.
 - Corrected only the derived hash field for STEP-007; no historical attempt facts, timestamps, results, related commits, evidence or test claims were rewritten. Synchronized the Task Status Markdown summary (role states, acceptance rows and parameter tables) with the already-existing canonical JSON and specialist work-log evidence. The graph node remains `in_progress` pending exact-current-commit CI and final Senior Engineer closure.
 - Next: commit this narrow Task Status/work-log correction directly to `main`, then inspect the resulting exact-SHA GitHub Actions run. Do not mark the task done until its required GATE-001, GATE-002 and GATE-003 results are all satisfied and the current-main Graph Guard accepts the closure.
+
+
+
+## Recovery of Task Status record-boundary regression — 2026-12-08
+
+- The first metadata-correction commit `3e98fd0844ad3b873bce40bb3de7396c92aacd85` was registered on `main`, but its exact-SHA workflow `48082004397` failed at `TASK_STATUS_READ`: the file had one closing marker and no opening `WHITEP_TASK_STATUS_RECORD_START` marker.
+- Root cause was in the commit-preparation transformation: Markdown line edits changed the file length after the original marker offsets were captured; reusing those stale offsets when reinserting the JSON block removed its opening marker. This was an assistant-side file assembly defect, not a repository Graph Guard defect.
+- Recovery: rebuild the Task Status from the valid parent snapshot `0d5c133d05dab5f28a4a3b3bd24b28e9b524a4f7`, reapply the evidence-backed status/digest synchronization, and recompute marker locations only after every text transformation. The prepared replacement was checked to contain exactly one start and one end marker before blob creation; schema 1.4 and `in_progress` state are preserved.
+- The failed run still passed unit tests, Python compilation, Windows Manifest schema and graph structural validation; only Task Status record parsing failed. No force push, reset, branch, PR or deletion is used. The correction will be a new fast-forward commit on `main`.
+- Next: commit the valid Task Status blob, rerun exact-SHA workflow and only proceed to final closure after the full Graph Guard passes.

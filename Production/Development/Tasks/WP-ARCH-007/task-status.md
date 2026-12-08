@@ -10,7 +10,7 @@
 - Selected by: senior-engineer
 - Selection reason: No active task existed; WP-ARCH-007 was the first catalogued ready task in the deterministic topological/catalog order after WP-ARCH-001 and WP-INIT-003.
 - Created at: 2026-12-08T13:04:00.000Z
-- Last updated at: 2026-12-08T14:28:37.378Z
+- Last updated at: 2026-12-08T14:30:43.748Z
 - Current normal specialist turn: senior-engineer (Safety and Project Mapping normal passes completed; independent Senior Engineer acceptance and exact-SHA CI verification active)
 - Orchestration state: active
 
@@ -360,7 +360,18 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 - Exact current `main` head: `1e70bd59a003cd7d19b9b2a0174a0e4e980d947f`.
 - Workflow 48070960483: success; head SHA matched exactly; Graph Guard, unit tests, Python compile, Windows manifest schema, graph structure and repository execution integrity passed.
 - Project Mapping Engineer: one final normal activation started (activation_count=1); final map impact review is in progress.
-- Task graph status remains `in_progress`;
+- Task graph status remains `in_progress`; no completion is claimed.
+
+## 17. Final Project Mapping hand-back — MAP-WP-ARCH-007-001
+
+- Project Mapping Engineer completed its one normal activation and marked PM-01 through PM-07 and PM-T01 through PM-T03 passed.
+- All six Task acceptance criteria are passed at architecture/documentation scope; OUT-001 is verified at the existing Components and Ownership path.
+- All ten role Work Logs were checked; all twelve canonical Project Mapping partitions were reviewed; the root mapping index now contains MAP-WP-ARCH-007-001.
+- No overall-vision, graph, Catalog, API, schema, protocol, product source or Windows build manifest change was made.
+- The actor map remains conceptual/target-state. The product executable/runtime is not present in the inspected tree and the Windows build manifest remains pending_decision.
+- Senior Engineer must independently accept this hand-back and close the graph node after exact-current-commit CI.
+
+<!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
   "schema_version": "1.4",
@@ -2327,26 +2338,6 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       ],
       "rationale": null
     },
-    {
-      "role_id": "project-mapping-engineer",
-      "parameter_id": "PM-T03",
-      "group": "task_specific",
-      "check": "Keep source-defined roles separate from conceptual lifecycle proposals, current implementation evidence and unresolved identity decisions.",
-      "expected_result": "Source-defined roles remain distinct from conceptual lifecycles, current runtime evidence and unresolved identity decisions.",
-      "evidence_required": "Explicit status labels, source references, current-versus-target section and open-decision register.",
-      "status": "passed",
-      "evidence": [
-        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
-        "Production/Development/windows-product-build.json",
-        "Production/task-decomposition/main-document.md",
-        "Production/Development/Tasks/WP-ARCH-007/project-mapping-engineer/work-log.md"
-      ],
-      "rationale": null
-    }
-  ]
-}
-```
-,
     {
       "role_id": "project-mapping-engineer",
       "parameter_id": "PM-T03",
