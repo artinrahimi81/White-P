@@ -433,14 +433,39 @@ Task-specific Group 2 checks:
       "description": "The baseline preserves downstream ownership, source traceability and all unresolved product decisions.",
       "expected_result": "WP-AI-LOCAL-002..006 retain detailed child responsibilities; hardware margin remains provisional until benchmark evidence; exact model choice/licence evidence remains governed by WP-MODEL tasks; Windows technology/runtime remains subject to WP-ARCH-020; actual product state is separate from target specification.",
       "verification_method": "Manual source-to-task-to-output mapping review against Catalog, graph, model baseline, source sections and final Project Mapping hand-back.",
-      "evidence": [],
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
       "status": "pending",
-      "rationale": null
+      "rationale": "The mapper completed MAP-WP-AI-LOCAL-001-001, updated ten canonical partitions, inspected two no-change partitions, audited all ten role logs and submitted the root index/OUT-003 to Senior Engineer. ACC-008 remains pending until Senior independently reviews the cross-file map and the exact mapping/main CI gate succeeds."
     }
   ],
   "actual_output_paths": [
     "Production/Development/base-documents/project-structure-engineer/task-reports.md",
-    "Production/Development/base-documents/safety-engineer/task-reports.md"
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -483,7 +508,23 @@ Task-specific Group 2 checks:
     "https://github.com/artinrahimi81/White-P/actions/runs/48035900307",
     "Production/Development/Tasks/WP-AI-LOCAL-001/senior-engineer/work-log.md",
     "https://github.com/artinrahimi81/White-P/commit/1f70170ac7a2cadcbe635bb4216289935e965922",
-    "https://github.com/artinrahimi81/White-P/actions/runs/48036405167"
+    "https://github.com/artinrahimi81/White-P/actions/runs/48036405167",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+    "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+    "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+    "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5",
+    "https://github.com/artinrahimi81/White-P/commit/c49629acb6f265e54f015a8988f64a2de89ac16d",
+    "https://github.com/artinrahimi81/White-P/actions/runs/48037672315"
   ],
   "execution_history": [
     {
@@ -891,12 +932,86 @@ Task-specific Group 2 checks:
       "model_revision_and_sha256": "Not applicable: no model artifact was retrieved or executed.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime-state change was performed.",
       "attempt_hash": "d76bc0cd003c93b49bc34f67665ad58e88ff0362a0f092f461ec4785eaf42d5d"
+    },
+    {
+      "attempt_id": "WP-AI-LOCAL-001-STEP-007",
+      "started_at": "2026-12-08T10:45:52Z",
+      "ended_at": "2026-12-08T10:51:05.943Z",
+      "result": "partial",
+      "summary": "Completed the Project Mapping Engineer's single final normal activation and produced OUT-003 with map update MAP-WP-AI-LOCAL-001-001. All ten role logs were present/readable (six non-empty, four zero-byte for not_applicable roles); ten existing map partitions were updated and two inspected_no_change; root map index was appended. PM-01..PM-07 and PM-T01..PM-T03 pass at mapping scope. GATE-004 mapper hand-back is complete; independent Senior Engineer acceptance and exact post-mapping GATE-003 CI remain pending. ACC-008 and the parent Task remain pending/in_progress.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-004",
+          "kind": "documentation",
+          "name": "Final Project Mapping hand-back — MAP-WP-AI-LOCAL-001-001",
+          "command": "Inspect ten Task role work logs; map source requirements through components/interfaces/children/acceptance; update all relevant canonical partitions and root index; preserve actual-vs-target status and hand back to Senior Engineer.",
+          "result": "passed",
+          "environment": "GitHub main mapping snapshot",
+          "run_id": null,
+          "url": null,
+          "note": "Mapper activation 1/1 completed. Ten logs present/readable (six non-empty, four zero-byte); ten partitions updated, two inspected_no_change; root index and mapper Work Log appended. Independent Senior Engineer acceptance is still pending."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow for mapping output and final Task Status",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "not_run",
+          "environment": "CI",
+          "run_id": null,
+          "url": null,
+          "note": "Pre-mapping run 48037672315 succeeded on eb029196804d250ceace247317ae2cd099032a47. The mapping output commits and current/final Task Status commit have not yet received exact-SHA GATE-003 verification; do not infer success."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Senior Engineer: independently inspect root index and ten changed map partitions, verify all cross-links/current-vs-target evidence and review mapper Work Log/Task Status. Run repository-quality CI on the exact final main SHA. Only then decide ACC-008 and final Task closure; leave graph in_progress until accepted.",
+      "commit_sha": "e47848da6a1e02d8ba491735c25db2cd2b44f5b5",
+      "related_commits": [
+        "e39495c8a557c792076b7f7dbf60ad7adac2d2ba",
+        "367a869c4077040fb628d99f7115b2935860b4cd",
+        "d96d8a3a8781556d128fd0f853eaaa617f024b2d",
+        "1e1193397539f808d8aad60586d20d0d6ddfd9f8",
+        "2f47ce736b25ef72aeec97064e4658079db7897e",
+        "683e8fbc2dcfee6be0993899b289d0dad8b7c8c2",
+        "702fd1ed54f00984208daa1b6e8941a88a025676",
+        "9406b270f05574a3f7523b03deed169d40cb3f67",
+        "056535be5486682ea6bef38cce9f1290a1af4726",
+        "9489776042486f82a10e5c65d8cac05b13f20967",
+        "46a7041d36e3ee93600a08e30159db3314de56d4",
+        "45408a9a7fbbb0c428583e6ffd30226819efc139",
+        "e47848da6a1e02d8ba491735c25db2cd2b44f5b5",
+        "c49629acb6f265e54f015a8988f64a2de89ac16d"
+      ],
+      "previous_attempt_hash": "d76bc0cd003c93b49bc34f67665ad58e88ff0362a0f092f461ec4785eaf42d5d",
+      "commit_sha_reason": "The map master index/OUT-003 record is committed at e47848da6a1e02d8ba491735c25db2cd2b44f5b5; ten canonical partitions and the mapper Work Log are committed in the related commits listed above. The Task Status hand-back is recorded in this subsequent exact-main checkpoint.",
+      "device_and_host_details_redacted": "Not applicable: no local host hardware or device was probed during mapping.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, opened or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime-state change was performed.",
+      "attempt_hash": "54b59826d6a8ab3f836e5c4f81e1f601aa9683c347b17f1ce166840170170a98"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
+    "attempt_count": 7,
     "failed_attempt_count": 1,
-    "last_attempt_id": "WP-AI-LOCAL-001-STEP-006",
+    "last_attempt_id": "WP-AI-LOCAL-001-STEP-007",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -912,7 +1027,18 @@ Task-specific Group 2 checks:
       "Production/Development/Tasks/WP-AI-LOCAL-001/ux-interaction-engineer/work-log.md",
       "Production/Development/Tasks/WP-AI-LOCAL-001/idea-alignment-engineer/work-log.md",
       "Production/Development/base-documents/project-structure-engineer/task-reports.md",
-      "Production/Development/base-documents/safety-engineer/task-reports.md"
+      "Production/Development/base-documents/safety-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
     ],
     "related_commits": [
       "a280ee0876bd741c546eff72283ce3c9953451d2",
@@ -927,14 +1053,29 @@ Task-specific Group 2 checks:
       "dca0708b7fd147afcd0983d814ceac6e2235f78f",
       "d13f2857140dbe189c65f8d650274fa652dabfb7",
       "c655b57c80dd10ee51cc92d45961f12a2c6c1374",
-      "1f70170ac7a2cadcbe635bb4216289935e965922"
+      "1f70170ac7a2cadcbe635bb4216289935e965922",
+      "e39495c8a557c792076b7f7dbf60ad7adac2d2ba",
+      "367a869c4077040fb628d99f7115b2935860b4cd",
+      "d96d8a3a8781556d128fd0f853eaaa617f024b2d",
+      "1e1193397539f808d8aad60586d20d0d6ddfd9f8",
+      "2f47ce736b25ef72aeec97064e4658079db7897e",
+      "683e8fbc2dcfee6be0993899b289d0dad8b7c8c2",
+      "702fd1ed54f00984208daa1b6e8941a88a025676",
+      "9406b270f05574a3f7523b03deed169d40cb3f67",
+      "056535be5486682ea6bef38cce9f1290a1af4726",
+      "9489776042486f82a10e5c65d8cac05b13f20967",
+      "46a7041d36e3ee93600a08e30159db3314de56d4",
+      "45408a9a7fbbb0c428583e6ffd30226819efc139",
+      "e47848da6a1e02d8ba491735c25db2cd2b44f5b5",
+      "c49629acb6f265e54f015a8988f64a2de89ac16d"
     ],
     "tests_passed": [
       "Bootstrap Task Status JSON parse, marker uniqueness, three-field graph node, ten canonical role paths and three existing report destinations online",
       "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Assess local assets and trust boundaries, model acquisition and artifact threats, prompt/session privacy, fail-closed behavior, safe recovery, residual risk and control status.",
       "Review OUT-001 Sections 1–14, OUT-002 Sections 1–9, source §§2/5/29, Catalog, execution breakdown, accepted prerequisite baselines and current Manifest.",
-      "Assess local assets, trust boundaries, threat scenarios, fail-closed handling, privacy, failure recovery and residual risk."
+      "Assess local assets, trust boundaries, threat scenarios, fail-closed handling, privacy, failure recovery and residual risk.",
+      "Inspect ten Task role work logs; map source requirements through components/interfaces/children/acceptance; update all relevant canonical partitions and root index; preserve actual-vs-target status and hand back to Senior Engineer."
     ],
     "tests_failed": [
       "GitHub Actions White-P task graph quality gate",
@@ -1097,7 +1238,7 @@ Task-specific Group 2 checks:
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "active",
+      "state": "completed",
       "normal_activation_count": 1,
       "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
@@ -1300,9 +1441,36 @@ Task-specific Group 2 checks:
           "ACC-007",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "created",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+          "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+          "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5",
+          "https://github.com/artinrahimi81/White-P/commit/c49629acb6f265e54f015a8988f64a2de89ac16d"
+        ],
         "not_applicable_reason": null
       }
     ],
@@ -2314,9 +2482,24 @@ Task-specific Group 2 checks:
       "check": "Identify all relevant current and planned components.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "The component/ownership partition maps five source-defined logical local execution responsibilities and links all five parent work packages WP-AI-LOCAL-002..006 and granular children WP-AI-LOCAL-007..018; source paths and owners are explicit."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2325,9 +2508,24 @@ Task-specific Group 2 checks:
       "check": "Inspect and state actual current status from real files, code or behavior.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "Current state was inspected at main eb029196804d250ceace247317ae2cd099032a47: recursive tree has 222 entries and no product app source/project files under Production/Development outside validation tools/tests; Windows manifest remains pending_decision with no technology/target/source roots; no catalogue/downloader/verifier/cache/runtime/session/executable/hardware probe is evidenced."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2336,9 +2534,24 @@ Task-specific Group 2 checks:
       "check": "Trace inputs, outputs, owners and consumers.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "Requirements, components, domain concepts and child-ownership partitions trace the producers, consumers, inputs, outputs and owners; the interface partition distinguishes supplies/gates/invokes/returns/pins/owns/traces-to relations."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2347,9 +2560,24 @@ Task-specific Group 2 checks:
       "check": "Map component links, contracts, data flows and control flows.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "The interfaces and workflows partitions map seven logical producer/consumer interfaces, ordered local data/control gates, runtime/session lifecycle and failure/recovery paths; unspecified API/wire/database contracts are explicitly left unknown."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2358,9 +2586,24 @@ Task-specific Group 2 checks:
       "check": "Reference actual repository paths, source sections and evidence.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "The root and ten partitions identify the repository paths, source sections, task/role outputs, inspected main/source/graph/catalog/WBS Blob SHAs and exact commit/CI references."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2369,9 +2612,24 @@ Task-specific Group 2 checks:
       "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "The decisions/risk and change-impact partitions identify absent product implementation, pending WP-ARCH-020, unselected model/runtime/crypto/privacy/benchmark decisions, seven grouped residual risks, open persistence/telemetry questions, four zero-byte unselected-role logs and child regression obligations."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2380,9 +2638,24 @@ Task-specific Group 2 checks:
       "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
       "expected_result": "The specialist will complete the fixed check within the assigned local model domain scope and record its evidence before hand-back.",
       "evidence_required": "The role's task work-log, inspected source/baseline paths, actual output path(s), and the specific review evidence required by this check.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "The requirements partition links reused REQ-01/03/20 and task-scoped refinements through Task/output/ACC/Child; the tests partition links acceptance to prior evidence; every relevant partition separates source_defined target from observed current implementation."
     },
     {
       "role_id": "senior-engineer",
@@ -2612,9 +2885,24 @@ Task-specific Group 2 checks:
       "check": "Map local execution requirements to components, contracts, outputs and the five child work packages.",
       "expected_result": "Stable traceability IDs connect source clauses, component ownership, acceptance and child tasks.",
       "evidence_required": "Task report and relevant canonical map partitions.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "MAP-WP-AI-LOCAL-001-001 traces source clauses to OUT-001/OUT-002/FE-001, COMP-001..005, DOM-001..009, IF-001..007, parent packages WP-AI-LOCAL-002..006 and granular children WP-AI-LOCAL-007..018."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2623,9 +2911,24 @@ Task-specific Group 2 checks:
       "check": "Record actual-versus-target implementation state and preserve all open decision gates.",
       "expected_result": "No model runtime/product code or approved technology is claimed; missing implementation is stated as observed.",
       "evidence_required": "Repository tree, manifest and Task Status evidence.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "Current-vs-target labels distinguish source_defined/specification from verified_implemented; no product implementation is credited, and pending WP-ARCH-020, exact model/source/licence, crypto, cache, isolation, privacy, benchmark and SLO decisions remain open."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2634,9 +2937,24 @@ Task-specific Group 2 checks:
       "check": "Verify all ten work logs, selected-role activation counts and evidence-to-acceptance links before hand-back.",
       "expected_result": "Every canonical role log exists; role states and acceptance evidence reconcile with Task Status.",
       "evidence_required": "All ten work logs, Task Status, output paths and CI run.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-AI-LOCAL-001/task-status.md",
+        "https://github.com/artinrahimi81/White-P/commit/e47848da6a1e02d8ba491735c25db2cd2b44f5b5"
+      ],
+      "rationale": "All ten canonical work logs were fetched/read in full; six were non-empty, four were present and zero-byte; all were readable. Role activation counts and evidence-to-acceptance links are reconciled in the mapper Work Log and root index."
     }
   ]
 }
