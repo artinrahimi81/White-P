@@ -200,3 +200,54 @@ WP-MODEL-002/-007/-008 owns canonical field names/types/enums for model metadata
 ### 5. Provisional and unresolved attributes
 
 The source's 20% hardware margin is provisional pending representative benchmarks. Initial model families, supported modalities, runtime/format, exact stage granularity, maximum network node count, multi-network membership, signature algorithms/trust roots, licence interpretation and storage/retention all remain unresolved. No value is fabricated for an unknown field.
+
+
+## WP-AI-LOCAL-001 — Local execution domain concepts and data ownership — MAP-WP-AI-LOCAL-001-001 — 2026-12-08
+
+**Map baseline:** main eb029196804d250ceace247317ae2cd099032a47. **Evidence:** source §§4–6 and 28–29; OUT-001 §§3–9 and FE-001 §§14.2–14.7; OUT-002 §§2–8; WP-MODEL-001's existing exact-version domain elements. This is a conceptual map only: no database, persistence store, serialized schema, field names, migration or retention policy is claimed.
+
+### 1. Stable local-execution domain elements
+
+| Stable element ID | Concept | Evidence-backed meaning | Producer / owner | Consumers / relationships | Evidence label and current state |
+|---|---|---|---|---|---|
+| MAP-WP-AI-LOCAL-001-DOM-001 | Host Resource Measurement | One observed CPU/GPU/RAM/VRAM/storage/driver/runtime fact, with value, canonical unit, device/resource identity, collection method, timestamp, provenance class and confidence/availability | WP-AI-LOCAL-007; normalized by WP-AI-LOCAL-008 | One Host Capability Snapshot contains measurements; Compatibility Evaluation consumes comparable measurements | source_defined dimensions and OUT-001 §3 requirements; no probe or persisted record observed |
+| MAP-WP-AI-LOCAL-001-DOM-002 | Host Capability Snapshot | A time-bound collection of resource measurements for the current host and relevant devices; missing/stale/untrusted values remain explicit | WP-AI-LOCAL-008 | Inputs to compatibility evaluation and readiness refresh/invalidation | proposed_unapproved data contract; exact schema and invalidation policy belong to children |
+| MAP-WP-AI-LOCAL-001-DOM-003 | Model Requirement Profile | Requirements for one exact model revision and selected format/quantization/context/runtime combination; publisher claims and measured values remain distinguishable | WP-MODEL-001 model-domain evidence; refined by WP-AI-LOCAL-009/010 | Compared against the Host Capability Snapshot; local execution does not inherit distributed-use eligibility | source_defined requirement concept; exact model/format not selected for this Task |
+| MAP-WP-AI-LOCAL-001-DOM-004 | Compatibility Evaluation | A version- and snapshot-bound assessment containing the three source outcomes, failed/marginal dimensions and actionable reasons; missing/stale mandatory evidence is incomplete, not a fourth compatibility class | WP-AI-LOCAL-009; benchmark evidence from WP-AI-LOCAL-010 | Gates acquisition/load readiness; must be invalidated when material host/model/runtime inputs change | source_defined outcomes and OUT-001 §4; executable evaluator and calibrated margin not observed |
+| MAP-WP-AI-LOCAL-001-DOM-005 | Artifact Transfer Record | A transfer operation tied to one immutable model revision and artifact identity, with expected inventory, observed bytes/provenance, progress, resume/cancel and failure result | WP-AI-LOCAL-011 | Supplies staging data to verified installation; partial/cancelled content remains non-loadable | target contract in OUT-001 §5 and child WBS; no transfer service or transfer record schema observed |
+| MAP-WP-AI-LOCAL-001-DOM-006 | Verified Artifact Set / Cache Revision | A complete set of artifacts tied to an exact model revision and accepted independent provenance, integrity/authenticity and local-use eligibility evidence; active/pinned versions are protected from unsafe cleanup | WP-AI-LOCAL-012; retention/eviction by WP-AI-LOCAL-013; source evidence owned by WP-MODEL-001 | Available to the runtime adapter only after all required gates pass | source_defined gate sequence; no verified cache, manifest schema or atomic activation implementation observed |
+| MAP-WP-AI-LOCAL-001-DOM-007 | Runtime Model Instance | A loaded instance bound to one exact revision, approved runtime/provider and resource reservation; lifecycle states are unloaded/loading/ready/running/unloading/failed | WP-AI-LOCAL-014/015; isolation boundary WP-AI-LOCAL-016 | Executes a session turn; releases resources on completion, cancellation or failure | runtime lifecycle specified in OUT-001 §6; provider, process and state persistence unknown |
+| MAP-WP-AI-LOCAL-001-DOM-008 | Local Conversation Session | One isolated local session with stable identity, exact model/runtime binding, ordered messages and effective context configuration | WP-AI-LOCAL-017 | Coordinates turns with the Runtime Model Instance; UI/history consumers remain in the local application boundary | source_defined local conversation behavior and OUT-001 §7; no session store or persistence schema observed |
+| MAP-WP-AI-LOCAL-001-DOM-009 | Inference Turn / Response State | A request/turn associated with a session and exact model revision; partial output, completed response, cancelled/stopped result and failed result remain distinct | WP-AI-LOCAL-018; execution result from WP-AI-LOCAL-014 | Session, UI response presentation and diagnostics consume status without treating partial/failure as final | task-specified response contract; no inference turn implementation or runtime output observed |
+
+### 2. Required conceptual relationships and invariants
+
+1. One Model Requirement Profile applies to one exact model revision and selected execution configuration; a model-family/display name does not bind an executable artifact.
+2. A Host Capability Snapshot is composed of individually identified measurements. RAM and VRAM are separate; per-device GPU readings are not implicitly pooled.
+3. One Compatibility Evaluation references both the exact Model Requirement Profile and the Host Capability Snapshot used. Its evidence is invalidated when mandatory inputs become stale or materially change.
+4. An Artifact Transfer Record targets one immutable revision and artifact identity. Resume is restricted to that same identity; cancelled/partial artifacts do not create an available Verified Artifact Set.
+5. A Verified Artifact Set contains the complete expected artifact inventory and the separate source/provenance, byte-integrity, publisher-authenticity and intended-use eligibility evidence required for activation.
+6. A Runtime Model Instance is created only from a Verified Artifact Set after local-use eligibility, compatibility and approved runtime readiness all pass. Runtime readiness cannot cure a licence/source failure.
+7. A Local Conversation Session binds to one exact revision and runtime/model instance. A revision update does not silently rewrite an existing session's model identity.
+8. An Inference Turn belongs to one session and preserves message ordering. Partial, cancelled, failed and completed response states are distinguishable; retry cannot silently duplicate a completed turn.
+9. Runtime resource reservations are tied to the Runtime Model Instance/operation lifecycle. Completion, cancellation, failure and unload require a corresponding release or an explicit failure to release.
+
+### 3. Data and persistence boundaries
+
+- Source/model identity and version-scoped provenance/licence remain under the existing WP-MODEL-001 model-domain map, including MAP-WP-MODEL-001-DOM-001..009. This local map references those elements rather than redefining model catalogue entities.
+- Model weights/artifacts and the local verified cache are distinct from conversation/session data. Their retention, cache quota, cleanup and in-use pinning are assigned to WP-AI-LOCAL-013 and WP-AI-LOCAL-012.
+- Session content, prompts, local intermediate buffers and generated private outputs remain in the local application/runtime boundary for local inference; they are not a blockchain storage object or an implied compute-node transfer payload.
+- The exact session persistence, encryption-at-rest, backup, synchronization, deletion, retention duration and diagnostics payload schema are not approved or defined by this Task. Do not infer a database/table, object-store, path, key or migration.
+- Model publisher declarations, repository observations, host measurements, estimates and benchmark outcomes are separate evidence classes. A missing measurement is unavailable, not zero; an estimate is not a measurement.
+
+### 4. Ownership, schema hand-off and current status
+
+| Concept group | Contract owner / downstream Task | Required future evidence |
+|---|---|---|
+| Resource Measurement and Host Capability Snapshot | WP-AI-LOCAL-007 / WP-AI-LOCAL-008 | Supported Windows probes, normalized units, per-device identity, timestamps, provenance/confidence and explicit unavailable states |
+| Model Requirement Profile and Compatibility Evaluation | WP-MODEL-001 plus WP-AI-LOCAL-009 / WP-AI-LOCAL-010 | Exact model/runtime requirements, reproducible threshold inputs, benchmark protocol and separate predicted/measured values |
+| Artifact Transfer and Verified Artifact Set | WP-AI-LOCAL-011 / WP-AI-LOCAL-012 / WP-AI-LOCAL-013 plus WP-MODEL-001 | Immutable revision, full manifest, origin/redirect evidence, per-artifact integrity/authenticity, licence decision, atomic activation and cache safety tests |
+| Runtime Model Instance | WP-AI-LOCAL-014 / WP-AI-LOCAL-015 / WP-AI-LOCAL-016 | Approved provider contract, lifecycle transition tests, resource reservation/release, isolation and failure containment evidence |
+| Local Session and Inference Turn | WP-AI-LOCAL-017 / WP-AI-LOCAL-018 | Session schema/identity, ordered-message and context behavior, cancellation/retry idempotency, partial-versus-final response tests and approved retention/privacy policy |
+
+These elements are conceptual/source-defined or task-specified target concepts; they are not verified_implemented. The inspected repository contains no product data model, migration, persistence component or local runtime implementation for these concepts.
