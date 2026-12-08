@@ -102,3 +102,13 @@
 - Windows product readiness remains separate and unresolved: the Manifest is still `pending_decision`, owner approval is false, and target/source roots/build commands are unset. No Windows executable, application runtime or operational node/identity service is claimed.
 - The preceding Task Status marker regression from the first metadata correction was repaired in a new fast-forward commit. The recovered Task Status record has exactly one canonical start marker and one end marker; the failed CI run and its root cause remain documented rather than erased.
 - Next eligible task by current Task Catalog order and graph readiness: `WP-AI-TASK-001 — Defined Tasks authoring and prompt templating`. Before execution, re-read only its current status, direct prerequisites, relevant execution breakdown and required specialist instructions.
+
+
+
+## Final acceptance attempt digest correction — 2026-12-08
+
+- Exact-SHA workflow `48083859376` for closure commit `f8720504a112357e262abc435fadc79770cd88c8` passed unit tests, Python compilation, Windows Manifest schema and graph structure checks, but full Graph Guard rejected only the derived hash of `WP-ARCH-007-STEP-008`.
+- Root cause was a defect in the temporary SHA-256 helper used to calculate the newly appended attempt: its round-constant array omitted standard constant `0xe49b69c1`. No evidence, acceptance result, test result, task content or graph dependency was implicated.
+- Recomputed the canonical digest using the complete 64 SHA-256 constants and the exact Graph Guard canonical JSON procedure. STEP-001 through STEP-007 all match their stored hashes; STEP-008's previous digest `e356378cec34191eb6cd25ac3cdd688d85e0de3366babf43eea223a391b258fe` is replaced by the verified `1db572d4267c25f7514d43941f15a1344ac0e331f1f5b736f626b2f178380ffa`.
+- Only the derived `attempt_hash` field is corrected. STEP-008 payload, gate evidence, timestamps, result, summary, graph status and all other history are unchanged. The SHA helper's correct implementation reproduces all eight stored digests after this correction.
+- Next: commit the digest-only correction as a fast-forward on `main` and rerun the exact-SHA workflow. Keep the existing graph closure only if full Graph Guard accepts the corrected final snapshot.
