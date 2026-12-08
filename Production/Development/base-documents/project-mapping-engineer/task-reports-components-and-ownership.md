@@ -270,3 +270,129 @@ No component above is a Blockchain Validator, Task Verifier, AI Compute node or 
 - **Owner-approved implementation technology:** unknown/pending. The Windows Manifest remains pending_decision under WP-ARCH-020; no runtime/provider, framework, native library, source root, product target or process topology is approved by this Task.
 - **Implementation ownership:** the five parent/child packages are assigned in Catalog/WBS. This map does not create code ownership paths or claim any child has started or completed.
 
+## WP-ARCH-007 — Actor catalogue, principal types and responsibility boundaries
+
+**Record state:** Source-traceable actor and identity-boundary catalogue. This is a conceptual architecture map, not an approved authentication protocol, credential design, permission policy, state machine, deployment topology or implementation record.
+
+**Repository baseline:** `artinrahimi81/White-P`, `main`, commit `7b320e28d981bbcb7ffacaa85f8e88becff80679`.  
+**Authoritative source:** `Production/task-decomposition/main-document.md`, §§1, 2, 14, 17 and 32. The source remains read-only.  
+**Task contract:** `Production/Development/task-catalog.md` — WP-ARCH-007.  
+**Prerequisites:** WP-ARCH-001 and WP-INIT-003; both were `done` in the captured graph and their canonical status/output records were present.
+
+### 1. Identity vocabulary and modelling rules
+
+The catalogue separates five concepts that must not be treated as interchangeable:
+
+| Concept | Meaning in this map | Boundary |
+|---|---|---|
+| **Principal** | An accountable human or organization that can hold an account or be assigned a business role | A principal is not automatically a machine, service process or protocol participant |
+| **Business role** | A context-specific responsibility such as customer, service provider, network owner or node operator | A role is an authorization/ownership assignment; it does not create a new account or inherit other roles |
+| **Machine / node identity** | An identifier for one computer, node instance or runtime participant | It is separate from the human or organization operating the host |
+| **Service identity** | An identity assigned to an automated component or external service acting without a human at each operation | It is not the personal account or credential of its operator |
+| **Protocol-role identity** | An identity recognized for a protocol function such as blockchain validation or task verification | Eligibility and authority are role-specific; host co-location does not merge protocol roles |
+
+These are mapping-level identity categories used to make ownership and trust boundaries explicit. The product source requires separation of network and node roles, but does not choose an account model, identity provider, credential format, cryptographic algorithm, key custody design, enrollment policy or role-authorization protocol.
+
+### 2. Actor and principal catalogue
+
+The lifecycle column records a **conceptual lifecycle boundary** to make the actor's entry, active responsibility and exit visible. It is not a normative state machine. Exact transition triggers, approval rules, timing, suspension causes, recovery and retention remain assigned to the relevant identity, security, compute or blockchain contracts.
+
+| Actor / role | Principal and identity class | Definition and responsibility | Conceptual lifecycle boundary (not an approved protocol) | Accountable logical owner domain | Main relationships / consumers |
+|---|---|---|---|---|---|
+| **End user / desktop operator** | Human principal; application account/session identity | Installs and operates the Windows client; selects local or distributed use and interacts with the product | Account established → active use/session → suspended or closed; session lifecycle remains distinct from account lifecycle | Windows desktop application and Identity & Access responsibility | AI Workspace, Explore, Orders & Deliveries, Blockchain & Wallet, Settings |
+| **Customer / task requester** | Human or organization principal holding a requester role | Requests an AI service or task and participates in the customer side of the order and delivery lifecycle | Requester role enabled → order requested/active → completed, cancelled or disputed order; business-role status is separate from account status | Marketplace, Order and Settlement domain | Service provider, Defined Task/Service, payment, delivery, feedback, verification and settlement |
+| **Service provider** | Human or organization principal holding a provider role | Defines and offers an AI service/Defined Task and fulfils accepted customer requests | Provider profile configured → service listed/active → paused or withdrawn; listing eligibility rules remain open | Marketplace and Service Lifecycle domain | Explore, customer/requester, AI execution, orders, delivery and reputation |
+| **Network owner** | Human or organization principal with an owner assignment | Holds the logical ownership responsibility for a compute network's configuration and management records | Ownership assigned → owner-active → delegated, transferred or revoked; delegation and recovery authority remain open | Network Management and Ownership layer | Network Coordinator, membership, configuration, model manifest, task/prompt and operational records |
+| **Network coordinator** | Service identity, acting under an owner-authorized management boundary | Performs coordination responsibilities for network configuration, membership and model-stage assignment metadata | Service provisioned → authorized/active → unavailable, replaced or decommissioned; authority delegation and high-availability topology remain open | Network Management and AI Compute coordination | Network owner, Node Discovery, Task Scheduler, Model Partition Manager and Compute Nodes |
+| **Network member** | Human or organization principal with a network-membership role | Joins an existing compute network and participates under the network's membership rules | Invitation/request → admitted → active member → suspended, left or removed; admission and removal criteria remain open | Network Management and Membership domain | Network owner, compute providers, Compute Nodes and network configuration |
+| **Compute provider / node operator** | Human or organization principal; operator role | Contributes and operates a computer's resources for AI computation | Provider participation enabled → host/resource associated → operating → withdrawn or suspended; resource commitments and sanctions remain open | AI Compute Operations / Node Operations | Compute Node, Network Owner, capability inventory, node admission and scheduling |
+| **Compute Node** | Machine / node-instance identity; may use a separate service identity | Executes an assigned model stage and exchanges the stage output/intermediate activation with the next Pipeline Parallelism stage | Provisioned → discovered → admitted → online/eligible → offline or quarantined → withdrawn; health/admission criteria remain open | AI Compute execution and Node Operations | Compute provider/operator, Model Runtime, Task Scheduler, Model Partition Manager and next pipeline stage |
+| **Model publisher / source registry** | Organization principal and/or external service identity | Publishes model metadata, exact revisions, artifacts, source provenance and licence information | Source identified → exact revision observed/reviewed → context-specific eligible, restricted, rejected or unknown; a source name is not blanket approval | Model Catalogue and Provenance domain | Model Catalogue, Model Revision, Artifact Integrity and Licence Assessment |
+| **Blockchain full-node operator** | Human or organization principal; operator role | Runs and maintains a blockchain full node | Operator provisioned → node configured/operated → maintenance or retired; operating permission is distinct from validator eligibility | Blockchain Network Operations | Blockchain Full Node, P2P Network, ledger operations and node health |
+| **Blockchain Full Node** | Machine / service identity for a ledger participant | Receives blocks and transactions, validates transactions under protocol rules, maintains ledger state and rejects invalid blocks | Initialized → joining/synchronizing → synchronized/active → stale/offline → withdrawn; synchronization and admission rules remain open | Blockchain node operations / Blockchain Network | Blockchain Core, P2P Network, Transaction System and ledger state; not automatically a validator |
+| **Blockchain Validator** | Protocol-role identity; operator is a separate human or organization principal | Participates in the separately governed blockchain consensus process and performs validator duties defined by the eventual protocol | Candidate/eligible → selected/active → inactive, suspended or removed; selection, stake/collateral, penalties and finality rules remain open | Blockchain Protocol and Consensus Governance | Consensus Mechanism, Blockchain Core, validator operations and protocol reward accounting |
+| **AI Task Verification Node** | Protocol-role or service identity; operator is separate | Reviews order/contract, payment, delivery, customer feedback, reputation and reward evidence and signs a verification result | Registered → eligible → assigned to a review → reviewing → signed/released → inactive or removed; committee selection and quorum remain open | AI Task Verification domain | Project Settlement Record, Order/Delivery, feedback, reputation/reward accounting and settlement |
+| **External network / infrastructure operator** | External organization principal and/or service identity | Supplies operating-system, network transport, connectivity or other infrastructure outside WHITE-P's responsibility boundary | Provider identified → service available → degraded/unavailable → replaced or retired; service-level and jurisdiction terms remain external dependencies | External Infrastructure boundary; exact contract owner not established | Windows host, network transport, external endpoints and operations |
+| **Private object-storage operator** | External organization principal and/or storage service identity | Stores or serves private delivery files/artifacts under a separate access and data-control boundary | Provider configured → object stored/served → access revoked or retention expiry → deleted/withdrawn; retention duration, deletion verification and key ownership remain open | Private Storage / Delivery domain | Delivery workflow, authorized customer/provider access, privacy and settlement evidence |
+
+**Actor/role interpretation:** one person may act as a customer, provider, network owner or node operator, but the account principal and each role assignment remain distinguishable. An organization may own or operate resources without making every employee the organization principal. A machine may host several processes, but the host does not collapse their logical identities.
+
+### 3. Role separation and identity ownership constraints
+
+1. **Human account is not a node key.** The human account/session identity used by the desktop operator must not be silently reused as the identity of a Compute Node, Blockchain Full Node, Validator or AI Task Verification Node.
+2. **Operator is not operated node.** The human/organization responsible for a computer is the operator principal; the machine/process identity represents the node instance. Accountability links them without equating their credentials.
+3. **Compute participation is not blockchain authority.** A Compute Node or Network Member does not automatically acquire Blockchain Full Node, Validator or AI Task Verification authority.
+4. **Full node, validator and task verifier remain distinct.** Their inputs, operations, protocol permissions, evidence, rewards and penalties have different owners. The same physical computer may host multiple roles, but each role requires separately represented identity, eligibility and authority.
+5. **Service identity is not a person's account.** Network coordination, storage and other automated operations require a service-identity boundary if/when implemented; this map does not choose its credential or deployment mechanism.
+6. **Publisher provenance is not licence approval.** An identified model source does not establish that a specific model revision, artifact or intended use is licensed.
+7. **Business roles do not imply permissions by similarity.** Customer, provider, network owner, member, node operator and protocol-role assignments must be granted and evaluated within their own authority boundary.
+
+These constraints preserve the source-defined separation in §§1.2, 14.3 and 17. They do not specify cryptography, PKI, token formats, key storage, attestation, Sybil resistance, committee randomness or account recovery.
+
+### 4. Logical ownership map
+
+| Responsibility | Accountable logical owner | Owns / maintains | Explicitly does not imply |
+|---|---|---|---|
+| Human and organization principal lifecycle | Identity & Access responsibility (exact implementing domain remains to be allocated) | Principal record, account status and organization/member relationship | A selected identity provider, authentication protocol or credential type |
+| Business role assignment | The domain that owns the role (Marketplace, Network Management, Compute Operations or Blockchain Governance) | Role purpose, eligibility input and role-specific lifecycle | Automatic inheritance of other roles or privileges |
+| Compute-node identity and lifecycle | AI Compute Operations / Node Operations | Compute node registration, health and stage-execution participation | Blockchain validator status or ownership of the operator's personal account |
+| Network ownership and coordinator authority | Network Management and Ownership | Network configuration, owner assignment, delegation/recovery requirements and coordination metadata | A centralized/single-device deployment decision or approved high-availability scheme |
+| Blockchain full-node identity and operations | Blockchain Network Operations | Ledger participation, synchronization and node operations | Consensus-validator privileges |
+| Validator identity and eligibility | Blockchain Protocol / Consensus Governance | Validator role, protocol eligibility and validator performance | An approved consensus algorithm, stake model or slashing policy |
+| Task-verifier identity and review authority | AI Task Verification domain | Review assignment, evidence review and signed verification result | Model inference authority or blockchain consensus |
+| Model publisher and source provenance | Model Catalogue and Provenance | Publisher/source identity, exact revision and provenance observations | Legal clearance or universal licence permission |
+| External network and private storage | External Infrastructure / Private Delivery boundaries | Provider relationship and service-operation responsibility | Approval of data residency, retention, encryption or key custody |
+
+The table names **logical accountability domains**, not named employees, teams, code owners or separate deployment processes. Organizational ownership and exact code paths remain unassigned until the relevant tasks and product target establish them.
+
+### 5. Cross-domain identity relationships
+
+| Relationship | Producer / accountable side | Consumer / relying side | Boundary to preserve |
+|---|---|---|---|
+| Desktop account → business role | Identity & Access / role-owning domain | Marketplace or Network Management | Account identity is stable; role grant is contextual and revocable |
+| Network owner → coordinator service | Network Management / owner authority | AI Compute coordination | Owner authority and coordinator service identity are not the same principal |
+| Node operator → Compute Node | Compute Operations / operator principal | Node admission and scheduling | Operator accountability does not replace node-instance identity |
+| Compute Node → AI stage execution | AI Compute execution | Model Runtime, scheduler and next pipeline stage | Compute output is not blockchain consensus or order verification |
+| Full-node operator → Blockchain Full Node | Blockchain Operations | Blockchain Core and P2P Network | Ordinary ledger participation does not grant Validator role |
+| Validator identity → consensus | Blockchain Governance / Consensus Mechanism | Blockchain Core | Validator role is separate from Full Node and AI Task Verification |
+| Verifier identity → signed review | AI Task Verification domain | Settlement workflow / blockchain-facing settlement reference | A signed review is not itself a consensus decision |
+| Publisher/source → model revision | Model Catalogue and Provenance | Catalogue, integrity and licence gates | Source identity, artifact integrity and licence eligibility remain separate decisions |
+| Storage operator → private delivery object | Private Storage / Delivery domain | Authorized customer/provider | Public ledger records must not be treated as private file storage |
+
+These are logical responsibility and information-flow relationships, not approved APIs, message schemas, cryptographic signatures or network protocols. Versioning and transport are assigned to the relevant interface tasks.
+
+### 6. Open decisions and evidence gaps
+
+The following decisions remain explicitly open and are not resolved by this catalogue:
+
+- Principal registration, authentication, account recovery, organization delegation and account-to-role association.
+- Machine/node identity issuance, revocation, attestation, host replacement and hardware binding.
+- Service-identity provisioning, secret storage, rotation, least-privilege scopes and service shutdown.
+- Cryptographic algorithm, PKI/trust root, signature profile, key custody, backup and recovery.
+- Network-member admission, owner succession/delegation, coordinator high availability and dispute authority.
+- Validator selection, consensus protocol, stake/collateral, slashing, finality and reward rules.
+- Task-verifier eligibility, selection, committee independence, quorum, conflict handling and signature format.
+- Sybil resistance and the relationship between a human/org principal, multiple hosts and multiple node identities.
+- Private storage provider, data jurisdiction, retention periods, deletion proof and authorization revocation.
+
+No identity, credential, trust or security control is claimed implemented or effective by the presence of this document.
+
+### 7. Current implementation state versus target catalogue
+
+At the captured repository baseline, the tracked tree contained planning/architecture records, Python validation tools/tests, workflows and a Windows build manifest; no desktop product source project, executable target, compute-node runtime, blockchain full-node service, validator service or task-verifier runtime was evidenced in the inspected tree. The Windows build manifest remained `pending_decision`, with owner approval false and product target/source roots/build commands unset.
+
+Accordingly, all actors and relationships in this section are **source-defined or mapping-level conceptual target roles**, not verified running product identities. A later mapping update may classify a role or component as implemented only after it identifies real source paths, reproducible tests, an exact-commit build where relevant and observed runtime evidence.
+
+### 8. Source traceability and downstream ownership
+
+| Source | Actor/identity requirement represented | Relevant downstream areas |
+|---|---|---|
+| §1 and §1.2 | Desktop use, local/distributed operation and separation of compute from management | Windows app, local AI and network management tasks |
+| §2 | Windows-first operator context and version-specific model source/licence boundaries | Model Catalogue, local runtime and distribution eligibility |
+| §9.3 | Network ownership, coordinator responsibility, configuration, membership and records | Network owner, membership, coordinator availability/recovery |
+| §§12–13 | Customer/provider roles and order/payment/delivery lifecycle | Explore, marketplace, order, delivery and settlement |
+| §§14.1–14.3 | Compute-node identity, separate AI and blockchain infrastructures, distinct roles | Compute, blockchain, role identity and coordination |
+| §17 | Full node, validator and AI Task Verification responsibilities and their separation | Blockchain node operations, consensus and task verification |
+| §§29 and 32 | External dependencies, node/owner availability, private storage, operators and wider ecosystem participation | Security/privacy, operations/recovery, private delivery and settlement |
+
+**Acceptance boundary:** this section establishes a reviewable actor/principal taxonomy, source-defined responsibilities, conceptual lifecycles, logical accountable owner domains and explicit non-conflation/open-decision boundaries. It does not claim that authentication, authorization, node identities, validator selection or verifier committees have been implemented or approved.
