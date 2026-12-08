@@ -5,14 +5,14 @@
 - Task ID: WP-ARCH-007
 - Task title: Actor catalogue and responsibility boundaries
 - Objective: Define stable actor/principal identities and distinguish human accounts, organizations, machines and protocol roles; map conceptual lifecycles and accountable logical owners.
-- Graph status: in_progress
-- Execution phase: final_review
+- Graph status: done
+- Execution phase: completed
 - Selected by: senior-engineer
 - Selection reason: No active task existed; WP-ARCH-007 was the first catalogued ready task in the deterministic topological/catalog order after WP-ARCH-001 and WP-INIT-003.
 - Created at: 2026-12-08T13:04:00.000Z
-- Last updated at: 2026-12-08T14:30:43.748Z
-- Current normal specialist turn: senior-engineer (Safety and Project Mapping normal passes completed; independent Senior Engineer acceptance and exact-SHA CI verification active)
-- Orchestration state: active
+- Last updated at: 2026-12-08T14:37:36.941Z
+- Current normal specialist turn: none (closed by Senior Engineer after independent acceptance and exact-main CI verification)
+- Orchestration state: completed
 
 ## 2. Source interpretation and task boundaries
 
@@ -51,7 +51,7 @@
 
 ## 5. Agent execution order
 
-The selected specialist sequence is complete: Project Structure, Safety and final Project Mapping each completed their single normal activation. Senior Engineer is now performing independent acceptance and exact-current-commit CI verification.
+The selected specialist sequence is complete: Project Structure, Safety and final Project Mapping each completed their single normal activation. Senior Engineer independently accepted the final map and all six acceptance criteria, verified the exact-main CI gate, and closed this architecture task.
 
 | Order | Fixed role ID | Assigned scope and responsibility | Work-log path | Base-document destination | State |
 |---:|---|---|---|---|---|
@@ -329,15 +329,14 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 
 ## 13. Current acceptance status after Safety hand-back
 
-| Criterion | Current status | Evidence |
+| Acceptance criterion | Status | Evidence |
 |---|---|---|
 | ACC-001 — Source-named actors defined | passed | Components and Ownership map |
 | ACC-002 — Identity classes and role boundaries separated | passed | Components and Ownership map |
-| ACC-003 — Conceptual lifecycles and logical owners | passed | Components and Ownership map; Safety Work Log ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
-| ACC-004 — Actor relationships and consumers | passed | Components and Ownership map ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
-| ACC-005 — Unapproved identity/security decisions remain open | passed | Components and Ownership map; Safety Work Log ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
-| ACC-006 — Current implementation state separated from target | pending | Final current-tree and mapping verification remains ||| Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md | passed 
-
+| ACC-003 — Conceptual lifecycles and logical owners | passed | Components and Ownership map; Safety Work Log |
+| ACC-004 — Actor relationships and consumers | passed | Components and Ownership map |
+| ACC-005 — Unapproved identity/security decisions remain open | passed | Components and Ownership map; Safety Work Log |
+| ACC-006 — Current implementation state separated from target | pending | Final current-tree and mapping verification remains |
 
 ## 14. CI failure diagnosis and metadata correction — WP-ARCH-007-STEP-004
 
@@ -371,12 +370,20 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
 - The actor map remains conceptual/target-state. The product executable/runtime is not present in the inspected tree and the Windows build manifest remains pending_decision.
 - Senior Engineer must independently accept this hand-back and close the graph node after exact-current-commit CI.
 
+## 18. Final Senior Engineer acceptance and closure — 2026-12-08
+
+- Exact current-main checkpoint reviewed: `586006288ff270cd3d07187ba676e1171b23ce0a`; quality workflow 48082448067 completed successfully on this exact SHA and on branch `main`.
+- Final Project Mapping ID `MAP-WP-ARCH-007-001` is present in the canonical root index; the existing Components and Ownership partition contains the actor/principal catalogue. The mapper hand-back records review of all ten task role logs and twelve canonical map partitions; Senior Engineer independently checked the mapping output, index entry, Task Status, Safety hand-back and supporting evidence.
+- ACC-001 through ACC-006 are passed. Project Structure, Safety and Project Mapping each completed exactly one normal activation. Required GATE-001, GATE-002 and GATE-003 are passed in the final Senior Engineer acceptance attempt.
+- The node changes from `in_progress` to `done` only after this acceptance. No identity provider, credential, key custody, trust policy, consensus, economic or legal decision is approved by this task.
+- The Windows product remains unconfigured: Manifest `pending_decision`, no owner approval, target, source roots or build commands. This architecture task does not claim a Windows executable, runtime or operational identity service.
+
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
   "schema_version": "1.4",
   "task_id": "WP-ARCH-007",
-  "graph_status": "in_progress",
+  "graph_status": "done",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "not_versioned",
@@ -843,12 +850,77 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "follow_up": "Senior Engineer independently verifies MAP-WP-ARCH-007-001 and the Task Status, then runs the required exact-current-commit quality workflow. Only Senior Engineer may close the graph node.",
       "previous_attempt_hash": "db13851f951826a2ac3eba4efbccd9fba818d6f6b8570f8b6a1ec2cd949d2ef7",
       "attempt_hash": "734e2a0ea2f50ee895605ce3a5f262129ea96d8050099f49e7f2b171422832b9"
+    },
+    {
+      "attempt_id": "WP-ARCH-007-STEP-008",
+      "started_at": "2026-12-08T14:37:34.941Z",
+      "ended_at": "2026-12-08T14:37:36.941Z",
+      "result": "succeeded",
+      "summary": "Senior Engineer independently accepted the final actor/principal mapping hand-back and all six architecture acceptance criteria, verified Safety review and exact-current-main Graph Guard CI, and closed WP-ARCH-007. This is architecture/documentation acceptance only; it does not claim an implemented product, runtime or security control.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-ARCH-007/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-007/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "The final acceptance record and graph transition are committed together; the containing commit SHA is identified by the GitHub commit history.",
+      "related_commits": [
+        "586006288ff270cd3d07187ba676e1171b23ce0a"
+      ],
+      "device_and_host_details_redacted": "Not applicable: source/documentation and GitHub CI acceptance only; no device/host experiment was performed.",
+      "model_revision_and_sha256": "Not applicable: no model was selected or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product upgrade task.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Senior Engineer independent actor/principal map and Project Mapping hand-back acceptance",
+          "command": "Inspect the actor/principal Components and Ownership map, MAP-WP-ARCH-007-001 root index entry, Task Status acceptance evidence, and mapper hand-back against source §§1, 2, 14, 17 and 32 and the accepted WP-ARCH-001 baseline.",
+          "environment": "GitHub main snapshot",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The Senior Engineer independently checked the actor map and root mapping index; the Project Mapping final hand-back documents inspection of all ten role logs and twelve canonical partitions. ACC-001 through ACC-006 are passed with existing evidence. Current implementation and target architecture remain explicitly separate.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-main-SHA repository quality workflow and Graph Guard",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "environment": "CI",
+          "result": "passed",
+          "run_id": 48082448067,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48082448067",
+          "note": "GitHub Actions workflow 48082448067 completed successfully on exact head SHA 586006288ff270cd3d07187ba676e1171b23ce0a on main. Unit tests, compile checks, Windows Manifest schema, graph structure and full repository graph/execution-record validation passed.",
+          "skipped_reason": null
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "security",
+          "name": "Safety Engineer identity separation and trust-boundary hand-back accepted",
+          "command": "Review SAF-01 through SAF-07 and SAF-T01 through SAF-T02 in the WP-ARCH-007 Safety Engineer hand-back against the actor/principal catalogue and unresolved decision boundaries.",
+          "environment": "GitHub main snapshot",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Safety Engineer's single normal activation passed the seven fixed and two task-specific checks. Human, organization, machine, service and protocol identities are separated; proposed controls are not claimed implemented, and unresolved identity/credential/trust/economic decisions remain open.",
+          "skipped_reason": null
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Resume the next catalogued ready task WP-AI-TASK-001 — Defined Tasks authoring and prompt templating. Recheck its current Task Status, exact prerequisites and execution breakdown before its first output; keep Windows technology and other owner-reserved decisions open.",
+      "previous_attempt_hash": "734e2a0ea2f50ee895605ce3a5f262129ea96d8050099f49e7f2b171422832b9",
+      "attempt_hash": "e356378cec34191eb6cd25ac3cdd688d85e0de3366babf43eea223a391b258fe"
     }
   ],
   "execution_summary": {
-    "attempt_count": 7,
+    "attempt_count": 8,
     "failed_attempt_count": 2,
-    "last_attempt_id": "WP-ARCH-007-STEP-007",
+    "last_attempt_id": "WP-ARCH-007-STEP-008",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -872,13 +944,16 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       "5f2be26dd2eac2080d345bf65b92c4bd337056a1",
       "c84da4dadf06ce12388f1ecd46d4236f0efbce13",
       "1e70bd59a003cd7d19b9b2a0174a0e4e980d947f",
-      "dba71f0ac1cbc20ae85bddc2caf34f4d1a7d020c"
+      "dba71f0ac1cbc20ae85bddc2caf34f4d1a7d020c",
+      "586006288ff270cd3d07187ba676e1171b23ce0a"
     ],
     "tests_passed": [
       "Review the appended WP-ARCH-007 catalogue against main-document.md §§1, 2, 14, 17 and 32 and the WP-ARCH-001 ownership map.",
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "Review SAF-01 through SAF-07 and SAF-T01 through SAF-T02 against actor identities, host co-location, operator boundaries and open decisions.",
-      "Review all ten WP-ARCH-007 role work logs, all twelve canonical Project Mapping partitions, source §§1, 2, 14, 17 and 32, the actor/ownership partition, prerequisite status records and the current Windows build manifest."
+      "Review all ten WP-ARCH-007 role work logs, all twelve canonical Project Mapping partitions, source §§1, 2, 14, 17 and 32, the actor/ownership partition, prerequisite status records and the current Windows build manifest.",
+      "Inspect the actor/principal Components and Ownership map, MAP-WP-ARCH-007-001 root index entry, Task Status acceptance evidence, and mapper hand-back against source §§1, 2, 14, 17 and 32 and the accepted WP-ARCH-001 baseline.",
+      "Review SAF-01 through SAF-07 and SAF-T01 through SAF-T02 in the WP-ARCH-007 Safety Engineer hand-back against the actor/principal catalogue and unresolved decision boundaries."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -1175,8 +1250,8 @@ All 81 fixed checks are copied verbatim from the central Senior Engineer registr
       }
     ],
     "start_condition": "WP-ARCH-001 and WP-INIT-003 are both done; their exact status/output paths and prerequisite edges are validated; the canonical Components and Ownership map partition exists and is selected for reuse.",
-    "acceptance_summary": "All source-named actors and roles are mapped to distinct principal/identity classes, responsibilities, conceptual lifecycle boundaries, logical owners and consumer relationships. Safety and Project Mapping have completed their required documentation reviews. Current implementation state is evidenced separately; no account, node, service, protocol, cryptographic or runtime behavior is claimed implemented. All six architecture/documentation acceptance criteria are passed; final Senior Engineer acceptance and exact-current-commit CI remain.",
-    "status_label_fa": "در حال اجرا",
+    "acceptance_summary": "All six architecture/documentation acceptance criteria are passed with inspectable evidence. Safety and Project Mapping specialist hand-backs are complete; the Senior Engineer independently accepted the final actor/principal map, verified the required exact-main quality workflow and closed the task. This task does not approve identity protocols or claim product implementation.",
+    "status_label_fa": "تکمیل‌شده",
     "notes": [
       "This is a domain architecture/catalogue task, not a product implementation task.",
       "Conceptual lifecycle labels are mapping aids, not approved runtime state machines or authorization rules.",
