@@ -1097,9 +1097,9 @@ Task-specific Group 2 checks:
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-AI-LOCAL-001/project-mapping-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
       "fixed_parameter_ids": [
