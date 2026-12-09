@@ -10,7 +10,7 @@
 - Selection reason: WP-AI-TASK-001 was closed. WP-IDENTITY-001 is the first task in current Task Catalog order among 57 graph-ready tasks after validating both direct prerequisites. Stable batch-wave plan: topological position 7, WAVE-004; scheduling remains sequential_default.
 - Primary owner: safety-engineer
 - Created: 2026-12-08
-- Last updated: 2026-12-09T15:06:14.000Z
+- Last updated: 2026-12-09T15:09:56.000Z
 - Current normal specialist turn: senior-engineer (independent GATE-004/ACC-008 review and final exact-SHA GATE-002)
 - Orchestration state: active
 
@@ -367,8 +367,9 @@ No consultations have been requested or received. Any consultation must be speci
 - STEP-006: Senior Engineer GATE-001 independently accepted OUT-001 checkpoints 1 and 2 and the QA domain-review matrix; ACC-001..ACC-007 accepted at specification scope, ACC-008 and final Mapping/CI gates remain pending.
 - STEP-007: Project Mapping Engineer normal activation 1 completed; MAP-WP-IDENTITY-001-001 appended to root index and eleven existing canonical map partitions; twelfth partition inspected_no_change; PM-01..PM-07/PM-T01..PM-T03 passed; ACC-008/GATE-004 awaits Senior Engineer acceptance.
 - STEP-008: exact-SHA GATE-002 attempt run 48332009335 failed at repository-root ACTUAL_OUTPUT_PATH_SET_MISMATCH because top-level actual_output_paths lagged OUT-002.actual_paths; 74 Unit Tests and other preceding CI steps passed. Corrected the derived path projection; final-SHA CI pending.
-- Current saved point: MAP-WP-IDENTITY-001-001 and PM Work Log are committed at `28021f4bc2e1dc07dbea71907bebd5b65a3669e6`. The initial exact-SHA quality run 48332009335 failed at repository-root ACTUAL_OUTPUT_PATH_SET_MISMATCH; the Task Status projection has been corrected in STEP-008.
-- Next action: re-run the full repository quality workflow on the correction commit SHA. After exact-SHA GATE-002 passes, Senior Engineer independently reviews GATE-004/ACC-008. Keep graph in_progress until Senior accepts the map and final CI passes.
+- STEP-009: exact-SHA run 48332796939 failed at repository-root Graph Guard due nine STEP-008 test metadata errors (kind mismatch and missing CI environment/run IDs); 74 tests and preceding CI stages passed. STEP-008 metadata normalized to GATE-002 static_analysis/CI evidence; rerun pending.
+- Current saved point: MAP-WP-IDENTITY-001-001 is committed at `28021f4bc2e1dc07dbea71907bebd5b65a3669e6`; derived output paths are reconciled in `24a788b9fb24f793785c53a84001e6addb251c30`. GATE-002 attempt 48332796939 failed at repository-root Graph Guard only because STEP-008 test metadata used the wrong kind and lacked CI run evidence; this is corrected in STEP-009.
+- Next action: re-run the full repository quality workflow on the next correction main SHA; only after a successful exact-SHA run should Senior independently accept ACC-008/GATE-004 and consider task closure.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
@@ -862,12 +863,14 @@ No consultations have been requested or received. Any consultation must be speci
       "result": "partial",
       "summary": "The exact-SHA GATE-002 workflow run 48332009335 failed only at the repository-root Graph Guard check with ACTUAL_OUTPUT_PATH_SET_MISMATCH. The 74 unit tests, Python compileall, Windows Manifest schema, graph-only Graph Guard and repository graph structure passed. Root cause: Task Status top-level actual_output_paths still listed only OUT-001 after OUT-002 mapping actual_paths were populated. Corrected the top-level derived projection to equal the union of actual output paths; no map content, product code, graph edge or acceptance criterion was changed.",
       "changed_files": [
-        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md"
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md"
       ],
-      "commit_sha": null,
-      "commit_sha_reason": "This derived Task Status actual_output_paths reconciliation and append-only CI failure/fix record are persisted atomically in the direct-main correction commit for this step; GitHub resolves the commit SHA after registration.",
+      "commit_sha": "24a788b9fb24f793785c53a84001e6addb251c30",
+      "commit_sha_reason": "Actual GitHub correction commit verified on refs/heads/main after registration; parent, changed files and exact-SHA workflow run are recorded.",
       "related_commits": [
-        "28021f4bc2e1dc07dbea71907bebd5b65a3669e6"
+        "28021f4bc2e1dc07dbea71907bebd5b65a3669e6",
+        "24a788b9fb24f793785c53a84001e6addb251c30"
       ],
       "device_and_host_details_redacted": "Not applicable: GitHub Actions repository validation only; no product device or node runtime was exercised.",
       "model_revision_and_sha256": "Not applicable: no model or cryptographic runtime was exercised.",
@@ -875,55 +878,55 @@ No consultations have been requested or received. Any consultation must be speci
       "tests": [
         {
           "gate_id": "GATE-002",
-          "kind": "repository_quality",
+          "kind": "static_analysis",
           "name": "Unit test suite — GitHub Actions run 48332009335",
           "command": "python -m unittest discover -s Production/Development/tests -v",
           "result": "passed",
-          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "environment": "CI",
           "run_id": 48332009335,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
           "note": "74 tests passed; the overall Workflow later failed at the final repository-root Task Status output-path consistency check."
         },
         {
           "gate_id": "GATE-002",
-          "kind": "repository_quality",
+          "kind": "static_analysis",
           "name": "Compile validation tools and tests — GitHub Actions run 48332009335",
           "command": "python -m compileall -q Production/Development/tools Production/Development/tests",
           "result": "passed",
-          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "environment": "CI",
           "run_id": 48332009335,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
           "note": "Command completed successfully."
         },
         {
           "gate_id": "GATE-002",
-          "kind": "repository_quality",
+          "kind": "static_analysis",
           "name": "Windows Manifest schema — GitHub Actions run 48332009335",
           "command": "python Production/Development/tools/product_build_guard.py --stage schema",
           "result": "passed",
-          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "environment": "CI",
           "run_id": 48332009335,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
           "note": "Manifest schema validated; this does not build the Windows product."
         },
         {
           "gate_id": "GATE-002",
-          "kind": "repository_quality",
+          "kind": "static_analysis",
           "name": "Dependency graph structural validation — GitHub Actions run 48332009335",
           "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
           "result": "passed",
-          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "environment": "CI",
           "run_id": 48332009335,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
           "note": "455 tasks, 1126 edges, 19 waves, 0 errors and 0 warnings."
         },
         {
           "gate_id": "GATE-002",
-          "kind": "repository_quality",
+          "kind": "static_analysis",
           "name": "Repository-root Task Status integrity — GitHub Actions run 48332009335",
           "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
           "result": "failed",
-          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "environment": "CI",
           "run_id": 48332009335,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
           "note": "Failure: ACTUAL_OUTPUT_PATH_SET_MISMATCH for WP-IDENTITY-001. Top-level actual_output_paths lagged behind nested OUT-002 actual_paths; fixed in this correction."
@@ -936,12 +939,51 @@ No consultations have been requested or received. Any consultation must be speci
       "follow_up": "Re-run the exact repository-root Graph Guard and full repository quality workflow on the correction commit SHA. Keep GATE-002 pending until that exact-SHA workflow succeeds; then Senior Engineer independently accepts GATE-004/ACC-008.",
       "previous_attempt_hash": "a3a0a5fb0fdfaec862c21cc2d6e33d0670a91dee7d4917031605d9ca95c805e2",
       "attempt_hash": "d2a2226a7a5a80a1a93deacaeddbc1f8c5f4e05c30d201830ca2048229d11fb8"
+    },
+    {
+      "attempt_id": "WP-IDENTITY-001-STEP-009",
+      "started_at": "2026-12-09T15:09:47.000Z",
+      "ended_at": "2026-12-09T15:09:56.000Z",
+      "result": "partial",
+      "summary": "The exact-SHA GATE-002 workflow run 48332796939 on commit 24a788b9fb24f793785c53a84001e6addb251c30 passed 74 unit tests, Python compileall, Windows Manifest schema and graph-only Graph Guard, but repository-root Graph Guard found nine metadata errors in STEP-008's recorded test entries: gate test kind did not match GATE-002 kind static_analysis; four successful CI step records lacked environment=CI, run_id and HTTPS URL. The workflow run itself is recorded accurately as failed; no product, map or graph defect was found. STEP-008 test evidence is corrected and the failure is appended here.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This execution-history schema/evidence correction and Senior Work Log diagnosis are committed atomically in the direct-main commit for this step; GitHub resolves the commit SHA after registration.",
+      "related_commits": [
+        "24a788b9fb24f793785c53a84001e6addb251c30"
+      ],
+      "device_and_host_details_redacted": "Not applicable: GitHub Actions repository validation only; no product device or node runtime was exercised.",
+      "model_revision_and_sha256": "Not applicable: no model or cryptographic runtime was exercised.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository quality workflow — exact-SHA run 48332796939",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48332796939,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332796939",
+          "note": "74 unit tests passed; compileall, Manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard failed because STEP-008 test records had incorrect kind and missing CI run metadata. Corrected in this step."
+        }
+      ],
+      "failure_details": "Nine repository-root Graph Guard errors were all test-record metadata: five TEST_VERIFICATION_GATE_KIND_MISMATCH (recorded kind repository_quality, expected static_analysis) and four CI_GATE_WITHOUT_RUN_EVIDENCE (passed steps had environment other than CI and no run_id/HTTPS URL). No missing output paths remained.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Re-run exact repository-root Graph Guard and full repository quality workflow on the next correction SHA. Keep GATE-002 pending until the exact-SHA workflow succeeds; after success, complete Senior GATE-004/ACC-008 acceptance and final task closure review.",
+      "previous_attempt_hash": "d2a2226a7a5a80a1a93deacaeddbc1f8c5f4e05c30d201830ca2048229d11fb8",
+      "attempt_hash": "061fa6bab6b402e6d40b18c0697e669a00573d42f6ff45f046b6fd81d1fbcd37"
     }
   ],
   "execution_summary": {
-    "attempt_count": 8,
+    "attempt_count": 9,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-IDENTITY-001-STEP-008",
+    "last_attempt_id": "WP-IDENTITY-001-STEP-009",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
@@ -978,7 +1020,8 @@ No consultations have been requested or received. Any consultation must be speci
       "194526c2db5b432d67017f155770a53b46fcd817",
       "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5",
       "1c9a173640e60bdd978c71ec5ae359459e146a3f",
-      "28021f4bc2e1dc07dbea71907bebd5b65a3669e6"
+      "28021f4bc2e1dc07dbea71907bebd5b65a3669e6",
+      "24a788b9fb24f793785c53a84001e6addb251c30"
     ],
     "tests_passed": [
       "Manual review of OUT-001 against source sections 9, 10, 14, 15, 17, 18, 19 and 28",
@@ -990,7 +1033,8 @@ No consultations have been requested or received. Any consultation must be speci
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves"
     ],
     "tests_failed": [
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
     ],
     "blocked_reason": null,
     "reopened_reason": null
