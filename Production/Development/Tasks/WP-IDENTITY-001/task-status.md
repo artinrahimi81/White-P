@@ -377,7 +377,7 @@ No consultations have been requested or received. Any consultation must be speci
 {
   "schema_version": "1.4",
   "task_id": "WP-IDENTITY-001",
-  "graph_status": "in_progress",
+  "graph_status": "done",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -565,14 +565,27 @@ No consultations have been requested or received. Any consultation must be speci
       "description": "Downstream identity work-package ownership and current-versus-target implementation status are preserved.",
       "expected_result": "WP-IDENTITY-002..006 retain detailed schema, credential/key lifecycle, authorization, enrollment/revocation and ownership/Sybil responsibilities. This parent remains a domain baseline; no product code, runtime, wallet, cryptographic control or deployed identity service is claimed.",
       "verification_method": "Cross-check Task Catalog, identity WBS children, current repository evidence and final Project Mapping hand-back.",
-      "status": "pending",
+      "status": "passed",
       "evidence": [
         "Production/Development/task-catalog.md",
         "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
         "Production/Development/base-documents/safety-engineer/task-reports.md",
-        "Production/task-decomposition/main-document.md"
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md"
       ],
-      "rationale": "QA traced WP-IDENTITY-002..006 and granular children WP-IDENTITY-007..016 to the Catalog/WBS and OUT-001 hand-off. Parent acceptance remains pending Senior Engineer GATE-001 review and final Project Mapping GATE-004."
+      "rationale": "Senior Engineer independently verified MAP-WP-IDENTITY-001-001 in the canonical root index and eleven updated map partitions, confirmed the system-architecture/deployment partition was explicitly inspected_no_change, traced source requirements through OUT-001, ACC-001..ACC-008 and the downstream Catalog/WBS ownership for WP-IDENTITY-002..006 and WP-IDENTITY-007..016, and confirmed the current-versus-target boundary. No product identity runtime or controls are claimed."
     }
   ],
   "actual_output_paths": [
@@ -596,7 +609,22 @@ No consultations have been requested or received. Any consultation must be speci
     "Production/Development/dependency-graph.json",
     "Production/Development/Tasks/WP-INIT-002/task-status.md",
     "Production/Development/Tasks/WP-ARCH-001/task-status.md",
-    "Production/Development/base-documents/safety-engineer/task-reports.md"
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+    "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+    "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md",
+    "https://github.com/artinrahimi81/White-P/actions/runs/48335168454"
   ],
   "execution_history": [
     {
@@ -1018,13 +1046,64 @@ No consultations have been requested or received. Any consultation must be speci
       "follow_up": "Rerun exact repository-root Graph Guard and full repository quality workflow on the next correction SHA. Keep GATE-002 pending until success; then independently accept GATE-004/ACC-008 and consider final Task closure.",
       "previous_attempt_hash": "ffeb8e8f8ce189fcdc91efaf5a11df981272911efa965966991b9b8beac476bb",
       "attempt_hash": "4e12bdbfc5bac1c2242c458fb27cfbaaefd738b02e11e0d263f35f351e526c2a"
+    },
+    {
+      "attempt_id": "WP-IDENTITY-001-STEP-011",
+      "started_at": "2026-12-09T15:43:51.984Z",
+      "ended_at": "2026-12-09T15:45:21.982Z",
+      "result": "succeeded",
+      "summary": "Senior Engineer independently accepted the final Project Mapping hand-back (GATE-004/ACC-008), completed the outstanding SE-01 and SE-07 coordinator checks, confirmed the exact-main-SHA quality workflow passed on the reviewed baseline, and closed the bounded identity domain-baseline Task. No product implementation or owner-reserved technology decision was introduced.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This final acceptance, status and graph roll-up are committed atomically in this direct-main step; GitHub resolves the new Commit SHA after registration.",
+      "related_commits": [
+        "0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683"
+      ],
+      "device_and_host_details_redacted": "Not applicable: domain-specification acceptance and repository CI only; no product device or runtime was exercised.",
+      "model_revision_and_sha256": "Not applicable: no model inference, identity cryptography or cryptographic runtime was exercised.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-004",
+          "kind": "documentation",
+          "name": "Senior Engineer final Project Mapping hand-back and ACC-008 acceptance",
+          "command": "Review MAP-WP-IDENTITY-001-001 root index and eleven canonical partitions against source §§9.3, 10, 14, 15, 17, 18, 19 and 28, Task Catalog, identity WBS and all eight acceptance criteria.",
+          "result": "passed",
+          "environment": "GitHub pinned main snapshot",
+          "run_id": null,
+          "url": null,
+          "note": "The mapper hand-back is traceable across source→requirements→outputs→acceptance→children. Current/target separation, all eleven map partitions, the inspected_no_change architecture/deployment view and nine open decision groups were confirmed."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-main-SHA repository quality workflow run 48335168454",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683 (run 48335168454).",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48335168454,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48335168454",
+          "note": "Run head_sha exactly matched 0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683; all 11 workflow job steps completed successfully, including unit tests, compileall, Windows Manifest schema, graph structure and repository-root execution-record validation."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "The domain-baseline Task is complete. Recompute readiness on the new main snapshot and select the next task by graph and Catalog order; keep WP-IDENTITY-002..006 and granular children separately scoped and preserve all owner-reserved decisions.",
+      "previous_attempt_hash": "4e12bdbfc5bac1c2242c458fb27cfbaaefd738b02e11e0d263f35f351e526c2a",
+      "attempt_hash": "736dcc0d90ec75241a852cea6f82aaf2aec982660cf9063b4f62c1fa66279c3b"
     }
   ],
   "execution_summary": {
-    "attempt_count": 10,
+    "attempt_count": 11,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-IDENTITY-001-STEP-010",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-IDENTITY-001-STEP-011",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
       "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md",
@@ -1062,20 +1141,24 @@ No consultations have been requested or received. Any consultation must be speci
       "1c9a173640e60bdd978c71ec5ae359459e146a3f",
       "28021f4bc2e1dc07dbea71907bebd5b65a3669e6",
       "24a788b9fb24f793785c53a84001e6addb251c30",
-      "09dda5f78753a60ef2c8f6ac5e16b931d6cd0815"
+      "09dda5f78753a60ef2c8f6ac5e16b931d6cd0815",
+      "0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683"
     ],
     "tests_passed": [
-      "Manual review of OUT-001 against source sections 9, 10, 14, 15, 17, 18, 19 and 28",
-      "Manual evidence review of OUT-001 §§1–16, ACC-001..ACC-008, QA Work Log, source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; Catalog/WBS roll-up reconciliation",
-      "Manual mapping review of source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; all ten Work Logs, five overall-vision files, root index and twelve canonical partitions; verify MAP-WP-IDENTITY-001-001 across eleven updated partitions",
-      "python -m unittest discover -s Production/Development/tests -v",
-      "python -m compileall -q Production/Development/tools Production/Development/tests",
-      "python Production/Development/tools/product_build_guard.py --stage schema",
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves"
+      "Safety Engineer identity-domain security and privacy review",
+      "Senior Engineer independent identity domain-baseline acceptance",
+      "Project Mapping final identity traceability hand-back",
+      "Unit test suite — GitHub Actions run 48332009335",
+      "Compile validation tools and tests — GitHub Actions run 48332009335",
+      "Windows Manifest schema — GitHub Actions run 48332009335",
+      "Dependency graph structural validation — GitHub Actions run 48332009335",
+      "Senior Engineer final Project Mapping hand-back and ACC-008 acceptance",
+      "Exact-main-SHA repository quality workflow run 48335168454"
     ],
     "tests_failed": [
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
-      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "Repository-root Task Status integrity — GitHub Actions run 48332009335",
+      "Repository quality workflow — exact-SHA run 48332796939",
+      "Repository quality workflow — exact-SHA run 48333767891"
     ],
     "blocked_reason": null,
     "reopened_reason": null
@@ -1427,7 +1510,7 @@ No consultations have been requested or received. Any consultation must be speci
       }
     ],
     "start_condition": "Direct graph prerequisites WP-INIT-002 and WP-ARCH-001 are both done and have validated, inspectable outputs. The canonical Task Status and ten role work logs are created under the fixed Tasks/WP-IDENTITY-001 workspace. Project Structure Engineer must complete the mandatory one-time path/ownership gate and Senior Engineer must accept it before Safety Engineer begins substantive OUT-001 authorship.",
-    "acceptance_summary": "Safety, QA and Project Mapping have each completed their one normal role-scoped activation. Senior GATE-001 accepted ACC-001..ACC-007 at specification scope. Project Mapping completed MAP-WP-IDENTITY-001-001 across the root index and eleven existing canonical partitions; ACC-008/GATE-004 is submitted for Senior Engineer's independent final hand-back acceptance. Exact-final-SHA GATE-002 remains pending; graph stays in_progress.",
+    "acceptance_summary": "Senior Engineer accepted GATE-004 and ACC-008 after independently reviewing the final Project Mapping hand-back. ACC-001..ACC-008 are passed at the domain-baseline/specification scope; GATE-001, GATE-003 and GATE-004 are accepted. GATE-002 exact-main-SHA repository quality workflow passed for commit 0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683 (run 48335168454). All selected specialist activations are complete. No product code, identity runtime, crypto/key custody control, Windows executable or product runtime acceptance is claimed. Owner-reserved identity, cryptography, custody, Sybil, legal and privacy decisions remain open for downstream tasks.",
     "status_label_fa": "در حال اجرا — مدل هویت و تفکیک نقش‌ها در حال تکمیل",
     "notes": [
       "This is a parent domain-baseline/specification Task, not an implementation Task. No product code, UI, executable identity provider, authorization runtime or cryptographic control is claimed.",
@@ -1455,9 +1538,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Read graph, catalog, relevant complete source, existing task records, all role prompts and five overall-vision files.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": "Senior Engineer is the sole workflow coordinator, not a separately activated specialist; coordinator checks are recorded in parameter_reviews and the Senior Engineer Work Log."
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/project-structure-engineer.md",
+        "Production/Development/agents/design-engineer.md",
+        "Production/Development/agents/ux-interaction-engineer.md",
+        "Production/Development/agents/feasibility-engineer.md",
+        "Production/Development/agents/idea-alignment-engineer.md",
+        "Production/Development/agents/project-mapping-engineer.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/dependency-graph.json",
+        "Production/Development/task-catalog.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer reviewed the current pinned graph and Catalog, active Task Status and source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; inspected all ten canonical role prompts and all five current overall-vision documents; and checked the existing role activation/Work Log audit recorded in the final Project Mapping hand-back. No source or vision baseline changed."
     },
     {
       "role_id": "senior-engineer",
@@ -1568,9 +1672,29 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": "GATE-001 is complete, but final Project Mapping GATE-004 and final-main-SHA GATE-002 remain outstanding; do not mark overall final acceptance passed before both hand-offs are independently accepted."
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/safety-engineer/work-log.md",
+        "https://github.com/artinrahimi81/White-P/actions/runs/48335168454"
+      ],
+      "rationale": "Final outputs and the eight acceptance criteria were independently reviewed; role completion, source/child traceability, open owner decisions, unchanged shared contracts and mapping hand-back were confirmed. Exact-main-SHA repository CI run 48335168454 passed on 0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683. Product implementation/runtime/build gates are not part of this domain-baseline Task and remain explicitly unclaimed."
     },
     {
       "role_id": "senior-engineer",
