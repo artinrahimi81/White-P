@@ -670,3 +670,144 @@ This parent sets shared identity/role invariants only. It does not mark child ta
 - Mapping of identities across network upgrades, device replacement, ownership transfer, role exit and historical evidence.
 
 No owner-reserved decision is approved by this checkpoint. The next Safety checkpoint will expand credential-purpose separation, lifecycle/revocation, threat assessment, privacy and proposed controls before QA review.
+
+
+
+### OUT-001 checkpoint 2 — credential purposes, lifecycle, threats and privacy
+
+This checkpoint completes the Safety Engineer's domain-level review of credential separation, identity lifecycle, abuse scenarios, privacy boundaries and residual decisions. It extends checkpoint 1 without selecting an identity provider, proof technology, cryptographic profile, custody model, stake amount, Sybil mechanism or legal policy. All ratings below are qualitative, pre-control assessments for prioritization; they are not incident statistics, penetration-test findings or claims of deployed vulnerabilities.
+
+#### 9. Credential-purpose and authority matrix
+
+| Credential or identity purpose | Required authority boundary | Explicit non-inheritance rule | Downstream ownership |
+|---|---|---|---|
+| Account/principal authentication | Establishes the authenticated account/principal that initiates a request. | Authentication alone does not grant Network Owner, compute, full-node, validator, task-verifier, wallet or treasury authority. | WP-IDENTITY-002, WP-IDENTITY-004 |
+| Network Owner / management | Authorizes administration of the owner's network, its configuration, membership and management records. | Does not confer blockchain consensus signing, another participant's wallet authority, task-verification authority or ownership of every member node's private keys. | WP-IDENTITY-004 |
+| AI Compute Node | Identifies a compute participant for admission, scheduling and assigned AI work/partition execution. | Does not authorize ledger consensus, validator duties, wallet spending, order adjudication or verification signatures. | WP-IDENTITY-002, WP-IDENTITY-004 |
+| Blockchain Full Node | Identifies a full-node participant for ledger synchronization and protocol-defined transaction/block validation. | Does not imply validator consensus signing, compute-network ownership or task-verifier authority. | WP-IDENTITY-002, WP-IDENTITY-004 |
+| Blockchain Validator | Identifies the validator role for protocol-defined consensus duties and its own eligibility/lifecycle. | Does not imply compute-node privileges, network ownership, customer-order verification or wallet/treasury control. | WP-IDENTITY-003, WP-IDENTITY-004, WP-IDENTITY-005 |
+| AI Task Verification Node | Identifies the verifier role for reviewing the source-defined order evidence and signing its verification result. | Does not imply blockchain consensus authority, compute execution authority or ownership of the order/customer data. | WP-IDENTITY-003, WP-IDENTITY-004, WP-IDENTITY-006 |
+| Wallet transaction authority | Authorizes a wallet's specifically reviewed financial transaction. | A wallet address is not, by itself, proof of a human, network owner, device, node, validator or verifier identity. Wallet control does not grant node admission or consensus authority. | WP-WALLET work packages; WP-IDENTITY-003 |
+| Treasury authority | Authorizes only the separately governed treasury operations assigned to that authority. | Must not be inherited from ordinary account, network-owner, compute, full-node, validator or task-verifier status. | Wallet/treasury and governance work packages |
+
+A single person or physical host may be associated with multiple roles, but each role remains separately attributable. The domain contract requires distinct role identity, authorization scope, eligibility, stake/collateral attribution, reward/penalty attribution and audit history. Co-location is not a reason to share credentials or merge authorities.
+
+Each credential/authorization assertion must be attributable to a subject, a specific role and purpose, an issuing/accepting authority, a validity/lifecycle state and the action/resource context in which it is used. These are domain requirements, not an approved wire schema. Exact fields, issuance protocol, cryptographic encoding and signature format remain with the identity child tasks and owner-approved architecture.
+
+Key and signature use must be purpose-bound. A credential for one role must not be accepted as proof for another role; signatures must not be interpreted outside their intended role, network and operation context. Cross-role key reuse, implicit privilege inheritance, alias-based authorization and wallet-address-as-universal-identity are prohibited domain assumptions. The exact cryptographic domain-separation and replay-protection mechanisms remain unselected.
+
+#### 10. Enrollment, rotation, suspension, revocation and recovery requirements
+
+| Lifecycle stage | Required domain behavior | Safe-failure requirement | Unresolved implementation detail |
+|---|---|---|---|
+| Claim / enrollment pending | Record the proposed principal, owner relationship, device/node claim and requested role separately. | No privileged role action is available merely because a claim or alias exists. | Proof source, assurance level, issuer and enrollment protocol. |
+| Binding/eligibility review | Check the required owner-to-network and node-to-network relationship and the eligibility conditions for the requested role. | Missing, ambiguous, conflicting or unverifiable evidence remains pending or is rejected; it is not silently treated as proof. | Verification method, evidence format, dispute and appeal process. |
+| Active role | Admit only the specifically validated role and its explicitly assigned action/resource scope. | Other roles on the same host remain independently evaluated. | Exact credential format and authorization enforcement mechanism. |
+| Rotation pending | Verify the replacement credential and its intended role/purpose before changing active authority. | No unbounded dual-credential window; overlap and cutover rules must be explicit and auditable. | Rotation protocol, timing, recovery authority and overlap policy. |
+| Suspended | Deny new privileged actions for the affected identity/role while retaining attributable records. | Suspension of one role must not silently erase the identity history or automatically suspend unrelated roles; shared-owner impact must be evaluated separately. | Suspension triggers, authority, review period and reinstatement criteria. |
+| Revoked | Reject new actions and signatures relying on the revoked credential after the applicable effective point. | Preserve historical identity, prior signed evidence and the reason/time of revocation; do not rewrite old records. | Propagation, cache invalidation, time semantics and historical signature verification. |
+| Recovery pending | Require an independently reviewed recovery/ownership claim before restoring authority. | Recovery is not an automatic bypass of suspension, revocation, validator eligibility or verifier selection. | Recovery quorum, proof requirements, custody and appeal authority. |
+| Recovered / re-enrolled | Restore only the explicitly re-approved account or role and its current eligibility. | A recovered account does not automatically regain every previous node role, stake, committee seat or wallet authority. | Rebinding and re-issuance procedure. |
+
+The lifecycle of an identity credential, compute-network admission, validator participation and task-verifier eligibility are distinct state dimensions. A node may be admitted to a compute network without being a validator or a task verifier. Validator registration and stake/eligibility must follow the source-defined Validator Center lifecycle; the source names pending registration, active/standby/inactive, exiting, unbonding, suspended and slashed states. Those validator states must not be copied indiscriminately to ordinary account or compute-node identities.
+
+For AI Task Verification, committee eligibility is a separate role decision. The source requires a first 100-member committee and a second separate, non-overlapping 100-member committee. When a full eligible set cannot be formed, the order remains Pending Verification; the system must not represent an undersized set as a complete committee. Selection must account for conflicts of interest and common ownership and must limit over-concentration, but the exact entropy source, proof method, concentration threshold and appeal mechanism remain unapproved.
+
+Revocation must affect future authority without destroying attribution. A consumer must be able to distinguish (a) a signature created while a credential was valid, (b) a signature made after its effective revocation and (c) a signature whose validity cannot be established because required evidence is missing. Historical validation must not equate current revocation with automatic deletion or falsification of previously recorded events.
+
+#### 11. Identity threat and misuse assessment
+
+Likelihood and impact are rated separately. Likelihood is an initial qualitative estimate of plausibility given the documented trust boundaries and unresolved controls; it is not a measured frequency. Impact describes the potential consequence if the scenario succeeds. Confidence is lower where the identity proof, custody or enforcement mechanism has not been selected.
+
+| Risk ID | Threat / failure scenario | Likelihood | Impact | Confidence and basis |
+|---|---|---|---|---|
+| ID-R01 | A display alias, wallet address, device label or user-controlled identifier is accepted as proof of owner/node identity or authorization. | Medium | High | Medium: the source distinguishes these concepts; enforcement is not implemented or inspected in this domain task. |
+| ID-R02 | Credentials or permissions are reused across a compute node, full node, validator, task verifier, wallet or network owner role on one host. | Medium | Critical | Medium: multi-role co-location is explicitly allowed, so role-boundary failure has a credible path; no runtime enforcement has been tested. |
+| ID-R03 | One owner or coordinated operator creates or controls multiple apparent nodes and gains disproportionate validator/verifier representation. | High | Critical | Low-to-medium: common-ownership/Sybil and concentration constraints are explicitly source-required, but proof and threshold mechanisms remain open. |
+| ID-R04 | A conflicted or colluding verifier participates in a committee or signs an outcome despite a prohibited relationship. | Medium | Critical | Low-to-medium: source-defined conflict-of-interest and non-overlapping committee requirements exist; selection and evidence controls are not implemented here. |
+| ID-R05 | A suspended, rotated or revoked credential remains usable by a node, service, committee or stale consumer. | Medium | High | Low-to-medium: revocation propagation, cache invalidation and historical-signature rules are delegated to child work packages. |
+| ID-R06 | Compromise of a shared host or management context crosses role boundaries and exposes several role credentials or permits authority escalation. | Medium | Critical | Low: the same host may host multiple roles; actual isolation and key-storage controls are unselected and untested. |
+| ID-R07 | Excessive identity, ownership-proof, device or recovery data is disclosed to network peers, committees, logs or unrelated consumers. | Medium | High | Low-to-medium: data categories and consumers are not yet bound to an approved privacy/legal policy. |
+| ID-R08 | Identity recovery, ownership transfer or device replacement is used to take over an existing node/role or to invalidate legitimate historical attribution. | Medium | High | Low: recovery and transfer rules remain delegated; the source requires clear owner/node relationships and persistent attribution. |
+
+These are design-level risk scenarios, not findings that an existing deployed service is exploitable. No identity service, role-credential runtime, committee selector, key store or wallet signing implementation was available in the inspected repository tree; therefore no operational vulnerability or control effectiveness is claimed.
+
+#### 12. Required preventive, detective, containment and recovery controls
+
+**Preventive requirements**
+- Maintain separate principal, owner, device, network, node and role concepts with explicit relationship evidence. A display alias, wallet address, IP address or device identifier alone cannot satisfy an ownership or authorization decision.
+- Apply least privilege to the combination of authenticated principal, role, resource, action and network context. Privileges must be checked at the authoritative service boundary, not inferred from UI visibility or a client-supplied role label.
+- Bind every credential and signature to one intended purpose and role. Do not accept a credential issued for one role as authority for another. Do not silently share key material across roles hosted on the same device.
+- Require explicit ownership/binding evidence and a defined role-eligibility decision before admission or privileged activation. Unverifiable or conflicting claims fail closed.
+- For validator and verifier selection, preserve the source-defined independence, eligibility, conflict-of-interest, common-ownership and committee-size constraints. Do not weaken the 100 + 100 non-overlapping committee requirement or substitute an undersized committee.
+- Minimize identity attributes disclosed to each consumer. Keep private identity/proof data, public role metadata and operational security records distinct.
+- Require explicit lifecycle transitions for rotation, suspension, revocation and recovery. No transition may silently restore an unrelated role or erase prior identity attribution.
+
+**Detection and audit requirements**
+- Maintain attributable events for enrollment decisions, owner/network/node binding changes, role grants/denials, credential rotation, suspension/revocation, recovery, validator eligibility, verifier selection and committee conflict decisions.
+- Detect duplicate or inconsistent owner/node bindings, concentration of roles under common control, repeated failed authorization, unexpected cross-role operations and continued use of a credential after its effective suspension/revocation.
+- Record the evidence and decision basis for role admission and committee eligibility without logging private keys, recovery secrets, raw credentials or unnecessary private identity attributes.
+- Monitor revocation propagation and stale-consumer state; an unknown or unconfirmed revocation result must not be represented as successfully propagated.
+- Preserve enough event context to distinguish a current authorization failure from a historical signature whose validity is being checked.
+
+**Containment and correction requirements**
+- Suspend or revoke the affected credential/role and deny its future privileged actions when compromise, invalid ownership evidence or prohibited role use is confirmed or when a source-approved emergency condition applies.
+- Remove an ineligible or conflicted participant from future selection and re-evaluate affected committee membership under the approved selection procedure. Keep the two committees separate and preserve the decision trail.
+- Reconcile downstream consumers and caches after a role change. Where propagation is not confirmed, fail closed for the affected privileged operation rather than assume the update succeeded.
+- Contain one role without silently changing another role's historical records or authority. If common ownership or shared-host compromise has broader implications, assess each affected role independently.
+
+**Recovery and rollback requirements**
+- Restore authority only after the relevant ownership, credential and role-eligibility evidence has been re-established and the authorized reviewer has accepted it.
+- Reissue a purpose-specific credential; do not recover by copying a credential or key from another role.
+- Preserve prior credential identifiers, effective times, revocation reasons and signatures for audit and historical verification. Do not rewrite or delete valid historical evidence as a substitute for correcting current authority.
+- Make the state of any interrupted recovery or revocation explicit. Where the final state is unknown, block the sensitive action and require reconciliation before retry.
+- Keep a documented path for ownership disputes, device replacement, ownership transfer and lost/compromised credentials; the authority, proof standard and appeal mechanism remain owner-reserved decisions.
+
+All controls in this section are proposed domain requirements. They are not represented as implemented or effective controls. Enforcement, audit event schemas, cryptographic mechanisms, recovery procedures and operational tests belong to the relevant implementation child packages and approved architecture.
+
+#### 13. Identity-data classification and disclosure boundaries
+
+| Data class | Examples in this domain | Disclosure and handling requirement |
+|---|---|---|
+| Public / intentionally discoverable | Public node identifier, network membership/availability and role status where the product explicitly exposes them; a display alias. | Expose only what the relevant network function needs. A public alias is display-only and is never a credential or ownership proof. |
+| Restricted identity and ownership evidence | Account/person attributes, owner-to-network or owner-to-node proof, device binding evidence, recovery requests, private contact details and conflict-of-interest evidence. | Limit to the authorized verifier/owner workflow; disclose derived minimum attributes where possible; do not publish raw evidence to the blockchain or general network peers without an approved requirement. |
+| Secret authentication and signing material | Private keys, seed/recovery phrases, secret tokens, authentication secrets and protected recovery material. | Never place in source control, ordinary forms, task logs, notifications, support messages or general application telemetry. The storage and custody design remains unapproved. |
+| Security and operational audit data | Credential issuance/rotation/revocation events, authorization denials, ownership changes, committee selection evidence and recovery decisions. | Restrict access, redact unnecessary identity attributes and preserve integrity/attribution. Retention period, deletion, residency and legal basis require an approved decision. |
+
+Consumers must receive only the attributes needed for their role. A validator does not need general access to a participant's private identity proof merely because it validates blocks; a task verifier must receive only the evidence needed for its defined task-verification decision; a network owner does not automatically receive another node's private signing material. Public-chain records must not be used as a repository for private identity documents or customer data.
+
+Privacy requirements include purpose limitation, least disclosure, separation of public role metadata from private identity proof, redaction of secrets in audit records, and explicit handling of ownership/recovery disputes. The applicable legal basis, consent language, retention/deletion period, data residency and cross-border transfer policy remain open and must not be inferred in this domain baseline.
+
+#### 14. Owner-reserved decisions and residual risk register
+
+| Decision ID | Decision still open | Why it cannot be inferred here | Required owner decision / downstream package |
+|---|---|---|---|
+| ID-DEC-01 | Account/principal model, identity provider, stable identifier and account recovery authority. | The source establishes distinct principals and roles but does not approve an identity provider or account-recovery model. | Owner decision; WP-IDENTITY-002. |
+| ID-DEC-02 | Node identity format, issuance authority, ownership-proof source/assurance and owner-to-device binding. | No proof technology, hardware attestation or external registry is approved. | Owner decision; WP-IDENTITY-002. |
+| ID-DEC-03 | Cryptographic algorithms/profile, public-key formats, signing context and key domain-separation mechanism. | Selecting a cryptographic profile changes a security-critical cross-component contract. | Owner decision through approved architecture; WP-IDENTITY-003. |
+| ID-DEC-04 | Key generation, storage/custody, hardware protection, backup, recovery quorum, rotation and compromise authority. | No custody or hardware-protection decision is approved. | Owner decision; WP-IDENTITY-003. |
+| ID-DEC-05 | Validator stake amount, entry/exit thresholds, unbonding and slashing/penalty thresholds. | The source requires role eligibility and lifecycle but does not authorize numerical economic parameters in this task. | Owner decision; validator/reward work packages. |
+| ID-DEC-06 | Task-verifier stake/eligibility threshold, selection entropy source, common-owner concentration limit, Sybil-control mechanism and appeal procedure. | The source specifies the required independent committees and outcomes but not the implementation algorithm or numeric thresholds. | Owner decision; WP-IDENTITY-006 and verification work packages. |
+| ID-DEC-07 | Conflict-of-interest evidence standard and permissible identity attributes for each consumer. | The domain requires conflict checks and privacy boundaries but does not define the legal/policy basis or accepted evidence standard. | Owner decision; WP-IDENTITY-006 and relevant verification tasks. |
+| ID-DEC-08 | Privacy legal basis, consent, retention/deletion, data residency and cross-border disclosure. | These are jurisdiction- and product-policy decisions not approved by the source sections reviewed. | Explicit owner/legal decision before production collection; privacy/security work packages. |
+| ID-DEC-09 | Identity continuity across ownership transfer, device replacement, network upgrades, role exit and historical evidence validation. | The domain must preserve attribution, but exact transfer and continuity policy is delegated. | Owner decision where policy is material; WP-IDENTITY-002 and WP-IDENTITY-005. |
+
+**Residual risks:** Until the owner-reserved decisions are resolved and implementation evidence exists, WHITE-P cannot claim verified human ownership, Sybil resistance, committee independence, protected key custody, complete revocation propagation, legally compliant identity-data processing or effective cross-role authorization. The current mitigation is to keep these capabilities as explicit requirements and gates, keep affected implementation decisions open, and prevent downstream work from treating an unapproved mechanism as selected.
+
+#### 15. Child-task boundary and specialist hand-off
+
+| Child package | Retained detailed responsibility | Parent output provided |
+|---|---|---|
+| WP-IDENTITY-002 (WP-IDENTITY-007/008) | Principal/account/device/node entity schema; identity-proof/binding and privacy classification. | Distinct entity/relationship taxonomy, non-universal alias/wallet boundary and unresolved proof decisions. |
+| WP-IDENTITY-003 (WP-IDENTITY-009/010) | Role-to-key purpose/signing authority; key generation, storage, recovery, rotation and revocation policy. | Credential-purpose matrix and key/role separation invariants without a cryptographic/custody selection. |
+| WP-IDENTITY-004 (WP-IDENTITY-011/012) | Resource/action authorization matrix and authoritative enforcement/denial audit. | Least-privilege and non-inherited role authority requirements. |
+| WP-IDENTITY-005 (WP-IDENTITY-013/014) | Enrollment, credential rotation/suspension lifecycle, revocation propagation and historical signature verification. | Lifecycle and safe-failure outcomes, including the distinction between current role authority and historical attribution. |
+| WP-IDENTITY-006 (WP-IDENTITY-015/016) | Ownership-link evidence, conflict model, Sybil resistance, privacy and appeal decision package. | Threat/risk scenarios, common-control and committee-independence requirements, and owner-reserved decisions. |
+
+No child workspace is created by this checkpoint. The parent remains a domain-baseline task and does not absorb child implementation ownership.
+
+#### 16. Safety Engineer conclusion and evidence boundary
+
+The one normal Safety Engineer activation is complete at the domain-specification scope after checkpoints 1 and 2. The output now covers principal/role distinction, ownership and node membership, purpose-separated credential authority, lifecycle/revocation/recovery requirements, qualitative threat and impact assessment, preventive/detective/containment/recovery requirements, privacy classification, downstream ownership and explicit unresolved decisions.
+
+Safety fixed checks SAF-01 through SAF-07 and task-specific checks SAF-T01 through SAF-T03 are addressed at this specification scope. This does not mean that identity, cryptography, authorization, Sybil prevention, wallet custody or privacy controls are implemented or operationally tested. No product source code, identity runtime, executable test, key-management implementation, Windows Build, Publish or runtime smoke test is claimed. QA Testing Engineer must next review the eight Task acceptance criteria and map positive, negative and boundary verification requirements; Project Mapping Engineer remains the final post-verification specialist activation.
