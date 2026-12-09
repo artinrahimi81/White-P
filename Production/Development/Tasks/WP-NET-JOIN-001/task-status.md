@@ -10,7 +10,7 @@
 - Objective: produce the domain architecture, contract and acceptance baseline required before implementation of joining an existing compute network.
 - Canonical owner: Execution Engineer; Project Structure Engineer is mandatory first specialist for the pre-execution structural gate.
 - Current control state: in_progress; initial workspace and prerequisite record only. Baseline document has not yet been authored.
-- Topological position / wave: 104 / WAVE-006.
+- Topological position / wave: 79 / WAVE-006.
 - Task workspace: `Production/Development/Tasks/WP-NET-JOIN-001/`.
 
 ## 2. Source interpretation and task boundaries
@@ -54,7 +54,7 @@ Design, UX, Feasibility and Idea Alignment are not applicable for this bounded p
 
 ## 6. Agent lifecycle and parameter registers
 
-The ten canonical role folders and Work Log files are initialized. Project Structure is queued for its first normal activation; Execution, Safety, QA and Mapping follow sequentially. Non-applicable roles have zero activations. Full canonical fixed checks and task-specific parameters are represented below and in JSON.
+The ten canonical role folders and Work Log files are initialized. Project Structure completed its single normal activation and GATE-001 passed; Execution, Safety, QA and Mapping remain queued sequentially. Non-applicable roles have zero activations. Full canonical fixed checks and task-specific parameters are represented below and in JSON.
 
 ## 7. Consultation register
 
@@ -102,7 +102,7 @@ Contract revalidation is not required for initial setup because no shared contra
     "captured_at": "2026-12-09T20:55:36.632Z"
   },
   "execution_plan": {
-    "topological_order": 104,
+    "topological_order": 79,
     "wave_id": "WAVE-006",
     "wave_index": 6,
     "scheduling_mode": "sequential_default",
@@ -278,16 +278,176 @@ Contract revalidation is not required for initial setup because no shared contra
   ],
   "actual_output_paths": [],
   "evidence": [],
-  "execution_history": [],
+  "execution_history": [
+    {
+      "attempt_id": "WP-NET-JOIN-001-STEP-001",
+      "started_at": "2026-12-09T20:56:42Z",
+      "ended_at": "2026-12-09T20:56:52Z",
+      "result": "failed",
+      "summary": "The initial Task workspace and graph status were committed. The initial graph-file replacement damaged the target Node; a corrective child commit restored the complete 455-node graph with the intended in_progress status. Exact-SHA repository CI then detected that the Task Status recorded topological position 104 instead of canonical wave-derived position 79. All 74 unit tests, Python compilation, Manifest schema and graph-only Graph Guard passed; repo-root Graph Guard failed with EXECUTION_WAVE_MISMATCH.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": "91cb25243c7b4139255298a1a8f2d477f98da6ba",
+      "commit_sha_reason": null,
+      "related_commits": [
+        "4022846efea5c3199fb61a9393894b814f934b20",
+        "91cb25243c7b4139255298a1a8f2d477f98da6ba"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-007",
+          "kind": "unit",
+          "name": "Repository unit tests",
+          "command": "python -m unittest discover -s Production/Development/tests -v",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48403431385,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48403431385",
+          "note": "74 tests ran and the test runner reported OK."
+        },
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Python validation tool compilation",
+          "command": "python -m compileall -q Production/Development/tools Production/Development/tests",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48403431385,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48403431385",
+          "note": "Command completed successfully."
+        },
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Windows Product Build Manifest schema",
+          "command": "python Production/Development/tools/product_build_guard.py --stage schema",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48403431385,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48403431385",
+          "note": "Manifest schema valid; it remains pending_decision and no product Build was run."
+        },
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Graph-only dependency validation",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48403431385,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48403431385",
+          "note": "455 tasks, 1126 edges, 19 waves, zero graph errors/warnings."
+        },
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Repository-root task execution integrity",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48403431385,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48403431385",
+          "note": "Graph Guard reported EXECUTION_WAVE_MISMATCH for WP-NET-JOIN-001: the recorded topological_order was 104; canonical stable wave-derived order is 79."
+        }
+      ],
+      "follow_up": "Correct Task Status topological_order to 79, rerun exact-main Quality CI, record structural handoff and Senior Engineer acceptance, then proceed to Execution Engineer.",
+      "failure_details": "Repository-root Graph Guard failed only on WP-NET-JOIN-001 execution_plan.topological_order: earlier FIFO Kahn order (104) did not match White-P derive_execution_waves ordering (79). The graph itself validated successfully.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "device_and_host_details_redacted": "Not applicable; no product device or compute node was operated.",
+      "model_revision_and_sha256": "Not applicable; no model artifact was retrieved or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable; no product installation or runtime was performed.",
+      "previous_attempt_hash": null,
+      "attempt_hash": "a20dde2cf9511a19889b92114242c89845c26ee60c90ba487967287a3355ca2e"
+    },
+    {
+      "attempt_id": "WP-NET-JOIN-001-STEP-002",
+      "started_at": "2026-12-09T21:01:18.473Z",
+      "ended_at": "2026-12-09T21:01:18.474Z",
+      "result": "succeeded",
+      "summary": "Project Structure Engineer completed the mandatory pre-execution structural handoff after reviewing the pinned repository tree, task workspace and all ten role logs, full specialist prompt, its own task-reports and overall-vision documents, plus all five permanent overall-vision files. It verified that canonical Task Status and role log paths are unique and under Production/Development, the domain-baseline output path has no duplicate or shadow path, the existing Project Mapping task-report index is the correct reusable destination, the source remains read-only, and no move/rename/delete/migration is needed. Senior Engineer independently accepted the handoff. Canonical topological position corrected to 79 based on Graph Guard derive_execution_waves.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This specialist handoff, its acceptance and corrected topological order are prepared for the next direct-main commit; no SHA is claimed before GitHub creates the commit.",
+      "related_commits": [
+        "4022846efea5c3199fb61a9393894b814f934b20",
+        "91cb25243c7b4139255298a1a8f2d477f98da6ba"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Project Structure Engineer workspace, path ownership and source-preservation handoff",
+          "command": "Inspect the full recursive Git Tree at 91cb25243c7b4139255298a1a8f2d477f98da6ba; verify one Task Status, ten canonical role work-log paths, existing Project Structure/Project Mapping base-document destinations, no duplicate network-join baseline path, and no source migration or shadow path.",
+          "result": "passed",
+          "environment": "GitHub recursive repository tree",
+          "run_id": null,
+          "url": null,
+          "note": "The recursive tree was complete (333 entries, not truncated). The task contains exactly ten role work-log.md files plus one task-status.md. The baseline output path is not a duplicate or shadow file; the existing mapping task-reports.md is reused. All new records are under Production/Development. No source move, copy, rename or delete is proposed. Reviewed the Project Structure prompt, its own work log and task-reports, its overall vision, all five permanent overall-vision files, relevant source, Catalog/WBS and direct predecessor records. Senior Engineer independently accepted the structural handoff."
+        }
+      ],
+      "follow_up": "Activate Execution Engineer for the first substantive output: author a bounded, source-traceable network-join domain baseline at Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md without choosing unapproved protocols, frameworks, cryptography, numeric quota defaults, admission algorithms or retention policies. Then run its scoped review/QA and continue sequentially.",
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "device_and_host_details_redacted": "Not applicable; this is a repository structure/specification task.",
+      "model_revision_and_sha256": "Not applicable; no model artifact retrieved or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable; no product installation or runtime tested.",
+      "previous_attempt_hash": "a20dde2cf9511a19889b92114242c89845c26ee60c90ba487967287a3355ca2e",
+      "attempt_hash": "9cb0e95dd5f6f7324905ee6003ab887fd1a8c5a6451b21b63f054f49765bbb32"
+    }
+  ],
   "execution_summary": {
-    "attempt_count": 0,
-    "failed_attempt_count": 0,
-    "last_attempt_id": null,
-    "last_attempt_result": null,
-    "changed_files": [],
-    "related_commits": [],
-    "tests_passed": [],
-    "tests_failed": [],
+    "attempt_count": 2,
+    "failed_attempt_count": 1,
+    "last_attempt_id": "WP-NET-JOIN-001-STEP-002",
+    "last_attempt_result": "succeeded",
+    "changed_files": [
+      "Production/Development/dependency-graph.json",
+      "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/qa-testing-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/safety-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/design-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/ux-interaction-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/feasibility-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/idea-alignment-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/project-mapping-engineer/work-log.md"
+    ],
+    "related_commits": [
+      "4022846efea5c3199fb61a9393894b814f934b20",
+      "91cb25243c7b4139255298a1a8f2d477f98da6ba"
+    ],
+    "tests_passed": [
+      "python -m unittest discover -s Production/Development/tests -v",
+      "python -m compileall -q Production/Development/tools Production/Development/tests",
+      "python Production/Development/tools/product_build_guard.py --stage schema",
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
+      "Inspect the full recursive Git Tree at 91cb25243c7b4139255298a1a8f2d477f98da6ba; verify one Task Status, ten canonical role work-log paths, existing Project Structure/Project Mapping base-document destinations, no duplicate network-join baseline path, and no source migration or shadow path."
+    ],
+    "tests_failed": [
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },
@@ -344,12 +504,20 @@ Contract revalidation is not required for initial setup because no shared contra
     },
     {
       "role_id": "project-structure-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "PS-07"
+      ],
       "task_specific_parameter_ids": [
         "PS-T01"
       ],
@@ -1061,9 +1229,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Verify every path exists at the intended location and serves a defined purpose.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "project-structure-engineer",
@@ -1072,9 +1253,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "project-structure-engineer",
@@ -1083,9 +1277,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Detect duplicate, ambiguous, shadow or misleading paths.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "project-structure-engineer",
@@ -1094,9 +1301,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Keep structure consistent with repository conventions and the Production/Development boundary.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "project-structure-engineer",
@@ -1105,9 +1325,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Verify links, imports, config paths and documentation references.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "project-structure-engineer",
@@ -1116,9 +1349,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Assess reference and migration risk before any authorized move or rename.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "project-structure-engineer",
@@ -1127,9 +1373,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Preserve existing files and verify final repository integrity.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "design-engineer",
@@ -1534,9 +1793,22 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Approve the exact WP-NET-JOIN-001 workspace, baseline output path, ten role Work Log paths and reuse-only mapping destination before substantive content is authored.",
       "expected_result": "Task-local paths are lowercase-kebab-case, purpose-bound, inside Production/Development, non-duplicative and consistent with existing repository structure.",
       "evidence_required": "Pinned recursive Git Tree, exact path inventory, Project Structure Engineer Work Log and Senior Engineer structural-gate acceptance.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/task-catalog.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Pinned recursive Git Tree and canonical project/role references were inspected. No path duplication, ownership conflict, unsupported move or unauthorized source copy was found."
     },
     {
       "role_id": "execution-engineer",
@@ -1688,14 +1960,14 @@ Role state: `queued`; normal activations: 0; mode: `not_run`. This role is queue
 
 | Parameter ID | Group | Exact check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|---|
-| PS-01 | fixed | Verify every path exists at the intended location and serves a defined purpose. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PS-02 | fixed | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PS-03 | fixed | Detect duplicate, ambiguous, shadow or misleading paths. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PS-04 | fixed | Keep structure consistent with repository conventions and the Production/Development boundary. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PS-05 | fixed | Verify links, imports, config paths and documentation references. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PS-06 | fixed | Assess reference and migration risk before any authorized move or rename. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PS-07 | fixed | Preserve existing files and verify final repository integrity. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PS-T01 | task_specific | Approve the exact WP-NET-JOIN-001 workspace, baseline output path, ten role Work Log paths and reuse-only mapping destination before substantive content is authored. | Task-local paths are lowercase-kebab-case, purpose-bound, inside Production/Development, non-duplicative and consistent with existing repository structure. | Pinned recursive Git Tree, exact path inventory, Project Structure Engineer Work Log and Senior Engineer structural-gate acceptance. | pending |
+| PS-01 | fixed | Verify every path exists at the intended location and serves a defined purpose. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| PS-02 | fixed | Use lowercase-kebab-case for new paths unless a user-fixed name requires exact casing. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| PS-03 | fixed | Detect duplicate, ambiguous, shadow or misleading paths. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| PS-04 | fixed | Keep structure consistent with repository conventions and the Production/Development boundary. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| PS-05 | fixed | Verify links, imports, config paths and documentation references. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| PS-06 | fixed | Assess reference and migration risk before any authorized move or rename. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| PS-07 | fixed | Preserve existing files and verify final repository integrity. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| PS-T01 | task_specific | Approve the exact WP-NET-JOIN-001 workspace, baseline output path, ten role Work Log paths and reuse-only mapping destination before substantive content is authored. | Task-local paths are lowercase-kebab-case, purpose-bound, inside Production/Development, non-duplicative and consistent with existing repository structure. | Pinned recursive Git Tree, exact path inventory, Project Structure Engineer Work Log and Senior Engineer structural-gate acceptance. | passed |
 
 Role state: `queued`; normal activations: 0; mode: `not_run`. This role is queued for the designated sequential specialist stage.
 
@@ -1774,8 +2046,15 @@ Role state: `queued`; normal activations: 0; mode: `not_run`. This role is queue
 
 ## 21. Reproducible attempt and verification record
 
-This initial Workspace creation did not run unit, integration, Security, runtime, Windows Build, Publish or Smoke Tests. No verification gate is marked passed yet.
+The initial GATE-007 repo-root CI attempt failed with EXECUTION_WAVE_MISMATCH; graph-only Guard and 74 unit tests passed. After applying canonical topological order 79, Project Structure Engineer completed GATE-001 and Senior Engineer accepted the handoff. Product/runtime/Windows Build tests remain unrun.
 
 ## 22. Schema 1.4 — task-type fidelity and implementation contract
 
 Task type is `domain-baseline`; `implementation_contract` is null by design. This Task is not an Implementation Task and creates no product code, test source, Product Build Gate or runtime acceptance claim.
+
+### STEP-001 and STEP-002 — Initial setup, CI correction and accepted structural handoff
+
+- STEP-001: Workspace creation plus corrective graph update; exact-main CI run 48403431385 failed only the repo-root check because the stored topological position was 104 rather than Graph Guard's stable wave-derived position 79. The other reported checks passed; this failure is preserved in the append-only history.
+- STEP-002: Project Structure Engineer completed the structural handoff and Senior Engineer accepted GATE-001. The task workspace has ten canonical Work Logs and one Task Status. No duplicate/overlapping baseline file or mapping index was found; no source or existing path was moved, renamed, copied or deleted.
+- The canonical graph-derived topological position is 79 in WAVE-006. The graph remains 455 nodes / 1126 edges / 19 waves, with three fields per node.
+- The next specialist is Execution Engineer. Substantive domain-baseline authoring starts only after this accepted structural handoff.
