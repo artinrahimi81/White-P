@@ -377,7 +377,7 @@ No consultations have been requested or received. Any consultation must be speci
 {
   "schema_version": "1.4",
   "task_id": "WP-IDENTITY-001",
-  "graph_status": "done",
+  "graph_status": "in_progress",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "1.0",
@@ -1097,13 +1097,86 @@ No consultations have been requested or received. Any consultation must be speci
       "follow_up": "The domain-baseline Task is complete. Recompute readiness on the new main snapshot and select the next task by graph and Catalog order; keep WP-IDENTITY-002..006 and granular children separately scoped and preserve all owner-reserved decisions.",
       "previous_attempt_hash": "4e12bdbfc5bac1c2242c458fb27cfbaaefd738b02e11e0d263f35f351e526c2a",
       "attempt_hash": "736dcc0d90ec75241a852cea6f82aaf2aec982660cf9063b4f62c1fa66279c3b"
+    },
+    {
+      "attempt_id": "WP-IDENTITY-001-STEP-012",
+      "started_at": "2026-12-09T15:47:10.007Z",
+      "ended_at": "2026-12-09T15:48:25.007Z",
+      "result": "partial",
+      "summary": "Reopened the Task after direct-main CI run 48340402166 exposed six Task Status integrity errors. Diagnosed the exact Graph Guard contract: summary arrays must contain unique test.command strings, and the latest attempt must contain a passing result for every required verification gate. Preserved prior acceptance evidence; corrected summaries and gate carry-forward are prepared in this step. No domain output, role review or source requirement was changed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This corrective attempt and status reconciliation are included in the direct-main commit for this step; the exact Commit SHA is returned by GitHub after registration.",
+      "related_commits": [
+        "6ce50dcb3bd744fedca1ac36efa2864dc415c295"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository metadata correction only; no product device or runtime was exercised.",
+      "model_revision_and_sha256": "Not applicable: no model inference, identity cryptography or cryptographic runtime was exercised.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Carry forward previously accepted Senior Engineer domain-baseline review",
+          "command": "Carry forward GATE-001 accepted in prior Task execution history; no re-execution in STEP-012 because the source, OUT-001, prerequisites and reviewed scope are unchanged.",
+          "result": "passed",
+          "environment": "prior accepted evidence",
+          "run_id": null,
+          "url": null,
+          "note": "The successful GATE-001 review remains current; this record preserves its prior result without claiming a new review run."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Exact-main-SHA repository quality workflow run 48340402166",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 6ce50dcb3bd744fedca1ac36efa2864dc415c295 (run 48340402166).",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48340402166,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48340402166",
+          "note": "Unit tests, compileall, Manifest schema and graph-only validation passed. Repository-root Graph Guard failed with PASSED_TEST_SUMMARY_MISMATCH, FAILED_TEST_SUMMARY_MISMATCH, two EXECUTION_SUMMARY_DERIVATION_MISMATCH findings, and latest-attempt GATE-001/GATE-003 missing."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "security",
+          "name": "Carry forward previously accepted Safety Engineer identity-domain review",
+          "command": "Carry forward GATE-003 Safety Engineer review accepted in prior Task execution history; no re-execution in STEP-012 because no safety-domain output, trust boundary or owner decision changed.",
+          "result": "passed",
+          "environment": "prior accepted evidence",
+          "run_id": null,
+          "url": null,
+          "note": "The prior one-time Safety Engineer activation and accepted specification review remain valid; no second role activation is claimed."
+        },
+        {
+          "gate_id": "GATE-004",
+          "kind": "documentation",
+          "name": "Carry forward Senior Engineer final Project Mapping hand-back review",
+          "command": "Carry forward GATE-004/ACC-008 Senior Engineer hand-back accepted in STEP-011; verify all referenced files remain unchanged in current main.",
+          "result": "passed",
+          "environment": "GitHub pinned main snapshot",
+          "run_id": null,
+          "url": null,
+          "note": "The accepted MAP-WP-IDENTITY-001-001 and its eleven map partitions were not changed by the failed closure commit."
+        }
+      ],
+      "failure_details": "Post-commit root Graph Guard failed on 6ce50dcb3bd744fedca1ac36efa2864dc415c295. It reported: PASSED_TEST_SUMMARY_MISMATCH; FAILED_TEST_SUMMARY_MISMATCH; EXECUTION_SUMMARY_DERIVATION_MISMATCH for execution_summary.tests_passed and tests_failed; DONE_WITH_REQUIRED_VERIFICATION_GATE for GATE-001 and GATE-003. Root cause: command values, not test names, are authoritative summary entries; latest attempt must include all four verification gates. Correction keeps the graph/task in_progress pending a new passing exact-SHA CI run.",
+      "blocked_reason": null,
+      "reopened_reason": "Reopened immediately after post-commit quality run 48340402166 failed the repository-root Task Status guard. The independent diagnosis found tests_passed/tests_failed summaries were built from test names instead of the canonical test.command values, and the latest attempt did not carry forward the already accepted GATE-001 and GATE-003 results. No domain deliverable failed; the task remains in_progress until corrected exact-SHA repository CI passes.",
+      "contract_changes": [],
+      "follow_up": "Validate STEP-012 command-derived summaries and four-gate history with the repository quality workflow on the new direct-main SHA. Only after that exact-SHA run passes, add a succeeding final closure attempt containing GATE-001..GATE-004, set the three-key graph node done, and verify post-closure CI.",
+      "previous_attempt_hash": "736dcc0d90ec75241a852cea6f82aaf2aec982660cf9063b4f62c1fa66279c3b",
+      "attempt_hash": "79baea2bd281bc989345d290568f0aacb24fd7541e9452e38aaa5a725cdd8948"
     }
   ],
   "execution_summary": {
-    "attempt_count": 11,
+    "attempt_count": 12,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-IDENTITY-001-STEP-011",
-    "last_attempt_result": "succeeded",
+    "last_attempt_id": "WP-IDENTITY-001-STEP-012",
+    "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
       "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md",
@@ -1142,26 +1215,30 @@ No consultations have been requested or received. Any consultation must be speci
       "28021f4bc2e1dc07dbea71907bebd5b65a3669e6",
       "24a788b9fb24f793785c53a84001e6addb251c30",
       "09dda5f78753a60ef2c8f6ac5e16b931d6cd0815",
-      "0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683"
+      "0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683",
+      "6ce50dcb3bd744fedca1ac36efa2864dc415c295"
     ],
     "tests_passed": [
-      "Safety Engineer identity-domain security and privacy review",
-      "Senior Engineer independent identity domain-baseline acceptance",
-      "Project Mapping final identity traceability hand-back",
-      "Unit test suite — GitHub Actions run 48332009335",
-      "Compile validation tools and tests — GitHub Actions run 48332009335",
-      "Windows Manifest schema — GitHub Actions run 48332009335",
-      "Dependency graph structural validation — GitHub Actions run 48332009335",
-      "Senior Engineer final Project Mapping hand-back and ACC-008 acceptance",
-      "Exact-main-SHA repository quality workflow run 48335168454"
+      "Manual review of OUT-001 against source sections 9, 10, 14, 15, 17, 18, 19 and 28",
+      "Manual evidence review of OUT-001 §§1–16, ACC-001..ACC-008, QA Work Log, source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; Catalog/WBS roll-up reconciliation",
+      "Manual mapping review of source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; all ten Work Logs, five overall-vision files, root index and twelve canonical partitions; verify MAP-WP-IDENTITY-001-001 across eleven updated partitions",
+      "python -m unittest discover -s Production/Development/tests -v",
+      "python -m compileall -q Production/Development/tools Production/Development/tests",
+      "python Production/Development/tools/product_build_guard.py --stage schema",
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
+      "Review MAP-WP-IDENTITY-001-001 root index and eleven canonical partitions against source §§9.3, 10, 14, 15, 17, 18, 19 and 28, Task Catalog, identity WBS and all eight acceptance criteria.",
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683 (run 48335168454).",
+      "Carry forward GATE-001 accepted in prior Task execution history; no re-execution in STEP-012 because the source, OUT-001, prerequisites and reviewed scope are unchanged.",
+      "Carry forward GATE-003 Safety Engineer review accepted in prior Task execution history; no re-execution in STEP-012 because no safety-domain output, trust boundary or owner decision changed.",
+      "Carry forward GATE-004/ACC-008 Senior Engineer hand-back accepted in STEP-011; verify all referenced files remain unchanged in current main."
     ],
     "tests_failed": [
-      "Repository-root Task Status integrity — GitHub Actions run 48332009335",
-      "Repository quality workflow — exact-SHA run 48332796939",
-      "Repository quality workflow — exact-SHA run 48333767891"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 6ce50dcb3bd744fedca1ac36efa2864dc415c295 (run 48340402166)."
     ],
     "blocked_reason": null,
-    "reopened_reason": null
+    "reopened_reason": "Reopened immediately after post-commit quality run 48340402166 failed the repository-root Task Status guard. The independent diagnosis found tests_passed/tests_failed summaries were built from test names instead of the canonical test.command values, and the latest attempt did not carry forward the already accepted GATE-001 and GATE-003 results. No domain deliverable failed; the task remains in_progress until corrected exact-SHA repository CI passes."
   },
   "agent_reviews": [
     {
@@ -1510,7 +1587,7 @@ No consultations have been requested or received. Any consultation must be speci
       }
     ],
     "start_condition": "Direct graph prerequisites WP-INIT-002 and WP-ARCH-001 are both done and have validated, inspectable outputs. The canonical Task Status and ten role work logs are created under the fixed Tasks/WP-IDENTITY-001 workspace. Project Structure Engineer must complete the mandatory one-time path/ownership gate and Senior Engineer must accept it before Safety Engineer begins substantive OUT-001 authorship.",
-    "acceptance_summary": "Senior Engineer accepted GATE-004 and ACC-008 after independently reviewing the final Project Mapping hand-back. ACC-001..ACC-008 are passed at the domain-baseline/specification scope; GATE-001, GATE-003 and GATE-004 are accepted. GATE-002 exact-main-SHA repository quality workflow passed for commit 0b717f9ca1f3fc023c8dbfe98d256f43bf4e1683 (run 48335168454). All selected specialist activations are complete. No product code, identity runtime, crypto/key custody control, Windows executable or product runtime acceptance is claimed. Owner-reserved identity, cryptography, custody, Sybil, legal and privacy decisions remain open for downstream tasks.",
+    "acceptance_summary": "ACC-001..ACC-008 and the Senior Engineer review were accepted at domain-specification scope, but the first closure commit failed the exact-SHA repository-root Task Status integrity check (run 48340402166). The task is reopened as in_progress while the append-only attempt record, command-derived execution summary and latest-attempt verification-gate set are corrected. Prior GATE-001/GATE-003 and GATE-004 evidence remains valid and is not being re-executed. Do not close until a corrected main SHA passes GATE-002.",
     "status_label_fa": "در حال اجرا — مدل هویت و تفکیک نقش‌ها در حال تکمیل",
     "notes": [
       "This is a parent domain-baseline/specification Task, not an implementation Task. No product code, UI, executable identity provider, authorization runtime or cryptographic control is claimed.",

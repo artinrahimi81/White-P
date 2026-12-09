@@ -77,3 +77,12 @@
 - **Change/graph decision:** no requirement, API, database schema, protocol, shared contract or dependency edge changed; no CHG or affected historical Done task was warranted. Only the existing three-key graph node `WP-IDENTITY-001` is transitioned from `in_progress` to `done` after all Task acceptance gates passed. No other node is altered.
 - **Task result:** accepted and closed as a bounded domain-baseline/specification Task. No application source code, cryptographic control, Windows executable, installer, product Build, Publish or Runtime Smoke Test is claimed.
 - **Next:** recompute graph readiness from the updated main snapshot and choose the next ready Task by Catalog order; keep child tasks and owner approvals separate.
+
+
+## Senior Engineer — GATE-002 integrity correction and safe task re-open — 2026-12-09T15:48:25.007Z
+
+- **Failed validation:** direct-main quality run [48340402166](https://github.com/artinrahimi81/White-P/actions/runs/48340402166) on `6ce50dcb3bd744fedca1ac36efa2864dc415c295` completed with failure only in the repository-root Graph Guard step. Unit tests, compileall, Windows Manifest schema and graph-only validation passed.
+- **Exact findings:** `PASSED_TEST_SUMMARY_MISMATCH`, `FAILED_TEST_SUMMARY_MISMATCH`, two `EXECUTION_SUMMARY_DERIVATION_MISMATCH` findings and missing latest-attempt results for `GATE-001` and `GATE-003`. The guard derives summary arrays from each test's canonical `command` field, not `name`; Schema 1.3 requires every declared gate to appear as passed in the latest attempt before graph status can be done.
+- **Root cause and repair:** STEP-011 used display names in the summary arrays and omitted the carried-forward GATE-001/GATE-003 results from its latest test list. Earlier successful gate evidence is preserved; no false re-run is claimed. STEP-012 records the failed exact-SHA workflow, corrects the canonical command-summary method and carries forward the still-valid prior reviews for diagnosis and retry.
+- **Safe state:** the Task and its exact three-key graph node are returned to `in_progress` until a corrected exact-SHA CI passes. ACC-001..ACC-008 and final Mapping evidence remain accepted; no domain output, source requirement, API, shared contract, dependency edge or owner decision changed.
+- **Next:** verify the correction commit with repository CI; only then perform final graph closure with all four gates in the latest successful attempt.
