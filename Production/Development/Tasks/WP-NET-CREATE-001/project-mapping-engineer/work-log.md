@@ -43,3 +43,13 @@
 - **CI checkpoints:** repository-quality runs 48384393357 on `f75d4d43fe755a560a01919f73e7d618fed09121` and 48385373680 on `d5b77f0dbe50d481836ece07e7cd257263ab421b` passed. These do not validate product runtime or Windows output.
 - **Limits:** no product tests were executed or represented as passed; children remain owners of executable tests. OUT-002 and OUT-012..OUT-014 remain pending.
 - **Next:** map operational recovery (OUT-012), open decisions/risks (OUT-013), change impact (OUT-014) and the root index (OUT-002); complete all PM checks and hand back GATE-005; GATE-007 is run on the final Task hand-back SHA.
+
+
+## STEP-008J — Project Mapping Engineer: operations and recovery map — 2026-12-09T19:27:10.739Z
+
+- **Output:** OUT-012 appended to `Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md` using the existing canonical partition and map ID `MAP-WP-NET-CREATE-001-001`.
+- **Content produced:** recovery actor/authority matrix; management-state backup inventory; 11-step logical backup/restore/reconciliation sequence; failure/observability response matrix; acceptance mapping for ACC-005 and ACC-007.
+- **Evidence:** domain baseline §§7–14 (especially §§10, 12 and 13), source §§9.3–9.4 and 28–29, existing Safety/privacy map and QA evidence.
+- **Boundary:** no backup provider, encryption profile, key custody, backup schedule, retention policy, recovery quorum, RPO/RTO or revocation SLA was selected. No backup/restore executor, API, alerting worker or recovery drill is implemented or claimed.
+- **Incremental gate:** GATE-008 documentation review passed for the logical operations/recovery map only; GATE-005 final hand-back and GATE-007 exact-main final CI remain pending.
+- **Next:** OUT-013 decisions/risks, OUT-014 impact/regression and OUT-002 root index; complete PM-01..PM-07/PM-T01..PM-T05, then Senior Engineer hand-back.

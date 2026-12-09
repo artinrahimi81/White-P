@@ -165,3 +165,76 @@ The existing project-level local-operation concept OPS-02 is refined by this ent
 ### Current operations versus target
 
 No identity runtime, audit-event pipeline, alert/monitoring rule, revocation propagation worker, recovery workflow, key-backup system, committee selector or operational playbook implementation was found in the tracked tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f`. Event schemas, log retention, alert thresholds, service-level objectives, recovery quorum, custody, backup/deletion technology and escalation authority remain unspecified. The entries above are requirements for child/operations tasks, not running operational controls.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Evidence baseline:** domain baseline `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md` §§7–14, especially §10 management backup/recovery, §12 failure scenarios and §13 child ownership; read-only source §§9.3–9.4, 28.1–28.5 and 29; existing Safety and Project Mapping trust/privacy sections. This is a logical operational/recovery map, not an implemented backup service, approved disaster-recovery plan or selected provider/policy.
+
+### Operational ownership and recovery authority
+
+| Operational actor | Permitted responsibility in this domain | Explicit boundary |
+|---|---|---|
+| Network Owner principal | Authorize management-state backup/restore and approve recovery/ownership actions under the future accepted identity and recovery contracts. | Device possession, backup possession, display alias or node membership is not proof of owner authority. |
+| Explicitly delegated recovery actor | Execute only the delegated and attributable recovery action after its scope and validity are verified. | Delegation does not silently grant wallet, Validator, Task Verifier, treasury or general node administration rights. |
+| Compute Node / owner host | Supply only the stage or device capability and node state needed for its separate compute role. | Compute participation does not create access to management secrets, backup custody or restore authority. |
+| Operations / audit consumer | Observe integrity, backup/restore outcomes, state reconciliation and attributable changes. | Must not receive private keys, recovery secrets, private prompts or unnecessary identity proof. |
+| Blockchain Network roles | Continue their separate ledger/validator/verifier/wallet/treasury responsibilities. | No compute-network recovery or owner action implicitly grants chain authority. |
+
+### Management-state inventory and backup boundary
+
+| Record family | Minimum recovery/reconciliation concern | Evidence needed before trust | Ownership |
+|---|---|---|---|
+| Network identity and owner reference | Network ID and ownership binding remain unique and attributable. | Exact Network identity, owner-reference revision and integrity result. | WP-NET-CREATE-004/006 |
+| Network configuration and management revision | Restored configuration is not silently treated as the latest or overwritten without visibility. | Snapshot/revision identity, source and restore decision. | WP-NET-CREATE-004/006 |
+| Model Manifest and Partition Map references | Restore does not silently revert or substitute the exact model/partition revision. | Model revision, provenance/licence evidence and Partition Map revision. | WP-NET-CREATE-002/006 |
+| Defined Tasks and task-management metadata | Restored management state is consistent with the accepted Network and revision. | Record identity, revision and relationship to Network. | WP-NET-CREATE-005/006 |
+| Reward Settings and payout-address references | Financial references are not changed by a stale or unauthorized restore. | Owner-authorized revision comparison and audit trail. | WP-NET-CREATE-004/006; economic policy remains separate |
+| Ownership, delegation and management records | Stale owner/device authority is not silently revived. | Authority revision, effective revocation state and attributable recovery grant. | WP-NET-CREATE-004/006 |
+| Required management logs and audit history | Historical actor, reason, action and restored revision remain traceable. | Log integrity and redaction review. | WP-NET-CREATE-006 and operations/security tasks |
+| Backup metadata and integrity evidence | Backup is attributable to a Network and a management revision; integrity can be checked before use. | Backup identity, revision, time/source and integrity result; possession alone is insufficient authority. | WP-NET-CREATE-006 |
+
+Private keys, credentials, recovery secrets and private prompts are not ordinary backup inventory fields or log payloads. Their storage/custody design is reserved for owner-approved identity/security decisions and WP-NET-CREATE-004/006.
+
+### Logical backup and recovery workflow
+
+The sequence below maps required guard points; it does not prescribe a backup provider, encryption algorithm, schedule, topology, RPO/RTO or persisted state enum.
+
+| Sequence | Logical operation | Guard / expected outcome | Evidence and owner |
+|---|---|---|---|
+| 1 — Backup requested | An attributable management backup operation is initiated for a specific Network. | Request identifies Network and relevant management revision; no backup is assumed available merely because a request was made. | WP-NET-CREATE-006; attributable operation/audit context. |
+| 2 — Authority checked | Verify Network Owner or validly delegated recovery/backup authority. | Missing, stale, conflicting or indeterminate authority denies or leaves the operation pending. | WP-NET-CREATE-004/006; authority decision evidence. |
+| 3 — Inventory frozen for review | Identify required management record families and revision relationships. | Required records are present or explicitly marked unavailable; secrets and private prompts are excluded from ordinary artifacts/logs. | Inventory/revision evidence; WP-NET-CREATE-006. |
+| 4 — Backup integrity established | Verify that the produced backup can be attributed and its integrity checked. | Unknown/failed integrity is not promoted to trusted/available recovery evidence. | Backup identity, version and integrity result; exact mechanism remains open. |
+| 5 — Backup recorded | Associate the backup with the target Network and management revision. | Retain a traceable record without publishing secret contents to members or the blockchain. | Backup manifest/index and audit event; WP-NET-CREATE-006. |
+| 6 — Recovery requested | Owner-authorized recovery begins after original device loss, corruption or other accepted trigger. | Recovery is a distinct operation with its own authority and reason; backup possession alone is not authorization. | WP-NET-CREATE-004/006; recovery request evidence. |
+| 7 — Restore preflight | Verify backup identity, integrity, version, Network binding, authority and relevant model/partition revisions. | Missing, stale, conflicting or corrupt evidence blocks safe activation; expose version differences rather than silently reverting them. | Preflight decision record; WP-NET-CREATE-006. |
+| 8 — Restore staged state | Apply only the authorized management-state revision under the downstream recovery contract. | Partial restore remains non-active / recovery-required; detailed atomicity and rollback are child-owned. | Restore outcome and record lineage; WP-NET-CREATE-005/006. |
+| 9 — Reconcile identities and references | Reconcile Network ID, owner reference, model/partition references, membership and management records. | No stale owner/device authority, conflicting Network membership or wrong model revision is silently accepted. | Reconciliation record; WP-NET-CREATE-004/006. |
+| 10 — Authorize activation | Verify all required restore and membership preconditions and obtain the accepted owner/recovery decision. | Active is exposed only when the downstream transaction/recovery contracts confirm the required state. | Final authorization and integrity evidence; WP-NET-CREATE-005/006. |
+| 11 — Preserve audit | Record actor, reason, source backup/revision, result and restored revision. | Recovery does not erase historical management actions; secret/private data remain redacted. | Append-only audit evidence; WP-NET-CREATE-006 / operations. |
+
+### Failure detection, containment and observability
+
+| Observation / trigger | Safe operational response | Evidence to retain | Not specified by this parent |
+|---|---|---|---|
+| Backup is missing, stale, corrupt or integrity cannot be checked | Do not trust or activate from it; preserve recovery-required/pending outcome and seek a valid authorized copy. | Backup identifier, target revision, failed check and actor/time. | Integrity algorithm, storage provider, retry schedule or retention period. |
+| Owner device is lost or compromised | Do not infer that management authority is lost or transferred solely from device possession; invoke the approved recovery/authority process and assess stale-device revocation. | Owner/recovery decision, affected device reference, authority revision and revocation result. | Device-attestation mechanism, identity provider and revocation transport. |
+| Restore partially applies or outcome is indeterminate | Keep Network non-active until transaction outcome and management references are reconciled. | Last confirmed revision, partial/unknown outcome, recovery attempt and reconciliation result. | Transaction store, compensation algorithm and atomicity implementation. |
+| Model/partition or configuration revision differs from backup | Surface the difference and require an explicit accepted owner decision; do not silently downgrade or overwrite. | Before/after revision identifiers and decision attribution. | Automatic migration policy or revision-selection algorithm. |
+| Old device/credential still appears authorized | Deny or quarantine privileged action until effective authority state is reconciled; do not silently revive old authorization. | Revocation request, effective state, consumers reconciled and unresolved consumers. | Key rotation, credential revocation worker and propagation SLA. |
+| Audit/log integrity or redaction fails | Preserve the event as a security/operations issue; restrict exposure and do not write raw secrets into diagnostic logs. | Redacted failure record, integrity decision and remediation owner. | Log platform, schema, retention/deletion policy and alert thresholds. |
+| Recovery authority is disputed or unavailable | Do not promote backup possession or node membership to owner authority; hold the affected recovery operation. | Competing claims and unresolved authority evidence with restricted access. | Dispute adjudication process and recovery quorum. |
+
+### Recovery acceptance and evidence mapping
+
+| Acceptance | Operational mapping | Required downstream proof |
+|---|---|---|
+| ACC-005 — owner management plane and records | Inventory, authority, backup attribution, redaction and role boundaries above. | WP-NET-CREATE-004 owner permission/secret controls and WP-NET-CREATE-006 management record/backup implementation. |
+| ACC-007 — owner-device-independent recoverability | Steps 6–11, identity/revision reconciliation and stale-device handling. | WP-NET-CREATE-006 backup integrity, authorized restore, replacement-device reconciliation, stale-authority removal and executed recovery drill. |
+
+### Operational readiness and owner-reserved decisions
+
+No backup provider, cloud/on-prem topology, encryption/custody algorithm, hardware security module, key store, recovery quorum, backup frequency, retention period, data residency, RPO, RTO, service-level objective or revocation propagation target is selected here. These are open architecture/security/operations/owner decisions; choosing them would change a material control or operational contract.
+
+**Observed implementation state:** the inspected tracked scope contains the domain baseline and mapping documents, but no Network backup executor, restore service, recovery API, snapshot/persistence layer, restore reconciliation worker, device-revocation service, operational alert pipeline or completed recovery drill was found. All procedures in this section are requirements and review oracles, not running controls or verified disaster-recovery capability.
