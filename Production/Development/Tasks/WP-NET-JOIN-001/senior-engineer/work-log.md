@@ -17,3 +17,11 @@
 - Accepted PS-01..PS-07 and PS-T01 and marked GATE-001 passed. Project Structure Engineer state is completed with one normal activation.
 - Corrected the Task Status topological order from 104 to 79 using the exact `derive_execution_waves` algorithm in `Production/Development/tools/graph_guard.py`; WAVE-006 remains correct. The earlier GATE-007 run failure (48403431385) is preserved in Task Status history; it is not represented as a successful run.
 - Next: activate Execution Engineer and author the first substantive join-domain baseline. Do not create child workspaces or implement product code in this domain-baseline Task.
+
+
+## WP-NET-JOIN-001 — STEP-003 CI metadata correction
+
+- Exact-main Quality run 48404340455 passed 74 unit tests, Python compileall, Manifest schema and graph-only Graph Guard, then failed repository-root validation with TEST_VERIFICATION_GATE_KIND_MISMATCH.
+- Root cause: each Test record under GATE-007 must carry the gate's category `static_analysis`; the initial attempt ledger classified the unit-test line by its local runner category `unit`.
+- Preserved every command, result and failure detail; normalized only the Gate-level kind labels, recalculated the linked SHA-256 attempt chain and appended the failed CI validation record. Re-run Quality on the corrected SHA before claiming GATE-007.
+- No product contract or dependency graph changed.

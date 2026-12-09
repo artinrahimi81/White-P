@@ -308,7 +308,7 @@ Contract revalidation is not required for initial setup because no shared contra
       "tests": [
         {
           "gate_id": "GATE-007",
-          "kind": "unit",
+          "kind": "static_analysis",
           "name": "Repository unit tests",
           "command": "python -m unittest discover -s Production/Development/tests -v",
           "result": "passed",
@@ -371,7 +371,7 @@ Contract revalidation is not required for initial setup because no shared contra
       "model_revision_and_sha256": "Not applicable; no model artifact was retrieved or executed.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable; no product installation or runtime was performed.",
       "previous_attempt_hash": null,
-      "attempt_hash": "a20dde2cf9511a19889b92114242c89845c26ee60c90ba487967287a3355ca2e"
+      "attempt_hash": "774556cbc21b707a449130c1f70fefb0eff4371f69b70846a785bb3c5ccb7662"
     },
     {
       "attempt_id": "WP-NET-JOIN-001-STEP-002",
@@ -411,15 +411,53 @@ Contract revalidation is not required for initial setup because no shared contra
       "device_and_host_details_redacted": "Not applicable; this is a repository structure/specification task.",
       "model_revision_and_sha256": "Not applicable; no model artifact retrieved or executed.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable; no product installation or runtime tested.",
-      "previous_attempt_hash": "a20dde2cf9511a19889b92114242c89845c26ee60c90ba487967287a3355ca2e",
-      "attempt_hash": "9cb0e95dd5f6f7324905ee6003ab887fd1a8c5a6451b21b63f054f49765bbb32"
+      "previous_attempt_hash": "774556cbc21b707a449130c1f70fefb0eff4371f69b70846a785bb3c5ccb7662",
+      "attempt_hash": "2a3720c5380411d8d45bf8096d488830ae59bc0c7c2e27b11ea867bc6cc1db7f"
+    },
+    {
+      "attempt_id": "WP-NET-JOIN-001-STEP-003",
+      "started_at": "2026-12-09T21:01:40Z",
+      "ended_at": "2026-12-09T21:01:41Z",
+      "result": "failed",
+      "summary": "The exact-SHA Quality workflow for the accepted structural-handoff commit passed unit tests (74), compileall, Manifest schema and graph-only Graph Guard, but repository-root Graph Guard rejected the initial attempt-history test-kind labels: all tests attached to GATE-007 must use the gate's kind static_analysis. The actual command categories remain in each test name and command. This is a Task Status evidence-schema classification issue, not a product-code or graph-node failure.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md"
+      ],
+      "commit_sha": "f2a33a2de3e8f24819caa1ce5f81be2505a3a592",
+      "commit_sha_reason": null,
+      "related_commits": [
+        "f2a33a2de3e8f24819caa1ce5f81be2505a3a592"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Repository-root attempt verification-gate kind integrity",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48404340455,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48404340455",
+          "note": "Graph Guard reported TEST_VERIFICATION_GATE_KIND_MISMATCH for GATE-007 in attempt WP-NET-JOIN-001-STEP-001 because that attempt's test-kind metadata used unit for the unit-test command instead of the gate-level category static_analysis. Earlier steps in the same CI job passed."
+        }
+      ],
+      "follow_up": "Normalize the GATE-007 test-kind metadata to static_analysis without changing recorded command results, recalculate the hash chain, rerun Quality CI on the corrected direct-main commit, then continue with the already accepted Execution Engineer scope.",
+      "failure_details": "CI error: TEST_VERIFICATION_GATE_KIND_MISMATCH: WP-NET-JOIN-001 schema 1.3: attempt 'WP-NET-JOIN-001-STEP-001' test kind differs from gate 'GATE-007'.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "device_and_host_details_redacted": "Not applicable; no product device or compute node was operated.",
+      "model_revision_and_sha256": "Not applicable; no model artifact retrieved or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable; no product installation or runtime was performed.",
+      "previous_attempt_hash": "2a3720c5380411d8d45bf8096d488830ae59bc0c7c2e27b11ea867bc6cc1db7f",
+      "attempt_hash": "eeff117c7baa9ff22074c5502ccb4197b451de4b7bc0cc13a2ed1cd2761e2bc8"
     }
   ],
   "execution_summary": {
-    "attempt_count": 2,
-    "failed_attempt_count": 1,
-    "last_attempt_id": "WP-NET-JOIN-001-STEP-002",
-    "last_attempt_result": "succeeded",
+    "attempt_count": 3,
+    "failed_attempt_count": 2,
+    "last_attempt_id": "WP-NET-JOIN-001-STEP-003",
+    "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
@@ -436,7 +474,8 @@ Contract revalidation is not required for initial setup because no shared contra
     ],
     "related_commits": [
       "4022846efea5c3199fb61a9393894b814f934b20",
-      "91cb25243c7b4139255298a1a8f2d477f98da6ba"
+      "91cb25243c7b4139255298a1a8f2d477f98da6ba",
+      "f2a33a2de3e8f24819caa1ce5f81be2505a3a592"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -2058,3 +2097,9 @@ Task type is `domain-baseline`; `implementation_contract` is null by design. Thi
 - STEP-002: Project Structure Engineer completed the structural handoff and Senior Engineer accepted GATE-001. The task workspace has ten canonical Work Logs and one Task Status. No duplicate/overlapping baseline file or mapping index was found; no source or existing path was moved, renamed, copied or deleted.
 - The canonical graph-derived topological position is 79 in WAVE-006. The graph remains 455 nodes / 1126 edges / 19 waves, with three fields per node.
 - The next specialist is Execution Engineer. Substantive domain-baseline authoring starts only after this accepted structural handoff.
+
+### STEP-003 — GATE-007 test-kind metadata correction
+
+- Exact-main Quality run 48404340455 passed unit tests (74), compileall, Manifest schema and graph-only Graph Guard; the repo-root check rejected the first attempt's Gate-007 test-kind metadata.
+- The gate-level category is `static_analysis`; command-specific nature remains in `name` and `command`. All Gate-007 test evidence kinds were normalized without changing the commands or their observed results.
+- The failed CI validation is appended to the attempt history, and the SHA-256 chain was recomputed and verified. This is a Task Status evidence-schema correction; no product source or graph dependency changed.
