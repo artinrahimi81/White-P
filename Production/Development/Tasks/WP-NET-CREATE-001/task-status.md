@@ -11,7 +11,7 @@
 - Primary owner: project-structure-engineer
 - Created: 2026-12-09T16:03:17.196Z
 - Last updated: 2026-12-09T16:03:17.196Z
-- Current normal specialist turn: none (Project Structure Engineer completed; Execution Engineer queued next)
+- Current normal specialist turn: safety-engineer (Execution Engineer completed; Safety Engineer queued next)
 - Orchestration state: active
 - Topological position: 25; WAVE-005; scheduling_mode=sequential_default.
 
@@ -48,7 +48,7 @@ All four graph-listed direct prerequisites were checked at `409ec8df40473528871a
 
 | Output ID | Deliverable | Expected path | Acceptance links | Status |
 |---|---|---|---|---|
-| OUT-001 | Integrated network-creation domain baseline: network/owner manifest invariants, Pipeline Parallelism partition contract, owner-management boundary, creation/first-node state machine, backup and recovery invariants, failure and acceptance cases; detailed child-package work remains delegated. | `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md` | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009 | pending |
+| OUT-001 | Integrated network-creation domain baseline: network/owner manifest invariants, Pipeline Parallelism partition contract, owner-management boundary, creation/first-node state machine, backup and recovery invariants, failure and acceptance cases; detailed child-package work remains delegated. | `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md` | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009 | created |
 | OUT-002 | Canonical Project Mapping task-report index and hand-off summary for the network-creation domain baseline. | `Production/Development/base-documents/project-mapping-engineer/task-reports.md` | ACC-001, ACC-009 | pending |
 | OUT-003 | Network creation stakeholders and system context mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md` | ACC-001, ACC-002, ACC-008 | pending |
 | OUT-004 | Traceability from source requirements to network creation requirements and task outputs. | `Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md` | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009 | pending |
@@ -157,17 +157,17 @@ All ten fixed roles are represented. One normal PSE activation completed; Execut
 | SE-15 | Require evidence-backed contract and acceptance revalidation before relying on affected historical completion; document any justified status transition. | The check is outside the selected role/task scope for the stated reason. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | not_applicable |
 | SE-16 | Derive impact counts and status summaries from canonical change/reconciliation records instead of manually maintained duplicate totals. | The check is outside the selected role/task scope for the stated reason. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | not_applicable |
 
-### execution-engineer — queued
+### execution-engineer — completed
 
 | Parameter ID | Check/action (verbatim canonical text) | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| EX-01 | Conform to approved requirements and the exact task scope. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-02 | Verify implementation logic and relevant state transitions. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-06 | Follow existing project conventions and maintain readable, supportable code. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| EX-01 | Conform to approved requirements and the exact task scope. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-02 | Verify implementation logic and relevant state transitions. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-03 | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-04 | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-05 | Keep changes within scope; avoid unrelated refactors and features. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-06 | Follow existing project conventions and maintain readable, supportable code. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 
 ### qa-testing-engineer — queued
 
@@ -181,6 +181,16 @@ All ten fixed roles are represented. One normal PSE activation completed; Execut
 | QA-06 | Check for regressions in related existing behavior. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
 | QA-07 | Record reproducible commands, environment assumptions and actual results. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
 | QA-08 | Record defects, severity, evidence, and retest results. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+
+### execution-engineer — Group 2 task-specific parameters
+
+| Parameter ID | Check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| EX-T01 | Preserve the exact source scope and accepted upstream architecture/model/identity contracts; do not redefine dependencies or select unapproved technology. | All domain statements trace to source §§1, 9, 14, 28 and 29 or accepted prerequisites; open decisions remain explicitly open. | Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; no implementation/runtime claim. | passed |
+| EX-T02 | Define Pipeline Parallelism as ordered executable stages, exact model-revision binding and evidence-backed stage assignment; do not assume Tensor Parallelism. | The domain artifact records a coherent stage/assignment contract and delegates detailed partition schema to WP-NET-CREATE-002. | Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; no implementation/runtime claim. | passed |
+| EX-T03 | Specify the Create Network preflight, initialization, first-node registration and safe retry/partial-failure lifecycle without choosing a transaction implementation. | The artifact defines explicit lifecycle states, transition guards and idempotency/activation invariants; detailed transaction behavior remains with WP-NET-CREATE-005. | Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; no implementation/runtime claim. | passed |
+| EX-T04 | Define the Network Owner management-plane boundary and recoverability requirements without creating an owner-device single point of failure or choosing secret custody technology. | Management assets, least-privilege separation, backup integrity and owner-device replacement requirements are explicit; detailed owner/secrets work remains with WP-NET-CREATE-004/006. | Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; no implementation/runtime claim. | passed |
+| EX-T05 | Preserve security/privacy and compute-versus-blockchain separation; allocate detailed deliverables to the correct registered child work packages. | The artifact has explicit trust boundaries/open decisions and a non-duplicative WP-NET-CREATE-002..006 hand-off matrix. | Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; no implementation/runtime claim. | passed |
 
 ### safety-engineer — queued
 
@@ -281,7 +291,7 @@ This task's domain baseline is not an implemented service. The network creation 
 
 - Graph status: in_progress.
 - Structural pre-execution gate: passed.
-- Actual domain baseline: pending.
+- Actual domain baseline: created at 0.1.0-draft; awaiting Safety, QA and Senior review.
 - Safety review: queued.
 - QA acceptance matrix: queued.
 - Project Mapping final hand-back: queued.
@@ -531,7 +541,9 @@ This task's domain baseline is not an implemented service. The network creation 
       ]
     }
   ],
-  "actual_output_paths": [],
+  "actual_output_paths": [
+    "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+  ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
     "Production/Development/task-catalog.md",
@@ -567,7 +579,10 @@ This task's domain baseline is not an implemented service. The network creation 
     "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
-    "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md"
+    "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md",
+    "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+    "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+    "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
   ],
   "execution_history": [
     {
@@ -617,12 +632,42 @@ This task's domain baseline is not an implemented service. The network creation 
       "contract_changes": [],
       "follow_up": "Activate Execution Engineer next, using only the approved network-creation-domain-baseline.md path. Do not create another path or activate a later role before the sequential hand-off.",
       "attempt_hash": "65d1de6ea0bcd2f16b1322cca2a0b186547c9b33087f877cd3d00fdf3e5b8b54"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-003",
+      "started_at": "2026-12-09T16:07:00.000Z",
+      "ended_at": "2026-12-09T16:11:09.119Z",
+      "result": "succeeded",
+      "summary": "Completed the Execution Engineer's single normal activation and created the first substantive network-creation domain baseline. The document defines source-traceable network/owner/node identity, Pipeline Parallelism stage and assignment invariants, owner management-plane boundaries, Create Network and first-node lifecycle, safe retry/failure, backup/recovery, trust/privacy constraints and non-duplicative child hand-offs. No implementation or technology choice is claimed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This substantive document and Task/Work Log evidence are being registered together in the direct-main commit for this step; GitHub returns the exact Commit SHA after creation.",
+      "related_commits": [
+        "de5aa481ec24b7aa832db03ca7493a0774eca5a8",
+        "d9bd7c0d6558b08cd8b59301038a0861bdcd9824"
+      ],
+      "device_and_host_details_redacted": "Not applicable: domain specification only; no product device or runtime was exercised.",
+      "model_revision_and_sha256": "No model was executed or downloaded. The contract requires exact model-revision binding but does not choose a revision or perform model inference.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Safety Engineer reviews owner authority, management assets, secret boundaries, recovery risks and privacy; then QA maps positive/negative/boundary/retry/recovery scenarios. The parent Task remains in_progress.",
+      "previous_attempt_hash": "65d1de6ea0bcd2f16b1322cca2a0b186547c9b33087f877cd3d00fdf3e5b8b54",
+      "attempt_hash": "915820429c80e650fce54e0f6cbf70414a87e5766572b03398f36054e11b75e5"
     }
   ],
   "execution_summary": {
-    "attempt_count": 1,
+    "attempt_count": 2,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-001",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-003",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -636,10 +681,12 @@ This task's domain baseline is not an implemented service. The network creation 
       "Production/Development/Tasks/WP-NET-CREATE-001/ux-interaction-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-CREATE-001/feasibility-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-CREATE-001/idea-alignment-engineer/work-log.md",
-      "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md"
+      "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
     ],
     "related_commits": [
-      "d9bd7c0d6558b08cd8b59301038a0861bdcd9824"
+      "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
+      "de5aa481ec24b7aa832db03ca7493a0774eca5a8"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions."
@@ -662,13 +709,27 @@ This task's domain baseline is not an implemented service. The network creation 
     },
     {
       "role_id": "execution-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
-      "task_specific_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "EX-01",
+        "EX-02",
+        "EX-03",
+        "EX-04",
+        "EX-05",
+        "EX-06",
+        "EX-07"
+      ],
+      "task_specific_parameter_ids": [
+        "EX-T01",
+        "EX-T02",
+        "EX-T03",
+        "EX-T04",
+        "EX-T05"
+      ],
       "not_applicable_reason": null
     },
     {
@@ -883,9 +944,15 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-008",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "created",
+        "actual_paths": [
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
+        "evidence": [
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+          "Production/task-decomposition/main-document.md",
+          "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1558,77 +1625,231 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "EX-01",
       "group": "fixed",
       "check": "Conform to approved requirements and the exact task scope.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Completed for the assigned technology-neutral domain-baseline scope; no implementation, unapproved protocol or product-runtime claim was made."
     },
     {
       "role_id": "execution-engineer",
       "parameter_id": "EX-02",
       "group": "fixed",
       "check": "Verify implementation logic and relevant state transitions.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Verified the logical preflight, initialization, first-node and recovery transitions in the domain contract; this is a specification review, not a runtime test."
     },
     {
       "role_id": "execution-engineer",
       "parameter_id": "EX-03",
       "group": "fixed",
       "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Completed for the assigned technology-neutral domain-baseline scope; no implementation, unapproved protocol or product-runtime claim was made."
     },
     {
       "role_id": "execution-engineer",
       "parameter_id": "EX-04",
       "group": "fixed",
       "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Completed for the assigned technology-neutral domain-baseline scope; no implementation, unapproved protocol or product-runtime claim was made."
     },
     {
       "role_id": "execution-engineer",
       "parameter_id": "EX-05",
       "group": "fixed",
       "check": "Keep changes within scope; avoid unrelated refactors and features.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Completed for the assigned technology-neutral domain-baseline scope; no implementation, unapproved protocol or product-runtime claim was made."
     },
     {
       "role_id": "execution-engineer",
       "parameter_id": "EX-06",
       "group": "fixed",
       "check": "Follow existing project conventions and maintain readable, supportable code.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Completed for the assigned technology-neutral domain-baseline scope; no implementation, unapproved protocol or product-runtime claim was made."
     },
     {
       "role_id": "execution-engineer",
       "parameter_id": "EX-07",
       "group": "fixed",
       "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Completed for the assigned technology-neutral domain-baseline scope; no implementation, unapproved protocol or product-runtime claim was made."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -2328,6 +2549,171 @@ This task's domain baseline is not an implemented service. The network creation 
         "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md"
       ],
       "rationale": "The complete structural handoff was reviewed, the Task-local output and Work Log layout was approved, existing mapping files were verified as the only base-document map destinations, and no duplicate/extra shared path was introduced."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T01",
+      "group": "task_specific",
+      "check": "Preserve the exact source scope and accepted upstream architecture/model/identity contracts; do not redefine dependencies or select unapproved technology.",
+      "expected_result": "All domain statements trace to source §§1, 9, 14, 28 and 29 or accepted prerequisites; open decisions remain explicitly open.",
+      "evidence_required": "Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; do not claim implementation or runtime evidence.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Verified against the actual first domain-baseline artifact and the source/accepted upstream documents."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T02",
+      "group": "task_specific",
+      "check": "Define Pipeline Parallelism as ordered executable stages, exact model-revision binding and evidence-backed stage assignment; do not assume Tensor Parallelism.",
+      "expected_result": "The domain artifact records a coherent stage/assignment contract and delegates detailed partition schema to WP-NET-CREATE-002.",
+      "evidence_required": "Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; do not claim implementation or runtime evidence.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Verified against the actual first domain-baseline artifact and the source/accepted upstream documents."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T03",
+      "group": "task_specific",
+      "check": "Specify the Create Network preflight, initialization, first-node registration and safe retry/partial-failure lifecycle without choosing a transaction implementation.",
+      "expected_result": "The artifact defines explicit lifecycle states, transition guards and idempotency/activation invariants; detailed transaction behavior remains with WP-NET-CREATE-005.",
+      "evidence_required": "Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; do not claim implementation or runtime evidence.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Verified against the actual first domain-baseline artifact and the source/accepted upstream documents."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T04",
+      "group": "task_specific",
+      "check": "Define the Network Owner management-plane boundary and recoverability requirements without creating an owner-device single point of failure or choosing secret custody technology.",
+      "expected_result": "Management assets, least-privilege separation, backup integrity and owner-device replacement requirements are explicit; detailed owner/secrets work remains with WP-NET-CREATE-004/006.",
+      "evidence_required": "Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; do not claim implementation or runtime evidence.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Verified against the actual first domain-baseline artifact and the source/accepted upstream documents."
+    },
+    {
+      "role_id": "execution-engineer",
+      "parameter_id": "EX-T05",
+      "group": "task_specific",
+      "check": "Preserve security/privacy and compute-versus-blockchain separation; allocate detailed deliverables to the correct registered child work packages.",
+      "expected_result": "The artifact has explicit trust boundaries/open decisions and a non-duplicative WP-NET-CREATE-002..006 hand-off matrix.",
+      "evidence_required": "Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; do not claim implementation or runtime evidence.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/project-structure-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Verified against the actual first domain-baseline artifact and the source/accepted upstream documents."
     }
   ]
 }

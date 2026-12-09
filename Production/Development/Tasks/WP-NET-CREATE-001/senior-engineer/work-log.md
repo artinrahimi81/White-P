@@ -18,3 +18,12 @@
 - The first serialized Task Status block was missing the just-completed STEP-001 history entry because the Markdown string had been rendered before the in-memory attempt was appended. No other Task data was lost. This is corrected here by adding STEP-001 with the actual full commit SHA, exact changed paths, PSE gate result and SHA-256 chain hash.
 - Exact-SHA repository Quality workflow run [48344405639](https://github.com/artinrahimi81/White-P/actions/runs/48344405639) passed all 11 steps on `d9bd7c0d6558b08cd8b59301038a0861bdcd9824`. The Task remains `in_progress`; no domain deliverable has yet been authored.
 - Next: activate Execution Engineer for the network domain baseline at the PSE-approved path.
+
+
+## STEP-003 — Execution Engineer domain-baseline hand-off — 2026-12-09T16:11:09.119Z
+
+- Activated Execution Engineer once after the PSE structural gate passed; prompt, fixed checks, Task Status, five overall-vision files, assigned PSE task-reports and relevant source/prerequisite maps were reviewed.
+- Created substantive output at Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md, baseline 0.1.0-draft. It is a domain contract, not a placeholder or product implementation.
+- Coverage: network/owner/node boundaries, Pipeline Parallelism, compatibility evidence, management-plane scope, first-node lifecycle, safe retry/failure, backup/recovery, security/privacy, child ownership, acceptance and open decisions.
+- EX-01..EX-07 and EX-T01..EX-T05 are passed with linked evidence. Execution Engineer completed its one normal activation. Safety Engineer is next; QA and Project Mapping remain queued.
+- No source, graph dependency, Catalog/WBS, shared API, database schema or Windows product technology decision changed. No product Build or Runtime test is claimed.
