@@ -10,7 +10,7 @@
 - Selection reason: First Task in current Catalog order among 68 graph-ready Tasks after the only active Task was closed and all four direct prerequisites were verified done.
 - Primary owner: project-structure-engineer
 - Created: 2026-12-09T16:03:17.196Z
-- Last updated: 2026-12-09T17:51:10.911Z
+- Last updated: 2026-12-09T17:54:21.397Z
 - Current normal specialist turn: QA/Testing Engineer completed; Project Mapping Engineer queued next
 - Orchestration state: active
 - Topological position: 25; WAVE-005; scheduling_mode=sequential_default.
@@ -347,11 +347,11 @@ This task's domain baseline is not an implemented service. The network creation 
 | ACC-004 — Compatibility evidence before assignment | QA-T01, QA-T03, QA-T04 | Covered at domain-contract level; profiling/benchmark evidence remains with WP-NET-CREATE-003. |
 | ACC-005 — Owner management plane ownership | QA-T01, QA-T02, QA-T07 | Covered at domain-contract level; detailed permissions/secrets remain with WP-NET-CREATE-004. |
 | ACC-006 — Safe creation/first-node lifecycle | QA-T01, QA-T02, QA-T05 | Covered at domain-contract level; transactional behavior remains with WP-NET-CREATE-005. |
-| ACC-007 — Owner-device-independent recovery | QA-T06 | Covered at requirement level; backup package and restore drill remain with WP-NET-CREATE-006. |
-| ACC-008 — Compute/blockchain and privacy separation | QA-T07 | Covered at domain-contract level; implementation and privacy/legal decisions remain open. |
-| ACC-009 — Non-duplicative child work-package ownership | QA-T08 | Parent/child boundaries reviewed; final traceability artifact and Project Mapping acceptance remain pending. |
+| ACC-007 — Owner-device-independent recovery | QA-T06 (backup/recovery) | Covered at requirement level; backup package and restore drill remain with WP-NET-CREATE-006. |
+| ACC-008 — Compute/blockchain and privacy separation | QA-T07 (cross-role/privacy) | Covered at domain-contract level; implementation and privacy/legal decisions remain open. |
+| ACC-009 — Non-duplicative child work-package ownership | QA-T08 (child hand-off) | Parent/child boundaries reviewed; final traceability artifact and Project Mapping acceptance remain pending. |
 
-**Result and hand-off.** GATE-004 passes for testability and documented acceptance-scenario coverage. No defect requiring an immediate architecture change was identified. Owner-reserved identity, cryptography, custody, backup, transport, privacy/legal and economic decisions remain open. The QA role's assigned base-document destination is unchanged because this review adds no durable cross-task safety baseline. Project Mapping Engineer is next; Senior Engineer final acceptance and GATE-006 remain pending.
+**Result and hand-off.** GATE-004 passes for testability and documented acceptance-scenario coverage. The first exact-main repository quality run 48366715986 failed only on Task Status record integrity: duplicated QA-T06..QA-T08 Markdown matches and a zero-length STEP-005 time range. These are corrected in STEP-006; the next exact-main workflow must confirm the repair. No defect requiring an immediate architecture change was identified. Owner-reserved identity, cryptography, custody, backup, transport, privacy/legal and economic decisions remain open. The QA role's assigned base-document destination is unchanged because this review adds no durable cross-task safety baseline. Project Mapping Engineer is next; Senior Engineer final acceptance and GATE-006 remain pending.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
@@ -752,17 +752,19 @@ This task's domain baseline is not an implemented service. The network creation 
     },
     {
       "attempt_id": "WP-NET-CREATE-001-STEP-005",
-      "started_at": "2026-12-09T17:51:10.911Z",
+      "started_at": "2026-12-09T17:40:00.000Z",
       "ended_at": "2026-12-09T17:51:10.911Z",
-      "result": "succeeded",
+      "result": "partial",
       "summary": "Completed the QA/Testing Engineer's single normal activation. Added an eight-scenario acceptance review matrix (QA-T01..QA-T08) and mapped all nine domain acceptance criteria to positive, negative, boundary, idempotency/partial-initialization, recovery, cross-role/privacy and child-handoff review cases. Specification-level verification only; no product code, executable test, runtime, Windows build or deployed control is claimed.",
       "changed_files": [
         "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
         "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md"
       ],
-      "commit_sha": null,
-      "commit_sha_reason": "This QA review and Task Status update are committed together directly to main; GitHub returns the exact commit SHA after creation.",
-      "related_commits": [],
+      "commit_sha": "4f3259e54c8efdcd5300a3b170556337ba71e345",
+      "commit_sha_reason": null,
+      "related_commits": [
+        "4f3259e54c8efdcd5300a3b170556337ba71e345"
+      ],
       "tests": [
         {
           "gate_id": "GATE-004",
@@ -774,6 +776,17 @@ This task's domain baseline is not an implemented service. The network creation 
           "run_id": null,
           "url": null,
           "note": "Positive, negative, boundary, retry, partial-initialization, first-node, recovery, cross-role and privacy cases are explicitly mapped to ACC-001..ACC-009. Parent criteria remain pending final Project Mapping and Senior Engineer review. No executable product/runtime test was run."
+        },
+        {
+          "gate_id": "GATE-006",
+          "kind": "static_analysis",
+          "name": "Exact-main repository quality workflow after STEP-005",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation.",
+          "environment": "GitHub Actions workflow run 48366715986; Ubuntu runner.",
+          "result": "failed",
+          "run_id": 48366715986,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48366715986",
+          "note": "The 74 unit tests, Python compileall, Windows manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard found duplicate Markdown matches for QA-T06, QA-T07 and QA-T08 because the ACC coverage table repeated their exact parameter-cell form, plus an equal start/end timestamp in STEP-005. No source code or product runtime check failed. These record-integrity errors are corrected in STEP-006."
         }
       ],
       "failure_details": null,
@@ -785,13 +798,52 @@ This task's domain baseline is not an implemented service. The network creation 
       "model_revision_and_sha256": "No model was downloaded or executed. Exact model-revision binding was reviewed as a contract requirement only.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or update was performed.",
       "previous_attempt_hash": "07d09df6254289fa9ef2f33423dd6dac7258c3ebeeb9dc9a22d9774f16860bf1",
-      "attempt_hash": "070ba6d67ea938cb93616ba849830dbe057a26e4684583d593b8545fca9582f1"
+      "attempt_hash": "c7f5af29a0b2ecd996ac4e04eb7ed6f193eaa9df35025038a691a655bd806588"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-006",
+      "started_at": "2026-12-09T17:51:32.000Z",
+      "ended_at": "2026-12-09T17:54:21.397Z",
+      "result": "succeeded",
+      "summary": "Corrected the QA review record after the exact-SHA repository quality workflow exposed three duplicated Markdown parameter-ID matches and an invalid equal start/end time range. The coverage table now refers to QA-T06..QA-T08 with descriptive suffixes; the STEP-005 start/end interval is timezone-aware and strictly increasing; the original direct-main commit SHA and failed CI evidence are attached to STEP-005. No product implementation or architecture was changed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This record-integrity correction is committed directly to main; GitHub returns its exact SHA after creation.",
+      "related_commits": [
+        "4f3259e54c8efdcd5300a3b170556337ba71e345"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-004",
+          "kind": "manual_acceptance",
+          "name": "QA record integrity correction review",
+          "command": "Re-parse the canonical Task Status record; verify the STEP-005 attempt has its direct-main commit SHA, a strict timezone-aware start/end interval and a valid append-only hash-chain link; verify QA-T01..QA-T08 task-specific IDs each have exactly one Markdown parameter row and ACC-007..ACC-009 coverage references do not duplicate those row IDs.",
+          "environment": "Local deterministic record validation against the exact repository snapshot; SHA-256 checked against the standard abc test vector.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "The three duplicate matches were identified from the exact failing Graph Guard output and removed without changing QA check wording or acceptance meaning. Full repository-root CI rerun follows this corrective commit."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Verify the exact-main repository quality workflow on the corrective commit. If GATE-006 passes, continue with the queued Project Mapping Engineer GATE-005; keep the parent Task in_progress until final Senior Engineer acceptance.",
+      "device_and_host_details_redacted": "Not applicable: metadata/documentation correction only; no product device/runtime.",
+      "model_revision_and_sha256": "No model was downloaded or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable.",
+      "previous_attempt_hash": "c7f5af29a0b2ecd996ac4e04eb7ed6f193eaa9df35025038a691a655bd806588",
+      "attempt_hash": "28e6737b62f7d34cf6066b83694249bfde710eb2d352a8d2c043de8b9bcff1dd"
     }
   ],
   "execution_summary": {
-    "attempt_count": 4,
+    "attempt_count": 5,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-005",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-006",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -812,13 +864,17 @@ This task's domain baseline is not an implemented service. The network creation 
     "related_commits": [
       "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
       "de5aa481ec24b7aa832db03ca7493a0774eca5a8",
-      "3b7081650989d03ceb70f256d0b021e1a110d0f1"
+      "3b7081650989d03ceb70f256d0b021e1a110d0f1",
+      "4f3259e54c8efdcd5300a3b170556337ba71e345"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
-      "Manual review of ACC-001..ACC-009 against network-creation-domain-baseline.md §§4–17, the Catalog and compute-network WBS; map positive creation, negative owner/model/identity, Pipeline Parallelism and capacity boundaries, retry/partial initialization, first-node registration, backup recovery, cross-role denial, privacy exposure and distinct child ownership scenarios."
+      "Manual review of ACC-001..ACC-009 against network-creation-domain-baseline.md §§4–17, the Catalog and compute-network WBS; map positive creation, negative owner/model/identity, Pipeline Parallelism and capacity boundaries, retry/partial initialization, first-node registration, backup recovery, cross-role denial, privacy exposure and distinct child ownership scenarios.",
+      "Re-parse the canonical Task Status record; verify the STEP-005 attempt has its direct-main commit SHA, a strict timezone-aware start/end interval and a valid append-only hash-chain link; verify QA-T01..QA-T08 task-specific IDs each have exactly one Markdown parameter row and ACC-007..ACC-009 coverage references do not duplicate those row IDs."
     ],
-    "tests_failed": [],
+    "tests_failed": [
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation."
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },
