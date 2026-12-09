@@ -10,7 +10,7 @@
 - Selection reason: WP-AI-TASK-001 was closed. WP-IDENTITY-001 is the first task in current Task Catalog order among 57 graph-ready tasks after validating both direct prerequisites. Stable batch-wave plan: topological position 7, WAVE-004; scheduling remains sequential_default.
 - Primary owner: safety-engineer
 - Created: 2026-12-08
-- Last updated: 2026-12-09T15:09:56.000Z
+- Last updated: 2026-12-09T15:12:07.000Z
 - Current normal specialist turn: senior-engineer (independent GATE-004/ACC-008 review and final exact-SHA GATE-002)
 - Orchestration state: active
 
@@ -368,8 +368,9 @@ No consultations have been requested or received. Any consultation must be speci
 - STEP-007: Project Mapping Engineer normal activation 1 completed; MAP-WP-IDENTITY-001-001 appended to root index and eleven existing canonical map partitions; twelfth partition inspected_no_change; PM-01..PM-07/PM-T01..PM-T03 passed; ACC-008/GATE-004 awaits Senior Engineer acceptance.
 - STEP-008: exact-SHA GATE-002 attempt run 48332009335 failed at repository-root ACTUAL_OUTPUT_PATH_SET_MISMATCH because top-level actual_output_paths lagged OUT-002.actual_paths; 74 Unit Tests and other preceding CI steps passed. Corrected the derived path projection; final-SHA CI pending.
 - STEP-009: exact-SHA run 48332796939 failed at repository-root Graph Guard due nine STEP-008 test metadata errors (kind mismatch and missing CI environment/run IDs); 74 tests and preceding CI stages passed. STEP-008 metadata normalized to GATE-002 static_analysis/CI evidence; rerun pending.
-- Current saved point: MAP-WP-IDENTITY-001-001 is committed at `28021f4bc2e1dc07dbea71907bebd5b65a3669e6`; derived output paths are reconciled in `24a788b9fb24f793785c53a84001e6addb251c30`. GATE-002 attempt 48332796939 failed at repository-root Graph Guard only because STEP-008 test metadata used the wrong kind and lacked CI run evidence; this is corrected in STEP-009.
-- Next action: re-run the full repository quality workflow on the next correction main SHA; only after a successful exact-SHA run should Senior independently accept ACC-008/GATE-004 and consider task closure.
+- STEP-010: run 48333767891 failed at repository-root Graph Guard due ATTEMPT_HASH_MISMATCH for STEP-008; 74 tests and preceding CI stages passed. Recomputed the full attempt chain with the corrected SHA-256 helper; final-SHA CI pending.
+- Current saved point: MAP-WP-IDENTITY-001-001 is committed at `28021f4bc2e1dc07dbea71907bebd5b65a3669e6`; path projection reconciled at `24a788b9fb24f793785c53a84001e6addb251c30`; GATE-002 metadata normalized at `09dda5f78753a60ef2c8f6ac5e16b931d6cd0815`. Run 48333767891 failed only on STEP-008 attempt_hash integrity; SHA helper passed both standard vectors and the full history chain is recomputed in STEP-010.
+- Next action: rerun the full repository quality workflow on the next correction main SHA. Only after a successful exact-SHA workflow should Senior accept ACC-008/GATE-004 and consider graph closure.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
@@ -867,7 +868,7 @@ No consultations have been requested or received. Any consultation must be speci
         "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md"
       ],
       "commit_sha": "24a788b9fb24f793785c53a84001e6addb251c30",
-      "commit_sha_reason": "Actual GitHub correction commit verified on refs/heads/main after registration; parent, changed files and exact-SHA workflow run are recorded.",
+      "commit_sha_reason": "Actual GitHub commit verified on main; Run 48332796939 is separately recorded in STEP-009.",
       "related_commits": [
         "28021f4bc2e1dc07dbea71907bebd5b65a3669e6",
         "24a788b9fb24f793785c53a84001e6addb251c30"
@@ -938,7 +939,7 @@ No consultations have been requested or received. Any consultation must be speci
       "contract_changes": [],
       "follow_up": "Re-run the exact repository-root Graph Guard and full repository quality workflow on the correction commit SHA. Keep GATE-002 pending until that exact-SHA workflow succeeds; then Senior Engineer independently accepts GATE-004/ACC-008.",
       "previous_attempt_hash": "a3a0a5fb0fdfaec862c21cc2d6e33d0670a91dee7d4917031605d9ca95c805e2",
-      "attempt_hash": "d2a2226a7a5a80a1a93deacaeddbc1f8c5f4e05c30d201830ca2048229d11fb8"
+      "attempt_hash": "48d01680c54c508f43da4c3c1f284bbb977a34a9260a1ea2841748f514e08e48"
     },
     {
       "attempt_id": "WP-IDENTITY-001-STEP-009",
@@ -950,10 +951,11 @@ No consultations have been requested or received. Any consultation must be speci
         "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
         "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md"
       ],
-      "commit_sha": null,
-      "commit_sha_reason": "This execution-history schema/evidence correction and Senior Work Log diagnosis are committed atomically in the direct-main commit for this step; GitHub resolves the commit SHA after registration.",
+      "commit_sha": "09dda5f78753a60ef2c8f6ac5e16b931d6cd0815",
+      "commit_sha_reason": "Actual GitHub commit verified on main; Run 48333767891 is separately recorded in STEP-010.",
       "related_commits": [
-        "24a788b9fb24f793785c53a84001e6addb251c30"
+        "24a788b9fb24f793785c53a84001e6addb251c30",
+        "09dda5f78753a60ef2c8f6ac5e16b931d6cd0815"
       ],
       "device_and_host_details_redacted": "Not applicable: GitHub Actions repository validation only; no product device or node runtime was exercised.",
       "model_revision_and_sha256": "Not applicable: no model or cryptographic runtime was exercised.",
@@ -976,14 +978,52 @@ No consultations have been requested or received. Any consultation must be speci
       "reopened_reason": null,
       "contract_changes": [],
       "follow_up": "Re-run exact repository-root Graph Guard and full repository quality workflow on the next correction SHA. Keep GATE-002 pending until the exact-SHA workflow succeeds; after success, complete Senior GATE-004/ACC-008 acceptance and final task closure review.",
-      "previous_attempt_hash": "d2a2226a7a5a80a1a93deacaeddbc1f8c5f4e05c30d201830ca2048229d11fb8",
-      "attempt_hash": "061fa6bab6b402e6d40b18c0697e669a00573d42f6ff45f046b6fd81d1fbcd37"
+      "previous_attempt_hash": "48d01680c54c508f43da4c3c1f284bbb977a34a9260a1ea2841748f514e08e48",
+      "attempt_hash": "ffeb8e8f8ce189fcdc91efaf5a11df981272911efa965966991b9b8beac476bb"
+    },
+    {
+      "attempt_id": "WP-IDENTITY-001-STEP-010",
+      "started_at": "2026-12-09T15:11:56.000Z",
+      "ended_at": "2026-12-09T15:12:07.000Z",
+      "result": "partial",
+      "summary": "Exact-SHA run 48333767891 on 09dda5f78753a60ef2c8f6ac5e16b931d6cd0815 reached repository-root Graph Guard and failed only because STEP-008's SHA-256 attempt_hash did not match its canonical Task Status payload. SHA helper is corrected with full standard constants, verified against SHA-256('abc') and the 100-byte multi-block vector; full history chain recomputed. No product, map or graph defect was found.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt-chain hash repair and exact-SHA workflow failure record are committed atomically in the direct-main commit for this step; GitHub resolves the commit SHA after registration.",
+      "related_commits": [
+        "09dda5f78753a60ef2c8f6ac5e16b931d6cd0815"
+      ],
+      "device_and_host_details_redacted": "Not applicable: GitHub Actions repository validation only; no product device or node runtime was exercised.",
+      "model_revision_and_sha256": "Not applicable: no model or cryptographic runtime was exercised.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "static_analysis",
+          "name": "Repository quality workflow — exact-SHA run 48333767891",
+          "command": "python -m unittest discover -s Production/Development/tests -v; python -m compileall -q Production/Development/tools Production/Development/tests; python Production/Development/tools/product_build_guard.py --stage schema; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves; python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48333767891,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48333767891",
+          "note": "74 unit tests, compileall, Manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard failed because STEP-008 attempt_hash did not match its canonical JSON payload; helper has now been repaired and the chain recomputed."
+        }
+      ],
+      "failure_details": "ATTEMPT_HASH_MISMATCH for STEP-008. Prior helper defective for long/multi-block inputs. No graph edges, product code or mapping deliverables failed.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Rerun exact repository-root Graph Guard and full repository quality workflow on the next correction SHA. Keep GATE-002 pending until success; then independently accept GATE-004/ACC-008 and consider final Task closure.",
+      "previous_attempt_hash": "ffeb8e8f8ce189fcdc91efaf5a11df981272911efa965966991b9b8beac476bb",
+      "attempt_hash": "4e12bdbfc5bac1c2242c458fb27cfbaaefd738b02e11e0d263f35f351e526c2a"
     }
   ],
   "execution_summary": {
-    "attempt_count": 9,
+    "attempt_count": 10,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-IDENTITY-001-STEP-009",
+    "last_attempt_id": "WP-IDENTITY-001-STEP-010",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
@@ -1021,7 +1061,8 @@ No consultations have been requested or received. Any consultation must be speci
       "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5",
       "1c9a173640e60bdd978c71ec5ae359459e146a3f",
       "28021f4bc2e1dc07dbea71907bebd5b65a3669e6",
-      "24a788b9fb24f793785c53a84001e6addb251c30"
+      "24a788b9fb24f793785c53a84001e6addb251c30",
+      "09dda5f78753a60ef2c8f6ac5e16b931d6cd0815"
     ],
     "tests_passed": [
       "Manual review of OUT-001 against source sections 9, 10, 14, 15, 17, 18, 19 and 28",
