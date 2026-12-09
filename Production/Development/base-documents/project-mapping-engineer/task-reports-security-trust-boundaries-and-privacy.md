@@ -471,3 +471,96 @@ Likelihood and impact below are qualitative design-level assessments from OUT-00
 | Security/operational audit | Grants/denials, ownership changes, credential lifecycle and committee selection evidence. | Restrict access, redact unnecessary identity attributes and preserve integrity/attribution. Retention and deletion remain open. |
 
 **Owner-reserved privacy decisions:** legal basis, consent/disclosure language, retention/deletion period, data residency and cross-border transfer remain unresolved. No privacy policy or cryptographic mechanism is selected by this mapping.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Evidence baseline:** main `f75d4d43fe755a560a01919f73e7d618fed09121`; domain baseline `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md` §§4–7, 9–12, 14–17; Safety Engineer review §17 in that baseline; read-only product source §§9.3–9.4, 14.1–14.3 and 28.1–28.5. This is a task-scoped trust/privacy map and review oracle, not threat-model approval, implemented security control, legal opinion or security certification.
+
+### Network-creation assets and authority boundaries
+
+| Map ID | Asset / actor | Security property | Boundary / owner |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-AST-001 | Network ID, creation operation and lifecycle evidence | Uniqueness, integrity, attributable allocation, duplicate/replay resistance and availability. | Owner-authorized management plane; transaction semantics WP-NET-CREATE-005. |
+| MAP-WP-NET-CREATE-001-AST-002 | Network Owner principal and delegated authority | Authentic principal, least privilege, attributable management action and revocable delegation. | Principal authority is distinct from owner device and Compute Node identity; WP-NET-CREATE-004 and identity prerequisite. |
+| MAP-WP-NET-CREATE-001-AST-003 | Owner device / setup host | Device binding, compromise containment and recovery without device-only authority. | Physical device is a setup/compute candidate, not proof of owner authority; WP-NET-CREATE-003/004/006. |
+| MAP-WP-NET-CREATE-001-AST-004 | Compute Node membership and stage assignment | Verifiable node admission, exact network/model/partition binding and role-scoped access. | Network management/identity to admitted compute-node boundary; WP-NET-CREATE-004/005. |
+| MAP-WP-NET-CREATE-001-AST-005 | Model Manifest and Partition Map references | Provenance, licence eligibility, exact revision consistency and integrity. | Trusted model/partition evidence versus untrusted peer/artifact; WP-NET-CREATE-002 and WP-MODEL-001. |
+| MAP-WP-NET-CREATE-001-AST-006 | Prompts, inputs and intermediate activations | Confidentiality, integrity, purpose limitation and minimal disclosure/retention. | Each compute node can inspect the stage data it receives; transport encryption does not conceal plaintext from that recipient. |
+| MAP-WP-NET-CREATE-001-AST-007 | Management configuration, secrets and recovery material | Confidentiality, integrity, version integrity, authorization, rotation and availability. | Protected owner/recovery control plane versus compute peers, public discovery, logs and blockchain records; WP-NET-CREATE-004/006. |
+| MAP-WP-NET-CREATE-001-AST-008 | Management backup and audit history | Verifiable integrity, version attribution, authorized restoration and non-erasure of prior actions. | Recovery authority is not established by possession of a backup; WP-NET-CREATE-006. |
+| MAP-WP-NET-CREATE-001-AST-009 | Blockchain, validator, verifier, wallet and treasury credentials | Purpose-specific authority and financial/consensus separation. | Separate Blockchain Network boundary; compute membership never implies chain, Validator, verifier, wallet or treasury rights. |
+
+### Trust boundaries
+
+| Boundary ID | Crossing | Main threat / failure | Required treatment and owner |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-TB-001 | Owner principal → Network Management | Device possession, display alias or node identity is accepted as owner proof; unauthorized configuration or payout changes. | Verify owner authority independently; least-privilege delegated actions and attributable audit. WP-NET-CREATE-004. |
+| MAP-WP-NET-CREATE-001-TB-002 | Creation request → identity/Network ID allocation | Replay, duplicate, concurrent or indeterminate creation allocates multiple Networks or changes a later revision. | Unique operation context, uniqueness and idempotent reconciliation; exact transaction details remain child-owned. WP-NET-CREATE-005 / child 013. |
+| MAP-WP-NET-CREATE-001-TB-003 | Owner management → joining/first Compute Node | Admission is granted from owner status alone, or a node inherits management privilege. | Distinct node identity, explicit admission, stage-scoped capability and least privilege. WP-NET-CREATE-004/005 / child 014. |
+| MAP-WP-NET-CREATE-001-TB-004 | Model/Partition evidence → stage assignment | Mutable model label, wrong revision, invalid licence or stale/cyclic partition plan is accepted. | Bind exact revision/provenance/licence and validate coherent ordered stages before assignment. WP-NET-CREATE-002/007/008. |
+| MAP-WP-NET-CREATE-001-TB-005 | Capability evidence → scheduler/first-node | Estimated, stale, unavailable or user-declared resources are represented as measured compatibility. | Preserve source/type/time of evidence; unknown is not a pass; measure stage-specific suitability. WP-NET-CREATE-003/009/010. |
+| MAP-WP-NET-CREATE-001-TB-006 | Compute node ↔ pipeline stage data | Node retains, exposes or alters input/intermediate activations; plaintext exposure is mistaken as prevented by transport encryption. | Disclose distributed processing; minimize and scope each payload; bind revision/stage context; do not claim confidentiality from the receiving node. Downstream compute/privacy/security owners. |
+| MAP-WP-NET-CREATE-001-TB-007 | Management secrets/backup → storage, logs and recovery actors | Key or recovery material leaks to peers/logs/public metadata, or backup possession is treated as management authority. | Purpose-separated secrets, protected custody, redaction, integrity/version checks and explicit authorized recovery. WP-NET-CREATE-004/006; owner decision. |
+| MAP-WP-NET-CREATE-001-TB-008 | AI Compute Network ↔ Blockchain Network | Compute membership is treated as Full Node, Validator, Task Verifier, wallet or treasury authority. | Separate identity, credentials, permissions and state machines; no implicit privilege inheritance. WP-ARCH-001 and blockchain/identity tasks. |
+| MAP-WP-NET-CREATE-001-TB-009 | Owner-device replacement / backup restore → active management | Stale ownership, model/partition or membership state is silently restored; original device loss destroys the only management copy. | Version-aware integrity verification, authorized restore, reconciliation and old-device revocation where the approved identity mechanism supports it. WP-NET-CREATE-006 / children 015–016. |
+
+### Network-creation risk traceability
+
+These are design-level plausible threats derived from the accepted Safety review, not confirmed vulnerabilities or measured incident likelihoods.
+
+| Risk ID | Scenario | Evidence / acceptance links | Downstream owner |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-RISK-001 | Unauthorized owner or device impersonation changes Network configuration. | Safety SR-01; ACC-002/005; QA-T02/T07. | WP-NET-CREATE-004; identity/security children. |
+| MAP-WP-NET-CREATE-001-RISK-002 | Replay, duplicate or concurrent creation/registration creates conflicting Network or first-node records. | Safety SR-02/SR-07; ACC-001/006; QA-T02/T05. | WP-NET-CREATE-005 / children 013–014. |
+| MAP-WP-NET-CREATE-001-RISK-003 | Malicious or compromised compute node observes, retains or exfiltrates input/intermediate activations. | Safety SR-03/SR-10; ACC-008; QA-T07. | Compute execution and privacy/security tasks; owner disclosure/retention decision. |
+| MAP-WP-NET-CREATE-001-RISK-004 | Tampered output, wrong model revision or stale stage assignment is accepted. | Safety SR-04/SR-12; ACC-003/004; QA-T03/T04. | WP-NET-CREATE-002/003 and later verification tasks. |
+| MAP-WP-NET-CREATE-001-RISK-005 | Management secret or recovery credential is exposed or used for another role. | Safety SR-05/SR-09; ACC-005/008; QA-T07. | WP-NET-CREATE-004/006; owner custody decision. |
+| MAP-WP-NET-CREATE-001-RISK-006 | Owner-device loss or stale/corrupt backup prevents safe recovery or restores obsolete authority. | Safety SR-06/SR-08/SR-11; ACC-007; QA-T06. | WP-NET-CREATE-006 / children 015–016. |
+| MAP-WP-NET-CREATE-001-RISK-007 | Management, identity, prompt or payout data leaks into peers, logs or public-chain metadata. | Safety SR-03/SR-10; ACC-005/008; QA-T07. | Safety/privacy, owner legal and downstream operations decisions. |
+
+### Required controls versus observed implementation
+
+**Required design controls (not deployed):**
+- Authenticate and authorize the Network Owner principal independently of the setup device, alias, node identity and wallet address.
+- Keep owner management, Compute Node membership, blockchain, Validator, Task Verification, wallet and treasury permissions separate and purpose-scoped.
+- Bind create/admission operations to unique operation context and exact Network/model/partition revisions; reconcile indeterminate outcomes before retry.
+- Require explicit first-node admission and current stage-specific capability evidence; unknown or stale evidence is not a pass.
+- Minimize the model input/intermediate data exposed to each stage recipient and state clearly that a recipient can inspect plaintext it receives.
+- Keep private keys, credentials, recovery secrets and private prompts out of source, ordinary Work Logs, member-visible metadata, public-chain records and general telemetry.
+- Require integrity/version validation and authorized owner/recovery authority before backup restoration; preserve attributable historical records.
+- Treat partially initialized or indeterminate Network state as non-active until the downstream transaction contract proves required conditions.
+
+**Observed implementation state:** the inspected repository contains the domain baseline, safety review, Task Status and mapping documents. No Network Management service, owner-authentication enforcement, node admission runtime, secret-custody provider, backup executor, key rotation/revocation worker, prompt redaction pipeline or deployed compute network was found in the tracked tree. These controls are requirements, not implemented or effectiveness-tested controls.
+
+### Privacy and classification boundary
+
+| Information class | Examples | Mapping rule |
+|---|---|---|
+| Public/limited discovery | Network ID, public node ID, availability and deliberately exposed role metadata. | Publish only the minimum fields required for discovery; aliases are presentation labels, not proof. |
+| Restricted owner/identity evidence | Owner principal proof, device binding, node admission evidence, delegation and recovery request. | Restrict to authorized management/recovery flows; do not expose raw proof to compute peers or public ledger by default. |
+| Secret-bearing | Private keys, tokens, recovery phrase/material, signing credentials and protected backup credentials. | Never place in source, Task logs, public manifests, ordinary notifications or compute payloads. Storage/custody remains undecided. |
+| Customer/task data | Prompts, input, intermediate activations and output. | A receiving node may see the stage data assigned to it; minimize, disclose and establish approved consent/retention before production use. |
+| Security/operational audit | Owner changes, admission/denial, assignment, recovery and integrity decisions. | Preserve attribution/integrity; limit identity details and redact secrets. Retention/deletion remains owner/legal decision. |
+
+### Open owner decisions and residual risk
+
+| Decision | Current state | Why it remains open |
+|---|---|---|
+| Owner identity provider, proof, device binding and recovery authority | Unapproved. | A technology/provider choice would alter a fundamental security/identity contract. |
+| Cryptographic profile, key purpose separation and custody provider | Unapproved. | Algorithm, hardware protection, backup/recovery and rotation policy are not selected. |
+| Management backup location, encryption, integrity and recovery quorum | Unapproved; detailed package owned by WP-NET-CREATE-006. | No provider, custody model, recovery authority or restore drill is approved. |
+| Node admission proof, replay protection, transport and operation protocol | Child-owned and not selected by this parent. | Requires downstream identity/transaction contracts and architecture review. |
+| Intermediate-data disclosure, consent, retention, residency and cross-border transfer | Owner/legal decision pending. | Mapping records risk and required disclosure only; it does not select a legal basis or retention period. |
+| Validator/Sybil/wallet/payout authority | Separate governance/identity/economic decisions remain open. | Compute membership cannot grant these independent powers. |
+
+### Acceptance and QA traceability
+
+| Acceptance | Trust/privacy map evidence | QA review cases | Downstream proof not supplied by this document |
+|---|---|---|---|
+| ACC-002 — owner/device/node separation | AST-002/003; TB-001/003; RISK-001. | QA-T02/T07. | WP-NET-CREATE-004 owner proof and WP-NET-CREATE-005 admission tests. |
+| ACC-005 — owner management authority and protected state | AST-002/007/008; TB-001/007; RISK-001/005/007. | QA-T02/T06/T07. | Owner permission, custody, persistence and recovery controls in WP-NET-CREATE-004/006. |
+| ACC-007 — owner-device-independent recovery | AST-007/008; TB-007/009; RISK-006. | QA-T06. | WP-NET-CREATE-006 backup integrity, authorized restore, reconciliation and recovery drill. |
+| ACC-008 — compute/blockchain and trust/privacy separation | AST-006/009; TB-006/008; RISK-003/005/007. | QA-T07. | Distinct role/credential enforcement, peer-data disclosure and owner/legal decisions. |
+
+**Conclusion:** the network-creation trust and privacy boundaries are mapped at specification level. The unresolved owner/security/legal decisions remain open; the product is not approved for production security or privacy assurance. This map is not a penetration test, code audit, legal opinion, security certification or proof of a deployed control.
