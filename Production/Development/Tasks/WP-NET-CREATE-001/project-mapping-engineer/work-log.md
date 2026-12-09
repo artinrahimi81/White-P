@@ -32,3 +32,14 @@
 - **Boundary:** no product code, endpoint, cryptographic/custody mechanism, backup provider, transport, legal basis or retention policy was selected. No deployed security control, penetration test, runtime security check, legal review or certification is claimed.
 - **Incremental gate:** GATE-008 documentation review passed for the new trust/privacy map. Final hand-back GATE-005 and exact-main GATE-007 remain pending.
 - **Next:** OUT-011 acceptance evidence, OUT-012 operational recovery, OUT-013 open decisions/risks, OUT-014 impact/regression and OUT-002 root index; then finish PM-01..PM-07 and PM-T01..PM-T05.
+
+
+## STEP-008I — Project Mapping Engineer: QA and acceptance evidence matrix — 2026-12-09T19:25:39.126Z
+
+- **Output:** OUT-011 appended to `Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md`, reusing the existing canonical partition and map ID `MAP-WP-NET-CREATE-001-001`.
+- **QA traceability:** mapped QA-T01..T08 to acceptance criteria, expected positive/negative/boundary outcomes, current specification evidence and downstream owners (WP-NET-CREATE-002..006, identity/security and operations).
+- **Acceptance crosswalk:** ACC-001..ACC-009 mapped to current domain outputs and the remaining executable proof required in child packages.
+- **Evidence classification:** GATE-002/GATE-004 manual specification reviews, GATE-008 incremental mapping review and exact-SHA repository quality CI are explicitly separated from product unit/integration/runtime/security/recovery tests.
+- **CI checkpoints:** repository-quality runs 48384393357 on `f75d4d43fe755a560a01919f73e7d618fed09121` and 48385373680 on `d5b77f0dbe50d481836ece07e7cd257263ab421b` passed. These do not validate product runtime or Windows output.
+- **Limits:** no product tests were executed or represented as passed; children remain owners of executable tests. OUT-002 and OUT-012..OUT-014 remain pending.
+- **Next:** map operational recovery (OUT-012), open decisions/risks (OUT-013), change impact (OUT-014) and the root index (OUT-002); complete all PM checks and hand back GATE-005; GATE-007 is run on the final Task hand-back SHA.

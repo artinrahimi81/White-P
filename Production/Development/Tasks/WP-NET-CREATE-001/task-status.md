@@ -10,7 +10,7 @@
 - Selection reason: First Task in current Catalog order among 68 graph-ready Tasks after the only active Task was closed and all four direct prerequisites were verified done.
 - Primary owner: project-structure-engineer
 - Created: 2026-12-09T16:03:17.196Z
-- Last updated: 2026-12-09T19:23:35.447Z
+- Last updated: 2026-12-09T19:25:39.126Z
 - Current normal specialist turn: Project Mapping Engineer active (normal activation 1 of 1); final traceability hand-back is in progress.
 - Orchestration state: active
 - Topological position: 25; WAVE-005; scheduling_mode=sequential_default.
@@ -58,7 +58,7 @@ All four graph-listed direct prerequisites were checked at `409ec8df40473528871a
 | OUT-008 | Technology-neutral network manifest, partition-map references, first-node registration and management-plane interface contracts. | `Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md` | ACC-002, ACC-003, ACC-004, ACC-006, ACC-009 | verified |
 | OUT-009 | Create Network setup lifecycle and first-node registration state-machine mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md` | ACC-004, ACC-005, ACC-006, ACC-007 | verified |
 | OUT-010 | Owner privilege, management-secret, control-plane trust and privacy boundary mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md` | ACC-002, ACC-005, ACC-007, ACC-008 | verified |
-| OUT-011 | Reviewable positive, negative, boundary and recovery acceptance matrix for Create Network. | `Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md` | ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-009 | pending |
+| OUT-011 | Reviewable positive, negative, boundary and recovery acceptance matrix for Create Network. | `Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md` | ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-009 | verified |
 | OUT-012 | Management backup, restore, owner-device replacement, integrity and revocation operational mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md` | ACC-005, ACC-007 | pending |
 | OUT-013 | Open decisions, residual risks, delegated child ownership and unapproved technology/policy boundaries. | `Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md` | ACC-003, ACC-004, ACC-007, ACC-008, ACC-009 | pending |
 | OUT-014 | Affected-task, consumer and contract impact mapping with no speculative historical-task reopening. | `Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md` | ACC-008, ACC-009 | pending |
@@ -326,7 +326,7 @@ This task's domain baseline is not an implemented service. The network creation 
 - GATE-001 structural pre-execution, GATE-002 Senior independent domain acceptance, GATE-003 Safety review and GATE-004 QA specification review are accepted for this domain-baseline scope.
 - Senior Engineer independently accepted ACC-001..ACC-009 against OUT-001, the authoritative source, completed prerequisites, Catalog/WBS ownership and the QA/Safety evidence. Acceptance is specification-level only; it is not proof of product runtime behavior.
 - Historical exact-main CI checkpoint `48367354269` on `65e47993d786a9a611e5779ad5824b01282fc915` passed all 11 steps. Its historical Task Status environment label is non-canonical; no old attempt/hash is rewritten. GATE-006 is retained as historical evidence, while new mandatory GATE-007 requires a final exact-main workflow result with `environment=CI`, run ID and HTTPS URL. GATE-008 covers incremental mapping-partition reviews.
-- OUT-001 and OUT-003..OUT-010 are backed by verified canonical output files; OUT-002 (root map index) and OUT-011..OUT-014 remain pending for this active mapping hand-back.
+- OUT-001 and OUT-003..OUT-011 are backed by verified canonical output files; OUT-002 (root map index) and OUT-012..OUT-014 remain pending for this active mapping hand-back.
 - Project Mapping Engineer is the one active final normal specialist activation; no other role is reactivated. GATE-005 remains pending until every required partition and the root index are complete.
 - The parent Task and graph remain in_progress until the mapping hand-back is independently accepted and final exact-SHA GATE-007 succeeds.
 - Product Build / Windows executable / Runtime are outside this domain-baseline Task; the Windows Manifest remains pending the owner decision in WP-ARCH-020.
@@ -380,6 +380,15 @@ This task's domain baseline is not an implemented service. The network creation 
 - Required controls are separated from observed implementation; no owner proof, cryptographic profile, custody provider, backup provider, transport or legal/retention policy was selected.
 - No security control is claimed deployed or effective; no penetration test, runtime security test or legal review was run.
 - Project Mapping remains active; OUT-011..OUT-014 and the root index remain incomplete.
+
+
+## 14. STEP-008I — QA and acceptance evidence mapping
+
+- OUT-011 is verified at `Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md`.
+- QA-T01..QA-T08 are mapped to ACC-001..ACC-009, expected positive/negative/boundary outcomes and the correct downstream child proof owner.
+- Repository Quality CI runs 48384393357 (`f75d4d43fe755a560a01919f73e7d618fed09121`) and 48385373680 (`d5b77f0dbe50d481836ece07e7cd257263ab421b`) passed; they validate repository integrity only.
+- QA-T01..T08 and ACC reviews remain specification-level. No product unit/integration/runtime/security/recovery or Windows Build test is claimed.
+- OUT-002 and OUT-012..OUT-014, PM completion, GATE-005 and final GATE-007 remain pending.
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -704,7 +713,8 @@ This task's domain baseline is not an implemented service. The network creation 
     "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -1088,12 +1098,59 @@ This task's domain baseline is not an implemented service. The network creation 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
       "previous_attempt_hash": "92ab069f93de392c6f0455c855159b6e1dbebc7a1d40b659344381afc0b57975",
       "attempt_hash": "9ae8ca2b2635b8e46f7cbc99e83f31903739c67c419dd095e5edeb5b17bd2311"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-008I",
+      "started_at": "2026-12-09T19:25:09.126Z",
+      "ended_at": "2026-12-09T19:25:39.126Z",
+      "result": "partial",
+      "summary": "Continued the same Project Mapping activation. Added OUT-011 as a specification-level QA/acceptance evidence matrix: QA-T01..T08 mapped to ACC-001..ACC-009, source/domain evidence, expected negative/boundary outcomes and downstream child proof owners. Distinguished manual domain review, incremental mapping checks, exact-SHA repository CI and unexecuted product/runtime/security/Windows tests. Recorded the two successful exact-SHA Quality checkpoints as repository-only evidence. Remaining map partitions and root index are pending.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "The GitHub commit SHA is resolved only after the tree/commit is created; this append-only step does not fabricate a SHA.",
+      "related_commits": [
+        "93af044c86f871dd83c5615d76993ca6b80a59ec",
+        "0247898a3cfa121647045677983b17867cedf13f",
+        "fd9b9420129274a9bd03a21fc0e094eecd07670b",
+        "7c1832916d5e65b2b1ef6846a4965fcb548bfac8",
+        "eea993b86408bb281919951c0268e8439b4e11f8",
+        "bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3",
+        "f75d4d43fe755a560a01919f73e7d618fed09121",
+        "d5b77f0dbe50d481836ece07e7cd257263ab421b"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-008",
+          "kind": "documentation",
+          "name": "Incremental acceptance and QA evidence matrix review",
+          "command": "Verify QA-T01..T08 each maps to expected result, ACC identifiers, source/domain evidence and downstream child owner; verify ACC-001..ACC-009 coverage; distinguish manual specification review and repository CI from product tests; verify no runtime/security/legal/Windows result is falsely represented.",
+          "environment": "Pinned GitHub main snapshot d5b77f0dbe50d481836ece07e7cd257263ab421b; Task Status, QA Work Log, domain baseline and two exact-SHA successful Quality runs reviewed.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Manual document/evidence-traceability review only. QA-T01..T08 remain spec-level scenarios, not product runtime tests."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue the same Project Mapping activation: complete OUT-012 operations/recovery, OUT-013 decisions/risks, OUT-014 change-impact, and OUT-002 root index; finish PM-01..PM-07 and PM-T01..PM-T05; hand back GATE-005 to Senior Engineer; then run GATE-007 on the final main SHA.",
+      "device_and_host_details_redacted": "Not applicable: documentation mapping only; no product device or runtime execution occurred.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was downloaded, hashed or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "previous_attempt_hash": "9ae8ca2b2635b8e46f7cbc99e83f31903739c67c419dd095e5edeb5b17bd2311",
+      "attempt_hash": "6ced4c2d0f7f87fd22a8e46f944bc919b987d022f4d8fdebd1211a0f8cf4b566"
     }
   ],
   "execution_summary": {
-    "attempt_count": 8,
+    "attempt_count": 9,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-008H",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-008I",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -1111,7 +1168,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
       "Production/Development/base-documents/safety-engineer/task-reports.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md"
     ],
     "related_commits": [
       "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
@@ -1125,7 +1183,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "7c1832916d5e65b2b1ef6846a4965fcb548bfac8",
       "eea993b86408bb281919951c0268e8439b4e11f8",
       "bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3",
-      "f75d4d43fe755a560a01919f73e7d618fed09121"
+      "f75d4d43fe755a560a01919f73e7d618fed09121",
+      "d5b77f0dbe50d481836ece07e7cd257263ab421b"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
@@ -1134,7 +1193,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "Independently review OUT-001 §§4–17, source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5, 29, accepted WP-INIT-002/WP-ARCH-001/WP-MODEL-001/WP-IDENTITY-001 prerequisites, Catalog, WBS, Safety Engineer work log and QA-T01..T08 coverage; verify ACC-001..ACC-009, five child ownership boundaries and explicit open decisions.",
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 65e47993d786a9a611e5779ad5824b01282fc915; all workflow steps.",
       "Manually verify WF-WP-NET-CREATE-001-001..003 against network-creation-domain-baseline.md §§7–10, source §§1.1–1.2 and 9.1–9.4, ACC-001..ACC-009 and QA-T01..T08; check state boundaries, child ownership, open decisions and explicit non-implementation scope.",
-      "Review MAP-WP-NET-CREATE-001 AST/TB/RISK entries and control/privacy/decision tables against domain baseline §§4–7, 9–12 and 17, Safety review §17, source §§9.3–9.4, 14.1–14.3, 28.1–28.5, ACC-002/005/007/008 and QA-T02/T06/T07; verify owner decisions remain open and implementation claims are excluded."
+      "Review MAP-WP-NET-CREATE-001 AST/TB/RISK entries and control/privacy/decision tables against domain baseline §§4–7, 9–12 and 17, Safety review §17, source §§9.3–9.4, 14.1–14.3, 28.1–28.5, ACC-002/005/007/008 and QA-T02/T06/T07; verify owner decisions remain open and implementation claims are excluded.",
+      "Verify QA-T01..T08 each maps to expected result, ACC identifiers, source/domain evidence and downstream child owner; verify ACC-001..ACC-009 coverage; distinguish manual specification review and repository CI from product tests; verify no runtime/security/legal/Windows result is falsely represented."
     ],
     "tests_failed": [
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation."
@@ -1648,9 +1708,16 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-007",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {

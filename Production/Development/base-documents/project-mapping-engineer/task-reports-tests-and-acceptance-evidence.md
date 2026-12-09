@@ -344,3 +344,54 @@ The successful runs validate repository/task-record quality at their exact sourc
 ### Explicitly unperformed product verification
 
 No executable identity unit/integration tests, API contract tests, authorization privilege-escalation tests, key rotation/revocation runtime tests, committee-selector simulations, validator-node tests, Sybil/collusion adversarial tests, privacy enforcement tests, Windows Build/Publish, application Smoke Test or Artifact verification were run for this domain-baseline Task. Those require downstream implementation and, where specified, owner-approved identity/cryptographic decisions and real node/device/runtime environments.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Evidence baseline:** domain baseline `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md` §§4–17, existing QA/Testing Engineer GATE-004 record and Work Log, Project Mapping workflow/state and trust/privacy map sections, Task Catalog and compute-network WBS. This is a specification-level evidence matrix; the QA scenarios are review cases, not executable product tests.
+
+### QA scenario matrix and downstream proof
+
+| QA ID | Test intent / class | Preconditions and review boundary | Expected result / rejection rule | Acceptance | Evidence and responsible child |
+|---|---|---|---|---|---|
+| QA-T01 | Positive Create Network path; lifecycle and integration design. | Authorized owner principal; pinned/licensed model revision; valid connected acyclic partition map; current compatible capacity evidence; valid owner configuration. | Creation follows preflight → initialization → first-node registration; Active is withheld until initialization, membership and recovery prerequisites are confirmed. | ACC-001/002/003/004/005/006 | OUT-001, OUT-009, WF-001; later end-to-end integration/runtime test in WP-NET-CREATE-005 plus child 002/003/004. |
+| QA-T02 | Negative identity/authority and duplicate-operation boundary. | Missing/indeterminate owner proof, device-only claim, alias/wallet-as-proof, duplicate ID, replay or conflicting concurrent operation. | Reject or remain pending; do not mutate management state or expose a duplicate Active Network; reconcile indeterminate operation before retry. | ACC-001/002/005/006 | OUT-004, OUT-009, OUT-010; identity/owner tests WP-NET-CREATE-004 and transaction/admission tests WP-NET-CREATE-005. |
+| QA-T03 | Pipeline stage-map structural boundary. | Empty, duplicate, disconnected, cyclic, out-of-order, gap-containing or wrong-model-revision Partition Map. | Reject assignment/activation; stages remain uniquely identified, ordered, connected and revision-bound. Pipeline Parallelism is required; Tensor Parallelism is not inferred. | ACC-003 | OUT-007/008/009 and accepted WP-MODEL-001; executable schema/property tests WP-NET-CREATE-002 / children 007–008. |
+| QA-T04 | Capability and resource evidence boundary. | Missing/unknown/stale resource, memory, storage, runtime/operator or network evidence; measured vs estimated vs user-declared source distinction. | No active stage assignment without compatible stage-specific evidence; estimates are never represented as measurements; source 20% headroom remains provisional until approved. | ACC-004 | OUT-008/009 and capacity hand-off; profiling/benchmark tests WP-NET-CREATE-003 / children 009–010. |
+| QA-T05 | Retry, idempotency, interruption and partial-initialization boundary. | Duplicate request, timeout with indeterminate outcome, interrupted persistence, concurrent create, first-node registration retry. | No duplicate Network/node side effect; unknown outcome is reconciled; incomplete state remains non-active; compensation/retry follows the downstream contract. | ACC-001/006 | OUT-001/008/009; atomicity, uniqueness, concurrency, idempotency and fault-injection tests WP-NET-CREATE-005 / children 013–014. |
+| QA-T06 | Backup/restore and owner-device-loss boundary. | Missing, stale, corrupt, unauthorized or older-version backup; owner-device replacement; interrupted recovery. | Reject untrusted restore; require integrity/version verification, authorized owner/recovery authority, ownership/model/membership reconciliation and auditable reactivation. | ACC-005/007 | OUT-001/010/012; backup integrity, restore, revocation and recovery-drill evidence WP-NET-CREATE-006 / children 015–016. |
+| QA-T07 | Cross-role authorization and distributed-data privacy boundary. | Compute node attempts owner/validator/verifier/wallet/treasury action; secrets or private prompt appears in public/member-visible records; receiving stage handles intermediate activations. | Deny cross-role privilege inheritance; redact secret material; disclose that recipient nodes can inspect plaintext stage data; do not claim transport encryption hides data from its receiver. | ACC-002/005/008 | OUT-010, Safety review §17 and trust-boundary map; future auth/privacy adversarial and data-flow tests in identity/security/compute packages. |
+| QA-T08 | Parent/child ownership and non-duplicative contract hand-off. | Compare Catalog and WBS package membership, outputs, consumers, dependency and acceptance boundaries. | Keep WP-NET-CREATE-002..006 as distinct child packages; parent hand-back does not pre-accept child code, tests or runtime behavior. | ACC-009 | OUT-004/008/013/014, Catalog and WBS; child Task acceptance evidence remains independently required. |
+
+### Acceptance-to-evidence matrix
+
+| Acceptance | Current specification evidence | What is actually accepted now | Additional product proof still required |
+|---|---|---|---|
+| ACC-001 — unique Network identity | OUT-001/003/004/007/009; QA-T01/T02/T05. | Senior Engineer GATE-002 manual domain review passed; unique-ID and retry invariants are specified. | Runtime uniqueness, concurrency, idempotency and persistence tests in WP-NET-CREATE-005. |
+| ACC-002 — owner/device/node separation | OUT-001/005/006/007/010; QA-T01/T02/T07. | Domain identities and privilege boundaries are specified; mapper evidence links the trust boundary. | Owner proof, explicit node admission and cross-role denial tests in WP-NET-CREATE-004/005. |
+| ACC-003 — Pipeline Parallelism partition contract | OUT-001/005/007/008/009; QA-T03. | Logical ordered/connected/acyclic stages and exact revision binding are specified. | Manifest schema, partition validator and malformed-map tests in WP-NET-CREATE-002. |
+| ACC-004 — capability evidence before assignment | OUT-001/008/009; QA-T04. | Evidence categories and unknown/not-a-pass rule are specified; no benchmark result is claimed. | Hardware profiling, measurement provenance and compatibility benchmarks in WP-NET-CREATE-003. |
+| ACC-005 — owner management plane | OUT-001/006/007/009/010; QA-T01/T02/T06/T07. | Management component/owner boundary and secret/privacy separation are specified. | Owner authorization, protected storage, role separation and recovery implementation tests in WP-NET-CREATE-004/006. |
+| ACC-006 — safe lifecycle and first-node registration | OUT-001/008/009; QA-T01/T02/T05. | Logical preflight, initialization, membership and failure gates are documented. | Transactional create/first-node integration, retry, fault-injection and concurrency tests in WP-NET-CREATE-005. |
+| ACC-007 — owner-device-independent recovery | OUT-001/009/010; QA-T06. | Recovery invariants, trust boundary and non-owner-device-only copy requirements are mapped. | Backup integrity, authorized restore, replacement-device and recovery-drill results in WP-NET-CREATE-006. |
+| ACC-008 — compute/blockchain and privacy separation | OUT-001/005/010; QA-T07. | Domain plane and privacy boundaries are documented; owner/legal decisions remain open. | Role-isolation, data disclosure, retention/privacy and blockchain-boundary enforcement tests after approved decisions. |
+| ACC-009 — distinct child ownership | OUT-001/004/008; QA-T08. | Catalog/WBS child deliverables and parent/child non-duplication boundaries are reviewed. | Each child Task must independently provide its outputs, tests and acceptance evidence. |
+
+### Evidence classification and current test status
+
+| Evidence class | Available evidence | Status / limits |
+|---|---|---|
+| Manual domain acceptance | Senior Engineer GATE-002 review of ACC-001..ACC-009; QA GATE-004 review and QA-T01..T08 scenario coverage; Safety GATE-003 review. | Passed at specification/testability scope only. These are not product execution results. |
+| Incremental mapping review | GATE-008 review of workflow map OUT-009 and trust/privacy map OUT-010. | Passed for those documents only; final GATE-005 map hand-back remains pending. |
+| Repository quality CI | Quality run 48384393357 on exact SHA `f75d4d43fe755a560a01919f73e7d618fed09121` and run 48385373680 on exact SHA `d5b77f0dbe50d481836ece07e7cd257263ab421b`. | Both passed. They validate repository/task-record integrity at their exact commits, not the product network runtime. |
+| Product unit/integration/system tests | No Network service, node registry, endpoint, transaction manager, persistence schema, backup executor or executable workflow is present in the inspected tracked scope. | Not implemented / not run for this parent domain-baseline Task. Child packages own executable proof. |
+| Security/authorization/privacy tests | Trust boundaries and threats are mapped; no runtime enforcement or key-custody service was found. | Not run. No penetration test, legal review, privacy certification or effectiveness claim. |
+| Windows Build/Publish/Runtime | Manifest remains `pending_decision` pending WP-ARCH-020; no Windows Product Target or executable project is present. | Not applicable to this Task's current specification output; product Build/Publish/Smoke Test remains unverified. |
+
+### Acceptance and gate interpretation
+
+- QA-T01..QA-T08 are passed as manual domain-specification review cases in the current Task Status and QA Work Log; this does not mean their positive/negative runtime cases were executed.
+- GATE-004 is accepted for testability and documented expected outcomes; GATE-008 is accepted incrementally for the mapping partitions committed so far.
+- GATE-005 final source → requirement → component → output → acceptance → child traceability remains pending until OUT-002 and OUT-012..OUT-014, all PM fixed/task-specific checks and the root index are complete.
+- GATE-007 remains the mandatory final exact-main GitHub Actions repository quality gate after the full mapping hand-back; interim successful workflow runs are checkpoints and do not close the Task.
+- No Task acceptance status in this matrix is upgraded from specification review to product-runtime acceptance.
