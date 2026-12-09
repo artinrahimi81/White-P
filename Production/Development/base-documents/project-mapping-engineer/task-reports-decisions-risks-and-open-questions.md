@@ -409,3 +409,57 @@ Likelihood and impact are the qualitative design-level assessments in OUT-001; c
 ### Decision boundary
 
 The nine decisions remain prerequisites for the downstream functionality that depends on a specific answer; they do not prevent this bounded parent domain baseline from recording explicit requirements and safe-failure outcomes. Acceptance of this map does not mean any risk is closed or any legal/security decision is approved.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Evidence baseline:** domain baseline §§4–17, especially §§13–17; read-only product source §§9.1–9.4, 14.1–14.3 and 28.1–28.5; earlier Project Mapping workflow, trust/privacy, QA and operations/recovery sections; Task Catalog and compute-network WBS. This is a decision/risk traceability register. It does not approve any open choice, quantify risk, or assert an observed incident.
+
+### Owner-reserved and child-owned decisions
+
+| Decision ID | Decision that remains open | Why it is not selected here | Required closure evidence / decision authority |
+|---|---|---|---|
+| NET-DEC-001 | Owner identity provider, proof method, device binding, delegation and recovery authority. | Changes a fundamental identity/ownership contract and the boundary between person/principal, host, node and Network. | Explicit owner-approved architecture/identity decision; accepted proof/permission contract; negative impersonation and delegated-authority tests. WP-NET-CREATE-004 and identity owners. |
+| NET-DEC-002 | Cryptographic profile, secret/key purpose separation, custody, backup protection, rotation and revocation. | No approved algorithm, hardware protection, provider, key format or custody model is in the accepted parent baseline. | Owner-approved security decision; threat analysis; key lifecycle/custody contract; tested storage, rotation, revocation, compromise and recovery controls. WP-NET-CREATE-004/006 and Safety. |
+| NET-DEC-003 | Network ID allocation, persistence/transaction boundary, idempotency and compensation semantics. | The parent requires uniqueness and safe retry but must not choose storage, transaction manager or persistence implementation. | Approved creation/transaction contract; concurrency, duplicate, retry, interruption and partial-failure tests. WP-NET-CREATE-005 / children 013–014. |
+| NET-DEC-004 | Model Manifest and Partition Map serialized schema, storage and compatibility representation. | The parent fixes logical revision/stage invariants; detailed representation belongs to the model/partition package and approved architecture. | WP-NET-CREATE-002 contract; schema/version migration rules; exact-revision, malformed-map and compatibility tests. |
+| NET-DEC-005 | Hardware profiling methodology, accepted measurement confidence and capacity reserve margin. | No measured benchmark or approved reserve is available; source's 20% headroom is a requirement to evaluate, not an accepted constant. | WP-NET-CREATE-003 benchmark methodology, reproducible measurements, confidence/source metadata and explicit owner acceptance for any reserve value. |
+| NET-DEC-006 | Backup location/provider, backup cadence, retention/deletion, encryption and recovery quorum; RPO/RTO and service objectives. | Provider, custody, topology, legal residency and recovery targets are material owner/security/operations decisions. | Owner-approved recovery/retention policy; backup inventory/integrity design; restore authority; successful replacement-device recovery drill. WP-NET-CREATE-006 and operations/security owners. |
+| NET-DEC-007 | Compute transport, node admission proof, peer authentication, replay boundary and stage-payload protection. | The parent cannot invent network protocol, endpoint, cryptographic mechanism or admission provider. | Approved interface/transport/security contracts; authenticated admission, replay, confidentiality boundary and failure tests. WP-NET-CREATE-002/004/005 plus architecture/security. |
+| NET-DEC-008 | Prompt/intermediate-data disclosure, consent, data retention, residency, deletion and cross-border transfer policy. | These are privacy/legal and owner-governance decisions; no legal basis, jurisdictional policy or retention duration is approved by this Task. | Explicit owner/legal/privacy decision; data inventory and purpose map; disclosure/consent and retention/deletion evidence; jurisdiction review. Privacy/legal owners and downstream compute tasks. |
+| NET-DEC-009 | Reward/payout references and any wallet/treasury settlement behavior associated with a Network. | Network creation may reference reward/payout settings but must not merge compute management with blockchain, wallet, treasury or economic governance. | Separate approved economic/blockchain decision and role-specific contracts/tests; no implicit privilege from compute membership. Blockchain/economic work packages. |
+
+### Residual design-risk register
+
+The following IDs refer to the scenarios mapped in the trust/privacy partition. They are open design risks, not confirmed vulnerabilities or measured incidents; no likelihood/impact score is invented.
+
+| Risk ID | Scenario and consequence | Existing requirement / evidence | Main dependency and closure evidence |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-RISK-001 | Owner/device impersonation or invalid delegation mutates Network configuration. | AST-002/003; TB-001; ACC-002/005; QA-T02/T07; Safety SR-01. | NET-DEC-001 and owner authorization contract; adversarial identity/delegation denial tests (WP-NET-CREATE-004). |
+| MAP-WP-NET-CREATE-001-RISK-002 | Replay, duplicate or concurrent creation/registration creates conflicting Network or membership records. | AST-001/004; TB-002/003; ACC-001/006; QA-T02/T05; Safety SR-02/SR-07. | NET-DEC-003/007; uniqueness, idempotency, interruption and concurrency proof (WP-NET-CREATE-005). |
+| MAP-WP-NET-CREATE-001-RISK-003 | A malicious/compromised compute node observes, retains or exfiltrates the plaintext stage input/intermediate activations it receives. | AST-006; TB-006; ACC-008; QA-T07; Safety SR-03/SR-10. | NET-DEC-008 and approved node/data contracts; disclosure, minimization, access and retention tests in downstream compute/privacy work. |
+| MAP-WP-NET-CREATE-001-RISK-004 | Wrong model revision, malformed partition or altered stage output is accepted for assignment/activation. | AST-005; TB-004/005; ACC-003/004; QA-T03/T04; Safety SR-04/SR-12. | NET-DEC-004/005; revision pinning, stage-map validation, capability provenance and later integrity/verification tests (WP-NET-CREATE-002/003 and downstream execution). |
+| MAP-WP-NET-CREATE-001-RISK-005 | Management secret or recovery credential is exposed or reused for an unrelated role. | AST-007/009; TB-007/008; ACC-005/008; QA-T07; Safety SR-05/SR-09. | NET-DEC-001/002/007; purpose-separated custody, authorization, redaction, rotation and revocation proof (WP-NET-CREATE-004/006). |
+| MAP-WP-NET-CREATE-001-RISK-006 | Loss of owner device or stale/corrupt backup prevents recovery or restores obsolete authority/revision. | AST-008; TB-009; ACC-007; QA-T06; Safety SR-06/SR-08/SR-11. | NET-DEC-002/006; integrity validation, authorized restore, reconciliation, stale-device handling and an executed recovery drill (WP-NET-CREATE-006). |
+| MAP-WP-NET-CREATE-001-RISK-007 | Identity, prompt, payout or recovery information leaks into peers, logs or public-chain metadata. | AST-006/007/009; TB-006/007/008; ACC-005/008; QA-T07; Safety SR-03/SR-10. | NET-DEC-002/008/009; approved data classification, minimization, redaction, retention and role-boundary tests in security/privacy and blockchain work. |
+
+### Decision dependency and sequencing
+
+| Decision group | Blocks or constrains | Does not block by itself |
+|---|---|---|
+| NET-DEC-001/002 (identity and key custody) | Owner proof, secret-bearing management actions, delegated recovery and their executable acceptance. | Independent documentation/requirements mapping that preserves unknowns. |
+| NET-DEC-003 (transaction) | Safe executable Create Network/first-node initialization and retry semantics. | Model partition, capacity and ownership requirements mapping. |
+| NET-DEC-004/005 (partition/capacity) | Executable stage admission and compatibility validation. | Accepted high-level parent Pipeline Parallelism/capacity evidence categories. |
+| NET-DEC-006 (backup/recovery) | Production-grade management recovery and replacement-device acceptance. | Documenting required state, evidence and recovery boundaries. |
+| NET-DEC-007/008 (transport/privacy) | Peer admission, data-disclosure and production data-processing behavior. | Domain-level role separation and explicit disclosure requirement. |
+| NET-DEC-009 (economic/blockchain) | Any reward settlement, payout or wallet/treasury integration. | Network identity and basic management-plane boundary definition. |
+
+### Decision closure discipline
+
+1. Keep each decision open until an attributable owner approval or an already approved canonical decision is linked.
+2. Record the chosen option, rejected alternatives, rationale, risk, affected contract/task identifiers and effective revision in the appropriate authoritative decision record.
+3. Reconcile only the directly/indirectly affected producer and consumer Tasks; do not silently change graph edges or mark downstream implementations accepted.
+4. Define executable acceptance evidence for the selected contract before implementation claims are made.
+5. Keep residual risks visible until the owner/security/legal authority accepts or mitigation evidence is verified; documentation alone is not mitigation proof.
+
+**Current conclusion:** the decision/risk surface for this parent Task is now traceable, but all owner-reserved choices above remain open unless an authoritative approval exists elsewhere. This map neither requests nor fabricates approval and does not change architecture, dependency graph, economic rules or product code.

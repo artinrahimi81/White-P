@@ -53,3 +53,13 @@
 - **Boundary:** no backup provider, encryption profile, key custody, backup schedule, retention policy, recovery quorum, RPO/RTO or revocation SLA was selected. No backup/restore executor, API, alerting worker or recovery drill is implemented or claimed.
 - **Incremental gate:** GATE-008 documentation review passed for the logical operations/recovery map only; GATE-005 final hand-back and GATE-007 exact-main final CI remain pending.
 - **Next:** OUT-013 decisions/risks, OUT-014 impact/regression and OUT-002 root index; complete PM-01..PM-07/PM-T01..PM-T05, then Senior Engineer hand-back.
+
+
+## STEP-008K — Project Mapping Engineer: open decisions and residual risks — 2026-12-09T19:30:01.289Z
+
+- **Output:** OUT-013 appended to `Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md` using the existing canonical partition and map ID `MAP-WP-NET-CREATE-001-001`.
+- **Content produced:** NET-DEC-001..009 decision register, MAP-WP-NET-CREATE-001-RISK-001..007 residual design-risk register, dependency/impact matrix and decision-closure discipline.
+- **Evidence:** domain baseline §§13–17; read-only source §§9.1–9.4, 14.1–14.3 and 28.1–28.5; prior workflow, trust/privacy, QA and operations maps; Catalog and WBS.
+- **Boundary:** owner/security/legal/architecture choices remain open without authoritative approval. No risk score, accepted residual risk, selected technology, economic policy, contract or graph dependency was invented or changed.
+- **Incremental gate:** GATE-008 documentation review passed for the decision/risk traceability section only; GATE-005 and GATE-007 remain pending.
+- **Next:** OUT-014 impact/regression and OUT-002 root index; complete PM-01..PM-07 and PM-T01..PM-T05; then Senior Engineer hand-back.

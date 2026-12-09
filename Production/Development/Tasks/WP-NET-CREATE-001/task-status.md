@@ -10,7 +10,7 @@
 - Selection reason: First Task in current Catalog order among 68 graph-ready Tasks after the only active Task was closed and all four direct prerequisites were verified done.
 - Primary owner: project-structure-engineer
 - Created: 2026-12-09T16:03:17.196Z
-- Last updated: 2026-12-09T19:27:10.739Z
+- Last updated: 2026-12-09T19:30:01.289Z
 - Current normal specialist turn: Project Mapping Engineer active (normal activation 1 of 1); final traceability hand-back is in progress.
 - Orchestration state: active
 - Topological position: 25; WAVE-005; scheduling_mode=sequential_default.
@@ -60,7 +60,7 @@ All four graph-listed direct prerequisites were checked at `409ec8df40473528871a
 | OUT-010 | Owner privilege, management-secret, control-plane trust and privacy boundary mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md` | ACC-002, ACC-005, ACC-007, ACC-008 | verified |
 | OUT-011 | Reviewable positive, negative, boundary and recovery acceptance matrix for Create Network. | `Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md` | ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-009 | verified |
 | OUT-012 | Management backup, restore, owner-device replacement, integrity and revocation operational mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md` | ACC-005, ACC-007 | verified |
-| OUT-013 | Open decisions, residual risks, delegated child ownership and unapproved technology/policy boundaries. | `Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md` | ACC-003, ACC-004, ACC-007, ACC-008, ACC-009 | pending |
+| OUT-013 | Open decisions, residual risks, delegated child ownership and unapproved technology/policy boundaries. | `Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md` | ACC-003, ACC-004, ACC-007, ACC-008, ACC-009 | verified |
 | OUT-014 | Affected-task, consumer and contract impact mapping with no speculative historical-task reopening. | `Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md` | ACC-008, ACC-009 | pending |
 
 | Criterion | Acceptance statement | Measurable expected result | Verification method | Status |
@@ -388,7 +388,7 @@ This task's domain baseline is not an implemented service. The network creation 
 - QA-T01..QA-T08 are mapped to ACC-001..ACC-009, expected positive/negative/boundary outcomes and the correct downstream child proof owner.
 - Repository Quality CI runs 48384393357 (`f75d4d43fe755a560a01919f73e7d618fed09121`) and 48385373680 (`d5b77f0dbe50d481836ece07e7cd257263ab421b`) passed; they validate repository integrity only.
 - QA-T01..T08 and ACC reviews remain specification-level. No product unit/integration/runtime/security/recovery or Windows Build test is claimed.
-- OUT-002 and OUT-013..OUT-014, PM completion, GATE-005 and final GATE-007 remain pending.
+- OUT-002 and OUT-014, PM completion, GATE-005 and final GATE-007 remain pending.
 
 
 ## 15. STEP-008J — Management backup, owner-device replacement and recovery operations
@@ -399,6 +399,15 @@ This task's domain baseline is not an implemented service. The network creation 
 - Provider, encryption/key custody, backup schedule, retention, RPO/RTO, recovery quorum and revocation targets remain unapproved.
 - No backup executor, restore service, recovery API, operational alerting or completed recovery drill is claimed implemented.
 - OUT-002, OUT-013 and OUT-014 remain pending; Project Mapping and final GATE-005/GATE-007 remain open.
+
+
+## 16. STEP-008K — Open decisions and residual network-creation risks
+
+- OUT-013 is verified at `Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md`.
+- Nine owner/child decision items and seven residual design-risk scenarios are linked to evidence, acceptance criteria, child owners and closure proof.
+- Identity, cryptography/custody, transaction/persistence, schema, capacity, backup/recovery, transport/privacy and economic decisions remain unapproved unless separately supported by an authoritative approval.
+- No risk score, mitigation effectiveness, owner risk acceptance or legal compliance claim is introduced.
+- OUT-002 and OUT-014 remain pending; Project Mapping, GATE-005 and final GATE-007 remain open.
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -725,7 +734,8 @@ This task's domain baseline is not an implemented service. The network creation 
     "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -1204,12 +1214,61 @@ This task's domain baseline is not an implemented service. The network creation 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
       "previous_attempt_hash": "6ced4c2d0f7f87fd22a8e46f944bc919b987d022f4d8fdebd1211a0f8cf4b566",
       "attempt_hash": "00315f9c916598b5c154f61059032ef498373fdeb3db70bb05704780c6ad9cf0"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-008K",
+      "started_at": "2026-12-09T19:29:31.289Z",
+      "ended_at": "2026-12-09T19:30:01.289Z",
+      "result": "partial",
+      "summary": "Continued the same Project Mapping activation. Added OUT-013 as an open-decision and residual-risk register: nine owner/child decision records, seven traceable design-risk scenarios, dependency/impact matrix and decision-closure discipline. All owner-reserved identity, cryptography/custody, transaction, schema, capacity, backup/recovery, transport/privacy and economic decisions remain open unless separately approved. No likelihood/impact score, selected technology, approved residual-risk statement or architecture change was introduced. OUT-002 and OUT-014 remain pending.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "The GitHub commit SHA is resolved only after the tree/commit is created; this append-only step does not fabricate a SHA.",
+      "related_commits": [
+        "93af044c86f871dd83c5615d76993ca6b80a59ec",
+        "0247898a3cfa121647045677983b17867cedf13f",
+        "fd9b9420129274a9bd03a21fc0e094eecd07670b",
+        "7c1832916d5e65b2b1ef6846a4965fcb548bfac8",
+        "eea993b86408bb281919951c0268e8439b4e11f8",
+        "bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3",
+        "f75d4d43fe755a560a01919f73e7d618fed09121",
+        "d5b77f0dbe50d481836ece07e7cd257263ab421b",
+        "546c16b871a9211f30d536317a2bcabfbeb3b96c",
+        "4b01247460903f2ffbb4ed902560ddbcfe2d75b6"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-008",
+          "kind": "documentation",
+          "name": "Incremental open-decision and residual-risk map review",
+          "command": "Review NET-DEC-001..009 and MAP-WP-NET-CREATE-001-RISK-001..007 against domain baseline §§13–17, source §§9.1–9.4/14/28/29, approved Safety and trust/privacy map; confirm each owner/child owner and closure evidence, avoid invented risk scores and preserve all unapproved decisions.",
+          "environment": "Pinned GitHub main snapshot 4b01247460903f2ffbb4ed902560ddbcfe2d75b6; read-only Task Catalog, WBS, domain and mapped trust/operations evidence.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Manual design decision/risk traceability review only; no owner approval, legal decision, risk acceptance or implemented mitigation is claimed."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue the same Project Mapping activation: complete OUT-014 change-impact/regression and OUT-002 root index; finish PM-01..PM-07 and PM-T01..PM-T05; hand back GATE-005 to Senior Engineer; then run GATE-007 on the final main SHA.",
+      "device_and_host_details_redacted": "Not applicable: documentation mapping only; no product device or runtime execution occurred.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was downloaded, hashed or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "previous_attempt_hash": "00315f9c916598b5c154f61059032ef498373fdeb3db70bb05704780c6ad9cf0",
+      "attempt_hash": "db2c2bb9c778cd1e09602e634d34ee432ed51f9fb6c059d01e9d5f11e7cd1900"
     }
   ],
   "execution_summary": {
-    "attempt_count": 10,
+    "attempt_count": 11,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-008J",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-008K",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -1229,7 +1288,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
     ],
     "related_commits": [
       "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
@@ -1245,7 +1305,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3",
       "f75d4d43fe755a560a01919f73e7d618fed09121",
       "d5b77f0dbe50d481836ece07e7cd257263ab421b",
-      "546c16b871a9211f30d536317a2bcabfbeb3b96c"
+      "546c16b871a9211f30d536317a2bcabfbeb3b96c",
+      "4b01247460903f2ffbb4ed902560ddbcfe2d75b6"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
@@ -1256,7 +1317,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "Manually verify WF-WP-NET-CREATE-001-001..003 against network-creation-domain-baseline.md §§7–10, source §§1.1–1.2 and 9.1–9.4, ACC-001..ACC-009 and QA-T01..T08; check state boundaries, child ownership, open decisions and explicit non-implementation scope.",
       "Review MAP-WP-NET-CREATE-001 AST/TB/RISK entries and control/privacy/decision tables against domain baseline §§4–7, 9–12 and 17, Safety review §17, source §§9.3–9.4, 14.1–14.3, 28.1–28.5, ACC-002/005/007/008 and QA-T02/T06/T07; verify owner decisions remain open and implementation claims are excluded.",
       "Verify QA-T01..T08 each maps to expected result, ACC identifiers, source/domain evidence and downstream child owner; verify ACC-001..ACC-009 coverage; distinguish manual specification review and repository CI from product tests; verify no runtime/security/legal/Windows result is falsely represented.",
-      "Review OUT-012 actor authority, management inventory, backup/restore sequence, failure response and evidence requirements against domain baseline §§7–14, especially §§10/12/13; confirm ACC-005/007 mappings, WP-NET-CREATE-004/006 ownership, owner decisions remain open, and no operational or recovery implementation is claimed."
+      "Review OUT-012 actor authority, management inventory, backup/restore sequence, failure response and evidence requirements against domain baseline §§7–14, especially §§10/12/13; confirm ACC-005/007 mappings, WP-NET-CREATE-004/006 ownership, owner decisions remain open, and no operational or recovery implementation is claimed.",
+      "Review NET-DEC-001..009 and MAP-WP-NET-CREATE-001-RISK-001..007 against domain baseline §§13–17, source §§9.1–9.4/14/28/29, approved Safety and trust/privacy map; confirm each owner/child owner and closure evidence, avoid invented risk scores and preserve all unapproved decisions."
     ],
     "tests_failed": [
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation."
@@ -1813,9 +1875,15 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-008",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+        ],
         "not_applicable_reason": null
       },
       {
