@@ -328,3 +328,51 @@ No data store, document format, table/column, index, serialization format, ORM, 
 No database/table/column, schema, serialization, ORM, storage provider, encryption-at-rest profile, retention period, backup/deletion contract or migration is selected or evidenced. The exact schema and key relationships remain assigned to WP-IDENTITY-002/003/004/005/006 and their children.
 
 **Current state:** only source and domain documents are present; no product domain model, account table, node registry, credential object, role assignment service or persistence code was found in the tracked tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f`.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Snapshot origin:** `db3a59accd3ebee6f8e58dd6647cf5fd88e58c07`; continued on the direct `main` chain. **Domain baseline:** `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md`. These are logical domain maps only, not claims of implemented components.
+
+### Conceptual domain entities
+
+These are domain concepts, not database tables, ORM classes, JSON fields, API payloads, serialized schemas or approved multiplicities.
+
+| Domain ID | Concept | Invariant / relationship | Canonical responsibility |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-DOM-001 — Network | One AI Compute Network with unique Network ID, lifecycle, accountable owner reference, selected model revision and partition-map reference. | Network Management / WP-NET-CREATE-005. |
+| MAP-WP-NET-CREATE-001-DOM-002 — Network Owner principal | Authorized principal owns/manages; identity differs from physical host and node membership. | Accepted identity domain; WP-NET-CREATE-004. |
+| MAP-WP-NET-CREATE-001-DOM-003 — Owner Device | Physical host for setup and possible node admission; device possession is not proof of owner authority. | Owner/feasibility WP-NET-CREATE-003/004. |
+| MAP-WP-NET-CREATE-001-DOM-004 — Compute Node | Separately identified admitted network member; grants only assigned node role, no owner/chain/validator/verifier/wallet authority. | Network admission / WP-NET-CREATE-005. |
+| MAP-WP-NET-CREATE-001-DOM-005 — Model Revision | Provenance-bound exact model revision eligible for operation; mutable label insufficient. | Model Catalogue / WP-MODEL-001. |
+| MAP-WP-NET-CREATE-001-DOM-006 — Model Manifest/Partition Map | Versioned references bind exact model revision to coherent ordered stages and adjacent-stage logical I/O. | WP-NET-CREATE-002 / 007–008. |
+| MAP-WP-NET-CREATE-001-DOM-007 — Stage / Stage Assignment | Stage is an assignable execution unit; assignment supported by compatible capability evidence. | Partition Manager / feasibility domain. |
+| MAP-WP-NET-CREATE-001-DOM-008 — Network Configuration revision | Owner-controlled settings with attributable revision history; secrets not public/member metadata. | Network Management / WP-NET-CREATE-004. |
+| MAP-WP-NET-CREATE-001-DOM-009 — Creation Operation | Unique operation context binds owner intent, network ID allocation, model/partition revisions, first-node admission and retry reconciliation. | WP-NET-CREATE-005 / child 013–014. |
+| MAP-WP-NET-CREATE-001-DOM-010 — Management Backup/Recovery Record | Versioned management-state snapshot with integrity, authorization, source revision and attributable restoration history. | WP-NET-CREATE-006 / 015–016. |
+| MAP-WP-NET-CREATE-001-DOM-011 — Node Membership/Admission Outcome | Accepted, rejected, pending and indeterminate outcomes are distinct; owner identity alone does not create membership. | WP-NET-CREATE-005. |
+| MAP-WP-NET-CREATE-001-DOM-012 — Blockchain Role/Financial Authority reference | Chain full-node, validator, verifier, wallet and treasury authority is distinct from compute membership and owner management. | Separate blockchain/identity domains. |
+
+### Relationship and cardinality boundaries
+
+- Network is owned/managed by one accountable Network Owner principal under the accepted identity contract; this parent does not assert database cardinality or transfer algorithm.
+- Owner Device may be proposed as a Compute Node; control of the device does not merge the two identity records.
+- Network references one selected Model Revision and compatible Partition Map revision at creation/activation.
+- Partition Map contains an ordered stage graph; a stage is assigned to an eligible Compute Node only when stage-specific capability evidence is sufficient.
+- Creation Operation binds Network ID allocation and first-node registration so retry/partial results can be reconciled.
+- Backup represents a management-state version; restore requires owner/recovery authority and reconciliation before activation.
+- Compute membership does not imply Blockchain Full Node, Validator, Task Verification, Wallet or Treasury role.
+
+### Information classification and persistence boundary
+
+| Class | Examples | Required treatment |
+|---|---|---|
+| Public/limited discovery | Intentionally published network/node metadata and non-sensitive model/partition references. | Minimum disclosure; no owner proof, secrets or private prompts. Exact publication policy open. |
+| Restricted management | Network identity/configuration, owner association, model/partition revisions, membership/admission and ownership changes. | Owner-authorized access, attributable version and recovery record. |
+| Compute-task data | User inputs/prompts, intermediate activations and stage outputs. | Share only data required for each assigned stage; receiving node may see plaintext it processes. |
+| Secret/credential | Private keys, tokens, recovery secrets, active credentials. | Exclude from public manifest, member payload and ordinary logs; storage/custody/rotation unselected. |
+| Security/audit evidence | Authority changes, admission/rejection, backup/restore, revocation and reconciliation. | Attributable and integrity protected; redact secrets/unnecessary private data. |
+
+No database/table/column, identifier format, serialization, transaction engine, event-sourcing rule, storage provider, encryption algorithm, retention period, migration or backup schema is selected. These belong to assigned child tasks and approved architecture.
+
+**Cross-partition trace:** component responsibility, logical producer/consumer contracts, workflows and operations/recovery.
