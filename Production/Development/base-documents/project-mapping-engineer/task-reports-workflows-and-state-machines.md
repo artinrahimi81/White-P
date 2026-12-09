@@ -409,3 +409,55 @@ All of the states and flows above are source-defined or task-specified target be
 Draft → validation → published immutable revision; edits create a new draft. Pause/retire affects future eligibility under WP-AI-TASK-007 without rewriting accepted historical order snapshots. Exact state names, transition guards, retries, cancellation and transaction semantics remain with the child/owning workflow task; none is invented here.
 
 **Evidence:** source §§6.1–6.3 and §7; OUT-001 §§5–6/13/16; OUT-002; WBS WP-AI-TASK-006..013.
+
+## WP-IDENTITY-001 — Identity enrollment, role lifecycle and verification workflows — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Evidence baseline:** main `1c9a173640e60bdd978c71ec5ae359459e146a3f`; OUT-001 §§3–6, 9–12; source §§10, 14.3, 18.1–18.5 and 19.1–19.3. The flows below are domain/state requirements, not an implemented workflow engine or executable state machine.
+
+### WF-WP-IDENTITY-001-001 — Network/node admission and owner binding
+
+1. A principal identifies the target network through the source-defined Network ID/invitation context.
+2. The prospective member/node submits its join/admission request and required resource/hardware/identity evidence.
+3. The network/owner workflow evaluates membership and admission conditions.
+4. The Network Owner makes the source-required approval decision.
+5. The node is registered with a technically verifiable node identity and a separate network-membership relationship.
+6. Only the admitted membership and separately approved roles are made available to their intended consumers.
+
+**Failure/boundary:** missing, ambiguous, conflicting or unverifiable ownership/node evidence remains pending or is rejected; it is not replaced by a display alias, wallet address, device label or mere possession of the host.
+
+### WF-WP-IDENTITY-001-002 — Role-specific activation on a shared device
+
+1. A node/operator requests a specific role.
+2. The owning domain identifies the subject, node, network and exact role purpose.
+3. Role-specific credentials and eligibility evidence are reviewed.
+4. The role is granted only for its intended purpose/action boundary, or the request is denied/remains pending.
+5. Each role maintains independent eligibility, credentials, lifecycle, stake/collateral, reward, penalty and audit attribution.
+
+**Failure/boundary:** a Compute Node credential cannot authorize Validator signing, Full Node or Task Verification authority, or wallet spending; Full Node status cannot confer Validator authority; Validator status cannot confer task-verification authority. Multiple roles on one host do not merge the state machines.
+
+### WF-WP-IDENTITY-001-003 — Credential rotation, suspension, revocation and recovery
+
+- **Active → Rotation pending → Active:** replacement evidence is checked before cutover; overlap/cutover policy remains open and must be bounded and auditable.
+- **Active → Suspended:** deny new privileged actions for the affected identity/role while retaining the reason and prior evidence. Reinstatement requires an explicit reviewed transition.
+- **Active/Suspended → Revocation effective:** reject new privileged actions relying on the revoked credential after the applicable effective point; retain historical attribution and signing-time evidence.
+- **Recovery pending → Recovered/re-enrolled:** re-establish ownership, credential and role eligibility before restoring only the explicitly re-approved authority.
+- **Unknown/interrupted transition:** keep the final state explicit; fail closed for the affected privileged operation until consumers reconcile.
+
+Exact state names, timing, event delivery, cache invalidation, recovery quorum and historical signature-validation mechanism remain child-task/owner decisions.
+
+### WF-WP-IDENTITY-001-004 — Validator lifecycle remains role-specific
+
+Validator registration and participation follow the source-defined Validator Center flow and states (including pending registration, active/standby/inactive, exiting, unbonding, suspended and slashed). These validator states are not assigned to ordinary account, device or Compute Node identity. Validator eligibility/stake/penalty transitions remain governed by their own tasks and approved protocol.
+
+### WF-WP-IDENTITY-001-005 — Task-verification committee formation
+
+- Select a first eligible committee of 100 members.
+- Select a second separate committee of 100 different eligible members; membership must be non-overlapping.
+- Respect source-defined eligibility, common-ownership/concentration and conflict-of-interest constraints.
+- Only a full, independent 100 + 100 set is represented as complete. If a full eligible set cannot be formed, the order remains **Pending Verification**; do not substitute an undersized or overlapping set.
+
+Selection entropy, ownership proof, numeric concentration thresholds, conflict evidence, appeal and protocol implementation remain unapproved.
+
+### Workflow and state-machine implementation boundary
+
+No workflow engine, identity state table, enrollment endpoint, role-grant service, credential rotation/revocation worker, committee selector or runtime state transition implementation was found in the inspected tracked tree. These diagrams/flows define target requirements and negative/boundary oracles only.

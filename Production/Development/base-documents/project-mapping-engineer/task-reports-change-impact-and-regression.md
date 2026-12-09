@@ -265,3 +265,41 @@ The mapping change itself creates no product regression because no product code 
 ### Change Register decision
 
 No `CHG-YYYYMMDD-NNN` record is warranted for this mapping-only update because no approved source requirement, shared contract, schema, API or protocol changed. `MAP-WP-AI-TASK-001-001` is a traceability/map update, not a hidden requirement or architectural change.
+
+## WP-IDENTITY-001 — Identity domain map change impact and regression scope — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Baseline:** `main` `1c9a173640e60bdd978c71ec5ae359459e146a3f`; graph blob `3831d7357ef11327c8773dc469749ec6cef6f47c`; Catalog blob `34a8805d87fc47ec4d872f7002f62a33f236413c`; identity WBS blob `c10c3ffe7c035dd24365b4121000d0b802b57390`; source blob `5253d29bd2f70043719777d6335200b498c81ffb`.
+
+**Change classification:** domain-baseline documentation and project-map refinement. No approved source requirement, API, database schema, data model, protocol, shared contract, product source code, build manifest, dependency edge or graph status was changed by this Task. The authoritative source remains read-only. No `CHG-YYYYMMDD-NNN` contract-change record is warranted for a mapping/specification-only update that does not alter an approved source requirement or shared contract.
+
+### Direct downstream ownership and revalidation
+
+| Impact ID | Producer / mapped element | Direct downstream consumer / owner | Required future revalidation when implementation/contract changes |
+|---|---|---|---|
+| `MAP-WP-IDENTITY-001-IMP-001` | Principal/account, device/node entity and owner/network binding baseline (OUT-001 §§2–3; MAP identity DOM-001..005) | WP-IDENTITY-002 → WP-IDENTITY-007/008 | Principal/node schema compatibility; proof/binding evidence, identity lifecycle and privacy-classification tests. |
+| `MAP-WP-IDENTITY-001-IMP-002` | Role and credential purpose separation (OUT-001 §§4,9; MAP identity CMP-004/005, DOM-006/007) | WP-IDENTITY-003 → WP-IDENTITY-009/010; WP-IDENTITY-004 → WP-IDENTITY-011/012 | Purpose/signature-domain separation, cross-role denial, co-hosted-role privilege isolation and key lifecycle/recovery tests under approved crypto/custody decisions. |
+| `MAP-WP-IDENTITY-001-IMP-003` | Enrollment, activation, suspension, revocation and recovery boundaries (OUT-001 §10; MAP identity WF-001..005, OPS-001..008) | WP-IDENTITY-005 → WP-IDENTITY-013/014 | State-transition preconditions, effective-time semantics, propagation/cache invalidation, stale-consumer denial and historical-signature verification. |
+| `MAP-WP-IDENTITY-001-IMP-004` | Ownership proof, common-control, Sybil, concentration and conflict requirements (OUT-001 §§5–6,11,14; MAP identity TB-006/ID-R03/R04) | WP-IDENTITY-006 → WP-IDENTITY-015/016; Validator and Task Verification governance | Ownership/common-control evidence, adversarial Sybil/collusion, committee conflict independence, complete 100+100 non-overlap and appeal tests when approved mechanisms exist. |
+| `MAP-WP-IDENTITY-001-IMP-005` | Identity data minimization, privacy and security-audit boundaries (OUT-001 §§12–14; MAP identity TB-007/008, OPS-008) | WP-IDENTITY-006/016 plus privacy, storage and operations owners | Minimum disclosure, access control, secret redaction, retention/deletion, residency and recovery evidence under owner/legal decisions. |
+| `MAP-WP-IDENTITY-001-IMP-006` | Current-versus-target role and service boundary | Compute Operations, Blockchain Full Node/Validator, Task Verification, Wallet/Treasury and network-management work packages | Revalidate consumer role scopes and integration contracts when a specific implementation or interface is introduced; do not infer runtime coupling from a conceptual relationship. |
+
+### Prerequisite and historical-task reconciliation
+
+- Direct prerequisites WP-INIT-002 and WP-ARCH-001 were done and validated at the pinned baseline; their statuses, output files and acceptance evidence were not modified by this Task.
+- No previously done task was identified as semantically affected by a source/contract change. No historical task was reopened and no affected-task reconciliation record was required.
+- The graph node `WP-IDENTITY-001` remains exactly `id`, `depends_on`, `status` and remained `in_progress` throughout Mapping. No graph/Catalog/WBS edge or status changed.
+- The Catalog roll-up register maps WP-IDENTITY-002..006 as execution-child roll-up parents of WP-IDENTITY-007..016. WP-IDENTITY-001 is not itself a registered roll-up parent; its output is a prerequisite domain baseline consumed by the five downstream packages.
+- WP-IDENTITY-002..006 and their children remain separately owned future work packages. No child workspace was created and no child acceptance was claimed.
+
+### Regression and verification disposition
+
+- This mapping update adds identity-specific entries to eleven existing map partitions and the root index. The system-architecture/deployment partition was inspected with no change because no product target, process/container boundary, deployment topology or runtime technology was approved or discovered.
+- No product implementation, source requirement, API, database schema, protocol, Windows manifest or dependency edge changed; therefore no product-code regression suite or contract revalidation was triggered by this documentation-only mapping.
+- Manual QA specification evidence remains the 23 enumerated cases in the QA Work Log (7 positive, 8 negative, 8 boundary). They are document/contract review cases, not executable product tests. The QA commit body said 24; the actual enumerated Work Log rows are authoritative.
+- Exact-SHA repository CI evidence remains separate from product acceptance: run 48319338776 succeeded on `194526c2db5b432d67017f155770a53b46fcd817`; run 48326840969 succeeded on `f6eb9dc81b5b972b614febcf63a20bc5b81aaac5`; run 48328507836 succeeded on `1c9a173640e60bdd978c71ec5ae359459e146a3f`. These runs validate repository and Task Status integrity at their exact commits, not identity runtime, security controls or Windows application behavior.
+- Future regression obligations remain with the implementation/contract owners above. Required test classes include principal/owner/node schema, role cross-denial, purpose-specific key use, revoked credential propagation, historical signature validation, independent verifier committee composition, Sybil/common-control adversarial checks, privacy/secret-handling and data recovery.
+- No identity API, DB, migration, crypto algorithm, custody mechanism, stake amount, Sybil method, legal basis, consent text, retention period or data residency is selected by this mapping.
+
+### Mapping acceptance boundary
+
+The map is complete for the WP-IDENTITY-001 approved domain-baseline scope and current repository evidence. It does not imply completion of downstream implementation, operation of identity controls, accepted owner-reserved decisions or product-level security assurance. Senior Engineer retains independent GATE-004 acceptance and graph-closure authority.

@@ -265,3 +265,32 @@ Unsupported type, excessive parameter count, invalid choice count, missing requi
 ### Unselected details
 
 No endpoint paths, HTTP/RPC methods, request/response JSON, field wire names, error-code enumeration, auth-token format, event bus, transaction boundary, storage protocol or crypto profile is specified. These require downstream contract ownership and approved architecture. No shared API/schema change or CHG is introduced by this map.
+
+## WP-IDENTITY-001 — Identity and role logical interfaces — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Evidence baseline:** main `1c9a173640e60bdd978c71ec5ae359459e146a3f`; OUT-001 §§2–15; source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17–19 and 28. No API, protocol, schema or cryptographic wire contract is approved by this parent Task.
+
+### Logical producer/consumer boundaries
+
+| Interface ID | Producer / accountable side | Consumer / relying side | Logical input | Logical output / observable decision | Contract status and owner |
+|---|---|---|---|---|---|
+| `MAP-WP-IDENTITY-001-IF-001` | Principal / Identity domain | Network Management / Network Owner assignment | Principal identity evidence and owner-assignment request. | An attributable principal-to-owner relationship or explicit pending/rejected outcome. | Domain requirement only; principal schema/provider is WP-IDENTITY-002 (007/008). |
+| `MAP-WP-IDENTITY-001-IF-002` | Node admission / membership domain | Network Management, node registry and compute/ledger consumers | Network ID/invitation, join request, resource/hardware review, owner decision and technical node-identity evidence. | Admitted node membership or explicit pending/rejected state. | Source-defined flow; exact proof and wire protocol remain open under WP-IDENTITY-002/005. |
+| `MAP-WP-IDENTITY-001-IF-003` | Role-owning domain | Compute Operations, Blockchain Full Node, Validator Center, Task Verification, Wallet/Treasury | Role request, subject/node binding, purpose and role-specific eligibility evidence. | One explicit role grant/denial/suspension with its own authority scope. | Role taxonomy fixed; detailed permission matrix and enforcement are WP-IDENTITY-004 (011/012). |
+| `MAP-WP-IDENTITY-001-IF-004` | Credential/key-purpose authority | The exact service/operation that relies on the credential | Purpose-bound credential assertion for principal/management, compute, full node, validator, task verifier, wallet or treasury. | An authorization decision only for the matching purpose/role/context; no cross-role inheritance. | Requirement only; algorithms, formats, issuer and custody are WP-IDENTITY-003 (009/010). |
+| `MAP-WP-IDENTITY-001-IF-005` | Identity/credential lifecycle authority | Network membership, compute, full node, validator, verifier, wallet and audit consumers | Rotation, suspension, revocation or recovery decision and effective-state evidence. | Updated role/credential state, attributable event and confirmed/unknown propagation status. | Required boundary only; propagation/cache/history protocol is WP-IDENTITY-005 (013/014). |
+| `MAP-WP-IDENTITY-001-IF-006` | Validator and Task Verification eligibility/selection domains | Blockchain consensus and order/settlement verification consumers | Role-specific eligibility and conflict/common-ownership evidence. | Validator participation decision or an appropriately sized independent verifier committee; otherwise Pending Verification. | Distinct responsibilities source-defined; selection evidence/mechanisms remain with validator and WP-IDENTITY-006 (015/016). |
+| `MAP-WP-IDENTITY-001-IF-007` | Identity/ownership data authority | Network peers, validators, verifiers, owner workflows and security operations | Requested attributes for a defined purpose and role. | Minimum authorized disclosure, denial or unavailable/indeterminate evidence; no secret material disclosure. | Privacy requirement only; legal basis, consent, retention, residency and exact attribute contracts remain open. |
+
+### Cross-domain data/control flow invariants
+
+- Authentication/identity evidence is not a role grant; role eligibility is not the same as network membership.
+- Network Owner management authority is distinct from a coordinator service identity, node-instance identity and wallet/treasury signing authority.
+- A credential for one role/purpose is not accepted as authority for another. Co-hosting roles does not create shared credentials, stake, eligibility, rewards or penalties.
+- Full Node ledger duties do not grant Validator consensus signing; Task Verification is not model execution or blockchain consensus.
+- Revocation/suspension must reach future-action consumers; an unconfirmed propagation state is unknown, not success. Historical signatures retain their signing-time evidence and attribution.
+- Public role metadata and display aliases cannot substitute for restricted ownership proof or secret credential data.
+
+### Explicitly undefined interface contracts
+
+No HTTP/RPC endpoint, function signature, message/event name, field list, serialization, versioning, key format, signature algorithm, nonce/replay field, authorization token, retry/idempotency behavior, timeout or transport is specified by this parent baseline. These contracts remain with the identity children and owner-approved architecture. No API or protocol source was found in the tracked tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f`.

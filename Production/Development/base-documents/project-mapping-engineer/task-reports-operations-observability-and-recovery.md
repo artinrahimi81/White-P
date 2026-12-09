@@ -135,3 +135,33 @@ This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceabi
 This parent baseline does not select a telemetry platform, log schema, metric names, trace exporter, retention duration, crash-report destination, alert threshold, backup engine, restore mechanism, local encryption technology, cache path, update service or operational SLO. Those require child specifications and/or explicit owner decisions. Diagnostics requirements are limited to actionable non-sensitive status and redaction boundaries; they are not evidence of an implemented observability system.
 
 The existing project-level local-operation concept OPS-02 is refined by this entry, not replaced. The AI Compute Network and Blockchain Network have separate node/validator/operations ownership and do not become local inference recovery dependencies.
+
+## WP-IDENTITY-001 — Identity lifecycle operations, audit and recovery requirements — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Evidence baseline:** main `1c9a173640e60bdd978c71ec5ae359459e146a3f`; OUT-001 §§10–13; source §§9.3, 10, 18–19 and 28.1–28.5. This is an operational-requirements map; no running identity service, monitoring pipeline or recovery utility is evidenced.
+
+### Operational responsibilities and events
+
+| Operations ID | Domain responsibility / trigger | Required observable record or outcome | Owner / current state |
+|---|---|---|---|
+| `MAP-WP-IDENTITY-001-OPS-001` | Principal enrollment and owner/network/node binding | Record the claim, evidence-review decision, owner approval/rejection, node registration and effective membership state with attributable time/authority. Missing/conflicting evidence remains pending/rejected. | WP-IDENTITY-002 (007/008); specification only. |
+| `MAP-WP-IDENTITY-001-OPS-002` | Role grant, denial and eligibility change | Record the exact role/purpose, approving domain, eligibility basis, effective state and affected consumers; do not infer other roles from a grant. | WP-IDENTITY-004 (011/012) plus role-owning domains; no enforcement/logging service found. |
+| `MAP-WP-IDENTITY-001-OPS-003` | Credential registration and rotation | Record credential-purpose association, verification result, cutover/effective state and bounded overlap; never record secret material. | WP-IDENTITY-003 (009/010); crypto/custody and rotation method open. |
+| `MAP-WP-IDENTITY-001-OPS-004` | Suspension and revocation | Record initiator/authority, affected role, reason, effective point and propagation state; consumers reject future privileged actions after effective revocation. Unknown propagation is not reported as complete. | WP-IDENTITY-005 (013/014); no revocation worker/cache service found. |
+| `MAP-WP-IDENTITY-001-OPS-005` | Ownership dispute, recovery or device replacement | Keep recovery pending until evidence and role eligibility are re-established; restore only explicit approved roles and preserve historical attribution. | WP-IDENTITY-002/005/006; recovery proof/quorum/appeal remain open. |
+| `MAP-WP-IDENTITY-001-OPS-006` | Validator lifecycle operations | Preserve validator-specific registration, active/standby/inactive, exit, unbonding, suspension and slashing state separately from ordinary account/node identity. | Validator/consensus work packages; protocol implementation/thresholds open. |
+| `MAP-WP-IDENTITY-001-OPS-007` | Verifier committee eligibility and conflict review | Record eligible pool, common-control/conflict evaluation, committee membership and whether both full 100-member non-overlapping committees were formed; otherwise keep order Pending Verification. | WP-IDENTITY-006 (015/016) and verification-domain owners; no selector found. |
+| `MAP-WP-IDENTITY-001-OPS-008` | Security audit and privacy operations | Capture grants/denials, owner/node changes, credential lifecycle and committee decisions while excluding private keys, recovery secrets and unnecessary identity attributes. | Safety/privacy and operations domains; no telemetry/redaction implementation found. |
+
+### Failure containment and recovery boundaries
+
+- Unknown, missing or contradictory identity proof: no privileged activation; retain pending/rejected evidence and a review path.
+- Suspected credential compromise: suspend/revoke the affected purpose/role, deny future use, assess co-hosted roles independently and preserve prior signed evidence.
+- Revocation propagation unavailable or unconfirmed: treat affected privileged authorization as unknown/denied until consumer reconciliation; never silently accept stale authority.
+- Recovery or ownership transfer interrupted: preserve an explicit pending/unknown state; do not restore wallet, validator, verifier or unrelated node roles by implication.
+- Conflicted/ineligible verifier: remove from future selection and re-evaluate committee completeness under the approved procedure; do not mark an undersized/overlapping committee complete.
+- Historical signature verification: distinguish signing before effective revocation, after effective revocation, and indeterminate because required signing-time evidence is missing. Current revocation does not erase historical attribution.
+
+### Current operations versus target
+
+No identity runtime, audit-event pipeline, alert/monitoring rule, revocation propagation worker, recovery workflow, key-backup system, committee selector or operational playbook implementation was found in the tracked tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f`. Event schemas, log retention, alert thresholds, service-level objectives, recovery quorum, custody, backup/deletion technology and escalation authority remain unspecified. The entries above are requirements for child/operations tasks, not running operational controls.

@@ -10,8 +10,8 @@
 - Selection reason: WP-AI-TASK-001 was closed. WP-IDENTITY-001 is the first task in current Task Catalog order among 57 graph-ready tasks after validating both direct prerequisites. Stable batch-wave plan: topological position 7, WAVE-004; scheduling remains sequential_default.
 - Primary owner: safety-engineer
 - Created: 2026-12-08
-- Last updated: 2026-12-09T14:48:44.470Z
-- Current normal specialist turn: project-mapping-engineer (queued; Senior Engineer GATE-001 accepted)
+- Last updated: 2026-12-09T15:05:30.146Z
+- Current normal specialist turn: senior-engineer (independent GATE-004/ACC-008 review and final exact-SHA GATE-002)
 - Orchestration state: active
 
 ## 2. Source interpretation, objective and boundaries
@@ -308,9 +308,9 @@ The recorded specialist order is sequential: Project Structure Engineer → Safe
 
 ### project-mapping-engineer
 
-- State: queued
-- Normal activation_count: 0
-- Execution mode: not_run
+- State: completed
+- Normal activation_count: 1
+- Execution mode: same_assistant_sequential_role_scoped_pass
 - Work Log: `Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md`
 - Base-document destination: `Production/Development/base-documents/project-mapping-engineer`
 - Assigned order: 4 — final traceability hand-back
@@ -319,21 +319,21 @@ The recorded specialist order is sequential: Project Structure Engineer → Safe
 
 | Parameter ID | Fixed check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
 |---|---|---|---|---|---|
-| PM-01 | Identify all relevant current and planned components. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
-| PM-02 | Inspect and state actual current status from real files, code or behavior. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
-| PM-03 | Trace inputs, outputs, owners and consumers. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
-| PM-04 | Map component links, contracts, data flows and control flows. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
-| PM-05 | Reference actual repository paths, source sections and evidence. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
-| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
-| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | pending | — |
+| PM-01 | Identify all relevant current and planned components. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Mapped the current repository artifacts and planned principal, owner, network, device, node and role components with downstream package owners; target concepts are not represented as implemented modules. |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | The pinned, non-truncated 288-entry tracked tree contains no product source project, identity runtime, account service, node registry, auth middleware, credential issuer, key store, validator or verifier runtime. Manifest remains pending_decision. |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Mapped source/domain producers and consumers across principal/owner/network/node admission, role grants, credential purposes, lifecycle, validator/verifier eligibility, wallet/treasury and privacy/audit boundaries. |
+| PM-04 | Map component links, contracts, data flows and control flows. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | Added seven logical producer/consumer interfaces, five lifecycle/admission/committee workflows, eight trust boundaries and six downstream impact records; no wire protocol, API, DB schema or cryptographic interface was invented. |
+| PM-05 | Reference actual repository paths, source sections and evidence. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | The root index and eleven updated partitions cite repository paths, source sections, current baseline and evidence. All ten Task Work Logs and five overall-vision files were inspected and logged. |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | All twelve pre-existing map partitions were inspected; eleven updated, system-architecture/deployment explicitly inspected_no_change. All ten Work Logs were present, readable and non-empty; no duplicate, orphan, empty placeholder or alternate map file. |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results. | Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification. | passed | MAP-WP-IDENTITY-001-001 traces source requirements to OUT-001, ACC-001..008, logical components/entities/interfaces/workflows, evidence and downstream owners, separating target state from observed implementation. |
 
 **Group 2 — task-specific parameters**
 
 | Parameter ID | Task-specific check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
 |---|---|---|---|---|---|
-| PM-T01 | Trace source §§9, 10, 14, 15, 17, 18, 19 and 28 to identity requirements, outputs and acceptance criteria. | Each source requirement has a unique trace to the domain baseline, acceptance evidence and downstream owner. | Project Mapping requirements/traceability and tests/acceptance partitions. | pending | — |
-| PM-T02 | Map principals, owners, devices, network nodes, roles, credential purposes, trust boundaries and logical producer/consumer interfaces. | The map separates current repository evidence from target identity design and does not invent an API, database or cryptographic mechanism. | Project Mapping context, components/ownership, domain model and interfaces partitions. | pending | — |
-| PM-T03 | Preserve WP-IDENTITY-002 through WP-IDENTITY-006 and their granular child ownership while recording unresolved identity, key, Sybil, privacy and legal decisions. | Downstream task responsibility remains explicit; no owner-reserved decision is silently approved and no future Task workspace is created. | Project Mapping child traceability, decision and change-impact partitions plus identity WBS. | pending | — |
+| PM-T01 | Trace source §§9, 10, 14, 15, 17, 18, 19 and 28 to identity requirements, outputs and acceptance criteria. | Each source requirement has a unique trace to the domain baseline, acceptance evidence and downstream owner. | Project Mapping requirements/traceability and tests/acceptance partitions. | passed | Eight identity requirements traced from source §§9.3/10/14–19/28 to OUT-001, acceptance criteria, downstream package owners and evidence. |
+| PM-T02 | Map principals, owners, devices, network nodes, roles, credential purposes, trust boundaries and logical producer/consumer interfaces. | The map separates current repository evidence from target identity design and does not invent an API, database or cryptographic mechanism. | Project Mapping context, components/ownership, domain model and interfaces partitions. | passed | Principal, Network Owner, Network, device, node, four protocol/node roles, credential purpose, wallet/treasury, trust boundaries and logical producer/consumer interfaces are mapped without invented protocols or schemas. |
+| PM-T03 | Preserve WP-IDENTITY-002 through WP-IDENTITY-006 and their granular child ownership while recording unresolved identity, key, Sybil, privacy and legal decisions. | Downstream task responsibility remains explicit; no owner-reserved decision is silently approved and no future Task workspace is created. | Project Mapping child traceability, decision and change-impact partitions plus identity WBS. | passed | WP-IDENTITY-002..006 and granular children 007..016 preserved; nine owner-reserved decision groups remain open and no child workspace was created. |
 
 
 ## 7. Consultation register
@@ -351,12 +351,12 @@ No consultations have been requested or received. Any consultation must be speci
 
 ## 9. Verification gates and final acceptance
 
-- GATE-001: Senior Engineer independent domain-baseline review against source §§9, 10, 14, 15, 17, 18, 19 and 28, accepted prerequisites, role separation and child boundaries — **passed** at specification scope on 2026-12-09T14:48:44.470Z.
-- GATE-002: exact-SHA repository quality workflow on the final main commit — **pending**. The latest completed QA checkpoint run 48326840969 passed on SHA `f6eb9dc81b5b972b614febcf63a20bc5b81aaac5`; the final Task SHA must receive its own run.
+- GATE-001: Senior Engineer independent domain-baseline review — **passed** at specification scope; ACC-001..ACC-007 accepted.
+- GATE-002: repository quality workflow on the exact final main SHA — **pending**. Latest completed run 48328507836 succeeded on SHA `1c9a173640e60bdd978c71ec5ae359459e146a3f`; the final Task hand-back/closure commit must receive its own exact-SHA run.
 - GATE-003: Safety Engineer identity/ownership/role/credential/lifecycle/Sybil/privacy review — **passed** through OUT-001 checkpoints 1 and 2 at specification scope; no deployed control is claimed.
-- GATE-004: final Project Mapping traceability hand-back — **pending**.
-- ACC-001..ACC-007 are accepted at the domain-baseline/specification scope; ACC-008 remains pending the final Mapping evidence for parent/child ownership and current-versus-target traceability.
-- Project Mapping Engineer is queued for its single final normal activation. The Task remains in_progress until GATE-004, final-SHA GATE-002 and all acceptance checks are complete.
+- GATE-004: Project Mapping final source-to-requirement-to-output-to-acceptance-to-child hand-back — **passed** by the completed PM normal activation at documentation/map scope on 2026-12-09T15:05:30.146Z; Senior Engineer independent acceptance of this hand-back remains the final closure checkpoint.
+- ACC-001..ACC-007 remain passed at domain-specification scope. ACC-008 has complete mapping evidence and is **pending Senior Engineer independent acceptance**.
+- Project Mapping Engineer normal activation 1 is completed. Senior Engineer retains graph closure authority. The Task remains in_progress until Senior accepts ACC-008/GATE-004 and exact-final-SHA GATE-002 succeeds.
 
 ## 10. Execution history and resume point
 
@@ -365,8 +365,9 @@ No consultations have been requested or received. Any consultation must be speci
 - STEP-003: Safety Engineer normal activation 1; OUT-001 identity/principal and node-role checkpoint 1 created; ACC-001..ACC-003 and SAF-01 / SAF-T01 passed at the domain specification scope. (partial content checkpoint)
 - STEP-005: QA Testing Engineer normal activation 1; ACC-001..ACC-008 mapped to document checks with positive/negative/boundary specification review; integration/regression and implementation-test boundary recorded. (partial QA hand-off)
 - STEP-006: Senior Engineer GATE-001 independently accepted OUT-001 checkpoints 1 and 2 and the QA domain-review matrix; ACC-001..ACC-007 accepted at specification scope, ACC-008 and final Mapping/CI gates remain pending.
-- Current saved point: Safety Engineer OUT-001 checkpoints 1 and 2 and QA Testing Engineer normal activation 1 are committed; Senior Engineer GATE-001 is now accepted. QA commit SHA f6eb9dc81b5b972b614febcf63a20bc5b81aaac5 has exact-SHA quality CI run 48326840969 successful.
-- Next action: activate Project Mapping Engineer's one normal final hand-back. Inspect the ten role Work Logs, source/Catalog/WBS, all five overall-vision files, root map index and all twelve existing mapping partitions; append evidence-backed changes only. GATE-004 and final-SHA GATE-002 remain pending.
+- STEP-007: Project Mapping Engineer normal activation 1 completed; MAP-WP-IDENTITY-001-001 appended to root index and eleven existing canonical map partitions; twelfth partition inspected_no_change; PM-01..PM-07/PM-T01..PM-T03 passed; ACC-008/GATE-004 awaits Senior Engineer acceptance.
+- Current saved point: Safety OUT-001 checkpoints 1–2, QA activation 1, Senior GATE-001 and Project Mapping activation 1 / MAP-WP-IDENTITY-001-001 are recorded. The root map index and eleven canonical partitions contain the final identity mapping; the system-architecture/deployment partition is inspected_no_change.
+- Next action: Senior Engineer independently reviews the root index, eleven partition additions, all ten Work Log audit records, all five overall-vision reads, ACC-008 and GATE-004. Then run repository quality GATE-002 on the exact final main SHA. Keep the graph in_progress until Senior explicitly accepts the hand-back and exact-SHA CI passes.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
@@ -750,14 +751,15 @@ No consultations have been requested or received. Any consultation must be speci
         "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
         "Production/Development/Tasks/WP-IDENTITY-001/senior-engineer/work-log.md"
       ],
-      "commit_sha": null,
-      "commit_sha_reason": "This GATE-001 acceptance record, exact commit SHA reconciliation and canonical Task Status update are persisted atomically in the direct-main commit for this step; GitHub resolves the commit SHA after registration.",
+      "commit_sha": "1c9a173640e60bdd978c71ec5ae359459e146a3f",
+      "commit_sha_reason": "Actual GitHub commit verified on refs/heads/main after creation; see commit_sha and online parent/file/workflow evidence.",
       "related_commits": [
         "7f1de06c9daf7238ec83e71bd41d9d927109091c",
         "d5f32dbe23071212391781b7a0073685442fd284",
         "277aca224aa1d11e63b6e24e1a1ecf27fb9ef331",
         "69dc91a01a4289bd1b88e88a509d0c4754d3f156",
-        "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5"
+        "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5",
+        "1c9a173640e60bdd978c71ec5ae359459e146a3f"
       ],
       "device_and_host_details_redacted": "Not applicable: domain-document acceptance and repository traceability review only; no product device or node runtime was used.",
       "model_revision_and_sha256": "Not applicable: no model or cryptographic runtime was selected or tested.",
@@ -781,13 +783,67 @@ No consultations have been requested or received. Any consultation must be speci
       "contract_changes": [],
       "follow_up": "Activate Project Mapping Engineer for its one normal final hand-back only after this GATE-001 acceptance. Inspect all ten Task work logs, the source, Catalog/WBS, current root map index, all twelve existing canonical mapping partitions, and all five overall-vision documents; update only partitions whose evidence-backed map content changes. Complete GATE-004 and hand back to Senior Engineer. Run GATE-002 on the exact final main SHA before considering Task closure.",
       "previous_attempt_hash": "55118561a3191cb7726b1ba2e823048f619e2f2285e4d9feb69c224e3d485a21",
-      "attempt_hash": "2575472758a2f164ae06339a2e8edec80ea5a3d687fe78214f540bce9ed34470"
+      "attempt_hash": "e92e643c410c8e9456ade39dba79e661b8437ef9e5edb381e83b7252869be17a"
+    },
+    {
+      "attempt_id": "WP-IDENTITY-001-STEP-007",
+      "started_at": "2026-12-09T14:55:30.146Z",
+      "ended_at": "2026-12-09T15:05:30.146Z",
+      "result": "partial",
+      "summary": "Completed the Project Mapping Engineer's single normal final mapping activation and produced MAP-WP-IDENTITY-001-001. The root map index and eleven existing canonical partitions were updated; system-architecture/deployment was inspected_no_change. All ten Task Work Logs and five overall-vision files were inspected; all ten Work Logs were present, readable and non-empty. The mapping traces eight source requirements to OUT-001, ACC-001..ACC-008, logical identity components/entities/interfaces/workflows, trust/risk/operations/decision boundaries and WP-IDENTITY-002..006 / granular children 007..016. PM-01..PM-07 and PM-T01..PM-T03 passed at documentation/map scope. ACC-008/GATE-004 is submitted for Senior Engineer's independent acceptance; no graph/product code/runtime was changed or claimed.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This MAP-WP-IDENTITY-001-001 root index, eleven existing map-partition additions, PM Work Log and canonical Task Status hand-back are committed atomically in the direct-main commit for this step; GitHub resolves the commit SHA after registration.",
+      "related_commits": [
+        "1c9a173640e60bdd978c71ec5ae359459e146a3f",
+        "7f1de06c9daf7238ec83e71bd41d9d927109091c",
+        "d5f32dbe23071212391781b7a0073685442fd284",
+        "277aca224aa1d11e63b6e24e1a1ecf27fb9ef331",
+        "69dc91a01a4289bd1b88e88a509d0c4754d3f156",
+        "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository/document map review only; the inspected 288-entry tracked tree had no product app/node runtime and no product device or host execution was performed.",
+      "model_revision_and_sha256": "Not applicable: no model or cryptographic identity implementation was selected or tested.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-004",
+          "kind": "documentation",
+          "name": "Project Mapping final identity traceability hand-back",
+          "command": "Manual mapping review of source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; all ten Work Logs, five overall-vision files, root index and twelve canonical partitions; verify MAP-WP-IDENTITY-001-001 across eleven updated partitions",
+          "result": "passed",
+          "environment": "same-assistant sequential role-scoped Project Mapping review; documentation scope only",
+          "run_id": null,
+          "url": null,
+          "note": "Mapping specialist hand-back completed. Senior Engineer's independent acceptance remains pending. No product runtime/API/security control was tested."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Senior Engineer independently audits MAP-WP-IDENTITY-001-001, all eleven partition paths and root index, ten role-log audit, PM-01..PM-07/PM-T01..PM-T03, ACC-008 and the implementation-vs-target boundary. Then accept/reject GATE-004 and ACC-008, complete SE-07, and run GATE-002 against the exact final main SHA. Do not mark the graph done until Senior accepts the map and final-SHA CI passes.",
+      "previous_attempt_hash": "e92e643c410c8e9456ade39dba79e661b8437ef9e5edb381e83b7252869be17a",
+      "attempt_hash": "fb3cd17ef49bcb051f3ff3fdf068c38e67474f3f8b676e12c9a95678be6e2fa7"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
+    "attempt_count": 7,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-IDENTITY-001-STEP-006",
+    "last_attempt_id": "WP-IDENTITY-001-STEP-007",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
@@ -802,7 +858,19 @@ No consultations have been requested or received. Any consultation must be speci
       "Production/Development/Tasks/WP-IDENTITY-001/idea-alignment-engineer/work-log.md",
       "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
       "Production/Development/dependency-graph.json",
-      "Production/Development/base-documents/safety-engineer/task-reports.md"
+      "Production/Development/base-documents/safety-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
     ],
     "related_commits": [
       "7f1de06c9daf7238ec83e71bd41d9d927109091c",
@@ -810,11 +878,13 @@ No consultations have been requested or received. Any consultation must be speci
       "277aca224aa1d11e63b6e24e1a1ecf27fb9ef331",
       "69dc91a01a4289bd1b88e88a509d0c4754d3f156",
       "194526c2db5b432d67017f155770a53b46fcd817",
-      "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5"
+      "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5",
+      "1c9a173640e60bdd978c71ec5ae359459e146a3f"
     ],
     "tests_passed": [
       "Manual review of OUT-001 against source sections 9, 10, 14, 15, 17, 18, 19 and 28",
-      "Manual evidence review of OUT-001 §§1–16, ACC-001..ACC-008, QA Work Log, source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; Catalog/WBS roll-up reconciliation"
+      "Manual evidence review of OUT-001 §§1–16, ACC-001..ACC-008, QA Work Log, source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; Catalog/WBS roll-up reconciliation",
+      "Manual mapping review of source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; all ten Work Logs, five overall-vision files, root index and twelve canonical partitions; verify MAP-WP-IDENTITY-001-001 across eleven updated partitions"
     ],
     "tests_failed": [],
     "blocked_reason": null,
@@ -959,9 +1029,9 @@ No consultations have been requested or received. Any consultation must be speci
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
       "fixed_parameter_ids": [
@@ -1100,9 +1170,43 @@ No consultations have been requested or received. Any consultation must be speci
           "ACC-007",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "created",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+          "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+          "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+          "Production/Development/base-documents/safety-engineer/task-reports.md",
+          "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+          "Production/Development/task-catalog.md",
+          "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+          "Production/Development/dependency-graph.json",
+          "Production/task-decomposition/main-document.md"
+        ],
         "not_applicable_reason": null
       }
     ],
@@ -1133,7 +1237,7 @@ No consultations have been requested or received. Any consultation must be speci
       }
     ],
     "start_condition": "Direct graph prerequisites WP-INIT-002 and WP-ARCH-001 are both done and have validated, inspectable outputs. The canonical Task Status and ten role work logs are created under the fixed Tasks/WP-IDENTITY-001 workspace. Project Structure Engineer must complete the mandatory one-time path/ownership gate and Senior Engineer must accept it before Safety Engineer begins substantive OUT-001 authorship.",
-    "acceptance_summary": "Senior Engineer GATE-001 independently accepted OUT-001 checkpoints 1 and 2 and the QA acceptance review. ACC-001..ACC-007 are passed at the domain-baseline/specification scope; ACC-008 remains pending the final Project Mapping hand-back. GATE-003 is complete. GATE-004 and exact-final-main-SHA GATE-002 remain pending. WP-IDENTITY-001 remains in_progress.",
+    "acceptance_summary": "Safety, QA and Project Mapping have each completed their one normal role-scoped activation. Senior GATE-001 accepted ACC-001..ACC-007 at specification scope. Project Mapping completed MAP-WP-IDENTITY-001-001 across the root index and eleven existing canonical partitions; ACC-008/GATE-004 is submitted for Senior Engineer's independent final hand-back acceptance. Exact-final-SHA GATE-002 remains pending; graph stays in_progress.",
     "status_label_fa": "در حال اجرا — مدل هویت و تفکیک نقش‌ها در حال تکمیل",
     "notes": [
       "This is a parent domain-baseline/specification Task, not an implementation Task. No product code, UI, executable identity provider, authorization runtime or cryptographic control is claimed.",
@@ -1145,7 +1249,8 @@ No consultations have been requested or received. Any consultation must be speci
       "Project Structure Engineer completed its one normal activation and Senior Engineer accepted the structural path/ownership gate on main SHA 7f1de06c9daf7238ec83e71bd41d9d927109091c. No new base-document path or product source structure was needed; OUT-001 and OUT-002 reuse existing destinations.",
       "Safety Engineer completed its one normal activation in OUT-001 checkpoint 2. The checkpoint adds credential-purpose boundaries, lifecycle/revocation/recovery requirements, qualitative threat assessment, preventive/detective/containment/recovery requirements, privacy classification and nine owner-reserved decision groups. All safety conclusions are specification-level; no product control or runtime effectiveness is claimed. QA Testing Engineer is next; Project Mapping remains the mandatory final post-verification activation.",
       "QA Testing Engineer completed its one normal activation on the domain-baseline scope. The QA Work Log contains the ACC-001..ACC-008 traceability matrix, specification-level positive/negative/boundary cases, integration/regression review, implementation test boundary and a non-blocking source formatting observation at §19.1. No product runtime tests were run. Senior Engineer GATE-001 is next; Project Mapping GATE-004 remains final.",
-      "Senior Engineer GATE-001 passed after cross-checking the source, OUT-001, QA evidence, accepted prerequisites, child boundaries and Catalog Parent-to-execution-child roll-up. WP-IDENTITY-001 is not itself a registered roll-up parent; the registered identity roll-up parents are WP-IDENTITY-002..006 with children WP-IDENTITY-007..016. No graph edges/statuses changed. ACC-001..ACC-007 passed at specification scope; ACC-008 awaits Mapping."
+      "Senior Engineer GATE-001 passed after cross-checking the source, OUT-001, QA evidence, accepted prerequisites, child boundaries and Catalog Parent-to-execution-child roll-up. WP-IDENTITY-001 is not itself a registered roll-up parent; the registered identity roll-up parents are WP-IDENTITY-002..006 with children WP-IDENTITY-007..016. No graph edges/statuses changed. ACC-001..ACC-007 passed at specification scope; ACC-008 awaits Mapping.",
+      "Project Mapping completed its one normal activation and appended MAP-WP-IDENTITY-001-001 to the existing root index and eleven canonical partitions. System-architecture/deployment was inspected_no_change because no approved target/runtime/deployment change exists. All ten Task Work Logs and all five overall-vision files were inspected; no missing/unreadable/empty role log found. No graph/Catalog/source/product file changed. ACC-008/GATE-004 submitted to Senior Engineer; exact-final-SHA GATE-002 pending."
     ]
   },
   "expected_output_paths": [
@@ -2233,9 +2338,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Identify all relevant current and planned components.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Mapped the current repository artifacts and planned principal, owner, network, device, node and role components with downstream package owners; target concepts are not represented as implemented modules."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2244,9 +2370,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Inspect and state actual current status from real files, code or behavior.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "The pinned, non-truncated 288-entry tracked tree contains no product source project, identity runtime, account service, node registry, auth middleware, credential issuer, key store, validator or verifier runtime. Manifest remains pending_decision."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2255,9 +2402,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Trace inputs, outputs, owners and consumers.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Mapped source/domain producers and consumers across principal/owner/network/node admission, role grants, credential purposes, lifecycle, validator/verifier eligibility, wallet/treasury and privacy/audit boundaries."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2266,9 +2434,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Map component links, contracts, data flows and control flows.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Added seven logical producer/consumer interfaces, five lifecycle/admission/committee workflows, eight trust boundaries and six downstream impact records; no wire protocol, API, DB schema or cryptographic interface was invented."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2277,9 +2466,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Reference actual repository paths, source sections and evidence.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "The root index and eleven updated partitions cite repository paths, source sections, current baseline and evidence. All ten Task Work Logs and five overall-vision files were inspected and logged."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2288,9 +2498,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "All twelve pre-existing map partitions were inspected; eleven updated, system-architecture/deployment explicitly inspected_no_change. All ten Work Logs were present, readable and non-empty; no duplicate, orphan, empty placeholder or alternate map file."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2299,9 +2530,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
       "expected_result": "The canonical fixed check is applied within the WP-IDENTITY-001 scope and supported by inspectable paths, source sections or observed repository results.",
       "evidence_required": "Record exact repository-relative paths, source sections or reproducible command/result; distinguish review from executable product verification.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "MAP-WP-IDENTITY-001-001 traces source requirements to OUT-001, ACC-001..008, logical components/entities/interfaces/workflows, evidence and downstream owners, separating target state from observed implementation."
     },
     {
       "role_id": "project-structure-engineer",
@@ -2475,9 +2727,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Trace source §§9, 10, 14, 15, 17, 18, 19 and 28 to identity requirements, outputs and acceptance criteria.",
       "expected_result": "Each source requirement has a unique trace to the domain baseline, acceptance evidence and downstream owner.",
       "evidence_required": "Project Mapping requirements/traceability and tests/acceptance partitions.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Eight identity requirements traced from source §§9.3/10/14–19/28 to OUT-001, acceptance criteria, downstream package owners and evidence."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2486,9 +2759,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Map principals, owners, devices, network nodes, roles, credential purposes, trust boundaries and logical producer/consumer interfaces.",
       "expected_result": "The map separates current repository evidence from target identity design and does not invent an API, database or cryptographic mechanism.",
       "evidence_required": "Project Mapping context, components/ownership, domain model and interfaces partitions.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Principal, Network Owner, Network, device, node, four protocol/node roles, credential purpose, wallet/treasury, trust boundaries and logical producer/consumer interfaces are mapped without invented protocols or schemas."
     },
     {
       "role_id": "project-mapping-engineer",
@@ -2497,9 +2791,30 @@ No consultations have been requested or received. Any consultation must be speci
       "check": "Preserve WP-IDENTITY-002 through WP-IDENTITY-006 and their granular child ownership while recording unresolved identity, key, Sybil, privacy and legal decisions.",
       "expected_result": "Downstream task responsibility remains explicit; no owner-reserved decision is silently approved and no future Task workspace is created.",
       "evidence_required": "Project Mapping child traceability, decision and change-impact partitions plus identity WBS.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/qa-testing-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/03-orders-delivery-identity-and-settlement.md",
+        "Production/Development/dependency-graph.json",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "WP-IDENTITY-002..006 and granular children 007..016 preserved; nine owner-reserved decision groups remain open and no child workspace was created."
     }
   ]
 }

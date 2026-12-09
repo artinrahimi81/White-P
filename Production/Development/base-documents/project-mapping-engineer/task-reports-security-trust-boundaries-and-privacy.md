@@ -414,3 +414,60 @@ OUT-002 is threat analysis and proposed control guidance. No structured prompt a
 **Owner decisions open:** consent/disclosure text, data retention/residency, legal basis, cryptographic/key lifecycle, node identity/attestation, runtime isolation and confidential-compute guarantee. No selection is made here.
 
 **Evidence:** `Production/Development/base-documents/safety-engineer/task-reports.md`; `Production/Development/Tasks/WP-AI-TASK-001/safety-engineer/work-log.md`; source §§6.2 and 28.1–28.5; WBS WP-AI-TASK-005/012/013.
+
+## WP-IDENTITY-001 — Identity, ownership, role and credential trust boundaries — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Evidence baseline:** main `1c9a173640e60bdd978c71ec5ae359459e146a3f`; OUT-001 checkpoints 1–2; source §§9.3, 10, 14.3, 15.2–15.3, 17–19 and 28.1–28.5. This section records specification-level threats and requirements, not implemented controls or an operational security assessment.
+
+### Identity assets and trust boundaries
+
+| Boundary ID | Assets / actors | Trust crossing and threat | Required outcome / owner |
+|---|---|---|---|
+| `MAP-WP-IDENTITY-001-TB-001` | Principal, Network Owner, Network Identity and management records | A user-controlled alias, device label or wallet address is treated as proof of owner/principal identity. | Require distinct principal/owner/network relationships and evidence; identity schema/proof details WP-IDENTITY-002 (007/008). |
+| `MAP-WP-IDENTITY-001-TB-002` | Device/host, node instance and network membership | Host possession/identifier is treated as proof of a person, owner or admitted node role. | Separate host, node identity and network admission; unverified claims remain pending/rejected; WP-IDENTITY-002/005. |
+| `MAP-WP-IDENTITY-001-TB-003` | Co-hosted Compute Node, Full Node, Validator, Task Verifier and wallet processes | One role credential or privilege is reused across co-located services. | Purpose-bound credentials and independent authorization/eligibility/accounting; WP-IDENTITY-003/004 (009–012). |
+| `MAP-WP-IDENTITY-001-TB-004` | Blockchain consensus and AI Task Verification | A task-review signature is accepted as consensus authority or a validator identity is accepted as order-verification authority. | Preserve distinct roles, evidence and consumers; WP-IDENTITY-004/006 and relevant blockchain/verification tasks. |
+| `MAP-WP-IDENTITY-001-TB-005` | Credential lifecycle authority and distributed consumers/caches | Stale consumer accepts a rotated, suspended or revoked credential, or recovery silently restores unrelated roles. | Effective state, propagation and fail-closed handling must be auditable; WP-IDENTITY-005 (013/014). |
+| `MAP-WP-IDENTITY-001-TB-006` | Human/organization ownership proof, verifier committees and common-control evidence | Sybil/collusion, common ownership or conflict-of-interest enables disproportionate or conflicted verification/validator influence. | Record ownership/common-control constraints and committee independence; WP-IDENTITY-006 (015/016) and governance owners. |
+| `MAP-WP-IDENTITY-001-TB-007` | Restricted identity evidence, role metadata, secrets and audit data | Excess identity data disclosed to peers/committees/logs, or secrets copied into telemetry/public ledger. | Purpose limitation, least disclosure, data-class separation and secret redaction; WP-IDENTITY-006/016 and privacy/operations tasks. |
+| `MAP-WP-IDENTITY-001-TB-008` | Wallet/treasury and other role credentials | Wallet address or management credential is treated as universal identity or financial authority is inherited from node/owner status. | Keep wallet and treasury authority purpose-specific and separate; wallet/security owners. |
+
+### Threat and residual-risk register
+
+Likelihood and impact below are qualitative design-level assessments from OUT-001; confidence is lower where no proof, custody or enforcement method has been selected. These are not empirical frequencies or observed deployed vulnerabilities.
+
+| Risk ID | Scenario | Likelihood | Potential impact | Map disposition / downstream |
+|---|---|---|---|---|
+| `ID-R01` | Alias, wallet address, device label or user-controlled identifier accepted as identity/ownership/authorization proof. | Medium | High | Denial and clear proof boundary required; WP-IDENTITY-002/004. |
+| `ID-R02` | Cross-role credential/permission reuse on one host. | Medium | Critical | Separate role/key purpose and independent authorization required; WP-IDENTITY-003/004. |
+| `ID-R03` | Common owner or coordinated operator controls multiple apparent nodes to gain excess validator/verifier influence. | High | Critical | Ownership/common-control and concentration assurance required; mechanism remains open; WP-IDENTITY-006. |
+| `ID-R04` | Conflicted/colluding verifier participates or signs an outcome despite a prohibited relationship. | Medium | Critical | Independent committee/conflict checks required; selection and evidence controls remain open; WP-IDENTITY-006. |
+| `ID-R05` | Stale consumer accepts a suspended/revoked credential after its effective point. | Medium | High | Revocation propagation, stale-state detection and fail-closed outcomes required; WP-IDENTITY-005. |
+| `ID-R06` | Shared-host compromise crosses role boundaries and exposes several credentials/authorities. | Medium | Critical | Separate authority and containment/recovery per role; isolation mechanism unselected; WP-IDENTITY-003/004/005. |
+| `ID-R07` | Excess identity/ownership/recovery information disclosed to peers, committees or logs. | Medium | High | Minimum-attribute disclosure, redaction and policy controls required; legal/retention decisions open; WP-IDENTITY-006. |
+| `ID-R08` | Recovery, ownership transfer or device replacement hijacks a role or destroys historical attribution. | Medium | High | Re-establish evidence before authority restoration; preserve historical records; WP-IDENTITY-002/005/006. |
+
+### Control requirements versus current implementation
+
+**Required domain controls (proposed, not deployed):**
+- Separate principal, owner, device, node and role concepts and verify the relevant relationship before privileged activation.
+- Enforce least privilege per principal, role, resource, action and network context at the authoritative service boundary.
+- Bind credentials/signatures to a single purpose and role; reject cross-role credential use and implicit privilege inheritance.
+- Keep owner binding, node admission, Validator eligibility and Task Verification eligibility as separate decisions.
+- Preserve the source-defined two 100-member non-overlapping verification committees, conflict/common-ownership constraints and Pending Verification if a complete set cannot be formed.
+- Audit enrollment, owner/node binding, role grants/denials, rotation, suspension, revocation, recovery and committee decisions without logging raw credentials/private keys.
+- Contain an affected role without silently mutating another role's authority/history; restore only after an authorized evidence review.
+- Expose only minimum attributes to each consumer; keep private identity evidence, public role metadata, secrets and operational logs separate.
+
+**Current observed implementation:** no identity provider, account service, node registry, auth middleware, credential issuer, key store/custody service, validator service, committee selector, revocation worker, redaction pipeline or runtime enforcement code was found in the inspected tracked tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f`. No control effectiveness, Sybil resistance, independent committee operation or legal compliance is claimed.
+
+### Privacy and data classification
+
+| Data class | Examples | Boundary |
+|---|---|---|
+| Public/limited discovery | Public node ID, network membership/availability and explicitly exposed role metadata; display alias. | Expose only what the discovery/use case needs; alias is presentation only. |
+| Restricted identity/ownership | Principal attributes, owner/network/node proof, device binding, recovery request and conflict evidence. | Limit to authorized owner/reviewer workflow; prefer minimum derived attributes; no raw proof on the public ledger without an approved requirement. |
+| Secret authentication/signing material | Private keys, seed/recovery phrases, tokens and protected secrets. | Never in source control, ordinary forms, task logs, notifications, support messages or general telemetry. Custody remains undecided. |
+| Security/operational audit | Grants/denials, ownership changes, credential lifecycle and committee selection evidence. | Restrict access, redact unnecessary identity attributes and preserve integrity/attribution. Retention and deletion remain open. |
+
+**Owner-reserved privacy decisions:** legal basis, consent/disclosure language, retention/deletion period, data residency and cross-border transfer remain unresolved. No privacy policy or cryptographic mechanism is selected by this mapping.

@@ -162,3 +162,42 @@ Provider-owned content cannot override platform/system policy. Customer values r
 - `MAP-DT-CTX-003` — current observed versus target-specified state.
 
 **Evidence:** `Production/task-decomposition/main-document.md` §§6.1–6.3, §7 and §28.2; OUT-001/OUT-002; WBS WP-AI-TASK-002..005.
+
+## WP-IDENTITY-001 — Identity principal, network ownership and node-role context — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Pinned mapping baseline:** `artinrahimi81/White-P`, `main`, commit `1c9a173640e60bdd978c71ec5ae359459e146a3f`.  
+**Authoritative source:** `Production/task-decomposition/main-document.md`, blob `5253d29bd2f70043719777d6335200b498c81ffb`, §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5.  
+**Task output:** OUT-001 in `Production/Development/base-documents/safety-engineer/task-reports.md`, checkpoints 1 and 2. This is a conceptual source-to-domain context map, not an implemented identity service.
+
+### Identity actors and system context
+
+| Context element | Logical identity / responsibility | Relationship and relying boundary | Current status |
+|---|---|---|---|
+| Human/account principal | Person or organizational principal using or administering WHITE-P. | May receive domain roles; principal identity is not the same as a device or node identity. Exact account/org schema and provider are open. | Target/domain concept only; no account or identity-provider implementation found. |
+| Network Owner | Principal assigned the source-defined network ownership/management responsibility. | Owns network configuration and management records; does not automatically own every participant's device or private role credentials. | Domain requirement; no management runtime found. |
+| Network | Network ID/identity and configuration boundary. | Contains admitted node membership and management metadata; owner association and node membership are separate relationships. | Source-defined concept; no network registry runtime found. |
+| Device / host | Physical computer hosting application or one or more node processes. | May host multiple logical roles, but device possession or ID is not proof of human identity, network ownership or role authorization. | Conceptual boundary; hardware attestation/provider not selected. |
+| Node instance | Technically distinguishable participant admitted to a network. | Has its own node identity and membership evidence; may expose one or more separate role assignments. | Domain requirement; no node identity registry/runtime found. |
+| AI Compute Node | Executes an assigned model stage and transfers permitted intermediate output in the AI Compute Network. | Does not acquire ledger consensus, wallet-spend or task-verification authority from compute participation. | Target role; no compute node runtime found. |
+| Blockchain Full Node | Participates in ledger synchronization and protocol-defined transaction/block validation. | Full-node operation does not imply validator consensus signing. | Target role; no full-node service found. |
+| Blockchain Validator | Performs the separately governed blockchain consensus role under validator eligibility/lifecycle. | Has its own role identity, eligibility/stake/accounting and consensus purpose. | Target role; no validator service or approved protocol implementation found. |
+| AI Task Verification Node | Reviews source-defined order/delivery/reputation/reward evidence and signs a verification result. | Business/task verification is distinct from model execution and blockchain consensus. | Target role; no verifier service/committee selector found. |
+| Wallet / treasury authority | Financial signing and separately governed treasury authority. | Wallet address is not a universal human, owner, device or node identity; wallet/treasury key purpose is distinct from other roles. | Target domain boundary; no wallet/key custody runtime found. |
+| Display alias | Human-readable label for a network/node participant. | Presentation only; never authentication, authorization, ownership proof or unique credential. | Source-aligned constraint; no alias service behavior verified. |
+
+### Context flows and trust boundaries
+
+1. A principal creates or manages a network under a Network Owner assignment; the network retains a distinct Network ID and management record.
+2. A participant identifies the target network, supplies the source-required admission request/evidence, completes resource/hardware review, receives owner approval and has a node registered. A display alias cannot replace any admission proof.
+3. A device/host may run more than one node role, but each role remains independently attributable, eligible and authorized.
+4. Compute execution, blockchain ledger/consensus, and order/task verification are separate responsibility domains. A signed task-verification result may be consumed by settlement workflow; it is not itself a consensus decision.
+5. Wallet/treasury operations rely on their own financial authority boundary; they do not inherit authority from the Network Owner or node roles.
+
+### Current versus target state
+
+- **Current observed:** repository contains process/domain documents, Python validation tools/tests, GitHub workflow definitions and a Windows build manifest. The exact recursive tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f` has 288 entries and is not truncated; no application product source, account/identity runtime, node registry, auth service, blockchain node, validator or task-verifier executable was found.
+- **Target specified:** distinct principal, owner, network, device, node and role identities; evidence-backed owner/network/node linkage; purpose-separated authority and lifecycle requirements.
+- **Not selected:** identity provider, principal/account schema, node ID format/issuer, ownership proof/attestation, cryptographic profile, credential custody, deployment topology, revocation protocol or legal/privacy policy.
+- **Confidence:** high for source-defined role separation and alias restriction; conceptual entity realization/cardinality is not a deployed schema and remains subject to identity child-task contracts.
+
+**Cross-partition trace:** detailed components/owners are in `task-reports-components-and-ownership.md`; conceptual entities in `task-reports-domain-model-data-and-persistence.md`; logical producer/consumer boundaries in `task-reports-interfaces-contracts-and-dependencies.md`; lifecycle in `task-reports-workflows-and-state-machines.md`; security boundaries in `task-reports-security-trust-boundaries-and-privacy.md`.

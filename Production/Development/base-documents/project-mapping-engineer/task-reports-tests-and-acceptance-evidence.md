@@ -304,3 +304,43 @@ The downstream child acceptance evidence must cover hardware probe and missing/s
 
 **Executed:** exact-main repository CI on baseline SHA 47a2f04503319f0646c34b0350cab2a097d07a0c (11 steps passed).  
 **Not executed:** domain-specific unit tests; parser/order/version integration tests; security/penetration tests; distributed-compute tests; Windows Build/Publish, executable Smoke Test, Artifact verification and Runtime Acceptance. QA/Safety work was manual document review, not independent test execution.
+
+## WP-IDENTITY-001 — Identity acceptance and test-evidence map — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Baseline:** main `1c9a173640e60bdd978c71ec5ae359459e146a3f`; Task Status schema 1.4 and QA/Safety/Senior work logs reviewed; source blob `5253d29bd2f70043719777d6335200b498c81ffb`. This register separates manual specification review, repository CI and future executable product evidence.
+
+### Acceptance-to-evidence register
+
+| Criterion | Current domain evidence | QA review evidence | Downstream executable proof boundary |
+|---|---|---|---|
+| ACC-001 — principal/entity taxonomy | OUT-001 §§1–4; MAP identity context/components/domain entries. | QA-P01, QA-N03; Senior GATE-001 accepted. | Schema and identity-record tests in WP-IDENTITY-002/007/008. |
+| ACC-002 — owner/network/node binding and alias | OUT-001 §3; source §§9.3/10; membership/alias constraints. | QA-P02, QA-N01/02/07. | Ownership-proof, node admission and recovery tests in WP-IDENTITY-002/005. |
+| ACC-003 — role authorization/concurrent roles | OUT-001 §§4/9; separate owner/compute/full-node/validator/task-verifier/wallet/treasury purposes. | QA-P03..P07, QA-N04..N06, QA-B01. | Detailed resource/action allow-deny and enforcement tests in WP-IDENTITY-004/011/012. |
+| ACC-004 — credential/key-purpose separation | OUT-001 §9; cryptographic/custody choices remain open. | QA-N04..N06, QA-B01. | Key-purpose, signature-domain and key-isolation tests in WP-IDENTITY-003/009/010 after owner-approved profile. |
+| ACC-005 — lifecycle | OUT-001 §10; validator and verifier state dimensions distinct. | QA-N08, QA-B04..B07. | Enrollment/rotation/suspension/revocation propagation and historical-signature tests in WP-IDENTITY-005/013/014. |
+| ACC-006 — ownership/Sybil/collusion/concentration/conflict | OUT-001 §§5–6, 11–14; 100+100 independent committees and open mechanism decisions. | QA-B02/B03 and threat review. | Ownership-proof, common-control, conflict, committee-selection and adversarial tests in WP-IDENTITY-006/015/016 and relevant validator tasks. |
+| ACC-007 — minimization/privacy/failure boundaries | OUT-001 §§12–14; privacy classes and open legal/retention decisions. | QA-B08 and security-boundary review. | Enforcement, redaction, data-access, retention and privacy tests remain with security/privacy/implementation children. |
+| ACC-008 — downstream/current-vs-target ownership | Catalog/WBS identity grouping; this mapping's component/domain/decision/impact cross-links and final register entry. | QA child ownership review; Senior GATE-001 roll-up reconciliation. | Senior Engineer final review of GATE-004 and exact-main-SHA GATE-002. Children WP-IDENTITY-002..006 and granular WP-IDENTITY-007..016 remain separately owned. |
+
+### QA specification-review cases (not product tests)
+
+The QA Work Log contains 23 enumerated manual document/contract cases: 7 positive (QA-P01..P07), 8 negative (QA-N01..N08) and 8 boundary (QA-B01..B08). These cases validate that OUT-001 states the expected domain outcome; they are not executed against a product runtime. The QA commit summary described 24 cases, while the actual enumerated matrix contains 23; the Work Log's case rows are the authoritative count.
+
+- Positive coverage: principal/network ownership separation; approved node join; assigned compute role; full-node ledger role; validator role; task-verifier role; wallet versus network-management authority.
+- Negative coverage: alias-as-proof, wallet-address-as-universal-identity, host-as-person/owner, cross-role credential misuse, Full Node-as-Validator, Validator-as-verifier and verifier-as-validator, missing/conflicting owner proof, use after effective revocation.
+- Boundary coverage: multiple roles on one host; independent 100+100 committees; insufficient/overlapping committee sets; validator lifecycle; single-role suspension on shared host; pre/post-revocation historical signature status; device/credential recovery; public/restricted/secret/audit data boundaries.
+
+### Exact-SHA repository CI evidence
+
+| Commit SHA | Run ID / URL | Result | Scope |
+|---|---|---|---|
+| `69dc91a01a4289bd1b88e88a509d0c4754d3f156` | 48318887022 — `https://github.com/artinrahimi81/White-P/actions/runs/48318887022` | Failed | 74 unit tests and pre-root checks passed; repository-root Graph Guard failed to parse Task Status because the JSON fence contained literal escaped line breaks. Failure preserved. |
+| `194526c2db5b432d67017f155770a53b46fcd817` | 48319338776 — `https://github.com/artinrahimi81/White-P/actions/runs/48319338776` | Success | All seven repository-quality workflow steps passed after Task Status Markdown/JSON correction. |
+| `f6eb9dc81b5b972b614febcf63a20bc5b81aaac5` | 48326840969 — `https://github.com/artinrahimi81/White-P/actions/runs/48326840969` | Success | All seven repository-quality workflow steps passed for the QA checkpoint. |
+| `1c9a173640e60bdd978c71ec5ae359459e146a3f` | 48328507836 — `https://github.com/artinrahimi81/White-P/actions/runs/48328507836` | Success | All seven repository-quality workflow steps passed for the Senior Engineer GATE-001 checkpoint. |
+
+The successful runs validate repository/task-record quality at their exact source SHAs. They do not prove an executable Windows application, account/identity runtime, node admission, role authorization, key isolation, revocation service, committee selection, Sybil resistance or product security effectiveness.
+
+### Explicitly unperformed product verification
+
+No executable identity unit/integration tests, API contract tests, authorization privilege-escalation tests, key rotation/revocation runtime tests, committee-selector simulations, validator-node tests, Sybil/collusion adversarial tests, privacy enforcement tests, Windows Build/Publish, application Smoke Test or Artifact verification were run for this domain-baseline Task. Those require downstream implementation and, where specified, owner-approved identity/cryptographic decisions and real node/device/runtime environments.

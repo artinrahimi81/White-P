@@ -285,3 +285,46 @@ These elements are conceptual/source-defined or task-specified target concepts; 
 No data store, document format, table/column, index, serialization format, ORM, encryption-at-rest profile, retention period, backup/deletion contract or migration is selected or implemented by this Task. These elements are domain concepts only.
 
 **Evidence:** source §§6.1–6.3; OUT-001 §§1, 4–6, 13, 16; WBS WP-AI-TASK-006/007/008/009/011.
+
+## WP-IDENTITY-001 — Identity principal, role and credential domain model — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Model boundary:** conceptual domain map derived from OUT-001 checkpoints 1–2 and source §§9.3, 10, 14.3, 15.2–15.3, 17–19 and 28.1–28.5. This is not a database schema, ORM model, API DTO, migration, cryptographic profile or approved persistence design.
+
+### Conceptual entities and relationships
+
+| Element ID | Concept | Supported meaning / invariant | Relationships and logical owner | Evidence state |
+|---|---|---|---|---|
+| `MAP-WP-IDENTITY-001-DOM-001` | Account / principal | Human or organization principal that can act in one or more domains. Exact account type and stable identifier remain unspecified. | May receive Network Owner, operator, customer/provider or protocol-role assignments under each owning domain. | Source/domain concept; schema unknown. |
+| `MAP-WP-IDENTITY-001-DOM-002` | Network Owner assignment | Principal assigned the source-defined network management/ownership responsibility. | Links a principal to a Network and its management records; does not imply custody of every node's private keys. | Source-defined responsibility; assignment schema unknown. |
+| `MAP-WP-IDENTITY-001-DOM-003` | Network / Network Identity | Network ID/identity and associated configuration/membership context. | Managed under the owner boundary; admitted nodes are associated with the network through a separate membership relationship. | Source-defined concept (§9.3/§10); persistence unknown. |
+| `MAP-WP-IDENTITY-001-DOM-004` | Device / host | Physical computer that may host a desktop app and multiple logical node roles. | Hosts process/node instances; device identity does not prove a person, owner or role credential. | Conceptual boundary; hardware identity method unknown. |
+| `MAP-WP-IDENTITY-001-DOM-005` | Node instance identity | Technically distinguishable node admitted to a network, with its own membership and role evidence. | Relates a device/host to network membership and one or more separately represented roles. | Domain requirement; node ID format/issuer unknown. |
+| `MAP-WP-IDENTITY-001-DOM-006` | Node role assignment | One explicit role such as Compute Node, Blockchain Full Node, Validator or AI Task Verification Node. | Has role-specific responsibility, eligibility, authority, accounting and lifecycle; co-location does not merge them. | Source-defined role taxonomy; role record schema unknown. |
+| `MAP-WP-IDENTITY-001-DOM-007` | Credential purpose | Logical authority context for principal/management, compute, full-node, validator, task-verifier, wallet or treasury operations. | Must be accepted only by its intended role/action boundary; key/credential reuse is not assumed. | Domain requirement; credential format and algorithms unknown. |
+| `MAP-WP-IDENTITY-001-DOM-008` | Display alias | Human-readable presentation label for a participant or node. | May be displayed against a node/network profile; cannot establish authentication, authorization, ownership or unique identity. | Source-aligned constraint; uniqueness/storage behavior unselected. |
+| `MAP-WP-IDENTITY-001-DOM-009` | Wallet / treasury authority | Financial signing/asset authority with its own purpose and authorization boundary. | Not equivalent to Account, Network Owner, device, node or protocol-role identity. | Domain boundary; wallet/key schema and custody unknown. |
+| `MAP-WP-IDENTITY-001-DOM-010` | Identity / role lifecycle state | Domain state of a claim, identity or particular role credential. | Enrollment, active, rotation, suspended, revoked and recovery-pending outcomes must be distinct from validator-specific and verifier-eligibility states. | Domain requirement; exact persisted state model unknown. |
+| `MAP-WP-IDENTITY-001-DOM-011` | Validator eligibility / lifecycle | Validator-specific registration, participation, exit, unbonding, suspension and protocol penalty states. | Consumed by the separate Blockchain Validator/Consensus domain; not copied to ordinary account or compute-node state. | Source-defined lifecycle (§18); protocol implementation unknown. |
+| `MAP-WP-IDENTITY-001-DOM-012` | Task-verifier eligibility / committee membership | Separate verifier role eligibility and assignment to an order-review committee. | Consumed by Task Verification and settlement workflows; independent from model execution and blockchain consensus. | Source-defined committee constraints (§19); selection/storage implementation unknown. |
+
+### Relationship and cardinality boundaries
+
+1. A Network Owner assignment relates a principal to a Network; the source assigns network-creation/management responsibility but does not define an account schema or a cardinality beyond that responsibility.
+2. A Network contains admitted node membership; a device/host is not itself the owner or universal identity of every process it hosts.
+3. A node instance may host multiple logical roles, but each role must remain separately attributable for credential purpose, permissions, eligibility, stake/collateral, rewards, penalties and trust.
+4. Compute Node, Blockchain Full Node, Validator and AI Task Verification Node are different role concepts; no single generic `node_role` field or shared credential is assumed.
+5. A display alias is not a foreign key, proof, authentication token or authorization grant.
+6. Wallet and treasury signing authority is separate from network management and node-role authority.
+7. Identity credential lifecycle, network admission, validator participation and task-verifier eligibility are distinct state dimensions.
+8. No mandatory unique identifier format, multiplicity, cascade behavior, database key, event-sourcing rule or persistent representation is asserted unless a later child contract explicitly approves it.
+
+### Data classification and persistence boundary
+
+- Public/limited-discovery data: only the role/network/node metadata intentionally exposed to authorized network discovery; alias is display-only.
+- Restricted identity/ownership data: person/organization attributes, owner-to-network/node proof, device binding, recovery and conflict evidence; consumers receive only minimum authorized attributes.
+- Secret credential data: keys, tokens and recovery secrets; no value is to be placed in repository files, ordinary logs or public-chain records.
+- Security/audit data: role grant/denial, ownership changes, rotation, suspension/revocation, recovery and verifier-selection decisions; redact secrets and unnecessary private attributes.
+
+No database/table/column, schema, serialization, ORM, storage provider, encryption-at-rest profile, retention period, backup/deletion contract or migration is selected or evidenced. The exact schema and key relationships remain assigned to WP-IDENTITY-002/003/004/005/006 and their children.
+
+**Current state:** only source and domain documents are present; no product domain model, account table, node registry, credential object, role assignment service or persistence code was found in the tracked tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f`.

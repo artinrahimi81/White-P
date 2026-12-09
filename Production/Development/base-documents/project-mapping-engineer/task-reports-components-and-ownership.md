@@ -417,3 +417,41 @@ Accordingly, all actors and relationships in this section are **source-defined o
 Provider ownership does not confer platform instruction authority. AI-compute participation does not imply blockchain-validator authority. Exact API, storage, deployment and transactional boundaries remain unassigned/unselected in this Task.
 
 **Current observed:** OUT-001/OUT-002, QA matrix, WBS, Task Status and role records. **Target specified:** the ten logical responsibilities above. **Not claimed:** C4 containers/code components, classes, functions, API endpoints, DB migrations, deployment artifacts or product runtime.
+
+## WP-IDENTITY-001 — Identity logical components and ownership map — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Evidence baseline:** main `1c9a173640e60bdd978c71ec5ae359459e146a3f`; OUT-001 checkpoints 1–2; QA Work Log and identity WBS. Component names below are logical responsibilities, not observed code modules, processes, containers or deployed services.
+
+### Identity component registry
+
+| Component ID | Logical component / responsibility | Accountable domain and downstream owner | Producers / consumers | Current implementation state |
+|---|---|---|---|---|
+| `MAP-WP-IDENTITY-001-CMP-001` | Principal / account identity boundary | Identity domain; schema and principal/device/node relationships in WP-IDENTITY-002 (children 007/008). | Human/organization principal → Network Owner assignment, membership and role-grant domains. | Conceptual requirement only; no account or identity-provider service found. |
+| `MAP-WP-IDENTITY-001-CMP-002` | Network ownership and management authority | Network Management / Ownership; WP-IDENTITY-001 baseline and WP-IDENTITY-002/004 detail. | Owner principal → network configuration, membership decisions and coordinator authority. | Source-defined responsibility; no management-plane implementation found. |
+| `MAP-WP-IDENTITY-001-CMP-003` | Device, node-instance and network membership identity | Identity/Network Admission domain; WP-IDENTITY-002 (007/008), with network-join tasks as consumers. | Device/host and admission evidence → registered node identity/membership → schedulers and network services. | Domain requirement only; no node registry, attestation or admission runtime found. |
+| `MAP-WP-IDENTITY-001-CMP-004` | Role taxonomy and authorization boundary | Role-owning domains; detailed resource/action policy and enforcement in WP-IDENTITY-004 (011/012). | Role admission/eligibility → Compute Operations, Blockchain Operations, Validator Center, Task Verification, Wallet/Treasury. | Role distinctions and non-inheritance specified; no authorization middleware or enforcement code found. |
+| `MAP-WP-IDENTITY-001-CMP-005` | Credential and key-purpose separation | Security/identity key domain; WP-IDENTITY-003 (009/010). | Purpose-specific credential assertion → only its assigned role/action context. | Requirements documented; no credential issuer, key store, signature service or custody implementation found. |
+| `MAP-WP-IDENTITY-001-CMP-006` | Identity and role lifecycle / revocation coordination | Identity lifecycle domain; WP-IDENTITY-005 (013/014). | Enrollment, activation, rotation, suspension, revocation and recovery decisions → network, validator, verifier and financial consumers. | State/transition requirements documented; no lifecycle runtime or propagation service found. |
+| `MAP-WP-IDENTITY-001-CMP-007` | Ownership assurance, common-control, Sybil and conflict-of-interest domain | Trust / eligibility domain; WP-IDENTITY-006 (015/016), validator and verification consumers. | Ownership/binding evidence and eligibility observations → validator/verifier selection and trust decisions. | Threat/outcome requirements documented; proof and anti-Sybil mechanism remain open. |
+| `MAP-WP-IDENTITY-001-CMP-008` | Identity-data classification and security audit boundary | Safety/privacy and operations domains; WP-IDENTITY-006/016 plus security/operations tasks. | Restricted identity evidence, public role metadata, secrets and audit events → authorized minimum-disclosure consumers. | Classification and handling requirements only; no telemetry, redaction or policy-enforcement runtime found. |
+
+### Ownership and hand-off matrix
+
+| Domain concern | Parent baseline | Granular implementation / contract owner | Explicit boundary |
+|---|---|---|---|
+| Principal/account/device/node domain and proof/binding | WP-IDENTITY-001 | WP-IDENTITY-002 → WP-IDENTITY-007/008 | No identity provider, ID format, proof issuer or attestation mechanism chosen here. |
+| Role-to-key purpose/signing and key lifecycle | WP-IDENTITY-001 | WP-IDENTITY-003 → WP-IDENTITY-009/010 | No cryptographic profile, custody or hardware-protection choice. |
+| Resource/action authorization and authoritative enforcement | WP-IDENTITY-001 | WP-IDENTITY-004 → WP-IDENTITY-011/012 | Parent defines role non-inheritance; detailed allow/deny policy and enforcement remain child-owned. |
+| Enrollment, rotation, suspension, revocation and historical signature validation | WP-IDENTITY-001 | WP-IDENTITY-005 → WP-IDENTITY-013/014 | Parent specifies safe outcomes; exact protocol fields/propagation are downstream. |
+| Ownership proof, conflict model, Sybil/privacy and appeal decisions | WP-IDENTITY-001 | WP-IDENTITY-006 → WP-IDENTITY-015/016 | Required outcomes are recorded; mechanism/thresholds/legal decisions remain open. |
+
+The five numbered packages WP-IDENTITY-002..006 are downstream domain/implementation work packages. The Catalog's execution-child roll-up register separately registers each of these five as a roll-up parent for WP-IDENTITY-007..016. WP-IDENTITY-001 itself is not a registered execution-child roll-up parent.
+
+### Current versus target component state
+
+- **Current:** OUT-001, QA review, work logs, Task Status and map evidence exist as repository documents. The tracked tree contains no application product source project, executable target, identity module, account service, node registry, credential issuer, key store, authentication/authorization middleware, validator service or verifier service.
+- **Target:** the logical identity/ownership/role/credential/lifecycle components and producer/consumer boundaries above.
+- **Unknown:** deployment units, process/service boundaries, source roots, API names, persistence, message contracts, ownership of any future implementation module, key formats and technology.
+- **Evidence status:** all components are `source_defined`, `derived_domain_requirement` or `target_unspecified`; none is `verified_implemented`.
+
+**Trace cross-links:** principal/context `task-reports-system-context-and-stakeholders.md`; conceptual relationships `task-reports-domain-model-data-and-persistence.md`; logical contracts `task-reports-interfaces-contracts-and-dependencies.md`; security boundaries `task-reports-security-trust-boundaries-and-privacy.md`.

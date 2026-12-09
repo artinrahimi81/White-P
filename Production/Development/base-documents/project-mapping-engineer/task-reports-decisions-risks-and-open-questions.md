@@ -370,3 +370,42 @@ OUT-002 reports qualitative likelihood/impact by LOC-R01..LOC-R14; the risk labe
 - External-payment and USD metadata must not be misrepresented as settlement/token value.
 
 All decisions remain **open** and are not blockers to accepting this bounded domain baseline; they remain blockers to downstream functionality that depends on a specific answer. No technology, law, crypto, FX provider, retention value, data residency or SLO is approved by this map.
+
+## WP-IDENTITY-001 — Identity decisions, risks and open questions — MAP-WP-IDENTITY-001-001 — 2026-12-09
+
+**Evidence baseline:** main `1c9a173640e60bdd978c71ec5ae359459e146a3f`; OUT-001 §§11–16; source §§9.3, 10, 14–19 and 28.1–28.5. This register records the nine unresolved identity decision groups and the eight qualitative risk scenarios from the Safety baseline. No decision is approved by being mapped here.
+
+### Owner-reserved and downstream decisions
+
+| Decision ID | Open decision | Why it remains open / required authority | Downstream ownership |
+|---|---|---|---|
+| `MAP-WP-IDENTITY-001-DEC-001` | Account/principal model, identity provider, stable identifier and account recovery authority. | Source distinguishes principals and roles but does not approve provider, account schema or recovery authority. Requires owner decision. | WP-IDENTITY-002 (007/008). |
+| `MAP-WP-IDENTITY-001-DEC-002` | Node identity format, issuance authority, ownership-proof source/assurance and owner-to-device binding. | No proof technology, hardware attestation or external registry is approved. | WP-IDENTITY-002 (007/008). |
+| `MAP-WP-IDENTITY-001-DEC-003` | Cryptographic algorithms/profile, public-key formats, signing context and key domain-separation mechanism. | This is a security-critical cross-component contract and cannot be selected by implementation convenience. | Owner-approved architecture; WP-IDENTITY-003 (009/010). |
+| `MAP-WP-IDENTITY-001-DEC-004` | Key generation, storage/custody, hardware protection, backup, recovery quorum, rotation and compromise authority. | No custody or hardware-protection decision is approved. | WP-IDENTITY-003 (009/010). |
+| `MAP-WP-IDENTITY-001-DEC-005` | Validator stake amount, entry/exit thresholds, unbonding and slashing/penalty thresholds. | Source requires validator eligibility/lifecycle but does not authorize numerical economic parameters in this Task. | Validator/reward/consensus work packages. |
+| `MAP-WP-IDENTITY-001-DEC-006` | Task-verifier stake/eligibility threshold, selection entropy source, common-owner concentration limit, Sybil-control mechanism and appeal procedure. | Source specifies the independent committee outcome, not the selection algorithm or thresholds. | WP-IDENTITY-006 (015/016) and verification-domain work packages. |
+| `MAP-WP-IDENTITY-001-DEC-007` | Conflict-of-interest evidence standard and permissible identity attributes for each consumer. | Domain requires conflict checks and privacy boundaries but not the accepted evidence/legal policy. | WP-IDENTITY-006 (015/016), verification and privacy owners. |
+| `MAP-WP-IDENTITY-001-DEC-008` | Privacy legal basis, consent, retention/deletion, data residency and cross-border disclosure. | Jurisdiction- and product-policy choices are not approved by the source sections reviewed. | Explicit owner/legal decision before production identity collection; privacy/security tasks. |
+| `MAP-WP-IDENTITY-001-DEC-009` | Identity continuity across ownership transfer, device replacement, network upgrades, role exit and historical evidence validation. | Attribution must be preserved, but exact transfer/continuity authority and procedure are delegated. | WP-IDENTITY-002/005 (007/008 and 013/014). |
+
+All nine decisions remain **open**. No identity provider, proof technology, cryptographic profile, custody model, stake amount, Sybil algorithm, legal basis, consent mechanism, retention period or data-residency decision is selected in this map.
+
+### Risk-register cross-reference
+
+| Safety risk ID | Mapped scenario | Qualitative likelihood / impact from OUT-001 | Open mitigation owner |
+|---|---|---|---|
+| `ID-R01` | Alias, wallet address, device label or user-controlled ID treated as identity/ownership/authorization proof. | Medium / High | WP-IDENTITY-002/004. |
+| `ID-R02` | Cross-role credential or permission reuse on one host. | Medium / Critical | WP-IDENTITY-003/004. |
+| `ID-R03` | Common owner/coordinated operator creates apparent nodes and gains disproportionate validator/verifier representation. | High / Critical | WP-IDENTITY-002/006 and validator governance. |
+| `ID-R04` | Conflicted/colluding verifier participates in a committee or signs a prohibited review. | Medium / Critical | WP-IDENTITY-006 and verification governance. |
+| `ID-R05` | Stale consumer accepts a rotated/suspended/revoked credential. | Medium / High | WP-IDENTITY-005. |
+| `ID-R06` | Shared-host compromise crosses role boundaries or exposes multiple role credentials. | Medium / Critical | WP-IDENTITY-003/004/005; platform/security tasks. |
+| `ID-R07` | Excess identity/ownership/recovery data is disclosed to peers, committees or logs. | Medium / High | WP-IDENTITY-006 and privacy/operations tasks. |
+| `ID-R08` | Recovery, transfer or device replacement hijacks a role or destroys historical attribution. | Medium / High | WP-IDENTITY-002/005/006. |
+
+Likelihood and impact are the qualitative design-level assessments in OUT-001; confidence is limited by the absence of an approved proof/custody/enforcement design. These entries are not observed exploitation, measured frequency, penetration-test findings or accepted residual risks.
+
+### Decision boundary
+
+The nine decisions remain prerequisites for the downstream functionality that depends on a specific answer; they do not prevent this bounded parent domain baseline from recording explicit requirements and safe-failure outcomes. Acceptance of this map does not mean any risk is closed or any legal/security decision is approved.
