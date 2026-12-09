@@ -366,3 +366,77 @@ Safety review examines owner authority, management assets, secrets, recovery and
 | §29 | Internet latency, heterogeneous hardware, node failure, owner-device centrality and benchmark limits. |
 
 **Review note:** This is the first substantive domain draft for WP-NET-CREATE-001. It intentionally leaves detailed model/partition, profiling, owner/secrets, transactional initialization and backup package deliverables to registered child work packages. It does not claim an implemented network or a selected technology.
+
+
+## 17. Safety Engineer review — owner, management and distributed-compute risk baseline
+
+**Scope and evidence boundary.** This is a design-level security, privacy, abuse, failure and trust-boundary assessment. It is not a penetration test, code audit, legal opinion or proof of an implemented control. No confirmed product-code vulnerability or incident was observed; the product network and identity runtime are not implemented in the inspected scope.
+
+### 17.1 Assets, actors and trust boundaries
+
+| Asset / actor | Security property and exposure | Boundary |
+|---|---|---|
+| Network identity, configuration and ownership records | Integrity, attributable changes, availability and recovery; management mutation is high consequence. | Authorized owner/management plane versus joining compute nodes. |
+| Owner principal and owner device | Authority tied to an accepted principal; device may be lost, shared or compromised. | Principal authority versus possession of the original computer. |
+| Compute-node identity and stage assignment | Authentic membership, least privilege, resource and revision eligibility. | Candidate/member node versus owner, validator, full node and verifier roles. |
+| Model manifest, exact revision and partition map | Provenance, integrity, licensing and revision consistency. | Accepted catalogue/provenance versus untrusted peer/artifact source. |
+| Prompts, customer input and intermediate activations | Confidentiality, integrity, purpose limitation and minimal retention. | User/task data versus every node that receives a stage payload. |
+| Management secrets and recovery material | Confidentiality, integrity, authorization, rotation and availability. | Protected recovery boundary versus public metadata, logs, peer payloads and on-chain records. |
+| Backups and management history | Integrity, version consistency, availability and attributable restoration. | Authorized recovery authority versus mere possession of a backup. |
+| Blockchain credentials and payout references | Separate signing purpose and financial authority. | Compute membership versus independent chain/wallet/treasury authority. |
+
+### 17.2 Threat and risk assessment
+
+Likelihood and impact are qualitative design assessments, not measured incident frequencies. Uncertainty is stated separately because services, controls and deployments have not been implemented or tested.
+
+| ID | Threat / failure scenario | Likelihood | Impact | Uncertainty | Required treatment / owner |
+|---|---|---|---|---|---|
+| SR-01 | Owner-account takeover, weak owner proof or owner-device impersonation. | Medium | Critical | High: identity provider, proof and recovery authority are open. | Strong owner authentication/authorization, separate principal/device evidence, attributable changes and revocation. WP-NET-CREATE-004; owner decision. |
+| SR-02 | Node impersonation, replay or duplicate enrollment/creation operation. | Medium | High | High: proof and message protocol are open. | Unique operation context, replay/duplicate protection, verifiable node identity and idempotent reconciliation. WP-NET-CREATE-004/005. |
+| SR-03 | Malicious/compromised compute node observes, retains or exfiltrates input/intermediate activations. | Medium–High | High to Critical, data-dependent | High: data classification, consent and confidentiality guarantees are open. | Minimize input, disclose distributed processing, restrict stage context and retention; defer sensitive workloads until protections are accepted. Safety + compute children. |
+| SR-04 | Malicious node returns tampered output or wrong stage/model revision is accepted. | Medium | High | High: stage evidence, runtime isolation and result verification are child-owned. | Bind task/model/map/stage revisions, verify outputs where defined, isolate execution and reject stale assignments. WP-NET-CREATE-002/003. |
+| SR-05 | Management secret, backup credential or owner recovery material is stolen/exposed. | Medium | Critical | High: cryptography, storage, custody and recovery quorum are unselected. | Separate credentials by purpose, protected custody, least privilege, rotation/revocation and secret redaction. WP-NET-CREATE-004/006; owner approval. |
+| SR-06 | Owner-device loss/outage makes the only management copy unavailable. | Medium | High | Medium–High: backup topology and recovery provider are open. | Independently recoverable versioned backup, integrity validation and authorized replacement-device recovery. WP-NET-CREATE-006. |
+| SR-07 | Duplicate, partial or concurrent creation leaves inconsistent state or duplicate first-node membership. | Medium | High | High: persistence/transaction semantics are not implemented. | Idempotency, uniqueness, explicit partial states, reconciliation/compensation and no activation before initialization completes. WP-NET-CREATE-005. |
+| SR-08 | Stale/corrupt backup restores an old ownership or model/partition revision. | Medium | High | High: backup format and integrity process are open. | Version binding, integrity verification, restore reconciliation and audit before activation. WP-NET-CREATE-006. |
+| SR-09 | Compute membership is treated as validator, verifier, full-node, wallet or treasury authority. | Low–Medium | Critical | Medium: detailed authorization policy remains open. | Purpose-separated identities/credentials, explicit permission checks and cross-role denial tests. WP-NET-CREATE-004 and identity/security tasks. |
+| SR-10 | Prompts, identity attributes, payout references or secrets leak into logs, public manifests or chain metadata. | Medium | High to Critical | High: logging and legal/retention policy are not approved. | Classification, redaction, minimization, access control, private storage and owner-approved retention. Safety/legal decision path. |
+| SR-11 | Network partition, stale management revision or coordinator loss creates inconsistent stage assignments. | Medium | High | Medium–High: topology, consistency and failover are open. | Version-aware reconciliation, stale-state rejection, explicit unavailable/recovery states and auditable changes. WP-NET-CREATE-005/006. |
+| SR-12 | Model artifact or licence/provenance is invalid while network is created from a display name only. | Low–Medium | High | Medium: final artifact verification is model-child-owned. | Exact revision/provenance/licence evidence; reject mutable-name-only binding. WP-MODEL-001 and WP-NET-CREATE-002. |
+
+### 17.3 Preventive, detective, containment and recovery requirements
+
+**Preventive:** authenticate and authorize the owner principal independently of the owner's device; require explicit narrowly scoped delegation; separate owner/compute/blockchain/validator/verifier/wallet/treasury credentials; bind create/admission operations to unique operation and model/partition revision context; apply least privilege to stage payloads, management records, logs and backups; validate owner/model/partition/capability evidence before activation; keep secrets out of public manifests, ordinary logs, member payloads and blockchain records; do not execute peer-provided code solely because it originates from a network member.
+
+**Detective:** maintain attributable management records for owner changes, configuration revisions, admission, node identity, stage assignment, backup and recovery; reconcile duplicates, replay, stale revisions, unexpected role changes, integrity failures and unavailable management copies; record evidence source/time and distinguish measured capability from estimate or user declaration.
+
+**Containment/correction:** deny or suspend unverified owner/node operations; stop or quarantine unsafe assignments when evidence is stale or contradictory; revoke compromised/stale authority through an approved process; prevent partial initialization from being advertised as active; reconcile/compensate before retry; never silently downgrade an invalid backup/revision into an active network.
+
+**Recovery:** restore only from an integrity-verified, version-known backup under authorized owner/recovery authority; reconcile Network ID, owner reference, model/partition revision, configuration, membership and history before reactivation; rotate/revoke compromised credentials and record the recovery event; verify that loss of the original owner device does not destroy the only critical management copy.
+
+These are required/proposed controls. No implementation evidence exists in this Task, so none is classified as deployed or operationally effective.
+
+### 17.4 Observed versus theoretical findings
+
+- **Observed repository fact:** the Windows product manifest is pending WP-ARCH-020 owner approval; no product identity/network runtime is established here.
+- **Observed source requirement:** participating compute nodes may see the intermediate data they process; transport encryption alone does not hide plaintext from the receiving node.
+- **Observed design gap:** the source/prerequisites do not select identity provider, cryptographic profile, secret-custody provider, backup topology, legal retention basis, transaction store or node proof mechanism.
+- **Threat scenarios:** SR-01..SR-12 are plausible design threats/failures, not confirmed vulnerabilities or incidents in deployed code.
+- **Effectiveness:** no security control was tested in a live product/runtime. Current controls are specification requirements only.
+
+### 17.5 Residual risks and owner decisions
+
+| Decision | Risk if unresolved | Owner / downstream route |
+|---|---|---|
+| Identity provider, owner proof, device binding and recovery authority | Owner impersonation/takeover or inability to recover ownership. | Owner decision; WP-NET-CREATE-004 and identity children. |
+| Cryptographic profile, key purpose separation and custody | Secret compromise, unauthorized management, signing misuse or irrecoverable authority. | Owner approval and Safety/security architecture; WP-NET-CREATE-004/006. |
+| Backup location, integrity and recovery quorum | Owner-device single point of failure or restoration of stale/corrupt state. | WP-NET-CREATE-006 and owner decision. |
+| Node attestation/admission proof and replay/transport protocol | Fake members, stale membership, replay and unsafe assignments. | WP-NET-CREATE-004/005 and approved architecture. |
+| Intermediate-data disclosure, consent and retention | Customer confidentiality and regulatory exposure. | Safety/legal and explicit owner decision before production collection. |
+| Sybil/committee/wallet/payout policy | Compute membership could be confused with financial or validator authority. | Separate identity, blockchain, reward and settlement tasks. |
+
+No owner-reserved decision is closed by this review. A technology/policy decision requiring owner approval remains open; independent work may continue.
+
+### 17.6 Safety conclusion
+
+The domain baseline's trust boundaries and recovery requirements are adequate for continued QA/Project Mapping review at specification level, subject to the residual decisions above. The Task is **not security-approved for implementation or production** until downstream decisions, threat-specific implementation controls and tests are completed. Safety Engineer fixed SAF-01..SAF-07 and task-specific SAF-T01..SAF-T05 are addressed at this design-review scope. No deployed security control, vulnerability-free claim, penetration test or runtime result is asserted.

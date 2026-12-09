@@ -169,6 +169,16 @@ All ten fixed roles are represented. One normal PSE activation completed; Execut
 | EX-06 | Follow existing project conventions and maintain readable, supportable code. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 | EX-07 | Record exact changed paths and run appropriate initial checks; report only observed results. | The fixed Execution Engineer check was completed for the bounded domain-baseline output; see the linked document and role Work Log. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 
+### safety-engineer — Group 2 task-specific parameters
+
+| Parameter ID | Check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| SAF-T01 | Identify network-management assets, owner/device/node actors, roles, data flows and trust boundaries. | The review enumerates management, identity, model, stage, prompt/intermediate, secret, backup and blockchain/payout-reference assets and boundaries. | Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's Work Log/task report. | passed |
+| SAF-T02 | Assess realistic owner takeover, node impersonation/replay, malicious-node/data exposure, partial creation, backup corruption/loss, role confusion and privacy risks with separate likelihood/impact/uncertainty. | The risk table records qualitative likelihood, impact, uncertainty, evidence status and downstream owner for each scenario. | Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's Work Log/task report. | passed |
+| SAF-T03 | Define preventive, detective, containment/correction and recovery requirements without claiming controls are implemented. | Section 17.3 separates each control class and explicitly marks all controls required/proposed, not deployed/effective. | Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's Work Log/task report. | passed |
+| SAF-T04 | Preserve owner-device-independent recovery and protect management secrets, identity records, prompts and intermediate data. | Sections 17.1, 17.3 and 17.5 define asset classification, backup integrity, owner recovery, least privilege and privacy limits; custody/provider decisions remain open. | Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's Work Log/task report. | passed |
+| SAF-T05 | Record residual risks, open owner decisions and child ownership without unilaterally approving architecture/policy. | Section 17.5 retains identity, cryptography, custody, transport, retention and economic decisions as open and maps them to owners/children. | Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's Work Log/task report. | passed |
+
 ### qa-testing-engineer — queued
 
 | Parameter ID | Check/action (verbatim canonical text) | Expected result | Evidence required | Status |
@@ -192,17 +202,17 @@ All ten fixed roles are represented. One normal PSE activation completed; Execut
 | EX-T04 | Define the Network Owner management-plane boundary and recoverability requirements without creating an owner-device single point of failure or choosing secret custody technology. | Management assets, least-privilege separation, backup integrity and owner-device replacement requirements are explicit; detailed owner/secrets work remains with WP-NET-CREATE-004/006. | Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; no implementation/runtime claim. | passed |
 | EX-T05 | Preserve security/privacy and compute-versus-blockchain separation; allocate detailed deliverables to the correct registered child work packages. | The artifact has explicit trust boundaries/open decisions and a non-duplicative WP-NET-CREATE-002..006 hand-off matrix. | Exact path and section in network-creation-domain-baseline.md plus the Execution Engineer Work Log; no implementation/runtime claim. | passed |
 
-### safety-engineer — queued
+### safety-engineer — completed
 
 | Parameter ID | Check/action (verbatim canonical text) | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| SAF-04 | Identify preventive controls. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| SAF-01 | Identify assets, actors, privileges, sensitive data and trust boundaries. | The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| SAF-02 | Identify realistic threats, misuse, failures and harm scenarios. | The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| SAF-03 | Assess likelihood and impact/severity separately and explain uncertainty. | The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| SAF-04 | Identify preventive controls. | The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| SAF-05 | Identify detection, containment, correction, rollback and recovery controls. | The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| SAF-06 | Verify control effectiveness by inspection or tests; separate implemented from proposed controls. | The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| SAF-07 | Record residual risk, assumptions, owners and decisions requiring approval. | The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 
 ### project-structure-engineer — completed
 
@@ -292,7 +302,7 @@ This task's domain baseline is not an implemented service. The network creation 
 - Graph status: in_progress.
 - Structural pre-execution gate: passed.
 - Actual domain baseline: created at 0.1.0-draft; awaiting Safety, QA and Senior review.
-- Safety review: queued.
+- Safety review: completed at design-specification scope; no deployed control effectiveness is claimed.
 - QA acceptance matrix: queued.
 - Project Mapping final hand-back: queued.
 - Product Build / Windows executable / Runtime: not part of this domain-baseline task.
@@ -582,7 +592,9 @@ This task's domain baseline is not an implemented service. The network creation 
     "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md",
     "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
     "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
-    "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+    "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+    "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md"
   ],
   "execution_history": [
     {
@@ -662,12 +674,42 @@ This task's domain baseline is not an implemented service. The network creation 
       "follow_up": "Safety Engineer reviews owner authority, management assets, secret boundaries, recovery risks and privacy; then QA maps positive/negative/boundary/retry/recovery scenarios. The parent Task remains in_progress.",
       "previous_attempt_hash": "65d1de6ea0bcd2f16b1322cca2a0b186547c9b33087f877cd3d00fdf3e5b8b54",
       "attempt_hash": "915820429c80e650fce54e0f6cbf70414a87e5766572b03398f36054e11b75e5"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-004",
+      "started_at": "2026-12-09T16:13:01.990Z",
+      "ended_at": "2026-12-09T16:15:01.990Z",
+      "result": "succeeded",
+      "summary": "Completed the Safety Engineer's single normal activation and appended a design-level risk/trust-boundary review to the network-creation domain baseline. Identified assets, actors, data/control boundaries, 12 threat/failure scenarios with separate qualitative likelihood, impact and uncertainty, preventive/detective/containment/recovery requirements, observed-vs-theoretical evidence boundaries, residual risks and owner decisions. No deployed security control or runtime effectiveness is claimed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/senior-engineer/work-log.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This safety review amendment, Task Status update and role/coordinator reports are being recorded together in this direct-main step; GitHub resolves the Commit SHA after registration.",
+      "related_commits": [
+        "3b7081650989d03ceb70f256d0b021e1a110d0f1"
+      ],
+      "device_and_host_details_redacted": "Not applicable: design-level security review only; no product device or runtime was exercised.",
+      "model_revision_and_sha256": "No model was downloaded or executed. Model-revision integrity and provenance remain requirements for the model/partition child contract.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Activate QA/Testing Engineer for positive, negative, boundary, idempotency, partial-creation, recovery and cross-role denial acceptance scenarios; then Project Mapping performs the final traceability hand-back. Senior Engineer final review remains pending.",
+      "previous_attempt_hash": "915820429c80e650fce54e0f6cbf70414a87e5766572b03398f36054e11b75e5",
+      "attempt_hash": "07d09df6254289fa9ef2f33423dd6dac7258c3ebeeb9dc9a22d9774f16860bf1"
     }
   ],
   "execution_summary": {
-    "attempt_count": 2,
+    "attempt_count": 3,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-003",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-004",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -682,11 +724,13 @@ This task's domain baseline is not an implemented service. The network creation 
       "Production/Development/Tasks/WP-NET-CREATE-001/feasibility-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-CREATE-001/idea-alignment-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
-      "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+      "Production/Development/base-documents/safety-engineer/task-reports.md"
     ],
     "related_commits": [
       "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
-      "de5aa481ec24b7aa832db03ca7493a0774eca5a8"
+      "de5aa481ec24b7aa832db03ca7493a0774eca5a8",
+      "3b7081650989d03ceb70f256d0b021e1a110d0f1"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions."
@@ -745,13 +789,27 @@ This task's domain baseline is not an implemented service. The network creation 
     },
     {
       "role_id": "safety-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
-      "task_specific_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "SAF-05",
+        "SAF-06",
+        "SAF-07"
+      ],
+      "task_specific_parameter_ids": [
+        "SAF-T01",
+        "SAF-T02",
+        "SAF-T03",
+        "SAF-T04",
+        "SAF-T05"
+      ],
       "not_applicable_reason": null
     },
     {
@@ -1944,77 +2002,175 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "SAF-01",
       "group": "fixed",
       "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Completed in the design-level security/privacy assessment; actual control implementation/effectiveness remains for downstream work and explicit owner decisions."
     },
     {
       "role_id": "safety-engineer",
       "parameter_id": "SAF-02",
       "group": "fixed",
       "check": "Identify realistic threats, misuse, failures and harm scenarios.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Completed in the design-level security/privacy assessment; actual control implementation/effectiveness remains for downstream work and explicit owner decisions."
     },
     {
       "role_id": "safety-engineer",
       "parameter_id": "SAF-03",
       "group": "fixed",
       "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Completed in the design-level security/privacy assessment; actual control implementation/effectiveness remains for downstream work and explicit owner decisions."
     },
     {
       "role_id": "safety-engineer",
       "parameter_id": "SAF-04",
       "group": "fixed",
       "check": "Identify preventive controls.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Completed in the design-level security/privacy assessment; actual control implementation/effectiveness remains for downstream work and explicit owner decisions."
     },
     {
       "role_id": "safety-engineer",
       "parameter_id": "SAF-05",
       "group": "fixed",
       "check": "Identify detection, containment, correction, rollback and recovery controls.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Completed in the design-level security/privacy assessment; actual control implementation/effectiveness remains for downstream work and explicit owner decisions."
     },
     {
       "role_id": "safety-engineer",
       "parameter_id": "SAF-06",
       "group": "fixed",
       "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "No control was claimed effective. Source/repository inspection establishes the lack of a product network/identity runtime in this scope; requirements and implementation evidence are separated. No runtime tests were run."
     },
     {
       "role_id": "safety-engineer",
       "parameter_id": "SAF-07",
       "group": "fixed",
       "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The fixed Safety Engineer check is addressed at this Task's domain-specification review scope; required controls are explicitly distinguished from deployed/effective controls.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Completed in the design-level security/privacy assessment; actual control implementation/effectiveness remains for downstream work and explicit owner decisions."
     },
     {
       "role_id": "project-structure-engineer",
@@ -2714,6 +2870,131 @@ This task's domain baseline is not an implemented service. The network creation 
         "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
       ],
       "rationale": "Verified against the actual first domain-baseline artifact and the source/accepted upstream documents."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T01",
+      "group": "task_specific",
+      "check": "Identify network-management assets, owner/device/node actors, roles, data flows and trust boundaries.",
+      "expected_result": "The review enumerates management, identity, model, stage, prompt/intermediate, secret, backup and blockchain/payout-reference assets and boundaries.",
+      "evidence_required": "Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's append-only Work Log and Safety Engineer task report.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Verified against the actual domain baseline, read-only source, accepted identity/architecture/model prerequisites and Safety Engineer baseline. No runtime effectiveness is inferred."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T02",
+      "group": "task_specific",
+      "check": "Assess realistic owner takeover, node impersonation/replay, malicious-node/data exposure, partial creation, backup corruption/loss, role confusion and privacy risks with separate likelihood/impact/uncertainty.",
+      "expected_result": "The risk table records qualitative likelihood, impact, uncertainty, evidence status and downstream owner for each scenario.",
+      "evidence_required": "Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's append-only Work Log and Safety Engineer task report.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Verified against the actual domain baseline, read-only source, accepted identity/architecture/model prerequisites and Safety Engineer baseline. No runtime effectiveness is inferred."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T03",
+      "group": "task_specific",
+      "check": "Define preventive, detective, containment/correction and recovery requirements without claiming controls are implemented.",
+      "expected_result": "Section 17.3 separates each control class and explicitly marks all controls required/proposed, not deployed/effective.",
+      "evidence_required": "Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's append-only Work Log and Safety Engineer task report.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Verified against the actual domain baseline, read-only source, accepted identity/architecture/model prerequisites and Safety Engineer baseline. No runtime effectiveness is inferred."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T04",
+      "group": "task_specific",
+      "check": "Preserve owner-device-independent recovery and protect management secrets, identity records, prompts and intermediate data.",
+      "expected_result": "Sections 17.1, 17.3 and 17.5 define asset classification, backup integrity, owner recovery, least privilege and privacy limits; custody/provider decisions remain open.",
+      "evidence_required": "Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's append-only Work Log and Safety Engineer task report.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Verified against the actual domain baseline, read-only source, accepted identity/architecture/model prerequisites and Safety Engineer baseline. No runtime effectiveness is inferred."
+    },
+    {
+      "role_id": "safety-engineer",
+      "parameter_id": "SAF-T05",
+      "group": "task_specific",
+      "check": "Record residual risks, open owner decisions and child ownership without unilaterally approving architecture/policy.",
+      "expected_result": "Section 17.5 retains identity, cryptography, custody, transport, retention and economic decisions as open and maps them to owners/children.",
+      "evidence_required": "Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's append-only Work Log and Safety Engineer task report.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/base-documents/safety-engineer/overall-vision.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+        "Production/Development/base-documents/design-engineer/overall-vision.md",
+        "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+        "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Verified against the actual domain baseline, read-only source, accepted identity/architecture/model prerequisites and Safety Engineer baseline. No runtime effectiveness is inferred."
     }
   ]
 }
