@@ -461,3 +461,59 @@ Selection entropy, ownership proof, numeric concentration thresholds, conflict e
 ### Workflow and state-machine implementation boundary
 
 No workflow engine, identity state table, enrollment endpoint, role-grant service, credential rotation/revocation worker, committee selector or runtime state transition implementation was found in the inspected tracked tree. These diagrams/flows define target requirements and negative/boundary oracles only.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Evidence baseline:** main `bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3`; domain artifact `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md` §§7–10, 12–16; read-only source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29. Logical requirements only; no executable workflow, persisted enum, protocol or runtime is asserted.
+
+### WF-WP-NET-CREATE-001-001 — Create Network request and initialization
+
+| Order | Logical action | Required guard / result | Responsible package |
+|---|---|---|---|
+| 1 | Receive owner creation intent with attributable operation context. | Draft only; no active Network is advertised. | WP-NET-CREATE-005 |
+| 2 | Establish authorized Network Owner principal, distinct from setup device. | Missing, stale or indeterminate authority blocks preflight; device possession is not owner authority. | WP-NET-CREATE-004; WP-IDENTITY-001 prerequisite |
+| 3 | Allocate a unique Network ID for the operation. | Duplicate/concurrent attempts cannot silently create multiple active Networks; allocator/transaction semantics remain child-owned. | WP-NET-CREATE-005 / child 013 |
+| 4 | Bind the selected model's exact revision, provenance and licence evidence. | Mutable display name or unreviewed revision is insufficient. | WP-MODEL-001; WP-NET-CREATE-002 / children 007–008 |
+| 5 | Validate the associated Partition Map revision. | Ordered, connected, acyclic stages with defined adjacent-stage I/O; Pipeline Parallelism only, not Tensor Parallelism. | WP-NET-CREATE-002 / children 007–008 |
+| 6 | Evaluate host capability for each proposed assigned stage. | Compute, memory, storage, runtime/operator and network evidence must support assignment; unknown is not pass. The source's 20% headroom is not an approved fixed value. | WP-NET-CREATE-003 / children 009–010 |
+| 7 | Record initial owner-authorized management state. | Management/recovery records must not exist only on the owner device; transaction details remain unselected. | WP-NET-CREATE-004/005/006 |
+| 8 | Request first-node registration as a separate membership action. | Owner computer is only a candidate node; a distinct node identity and explicit admission are required. | WP-NET-CREATE-005 / child 014 |
+| 9 | Confirm first-node eligibility and membership result. | Accepted, rejected, pending or indeterminate are distinct outcomes; an unknown outcome is reconciled before retry. | WP-NET-CREATE-003/004/005 |
+| 10 | Expose Network as Active only after required initialization and first-node membership are confirmed. | Partial, failed or unknown initialization is never reported as Active. | WP-NET-CREATE-005; recovery prerequisites WP-NET-CREATE-006 |
+
+### WF-WP-NET-CREATE-001-002 — Logical lifecycle and failure boundaries
+
+The following states are domain concepts from OUT-001 §8, not final enum names or persisted values.
+
+| Logical state | Meaning / entry guard | Failure or transition boundary |
+|---|---|---|
+| Draft / Request Received | Creation intent exists; no active Network. | Preflight only when required inputs are available. |
+| Preflight | Owner, model/licence, configuration, partition and capability checks. | Missing or indeterminate evidence remains pending/rejected; not a pass. |
+| Ready to Initialize | Required preflight guards pass. | Initialization may begin under the later child transaction contract. |
+| Initializing | Network identity and initial management records are being established. | Partial failure is recoverable or compensated; never Active. |
+| Registering First Node | A distinct Compute Node identity and membership request are evaluated. | Failed/indeterminate admission does not imply membership. |
+| Active | Required configuration and first-node membership are confirmed. | Subsequent changes, pause, failure and recovery use their own contracts. |
+| Retryable Failure | Failure is classified and last valid result known. | Retry only with proven idempotency and unchanged relevant revisions. |
+| Recovery Required | State consistency or management continuity cannot be proven. | Authorized restore and integrity/revision reconciliation precede reactivation. |
+| Aborted / Compensated | The attempt was safely abandoned/compensated under child policy. | New operation context; prior audit evidence is retained. |
+
+Node connectivity states `Active`, `Inactive`, `Weak Connection` and `Unavailable` are distinct from the Network creation lifecycle. Membership outcomes `accepted`, `rejected`, `pending` and `indeterminate` are not approved persisted enum values. Transaction isolation, rollback, event delivery, retry/idempotency and registration protocol belong to WP-NET-CREATE-005; backup inventory, restore authorization, revocation and drills belong to WP-NET-CREATE-006.
+
+### WF-WP-NET-CREATE-001-003 — First-node registration and acceptance traceability
+
+The first-node candidate requires distinct node identity; explicit association with the target Network ID and creation operation; stage-specific resource/runtime compatibility evidence; attributable admission outcome; and binding to the exact model/partition revision. Owner identity alone does not establish hardware capability, and a capable host does not thereby become the owner.
+
+| Acceptance | Mapped workflow | Downstream evidence still required |
+|---|---|---|
+| ACC-001 — unique Network identity | WF-001 orders 1–3; WF-002 Draft, Initializing and Retryable Failure. | WP-NET-CREATE-005 uniqueness, concurrency and idempotency checks. |
+| ACC-002 — owner/device/node separation | WF-001 orders 2, 8–9; WF-003. | WP-NET-CREATE-004 authorization and WP-NET-CREATE-005 admission tests. |
+| ACC-003 — Pipeline Parallelism partition contract | WF-001 orders 4–5. | WP-NET-CREATE-002 schema/graph and stage-boundary checks. |
+| ACC-004 — capability before assignment | WF-001 order 6 and WF-003. | WP-NET-CREATE-003 measured/estimated capability evidence. |
+| ACC-005 — owner management authority | WF-001 orders 2 and 7; WF-002 Active guard. | WP-NET-CREATE-004 permissions and secret-boundary checks. |
+| ACC-006 — safe creation/first node | WF-001 orders 1–10; WF-002 failure transitions; WF-003. | WP-NET-CREATE-005 transaction, partial-failure, duplicate and reconciliation tests. |
+| ACC-007 — owner-device-independent recovery | WF-002 Recovery Required and WF-001 order 7. | WP-NET-CREATE-006 backup integrity, authorized restore and recovery drill. |
+| ACC-008 — compute/blockchain and privacy separation | WF-002 Active guard and node/owner boundary. | Security/privacy decisions and downstream controls remain open. |
+| ACC-009 — child ownership | Responsibility column and downstream proof rows. | Child packages must produce their own outputs; this map does not pre-accept them. |
+
+**Current implementation state:** only source, domain specification, Task records and mapping documents were observed. No workflow engine, network creation service, node registry, endpoint, transaction manager, persistence schema, backup executor, runtime state transition or deployed network was found in the inspected repository tree. These are source-traceable target requirements and review oracles only; no runtime/integration/recovery/Windows test is claimed.

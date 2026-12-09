@@ -10,8 +10,8 @@
 - Selection reason: First Task in current Catalog order among 68 graph-ready Tasks after the only active Task was closed and all four direct prerequisites were verified done.
 - Primary owner: project-structure-engineer
 - Created: 2026-12-09T16:03:17.196Z
-- Last updated: 2026-12-09T17:54:21.397Z
-- Current normal specialist turn: QA/Testing Engineer completed; Project Mapping Engineer queued next
+- Last updated: 2026-12-09T19:18:42.486Z
+- Current normal specialist turn: Project Mapping Engineer active (normal activation 1 of 1); final traceability hand-back is in progress.
 - Orchestration state: active
 - Topological position: 25; WAVE-005; scheduling_mode=sequential_default.
 
@@ -50,13 +50,13 @@ All four graph-listed direct prerequisites were checked at `409ec8df40473528871a
 |---|---|---|---|---|
 | OUT-001 | Integrated network-creation domain baseline: network/owner manifest invariants, Pipeline Parallelism partition contract, owner-management boundary, creation/first-node state machine, backup and recovery invariants, failure and acceptance cases; detailed child-package work remains delegated. | `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md` | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009 | created |
 | OUT-002 | Canonical Project Mapping task-report index and hand-off summary for the network-creation domain baseline. | `Production/Development/base-documents/project-mapping-engineer/task-reports.md` | ACC-001, ACC-009 | pending |
-| OUT-003 | Network creation stakeholders and system context mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md` | ACC-001, ACC-002, ACC-008 | pending |
-| OUT-004 | Traceability from source requirements to network creation requirements and task outputs. | `Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md` | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009 | pending |
-| OUT-005 | AI Compute Network and management-plane architecture boundary, including separate Blockchain Network linkage. | `Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md` | ACC-001, ACC-002, ACC-008 | pending |
-| OUT-006 | Network Owner, owner device, first node, compute node and management component ownership map. | `Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md` | ACC-001, ACC-002, ACC-005, ACC-006 | pending |
-| OUT-007 | Network, owner, node, model manifest, partition and management-state domain model. | `Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md` | ACC-001, ACC-002, ACC-003, ACC-005, ACC-006 | pending |
-| OUT-008 | Technology-neutral network manifest, partition-map references, first-node registration and management-plane interface contracts. | `Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md` | ACC-002, ACC-003, ACC-004, ACC-006, ACC-009 | pending |
-| OUT-009 | Create Network setup lifecycle and first-node registration state-machine mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md` | ACC-004, ACC-005, ACC-006, ACC-007 | pending |
+| OUT-003 | Network creation stakeholders and system context mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md` | ACC-001, ACC-002, ACC-008 | verified |
+| OUT-004 | Traceability from source requirements to network creation requirements and task outputs. | `Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md` | ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009 | verified |
+| OUT-005 | AI Compute Network and management-plane architecture boundary, including separate Blockchain Network linkage. | `Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md` | ACC-001, ACC-002, ACC-008 | verified |
+| OUT-006 | Network Owner, owner device, first node, compute node and management component ownership map. | `Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md` | ACC-001, ACC-002, ACC-005, ACC-006 | verified |
+| OUT-007 | Network, owner, node, model manifest, partition and management-state domain model. | `Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md` | ACC-001, ACC-002, ACC-003, ACC-005, ACC-006 | verified |
+| OUT-008 | Technology-neutral network manifest, partition-map references, first-node registration and management-plane interface contracts. | `Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md` | ACC-002, ACC-003, ACC-004, ACC-006, ACC-009 | verified |
+| OUT-009 | Create Network setup lifecycle and first-node registration state-machine mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md` | ACC-004, ACC-005, ACC-006, ACC-007 | verified |
 | OUT-010 | Owner privilege, management-secret, control-plane trust and privacy boundary mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md` | ACC-002, ACC-005, ACC-007, ACC-008 | pending |
 | OUT-011 | Reviewable positive, negative, boundary and recovery acceptance matrix for Create Network. | `Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md` | ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-009 | pending |
 | OUT-012 | Management backup, restore, owner-device replacement, integrity and revocation operational mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md` | ACC-005, ACC-007 | pending |
@@ -146,7 +146,7 @@ All ten fixed roles are represented. One normal PSE activation completed; Execut
 | SE-04 | Define complete scope, exclusions, outputs, interfaces and verifiable acceptance criteria. | The fixed role check is satisfied for this task step with the recorded repository evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 | SE-05 | Choose relevant roles and their order, task-specific parameters and baseline destinations before activation. | The fixed role check is satisfied for this task step with the recorded repository evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 | SE-06 | Enforce one normal activation per role and bounded consultation-only responses. | The fixed role check is satisfied for this task step with the recorded repository evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
-| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| SE-07 | Verify real outputs, evidence, tests, integration and final acceptance. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
 | SE-08 | Capture the exact read-only source version, current main commit, source blob, graph blob and catalog blob before creating or resuming a task record. | The fixed role check is satisfied for this task step with the recorded repository evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 | SE-09 | Derive a deterministic topological order and conservative execution waves from the complete current graph. | The fixed role check is satisfied for this task step with the recorded repository evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
 | SE-10 | Record each selected task's derived topological position and wave in task-status.md without adding scheduling fields to graph nodes. | The fixed role check is satisfied for this task step with the recorded repository evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
@@ -288,17 +288,27 @@ All ten fixed roles are represented. One normal PSE activation completed; Execut
 | IA-05 | Detect feature creep, assumption-driven changes and goal substitution. | The check is outside the selected role/task scope for the stated reason. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | not_applicable |
 | IA-06 | Explain long-term impact and fidelity to user intent. | The check is outside the selected role/task scope for the stated reason. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | not_applicable |
 
-### project-mapping-engineer — queued
+### project-mapping-engineer — active
 
 | Parameter ID | Check/action (verbatim canonical text) | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| PM-01 | Identify all relevant current and planned components. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PM-02 | Inspect and state actual current status from real files, code or behavior. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PM-03 | Trace inputs, outputs, owners and consumers. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PM-04 | Map component links, contracts, data flows and control flows. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PM-05 | Reference actual repository paths, source sections and evidence. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| PM-01 | Identify all relevant current and planned components. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| PM-02 | Inspect and state actual current status from real files, code or behavior. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| PM-03 | Trace inputs, outputs, owners and consumers. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| PM-04 | Map component links, contracts, data flows and control flows. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| PM-05 | Reference actual repository paths, source sections and evidence. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| PM-06 | Detect gaps, duplicates, orphans, ambiguity and unknowns. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| PM-07 | Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state. | The check remains open and must be evaluated during the active Project Mapping normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+
+**Group 2 — task-specific parameters**
+
+| Parameter ID | Task-specific check/action (verbatim) | Expected result | Evidence required | Status | Rationale |
+|---|---|---|---|---|---|
+| PM-T01 | Inspect all ten WP-NET-CREATE-001 role Work Logs and distinguish completed specialist work, not_applicable initialization records and the queued mapper log. | All ten exact role histories are present, readable and correctly classified; initialization-only records are not presented as substantive specialist work. | Ten Task-local role Work Logs and Task Status agent/role registers. | pending | Mapping activation is in progress; final evidence has not yet been accepted. |
+| PM-T02 | Review all five canonical overall-vision files, the assigned Project Mapping root index and all twelve existing canonical mapping partitions; reuse approved paths and avoid duplicates. | All five vision sources and all twelve permitted partitions are inspected; partial entries are reconciled and missing map coverage is explicit. | Five overall-vision files, Project Mapping task-reports.md and its twelve canonical partitions. | pending | Mapping activation is in progress; final evidence has not yet been accepted. |
+| PM-T03 | Trace source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29 through the domain baseline, acceptance criteria, mapping outputs and registered child owners. | Each mapped requirement remains connected to its source, task output, acceptance evidence and downstream owner without adding graph dependencies. | Read-only main-document, domain baseline, Catalog, graph and compute-network WBS. | pending | Mapping activation is in progress; final evidence has not yet been accepted. |
+| PM-T04 | Map Create Network preflight, initialization, first-node registration, retry/failure and recovery as logical workflows without inventing executable protocols or enum contracts. | Workflow map distinguishes owner, owner device, Network and Compute Node; separates registration outcomes and connectivity state; preserves open decisions. | Workflow/state map partition, domain baseline §§7–10 and QA-T01..T08. | pending | Mapping activation is in progress; final evidence has not yet been accepted. |
+| PM-T05 | Identify current/target gaps, unresolved owner decisions, downstream change impact and regression obligations without changing product architecture, graph edges or owner-reserved decisions. | Open identity, cryptography, custody, backup, transport, privacy/legal and economic decisions remain open; current product implementation is not overstated. | Safety review §17, decision/risk and change-impact partitions, Catalog and WBS. | pending | Mapping activation is in progress; final evidence has not yet been accepted. |
 
 ### project-structure-engineer — Group 2 task-specific parameter
 
@@ -315,9 +325,9 @@ This task's domain baseline is not an implemented service. The network creation 
 - Graph status: in_progress; the parent Task is not closed.
 - GATE-001 structural pre-execution, GATE-002 Senior independent domain acceptance, GATE-003 Safety review and GATE-004 QA specification review are accepted for this domain-baseline scope.
 - Senior Engineer independently accepted ACC-001..ACC-009 against OUT-001, the authoritative source, completed prerequisites, Catalog/WBS ownership and the QA/Safety evidence. Acceptance is specification-level only; it is not proof of product runtime behavior.
-- Exact-main Quality workflow on corrective SHA `65e47993d786a9a611e5779ad5824b01282fc915` passed all 11 steps (run `48367354269`). GATE-006 must be repeated on the final post-mapping main SHA.
-- OUT-001 is created at the recorded Task-local path. OUT-002..OUT-014 are the remaining mandatory Project Mapping hand-back outputs and remain pending until the mapper creates them.
-- Project Mapping Engineer is the final normal specialist activation and is next for GATE-005; no other role is reactivated.
+- Historical exact-main CI checkpoint `48367354269` on `65e47993d786a9a611e5779ad5824b01282fc915` passed all 11 steps. Its historical Task Status environment label is non-canonical; no old attempt/hash is rewritten. GATE-006 is retained as historical evidence, while new mandatory GATE-007 requires a final exact-main workflow result with `environment=CI`, run ID and HTTPS URL. GATE-008 covers incremental mapping-partition reviews.
+- OUT-001 is created. OUT-003..OUT-009 are backed by verified canonical map sections; OUT-002 (root map index) and OUT-010..OUT-014 remain pending for this active mapping hand-back.
+- Project Mapping Engineer is the one active final normal specialist activation; no other role is reactivated. GATE-005 remains pending until every required partition and the root index are complete.
 - The parent Task and graph remain in_progress until the mapping hand-back is independently accepted and final exact-SHA GATE-006 succeeds.
 - Product Build / Windows executable / Runtime are outside this domain-baseline Task; the Windows Manifest remains pending the owner decision in WP-ARCH-020.
 
@@ -352,6 +362,15 @@ This task's domain baseline is not an implemented service. The network creation 
 
 **Result and hand-off.** GATE-004 passes for testability and documented acceptance-scenario coverage. The first exact-main repository quality run 48366715986 failed only on Task Status record integrity: duplicated QA-T06..QA-T08 Markdown matches and a zero-length STEP-005 time range. These are corrected in STEP-006; the next exact-main workflow must confirm the repair. No defect requiring an immediate architecture change was identified. Owner-reserved identity, cryptography, custody, backup, transport, privacy/legal and economic decisions remain open. The QA role's assigned base-document destination is unchanged because this review adds no durable cross-task safety baseline. Project Mapping Engineer is next; Senior Engineer final acceptance and GATE-006 remain pending.
 
+
+
+## 12. Append-only verification-gate integrity correction
+
+- Existing STEP-001..STEP-007 attempt records and their SHA-256 chain are unchanged.
+- GATE-002 is classified as `manual_acceptance`, matching the recorded Senior Engineer manual review in STEP-007.
+- GATE-006 retains previous workflow outcomes as historical checkpoint evidence; its original environment text and URLs remain unchanged.
+- New GATE-007 is the mandatory final exact-main repository CI gate with `ci_required=true`.
+- New GATE-008 records incremental mapping-partition review only; it cannot replace GATE-005 or GATE-007.
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -668,7 +687,14 @@ This task's domain baseline is not an implemented service. The network creation 
     }
   ],
   "actual_output_paths": [
-    "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+    "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -961,13 +987,58 @@ This task's domain baseline is not an implemented service. The network creation 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable.",
       "previous_attempt_hash": "fcd841eccfa4c49945e18c1531281d8b903399a3a9fb8e36307243cfc1f09adb",
       "attempt_hash": "82813146fa7a5f51637bdb6927a07e645d5455c47be3f459aca6a66d5c803a8c"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-008G",
+      "started_at": "2026-12-09T19:18:12.486Z",
+      "ended_at": "2026-12-09T19:18:42.486Z",
+      "result": "partial",
+      "summary": "Started the one normal Project Mapping Engineer activation after the preceding role hand-offs. Inspected all ten Task-local Work Logs, the five overall-vision sources, the canonical Project Mapping index and all twelve approved partitions. Reconciled the six already-committed WP-NET-CREATE-001 map sections from steps 008a-008f into Task Status output evidence without rewriting their history. Added OUT-009 logical Create Network lifecycle, first-node registration, retry/failure and acceptance traceability. The mapping role remains active; root index and six additional partitions remain incomplete.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "The GitHub commit SHA is resolved only after the tree/commit is created; this append-only step does not fabricate a SHA.",
+      "related_commits": [
+        "93af044c86f871dd83c5615d76993ca6b80a59ec",
+        "0247898a3cfa121647045677983b17867cedf13f",
+        "fd9b9420129274a9bd03a21fc0e094eecd07670b",
+        "7c1832916d5e65b2b1ef6846a4965fcb548bfac8",
+        "eea993b86408bb281919951c0268e8439b4e11f8",
+        "bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-008",
+          "kind": "documentation",
+          "name": "Incremental Create Network workflow/state-map acceptance",
+          "command": "Manually verify WF-WP-NET-CREATE-001-001..003 against network-creation-domain-baseline.md §§7–10, source §§1.1–1.2 and 9.1–9.4, ACC-001..ACC-009 and QA-T01..T08; check state boundaries, child ownership, open decisions and explicit non-implementation scope.",
+          "environment": "Pinned GitHub main snapshot bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3; read-only source and domain-baseline review.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Documentation-only logical workflow map. No endpoint, persisted enum, transaction protocol, runtime, recovery drill, integration test or Windows build is claimed."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue the same Project Mapping activation: complete security/privacy, tests/evidence, operations/recovery, decisions/risks and change-impact partitions; reconcile the root map index; finish PM-01..PM-07 and PM-T01..PM-T05; then hand back GATE-005 to Senior Engineer. Run GATE-007 on the final post-mapping main SHA.",
+      "device_and_host_details_redacted": "Not applicable: documentation mapping only; no product device or runtime execution occurred.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was downloaded, hashed or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "previous_attempt_hash": "82813146fa7a5f51637bdb6927a07e645d5455c47be3f459aca6a66d5c803a8c",
+      "attempt_hash": "92ab069f93de392c6f0455c855159b6e1dbebc7a1d40b659344381afc0b57975"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
+    "attempt_count": 7,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-007",
-    "last_attempt_result": "succeeded",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-008G",
+    "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
@@ -982,21 +1053,29 @@ This task's domain baseline is not an implemented service. The network creation 
       "Production/Development/Tasks/WP-NET-CREATE-001/idea-alignment-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
-      "Production/Development/base-documents/safety-engineer/task-reports.md"
+      "Production/Development/base-documents/safety-engineer/task-reports.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
     ],
     "related_commits": [
       "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
       "de5aa481ec24b7aa832db03ca7493a0774eca5a8",
       "3b7081650989d03ceb70f256d0b021e1a110d0f1",
       "4f3259e54c8efdcd5300a3b170556337ba71e345",
-      "65e47993d786a9a611e5779ad5824b01282fc915"
+      "65e47993d786a9a611e5779ad5824b01282fc915",
+      "93af044c86f871dd83c5615d76993ca6b80a59ec",
+      "0247898a3cfa121647045677983b17867cedf13f",
+      "fd9b9420129274a9bd03a21fc0e094eecd07670b",
+      "7c1832916d5e65b2b1ef6846a4965fcb548bfac8",
+      "eea993b86408bb281919951c0268e8439b4e11f8",
+      "bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
       "Manual review of ACC-001..ACC-009 against network-creation-domain-baseline.md §§4–17, the Catalog and compute-network WBS; map positive creation, negative owner/model/identity, Pipeline Parallelism and capacity boundaries, retry/partial initialization, first-node registration, backup recovery, cross-role denial, privacy exposure and distinct child ownership scenarios.",
       "Re-parse the canonical Task Status record; verify the STEP-005 attempt has its direct-main commit SHA, a strict timezone-aware start/end interval and a valid append-only hash-chain link; verify QA-T01..QA-T08 task-specific IDs each have exactly one Markdown parameter row and ACC-007..ACC-009 coverage references do not duplicate those row IDs.",
       "Independently review OUT-001 §§4–17, source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5, 29, accepted WP-INIT-002/WP-ARCH-001/WP-MODEL-001/WP-IDENTITY-001 prerequisites, Catalog, WBS, Safety Engineer work log and QA-T01..T08 coverage; verify ACC-001..ACC-009, five child ownership boundaries and explicit open decisions.",
-      "GitHub Actions .github/workflows/quality.yml on exact main SHA 65e47993d786a9a611e5779ad5824b01282fc915; all workflow steps."
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 65e47993d786a9a611e5779ad5824b01282fc915; all workflow steps.",
+      "Manually verify WF-WP-NET-CREATE-001-001..003 against network-creation-domain-baseline.md §§7–10, source §§1.1–1.2 and 9.1–9.4, ACC-001..ACC-009 and QA-T01..T08; check state boundaries, child ownership, open decisions and explicit non-implementation scope."
     ],
     "tests_failed": [
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation."
@@ -1162,13 +1241,27 @@ This task's domain baseline is not an implemented service. The network creation 
     },
     {
       "role_id": "project-mapping-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "active",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-mapping-engineer",
-      "fixed_parameter_ids": [],
-      "task_specific_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "PM-01",
+        "PM-02",
+        "PM-03",
+        "PM-04",
+        "PM-05",
+        "PM-06",
+        "PM-07"
+      ],
+      "task_specific_parameter_ids": [
+        "PM-T01",
+        "PM-T02",
+        "PM-T03",
+        "PM-T04",
+        "PM-T05"
+      ],
       "not_applicable_reason": null
     }
   ],
@@ -1320,9 +1413,14 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-002",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1341,9 +1439,14 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-008",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1356,9 +1459,14 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-002",
           "ACC-008"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-system-architecture-and-deployment.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1372,9 +1480,14 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-005",
           "ACC-006"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1389,9 +1502,14 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-005",
           "ACC-006"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1406,9 +1524,14 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-006",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1422,9 +1545,14 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-006",
           "ACC-007"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1516,7 +1644,7 @@ This task's domain baseline is not an implemented service. The network creation 
       },
       {
         "gate_id": "GATE-002",
-        "kind": "documentation",
+        "kind": "manual_acceptance",
         "description": "Senior Engineer independently verifies the complete network-creation domain baseline, all acceptance criteria, source traceability, child boundaries, evidence and open decisions.",
         "ci_required": false
       },
@@ -1541,8 +1669,20 @@ This task's domain baseline is not an implemented service. The network creation 
       {
         "gate_id": "GATE-006",
         "kind": "static_analysis",
-        "description": "Run the repository quality workflow on the exact final main SHA, including unit tests, Python compilation, Windows Manifest schema, graph structure and repository-root Task Status/parameter/attempt integrity.",
+        "description": "Historical repository quality checkpoint records retained for provenance (including the failed STEP-005 run and passed STEP-007 checkpoint). This is not the final Task-closure CI gate.",
+        "ci_required": false
+      },
+      {
+        "gate_id": "GATE-007",
+        "kind": "static_analysis",
+        "description": "Mandatory final GitHub Actions repository quality workflow on the exact post-mapping main SHA, including unit tests, Python compilation, Windows Manifest schema, graph validation and repository-root Task Status/parameter/attempt integrity. Require environment=CI, run_id and HTTPS URL.",
         "ci_required": true
+      },
+      {
+        "gate_id": "GATE-008",
+        "kind": "documentation",
+        "description": "Incremental Project Mapping partition acceptance for each committed mapping step. Verifies only the new/reconciled partition content and does not replace final GATE-005 hand-back or GATE-007 exact-main CI.",
+        "ci_required": false
       }
     ],
     "start_condition": "All four direct prerequisites are graph-status done and their incoming edges are validated; the Project Structure Engineer has completed and the Senior Engineer has accepted the mandatory structural handoff before any other specialist writes task deliverables.",
@@ -1772,7 +1912,7 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "SE-07",
       "group": "fixed",
       "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
+      "expected_result": "The check remains open and must be evaluated during the active Project Mapping normal activation.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
       "status": "passed",
       "evidence": [
@@ -2987,8 +3127,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "PM-01",
       "group": "fixed",
       "check": "Identify all relevant current and planned components.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
+      "expected_result": "The canonical fixed check remains open and must be evaluated during the active Project Mapping normal activation.",
+      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; distinguish observed product state from target architecture.",
       "status": "pending",
       "evidence": [],
       "rationale": null
@@ -2998,8 +3138,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "PM-02",
       "group": "fixed",
       "check": "Inspect and state actual current status from real files, code or behavior.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
+      "expected_result": "The canonical fixed check remains open and must be evaluated during the active Project Mapping normal activation.",
+      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; distinguish observed product state from target architecture.",
       "status": "pending",
       "evidence": [],
       "rationale": null
@@ -3009,8 +3149,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "PM-03",
       "group": "fixed",
       "check": "Trace inputs, outputs, owners and consumers.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
+      "expected_result": "The canonical fixed check remains open and must be evaluated during the active Project Mapping normal activation.",
+      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; distinguish observed product state from target architecture.",
       "status": "pending",
       "evidence": [],
       "rationale": null
@@ -3020,8 +3160,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "PM-04",
       "group": "fixed",
       "check": "Map component links, contracts, data flows and control flows.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
+      "expected_result": "The canonical fixed check remains open and must be evaluated during the active Project Mapping normal activation.",
+      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; distinguish observed product state from target architecture.",
       "status": "pending",
       "evidence": [],
       "rationale": null
@@ -3031,8 +3171,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "PM-05",
       "group": "fixed",
       "check": "Reference actual repository paths, source sections and evidence.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
+      "expected_result": "The canonical fixed check remains open and must be evaluated during the active Project Mapping normal activation.",
+      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; distinguish observed product state from target architecture.",
       "status": "pending",
       "evidence": [],
       "rationale": null
@@ -3042,8 +3182,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "PM-06",
       "group": "fixed",
       "check": "Detect gaps, duplicates, orphans, ambiguity and unknowns.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
+      "expected_result": "The canonical fixed check remains open and must be evaluated during the active Project Mapping normal activation.",
+      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; distinguish observed product state from target architecture.",
       "status": "pending",
       "evidence": [],
       "rationale": null
@@ -3053,8 +3193,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "PM-07",
       "group": "fixed",
       "check": "Preserve requirement-to-task-to-component-to-evidence traceability and separate current from target state.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
+      "expected_result": "The canonical fixed check remains open and must be evaluated during the active Project Mapping normal activation.",
+      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; distinguish observed product state from target architecture.",
       "status": "pending",
       "evidence": [],
       "rationale": null
@@ -3527,10 +3667,64 @@ This task's domain baseline is not an implemented service. The network creation 
         "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
       ],
       "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T01",
+      "group": "task_specific",
+      "check": "Inspect all ten WP-NET-CREATE-001 role Work Logs and distinguish completed specialist work, not_applicable initialization records and the queued mapper log.",
+      "expected_result": "All ten exact role histories are present, readable and correctly classified; initialization-only records are not presented as substantive specialist work.",
+      "evidence_required": "Ten Task-local role Work Logs and Task Status agent/role registers.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T02",
+      "group": "task_specific",
+      "check": "Review all five canonical overall-vision files, the assigned Project Mapping root index and all twelve existing canonical mapping partitions; reuse approved paths and avoid duplicates.",
+      "expected_result": "All five vision sources and all twelve permitted partitions are inspected; partial entries are reconciled and missing map coverage is explicit.",
+      "evidence_required": "Five overall-vision files, Project Mapping task-reports.md and its twelve canonical partitions.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T03",
+      "group": "task_specific",
+      "check": "Trace source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29 through the domain baseline, acceptance criteria, mapping outputs and registered child owners.",
+      "expected_result": "Each mapped requirement remains connected to its source, task output, acceptance evidence and downstream owner without adding graph dependencies.",
+      "evidence_required": "Read-only main-document, domain baseline, Catalog, graph and compute-network WBS.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T04",
+      "group": "task_specific",
+      "check": "Map Create Network preflight, initialization, first-node registration, retry/failure and recovery as logical workflows without inventing executable protocols or enum contracts.",
+      "expected_result": "Workflow map distinguishes owner, owner device, Network and Compute Node; separates registration outcomes and connectivity state; preserves open decisions.",
+      "evidence_required": "Workflow/state map partition, domain baseline §§7–10 and QA-T01..T08.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
+    },
+    {
+      "role_id": "project-mapping-engineer",
+      "parameter_id": "PM-T05",
+      "group": "task_specific",
+      "check": "Identify current/target gaps, unresolved owner decisions, downstream change impact and regression obligations without changing product architecture, graph edges or owner-reserved decisions.",
+      "expected_result": "Open identity, cryptography, custody, backup, transport, privacy/legal and economic decisions remain open; current product implementation is not overstated.",
+      "evidence_required": "Safety review §17, decision/risk and change-impact partitions, Catalog and WBS.",
+      "status": "pending",
+      "evidence": [],
+      "rationale": null
     }
   ]
-}
-```
+}```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
 
 

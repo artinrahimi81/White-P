@@ -8,3 +8,17 @@
 - Base-document destination: `Production/Development/base-documents/project-mapping-engineer/`.
 - No deliverable, decision or test result is claimed by this initial record.
 
+
+
+## STEP-008G — Project Mapping Engineer activation and Create Network workflow map — 2026-12-09T19:18:42.486Z
+
+- **Normal activation:** Project Mapping Engineer started its one normal role-scoped activation after the PSE, Execution, Safety, QA and Senior Engineer hand-offs. This is a same-assistant sequential pass, not an independent-agent execution claim.
+- **Task histories:** inspected all ten canonical Work Logs. Senior, Execution, Safety, QA and Project Structure have substantive entries; Design, UX, Feasibility and Idea Alignment have explicit `not_applicable` initialization records; the previous Project Mapping log was queued only. No missing or empty role history was found.
+- **Vision/map inputs:** reviewed all five `overall-vision.md` files, the Project Mapping root `task-reports.md`, and all twelve existing canonical map partitions. No new path or duplicate file was created; no durable mapping policy changed.
+- **Reconciled partial map entries:** verified six WP-NET-CREATE-001 sections committed on main in steps 008a–008f: context/stakeholders (`93af044c86f871dd83c5615d76993ca6b80a59ec`), requirements (`0247898a3cfa121647045677983b17867cedf13f`), architecture/deployment (`fd9b9420129274a9bd03a21fc0e094eecd07670b`), components/ownership (`7c1832916d5e65b2b1ef6846a4965fcb548bfac8`), domain/data (`eea993b86408bb281919951c0268e8439b4e11f8`) and interfaces/dependencies (`bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3`). These previous commits are preserved and now linked to OUT-003..OUT-008. The root index still lacks this Task entry.
+- **OUT-009:** appended WF-WP-NET-CREATE-001-001..003 to `Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md`: ten-step preflight/initialization; logical lifecycle and failure boundaries; first-node registration; ACC-001..ACC-009 and QA-T01..T08 traceability; current-state and implementation-limit statement.
+- **Authority/scope:** read-only source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29; Task Catalog; graph; network WBS; OUT-001 §§7–17; QA-T01..T08 and accepted prerequisite maps. No source, graph, Catalog, WBS, product source, API, persistence schema, transport, Windows technology, identity provider, cryptography or owner-reserved decision changed.
+- **Gate integrity:** GATE-002 now matches the recorded manual-acceptance test. All historical attempt records/hashes stay unchanged. GATE-006 is historical-only; GATE-007 requires final exact-main CI with canonical `environment=CI`; GATE-008 covers incremental mapping-partition review.
+- **Validation:** GATE-008 passed for the new logical workflow/state map. No product runtime, transaction test, recovery drill, integration test or Windows Build is claimed.
+- **Next:** complete security/privacy, tests/evidence, operations/recovery, decisions/risks and change-impact partitions; reconcile the root map index; finish PM-01..PM-07 and PM-T01..PM-T05; then hand back GATE-005 and run GATE-007 after all mapping changes.
+- **Commit binding:** GitHub resolves this step's direct-main commit SHA after tree creation; no anticipated SHA is fabricated. The six prior direct-main mapping commits above are recorded as related commits.
