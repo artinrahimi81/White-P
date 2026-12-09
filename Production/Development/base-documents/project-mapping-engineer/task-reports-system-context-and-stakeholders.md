@@ -201,3 +201,43 @@ Provider-owned content cannot override platform/system policy. Customer values r
 - **Confidence:** high for source-defined role separation and alias restriction; conceptual entity realization/cardinality is not a deployed schema and remains subject to identity child-task contracts.
 
 **Cross-partition trace:** detailed components/owners are in `task-reports-components-and-ownership.md`; conceptual entities in `task-reports-domain-model-data-and-persistence.md`; logical producer/consumer boundaries in `task-reports-interfaces-contracts-and-dependencies.md`; lifecycle in `task-reports-workflows-and-state-machines.md`; security boundaries in `task-reports-security-trust-boundaries-and-privacy.md`.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Evidence baseline:** main `ad76c46b95e3d815d431be894f8bf17525e0dece`; OUT-001 `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md`; source `Production/task-decomposition/main-document.md` §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29. This is a logical system-context map, not an implemented service or deployment.
+
+### Stakeholders and actors
+
+| Map ID | Actor | Responsibility / boundary | Evidence and state |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-ACT-001 | Network Owner principal | Authorizes creation and owner-controlled management; distinct from device, node, alias and wallet. | Source §9.3; OUT-001 §§4–5, 7. Domain-defined; identity runtime not observed. |
+| MAP-WP-NET-CREATE-001-ACT-002 | Owner device / host | Setup host and possible first-node candidate subject to resource/runtime evidence. | Source §§9.2–9.4; OUT-001 §§4, 6, 9. Not proof of owner authority. |
+| MAP-WP-NET-CREATE-001-ACT-003 | First Compute Node candidate | Requests distinct node identity, admission and explicit stage assignment; no inherited owner privileges. | Source §9.4; OUT-001 §§4, 9, 11. |
+| MAP-WP-NET-CREATE-001-ACT-004 | Additional Compute Node / volunteer host | Receives only the stage/task context required for its admitted role. | Source §§1.1, 14.1; OUT-001 §§6, 11. |
+| MAP-WP-NET-CREATE-001-ACT-005 | Model Catalogue / provenance domain | Supplies model identity, exact revision, publisher/provenance and licence eligibility evidence. | Source §9.1; prerequisite WP-MODEL-001; OUT-001 §§5–7. |
+| MAP-WP-NET-CREATE-001-ACT-006 | Partition Manager | Defines ordered revision-bound stage map and logical inter-stage I/O boundaries. | Source §§1.1, 9.1; WP-NET-CREATE-002 / children 007–008. |
+| MAP-WP-NET-CREATE-001-ACT-007 | Hardware / feasibility evidence producer | Supplies timestamped measured, estimated, user-declared or unavailable capacity and compatibility observations. | Source §9.2; WP-NET-CREATE-003 / children 009–010. |
+| MAP-WP-NET-CREATE-001-ACT-008 | Network Management control plane | Owns network identity/configuration, owner-authorized admission/assignment, management records and recovery orchestration. | OUT-001 §§5, 7, 10. Domain responsibility; no executable service observed. |
+| MAP-WP-NET-CREATE-001-ACT-009 | Blockchain Network actors | Full Node, Validator, wallet and treasury remain separate authority domains. | Source §§1.2, 14.2–14.3, 28; OUT-001 §§11, 17. |
+| MAP-WP-NET-CREATE-001-ACT-010 | Safety / privacy / operations stakeholders | Need explicit owner authority, least privilege, secret classification, recovery and distributed-data exposure boundaries. | Source §§28–29; Safety §17 and QA-T06/T07. |
+
+### Context flows and trust boundaries
+
+1. Owner intent → Network Management preflight: an authorized principal and attributable operation context are required before advertising an active network.
+2. Model Catalogue → Management: exact model revision, provenance and licence evidence; a display name or mutable “latest” label is insufficient.
+3. Partition Manager → Management: one coherent, ordered and revision-bound stage graph; detailed schema is owned by WP-NET-CREATE-002.
+4. Hardware/feasibility → stage assignment: stage-specific capability evidence; unknown/unavailable is not a pass. The source's 20% headroom is a requirement to evaluate, not an approved fixed value.
+5. Management → first-node admission: the owner's device is assessed separately from owner authority; explicit distinct node identity and admission precede activation.
+6. Management ↔ Recovery: backup and restore are authorized, version-aware and auditable; possession of backup is not ownership.
+7. Compute data plane ↔ admitted nodes: each node receives the model input/intermediate stage data it processes. A receiving node may see plaintext intermediate data; transport encryption does not conceal it from that node.
+8. AI Compute Network ↔ Blockchain Network: separate roles and credentials; no API, shared consensus path or automatic authority grant is defined here.
+
+### Current versus target state
+
+- **Current observed:** pinned tree `c6cd85b075f335efa079c5a5c5c1ae45fad61d4f` at the reviewed 173-entry snapshot contains domain/process records, tools/tests, workflows and the Windows manifest. No `.sln`, `.csproj`, `.xaml`, `.cs`, `.exe`, `.dll`, MSIX/AppX or Product Source Root was found. Manifest blob `87221704b3b865f77b25216f96629e430d3a3801` remains `pending_decision`.
+- **Target specified:** a separately authorized Network Owner manages an AI Compute Network; nodes execute a revision-bound Pipeline Parallelism stage graph; node identity/admission and capability evidence remain distinct; Blockchain duties remain separate; recovery does not depend on the original owner device.
+- **Unselected:** identity provider/proof, node ID issuer/format, API/protocol, process/deployment topology, model runtime, storage, cryptographic profile, backup provider, custody and legal policy.
+- **Confidence:** high for source-defined boundaries and OUT-001 domain rules; no actor/service/runtime above is claimed to exist as running product code.
+
+**Cross-partition trace:** components/ownership, domain model, interfaces/contracts, workflows/state machines and security/privacy are recorded in the corresponding canonical mapping partitions.
