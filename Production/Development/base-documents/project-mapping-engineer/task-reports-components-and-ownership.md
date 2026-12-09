@@ -455,3 +455,38 @@ The five numbered packages WP-IDENTITY-002..006 are downstream domain/implementa
 - **Evidence status:** all components are `source_defined`, `derived_domain_requirement` or `target_unspecified`; none is `verified_implemented`.
 
 **Trace cross-links:** principal/context `task-reports-system-context-and-stakeholders.md`; conceptual relationships `task-reports-domain-model-data-and-persistence.md`; logical contracts `task-reports-interfaces-contracts-and-dependencies.md`; security boundaries `task-reports-security-trust-boundaries-and-privacy.md`.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Snapshot origin:** `db3a59accd3ebee6f8e58dd6647cf5fd88e58c07`; continued on the direct `main` chain. **Domain baseline:** `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md`. These are logical domain maps only, not claims of implemented components.
+
+### Component registry
+
+| Component ID | Responsibility | Owner / producer / consumer | Current status |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-CMP-001 — Network Owner principal binding | Accountable authority to create/manage network. | Identity/ownership domain; detailed owner contract WP-NET-CREATE-004/011. Management plane consumes authority result. | Source/domain specified; identity runtime not observed. |
+| MAP-WP-NET-CREATE-001-CMP-002 — Owner Device/host | Setup host and optional first-node candidate. | Hardware/feasibility WP-NET-CREATE-003; admission WP-NET-CREATE-005. | Host agent/runtime not observed. Device possession is not owner authority. |
+| MAP-WP-NET-CREATE-001-CMP-003 — Network aggregate/ID | Unique network identity, lifecycle and owner/model/partition references. | Creation transaction WP-NET-CREATE-005 / child 013; consumed by node registry/scheduling/recovery. | Domain specified; no persisted Network record observed. ID issuer/format open. |
+| MAP-WP-NET-CREATE-001-CMP-004 — Network Management control plane | Owner authority, configuration, admission/assignment, management records and recovery orchestration. | Owner principal and management configuration WP-NET-CREATE-004 / children 011–012; consumes model/partition/capability evidence. | Target responsibility; no executable service observed. |
+| MAP-WP-NET-CREATE-001-CMP-005 — Model Manifest/Partition Map | Exact model revision/provenance and versioned ordered stage graph. | WP-NET-CREATE-002 / children 007–008; source model catalogue WP-MODEL-001. | Domain concept; no final field schema or network runtime parser found. |
+| MAP-WP-NET-CREATE-001-CMP-006 — Capability/compatibility evidence | Stage-specific RAM/VRAM, compute, storage, runtime/operator and network observations. | WP-NET-CREATE-003 / children 009–010; owner host/node produce evidence; feasibility qualifies it. | Required target evidence; no measured values/benchmarks in parent. |
+| MAP-WP-NET-CREATE-001-CMP-007 — Compute Node identity/membership | Distinct node identity, explicit admission and accepted/rejected/pending/indeterminate membership outcomes. | WP-IDENTITY-001 prerequisite; WP-NET-CREATE-004/005 / child 014. | Domain specified; no node registry/service observed. |
+| MAP-WP-NET-CREATE-001-CMP-008 — Pipeline stage runtime/scheduler | Executes pinned model/partition stages across eligible nodes. | Inputs from WP-NET-CREATE-002/003; later AI execution/runtime work. | Target only; no inference runtime/source observed. |
+| MAP-WP-NET-CREATE-001-CMP-009 — Management backup/recovery | Versioned management state, integrity/authorization checks, restore and reconciliation. | WP-NET-CREATE-006 / children 015–016; owner authority input WP-NET-CREATE-004. | Domain requirement; no backup package/provider or restore run observed. |
+| MAP-WP-NET-CREATE-001-CMP-010 — Independent Blockchain Network | Chain/consensus/full-node/validator/wallet/treasury duties and credentials. | WP-ARCH-001 accepted boundary; chain task families. | Source-defined separation; no chain implementation observed in current product tree. |
+
+### Ownership and hand-off matrix
+
+| Shared invariant | Parent responsibility | Detailed owner | Non-duplication boundary |
+|---|---|---|---|
+| Network identity, authority and lifecycle | WP-NET-CREATE-001 sets domain invariants and acceptance. | Consumed by WP-NET-CREATE-002..006. | Parent does not implement child schemas/services/drills. |
+| Model revision and stage graph | Set revision binding and ordered-stage contract. | WP-NET-CREATE-002 → 007/008. | Does not redo owner configuration or transactions. |
+| Capacity and compatibility evidence | Require evidence; unknown is not pass. | WP-NET-CREATE-003 → 009/010. | No benchmark values or approved 20% reserve are created here. |
+| Owner permissions, configuration and secrets | Set principal/device/node separation. | WP-NET-CREATE-004 → 011/012. | No identity provider/key custody/payout policy selected. |
+| Creation transaction and first-node registration | Set preflight, Active gate and observable outcomes. | WP-NET-CREATE-005 → 013/014. | No persistence fields/RPC/transaction implementation. |
+| Backup and restore | Set recoverability/integrity/authorization requirements. | WP-NET-CREATE-006 → 015/016. | No encryption/provider/restore drill chosen. |
+
+**Observed versus target:** the current 173-entry repository snapshot contains task/domain records but no product solution, compiled target, management service, node registry, inference runtime, database or backup executable. These conceptual components are not code modules/classes/packages; no source root, deployable process or file owner is assigned. APIs, serialization, storage, framework, dependency injection, runtime, deployment and custody remain unselected. No component is marked `verified_implemented`.
+
+**Cross-partition trace:** actor context; requirements register; domain concepts; logical interfaces; workflows; trust/privacy partitions.
