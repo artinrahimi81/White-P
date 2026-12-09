@@ -243,3 +243,35 @@ It does **not** choose technology or physical deployment, and it does not claim 
 The status statements above retain their original dated context. The consolidated Project Mapping activation now closes the earlier pending-partition references: all twelve canonical partitions are present with substantive, evidence-backed content; OUT-001 through OUT-008 remain verified; ACC-001 through ACC-007 are accepted in the final Task Status record. The root append-only index contains the MAP-WP-ARCH-001-001 record and the Senior Engineer coordinator hand-back is recorded in the Senior Engineer Work Log. The original Project Mapping activation was resumed and completed with `normal_activation_count = 1`; no additional specialist activation was created.
 
 This acceptance is limited to the WP-ARCH-001 architecture-baseline and traceability scope. It does not approve any open product/technology decisions or claim a Windows application, executable, local model runtime, distributed network, blockchain service, wallet or production deployment exists. The Windows build manifest remains pending owner decision, and all downstream implementation/build/runtime tasks retain their own acceptance obligations.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+**Snapshot origin:** `db3a59accd3ebee6f8e58dd6647cf5fd88e58c07`, continued through `ad76c46b95e3d815d431be894f8bf17525e0dece`. **Domain artifact:** `Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md`. This is a specification/domain map, not a code or runtime claim.
+
+### Logical architecture and responsibility boundary
+
+| Map ID | Logical plane / component group | Responsibility / hand-offs | Current and target classification |
+|---|---|---|---|
+| MAP-WP-NET-CREATE-001-ARC-001 | Owner management plane | Network identity/configuration revisions, owner authority checks, Model Manifest/Partition Map references, Defined Tasks/Prompts, Reward Settings/Payout Address references, management records/logs and recovery. | Target domain responsibility; no service/module deployed. OUT-001 §5; source §9.3. |
+| MAP-WP-NET-CREATE-001-ARC-002 | AI Compute Network control path | Validates owner authority, exact model revision/licence, partition map, capacity evidence and unique Network ID; initializes and admits first node before Active. | Logical flow only; no API/protocol. OUT-001 §§6–9. |
+| MAP-WP-NET-CREATE-001-ARC-003 | AI Compute execution data path | Carries model input, intermediate activations and stage outputs through ordered Pipeline Parallelism stages hosted by admitted Compute Nodes. | Target only; no runtime/transport/stage serialization selected. Source §§1.1, 14.1. |
+| MAP-WP-NET-CREATE-001-ARC-004 | Model / partition domain | Provenance and exact revision; versioned ordered stage graph and adjacent-stage logical I/O boundaries. | WP-NET-CREATE-002 / children 007–008; OUT-001 §6. |
+| MAP-WP-NET-CREATE-001-ARC-005 | Capacity / compatibility domain | Time-bounded evidence for stage-specific compute, RAM/VRAM, storage, runtime/operator and network suitability before assignment. | WP-NET-CREATE-003 / children 009–010. |
+| MAP-WP-NET-CREATE-001-ARC-006 | Identity and first-node admission | Separates owner principal, owner device, Network ID and Compute Node; explicit first-node admission. | WP-IDENTITY-001 prerequisite; WP-NET-CREATE-004/005; OUT-001 §§4, 7–9. |
+| MAP-WP-NET-CREATE-001-ARC-007 | Blockchain Network | Independent ledger/consensus/full-node/validator/wallet/treasury responsibilities and authority; not AI Compute management. | WP-ARCH-001 prerequisite; source §§1.2, 14.2–14.3. |
+| MAP-WP-NET-CREATE-001-ARC-008 | Management recovery domain | Version/integrity/authorization checks and reconciliation after owner-device loss. | WP-NET-CREATE-006 / children 015–016; OUT-001 §10. |
+
+### Logical control and data flows
+
+1. Owner principal → management: authorized intent and attributable operation; credential mechanism undefined.
+2. Management ↔ prerequisite domains: owner authority, model provenance/licence, partition contract and capability evidence.
+3. Management → initialization: unique Network ID decision, exact Model Revision, coherent Partition Map reference and initial state.
+4. Management → node admission: distinct first-node identity, authorization and capability-backed stage assignment.
+5. Compute data path: task input → stage 1 → ordered intermediate hand-offs → following stages → result; Pipeline Parallelism, not evidence of Tensor Parallelism.
+6. Recovery: authorized owner/recovery actor → integrity/version checks → state reconciliation → controlled reactivation.
+7. Blockchain: independent actors/credentials; no API, ledger event or wallet call is defined by this parent.
+
+### Current versus target deployment
+
+Observed at the pinned 173-entry tree: no .NET solution/project/source, executable, package or Product Source Root. `windows-product-build.json` blob `87221704b3b865f77b25216f96629e430d3a3801` is `pending_decision`; WP-ARCH-020 has no owner approval and technology/Product Target/Source Roots/Build/Publish/Smoke Test commands are unset. Target describes logical planes only. Windows UI/runtime, inference runtime, process split, DB, transport/API, discovery, message broker, blockchain deployment and key provider are not selected. Deployment disposition: `inspected_no_change`.
