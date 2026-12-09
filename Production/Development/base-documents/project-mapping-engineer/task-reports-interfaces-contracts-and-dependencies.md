@@ -294,3 +294,44 @@ No endpoint paths, HTTP/RPC methods, request/response JSON, field wire names, er
 ### Explicitly undefined interface contracts
 
 No HTTP/RPC endpoint, function signature, message/event name, field list, serialization, versioning, key format, signature algorithm, nonce/replay field, authorization token, retry/idempotency behavior, timeout or transport is specified by this parent baseline. These contracts remain with the identity children and owner-approved architecture. No API or protocol source was found in the tracked tree at `1c9a173640e60bdd978c71ec5ae359459e146a3f`.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+### Logical producer / consumer contract register
+
+These are domain-level interactions and responsibility boundaries. No executable endpoint, function, message, event, transport or serialization is asserted.
+
+| Interface ID | Producer → consumer | Logical input / output boundary | Preconditions / failure semantics | Owner / source |
+|---|---|---|---|---|
+| MAP-WP-NET-CREATE-001-IF-001 | Owner workflow → Network Management | Owner intent and setup context → attributable creation operation request. | Missing/ambiguous authority is denied or pending; no active network is advertised. | WP-NET-CREATE-004/005; source §9.4; OUT-001 §7. |
+| MAP-WP-NET-CREATE-001-IF-002 | Identity/Ownership domain → Network Management | Owner principal and authorization evidence → allow/deny/indeterminate outcome. | Device identity or display alias is not owner proof; unknown is not authorization. | WP-IDENTITY-001 prerequisite; WP-NET-CREATE-004/011; OUT-001 §§4, 7, 11. |
+| MAP-WP-NET-CREATE-001-IF-003 | Model Catalogue/provenance → Network Management | Model identity, exact revision, provenance/licence evidence → eligible/ineligible model reference. | Missing, stale, mutable or unreviewed revision/licence prevents activation. | WP-MODEL-001; WP-NET-CREATE-002; source §9.1; OUT-001 §§5–7. |
+| MAP-WP-NET-CREATE-001-IF-004 | Partition Manager → Network Management/Scheduler | Coherent map revision, ordered stages, predecessor/successor and stage I/O contracts → assignable logical stage plan. | Gap, cycle, duplicate stage, revision mismatch or incomplete map rejects the plan; detailed schema is child-owned. | WP-NET-CREATE-002/007/008; OUT-001 §6. |
+| MAP-WP-NET-CREATE-001-IF-005 | Host/Compute Node capability assessment → Scheduler/Partition Manager | Timestamped measured/estimated/declarative/unavailable resource and runtime/network evidence → stage compatibility decision. | Unknown/unavailable is not pass; no assignment exceeds evidenced capacity. | WP-NET-CREATE-003/009/010; source §9.2; OUT-001 §6. |
+| MAP-WP-NET-CREATE-001-IF-006 | Network Management → management persistence/ID allocation | Creation Operation, unique Network ID decision, model/partition references and initial management records → durable state or retryable/recovery-required outcome. | No partial state is Active; transaction/rollback/idempotency details belong to WP-NET-CREATE-005/013. | Source §9.4; OUT-001 §§7–8, 12. |
+| MAP-WP-NET-CREATE-001-IF-007 | Network Management → Node Registry/first Compute Node | Authorized admission request with distinct node identity and stage/resource evidence → accepted, rejected, pending or indeterminate membership. | Owner identity alone is insufficient; retries reconcile previous outcome before duplicate side effects. | WP-NET-CREATE-005/014; source §9.4; OUT-001 §9. |
+| MAP-WP-NET-CREATE-001-IF-008 | Management Backup/Restore → Network Management | Versioned backup reference, integrity/authorization evidence and restore request → reconciled management state and auditable recovery result. | Invalid/stale/unauthorized backup is not trusted; restore cannot silently change model/partition/config revision. | WP-NET-CREATE-006/015/016; source §§9.3, 28–29; OUT-001 §10. |
+| MAP-WP-NET-CREATE-001-IF-009 | Pipeline stage N → next ordered stage | Model input/intermediate activation with exact model/partition revision and stage context → next-stage input/output. | Revision and stage order remain coherent; receiving node can inspect plaintext data assigned to it. | AI Compute Network/model runtime; source §1.1; OUT-001 §§6, 11. |
+| MAP-WP-NET-CREATE-001-IF-010 | AI Compute Network ↔ Blockchain Network boundary | Separate domain references/authorized chain-facing operations only when later approved contracts define them. | Compute membership grants no chain/validator/verifier/wallet/treasury authority; no RPC/event/ledger contract is specified by this parent. | WP-ARCH-001; source §§1.2, 14.1–14.3; OUT-001 §11. |
+
+### Cross-domain flow invariants
+
+- Owner authorization is a management control input, not a compute payload or node membership outcome.
+- Model revision/licence and Partition Map integrity precede stage assignment; neither is inferred from a UI label.
+- Capability evidence is a precondition for assignment, not a post-hoc performance claim.
+- Membership is an explicit management outcome and distinct from owner principal, device presence and stage assignment.
+- Management data/recovery material is not sent to compute peers except the minimum role-required subset.
+- Compute stage data can be visible to the receiving node; transport encryption alone does not provide confidentiality from that node.
+- Blockchain, validator, verifier, wallet and treasury credentials and authority remain purpose-separated.
+
+### Explicitly undefined interface contracts
+
+No HTTP/RPC endpoint, URI, function signature, API version, message/event name, field list, serialization, schema version, node ID format, signature algorithm, key format, nonce/replay field, authorization token, transport, timeout, retry/backoff parameter or database transaction protocol is specified by this parent. These details belong to assigned child tasks and approved architecture; this map must not be used as if these interfaces were already implemented.
+
+### Direct dependencies and child hand-off
+
+- Incoming validated prerequisites: WP-INIT-002 (`hard_dependency`); WP-ARCH-001, WP-MODEL-001 and WP-IDENTITY-001 (`contract_or_interface_dependency`). The Task Status prerequisite review records the required artifact and consumer reason.
+- Parent child packages: WP-NET-CREATE-002 model/partition; WP-NET-CREATE-003 capacity/benchmark; WP-NET-CREATE-004 owner identity/configuration/secrets; WP-NET-CREATE-005 transactional creation/first member; WP-NET-CREATE-006 management backup/restore.
+- Detailed children: WP-NET-CREATE-007..008, 009..010, 011..012, 013..014 and 015..016 respectively. Parent membership does not imply a graph dependency from child back to parent or mark a child done.
+- No dependency edge, Catalog item or task owner changed in this mapping activation.
