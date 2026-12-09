@@ -10,8 +10,8 @@
 - Selection reason: First Task in current Catalog order among 68 graph-ready Tasks after the only active Task was closed and all four direct prerequisites were verified done.
 - Primary owner: project-structure-engineer
 - Created: 2026-12-09T16:03:17.196Z
-- Last updated: 2026-12-09T16:03:17.196Z
-- Current normal specialist turn: safety-engineer (Execution Engineer completed; Safety Engineer queued next)
+- Last updated: 2026-12-09T17:51:10.911Z
+- Current normal specialist turn: QA/Testing Engineer completed; Project Mapping Engineer queued next
 - Orchestration state: active
 - Topological position: 25; WAVE-005; scheduling_mode=sequential_default.
 
@@ -179,18 +179,31 @@ All ten fixed roles are represented. One normal PSE activation completed; Execut
 | SAF-T04 | Preserve owner-device-independent recovery and protect management secrets, identity records, prompts and intermediate data. | Sections 17.1, 17.3 and 17.5 define asset classification, backup integrity, owner recovery, least privilege and privacy limits; custody/provider decisions remain open. | Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's Work Log/task report. | passed |
 | SAF-T05 | Record residual risks, open owner decisions and child ownership without unilaterally approving architecture/policy. | Section 17.5 retains identity, cryptography, custody, transport, retention and economic decisions as open and maps them to owners/children. | Exact risk/control section and source references in network-creation-domain-baseline.md plus this role's Work Log/task report. | passed |
 
-### qa-testing-engineer — queued
+### qa-testing-engineer — completed
 
 | Parameter ID | Check/action (verbatim canonical text) | Expected result | Evidence required | Status |
 |---|---|---|---|---|
-| QA-01 | Map every acceptance criterion to a check. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| QA-02 | Verify valid and normal/positive workflows. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| QA-04 | Test boundary values and state transitions. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| QA-05 | Verify relevant component integration and contracts. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| QA-06 | Check for regressions in related existing behavior. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| QA-07 | Record reproducible commands, environment assumptions and actual results. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| QA-08 | Record defects, severity, evidence, and retest results. | The check remains open and must be evaluated during the role's queued normal activation. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
+| QA-01 | Map every acceptance criterion to a check. | ACC-001 through ACC-009 are each mapped to one or more QA-T01..QA-T08 review scenarios; ACC-009's final Project Mapping artifact remains a later gate. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+| QA-02 | Verify valid and normal/positive workflows. | The normal create-network sequence and first-node registration are described as a reviewable positive path; no runtime execution is claimed. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+| QA-03 | Test invalid, malformed, missing or unauthorized inputs where relevant. | The baseline contains owner-authority, identity-collision, licence/revision, malformed stage-map, role-escalation and recovery-negative outcomes. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+| QA-04 | Test boundary values and state transitions. | The baseline distinguishes stage-map boundaries, capacity evidence, lifecycle transitions, partial states, retry and restore outcomes. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+| QA-05 | Verify relevant component integration and contracts. | The review cross-checks the four completed direct prerequisites and the five downstream child ownership boundaries without selecting an unapproved interface or technology. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+| QA-06 | Check for regressions in related existing behavior. | No upstream prerequisite, shared source, graph edge or accepted contract was changed by this QA step; no documentation-level regression was observed in the reviewed scope. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+| QA-07 | Record reproducible commands, environment assumptions and actual results. | The review snapshot, source paths, acceptance references and manual review scope are recorded; no executable command, product test or runtime check was run. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+| QA-08 | Record defects, severity, evidence, and retest results. | No acceptance-blocking contradiction was identified in the reviewed domain baseline; open owner decisions and absent product runtime are retained as downstream limitations, not mislabeled as passed product tests. | Task Status, domain baseline and QA Work Log; design-level review only. | passed |
+
+#### Task-specific QA parameters
+
+| Parameter ID | Check/action | Expected result | Evidence required | Status |
+|---|---|---|---|---|
+| QA-T01 | Verify the positive Create Network path from owner preflight through first-node registration and activation gating. | The baseline requires accepted owner authority, eligible exact model revision and partition contract, compatibility evidence, explicit first-node admission, and activation only after successful initialization. | Baseline §§5–9; §§12–15. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
+| QA-T02 | Verify rejection of duplicate identity, missing or indeterminate owner authority, and unavailable or ineligible model provenance. | Duplicate or unauthorized creation is rejected or left pending; no duplicate active Network ID or unauthorized management mutation is accepted. | Baseline §§4, 7, 11–12; WP-IDENTITY-001 prerequisite. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
+| QA-T03 | Verify Pipeline Parallelism stage-map boundaries, including exact revision binding, uniqueness, ordering, connectivity and cycle/gap rejection. | Stages are ordered and revision-bound; gaps, cycles, disconnected maps, duplicates or revision mismatch prevent assignment/activation; Tensor Parallelism is not inferred. | Baseline §§6, 12–14; WP-MODEL-001 prerequisite. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
+| QA-T04 | Verify compatibility and capacity boundaries before stage assignment. | Missing, unknown or incompatible resource/runtime evidence prevents active assignment; predicted values are not represented as measured values and the reserve remains provisional. | Baseline §§6, 12–14; WP-NET-CREATE-003 hand-off. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
+| QA-T05 | Verify idempotent retry, partial initialization, first-node registration interruption and state reconciliation. | Repeated or interrupted operations do not create duplicate networks or memberships; incomplete state is not exposed as active; an indeterminate outcome is reconciled before retry. | Baseline §§7–9, 12–13; WP-NET-CREATE-005 hand-off. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
+| QA-T06 | Verify backup integrity, owner-device loss, authorized restore and stale-authority handling. | Missing, stale, corrupt or unauthorized recovery material is not trusted; valid restore remains owner-authorized, version-aware and reconciled before activation. | Baseline §§10, 12–14; WP-NET-CREATE-006 hand-off. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
+| QA-T07 | Verify cross-role denial and privacy boundaries for compute nodes and distributed intermediate data. | Compute membership does not grant owner, blockchain, validator, verifier, wallet or treasury authority; secrets and private prompts are excluded from public/member-visible records; the receiving compute node may see plaintext intermediate data and transport encryption alone is not described as concealing it. | Baseline §§4, 11–12, 17; Safety Engineer hand-off. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
+| QA-T08 | Verify distinct parent/child ownership and non-duplicative contract hand-offs. | The five child work packages have distinct ownership and outputs; parent acceptance does not pre-empt child deliverables. Final source-to-output-to-acceptance mapping remains pending Project Mapping Engineer. | Baseline §13; Task Catalog; compute-network WBS. Evidence paths and design-only limits are recorded in the QA Work Log and Task Status. | passed |
 
 ### execution-engineer — Group 2 task-specific parameters
 
@@ -299,14 +312,46 @@ This task's domain baseline is not an implemented service. The network creation 
 
 ## 10. Current state and next hand-off
 
-- Graph status: in_progress.
+- Graph status: in_progress; the parent Task is not closed.
 - Structural pre-execution gate: passed.
-- Actual domain baseline: created at 0.1.0-draft; awaiting Safety, QA and Senior review.
-- Safety review: completed at design-specification scope; no deployed control effectiveness is claimed.
-- QA acceptance matrix: queued.
+- Domain baseline: substantive document created at 0.1.0-draft; awaiting Project Mapping and Senior Engineer final acceptance.
+- Execution Engineer: completed one normal activation; design-level domain baseline delivered.
+- Safety Engineer: completed one normal activation; design-level trust/privacy/risk review delivered; no deployed control effectiveness is claimed.
+- QA/Testing Engineer: completed one normal activation; GATE-004 passed at specification-review scope with eight task-specific scenarios and coverage mapping for ACC-001..ACC-009. No product/runtime test was run.
 - Project Mapping final hand-back: queued.
-- Product Build / Windows executable / Runtime: not part of this domain-baseline task.
-- Next action: activate Execution Engineer for the network creation domain baseline using the approved `network-creation-domain-baseline.md` path and exact acceptance criteria above.
+- Product Build / Windows executable / Runtime: not part of this domain-baseline task; the Windows manifest remains pending owner decision.
+- Next action: activate Project Mapping Engineer for GATE-005, then perform Senior Engineer final acceptance and exact-SHA repository quality gate GATE-006.
+
+## 11. QA/Testing Engineer — GATE-004 acceptance review
+
+**Review boundary:** This is a manual review of the domain contract and its evidence. No network service, application code, executable acceptance test, CI run, Windows Build, Publish, runtime smoke test, penetration test or recovery drill was performed. These statuses establish that the written baseline is testable and its expected outcomes are explicit, not that product behavior is operational.
+
+| Scenario | Review case and expected outcome | Related acceptance criteria |
+|---|---|---|
+| QA-T01 — Positive creation | With authorized owner, eligible pinned model revision, valid ordered partition map, evidence-backed compatible stage assignment and valid configuration, the creation lifecycle can register the first node and expose Active only after initialization succeeds. | ACC-001, ACC-002, ACC-004, ACC-005, ACC-006 |
+| QA-T02 — Identity/authority rejection | Duplicate identity/allocation collision, absent or indeterminate owner authority, or device-only identity must reject or remain pending; no duplicate active network or unauthorized management mutation is allowed. | ACC-001, ACC-002, ACC-005, ACC-006 |
+| QA-T03 — Pipeline stage-map boundaries | Empty, duplicate, missing, disconnected, cyclic, out-of-order or model-revision-mismatched stage maps cannot be assigned or activated. The contract is Pipeline Parallelism; it does not imply Tensor Parallelism. | ACC-003, ACC-004 |
+| QA-T04 — Capacity/compatibility boundaries | Unknown resource values, incompatible runtime/operator, missing network evidence or capacity beyond measured evidence leave a stage unassigned/pending. Estimated and measured values remain distinct; the 20% reserve remains provisional. | ACC-003, ACC-004 |
+| QA-T05 — Retry/partial initialization | Duplicate request, replay, timeout or interruption at a persistence boundary must not create duplicate network/node records. Partial state is not Active; an indeterminate registration is reconciled before retry. | ACC-001, ACC-002, ACC-006 |
+| QA-T06 — Backup/recovery | Lost owner device, absent/stale/corrupt backup, failed integrity check or unauthorized restore cannot be treated as successful recovery. Authorized restore is version-aware and reconciles ownership/model/membership state before activation. | ACC-007 |
+| QA-T07 — Cross-role/privacy | Compute membership alone cannot grant owner, blockchain full-node, validator, verifier, wallet or treasury rights. Secrets/private prompts must not enter public or member-visible records. The receiving compute node may see plaintext intermediate data; transport encryption alone does not conceal it from that node. | ACC-002, ACC-005, ACC-008 |
+| QA-T08 — Child contract boundaries | The five registered child packages retain distinct outputs and ownership. Parent-level review does not pre-accept child work; Project Mapping must still complete source/output/acceptance/child traceability. | ACC-009 |
+
+### Acceptance-to-scenario coverage
+
+| Acceptance criterion | QA review cases | Current QA conclusion |
+|---|---|---|
+| ACC-001 — Unique, stable Network ID | QA-T01, QA-T02, QA-T05 | Covered at domain-contract level; runtime uniqueness proof remains downstream. |
+| ACC-002 — Owner/device/node identity separation | QA-T01, QA-T02, QA-T05, QA-T07 | Covered at domain-contract level; identity enforcement remains downstream. |
+| ACC-003 — Pipeline Parallelism partition contract | QA-T03, QA-T04 | Covered at domain-contract level; schema and executable validator remain child-owned. |
+| ACC-004 — Compatibility evidence before assignment | QA-T01, QA-T03, QA-T04 | Covered at domain-contract level; profiling/benchmark evidence remains with WP-NET-CREATE-003. |
+| ACC-005 — Owner management plane ownership | QA-T01, QA-T02, QA-T07 | Covered at domain-contract level; detailed permissions/secrets remain with WP-NET-CREATE-004. |
+| ACC-006 — Safe creation/first-node lifecycle | QA-T01, QA-T02, QA-T05 | Covered at domain-contract level; transactional behavior remains with WP-NET-CREATE-005. |
+| ACC-007 — Owner-device-independent recovery | QA-T06 | Covered at requirement level; backup package and restore drill remain with WP-NET-CREATE-006. |
+| ACC-008 — Compute/blockchain and privacy separation | QA-T07 | Covered at domain-contract level; implementation and privacy/legal decisions remain open. |
+| ACC-009 — Non-duplicative child work-package ownership | QA-T08 | Parent/child boundaries reviewed; final traceability artifact and Project Mapping acceptance remain pending. |
+
+**Result and hand-off.** GATE-004 passes for testability and documented acceptance-scenario coverage. No defect requiring an immediate architecture change was identified. Owner-reserved identity, cryptography, custody, backup, transport, privacy/legal and economic decisions remain open. The QA role's assigned base-document destination is unchanged because this review adds no durable cross-task safety baseline. Project Mapping Engineer is next; Senior Engineer final acceptance and GATE-006 remain pending.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
@@ -704,12 +749,49 @@ This task's domain baseline is not an implemented service. The network creation 
       "follow_up": "Activate QA/Testing Engineer for positive, negative, boundary, idempotency, partial-creation, recovery and cross-role denial acceptance scenarios; then Project Mapping performs the final traceability hand-back. Senior Engineer final review remains pending.",
       "previous_attempt_hash": "915820429c80e650fce54e0f6cbf70414a87e5766572b03398f36054e11b75e5",
       "attempt_hash": "07d09df6254289fa9ef2f33423dd6dac7258c3ebeeb9dc9a22d9774f16860bf1"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-005",
+      "started_at": "2026-12-09T17:51:10.911Z",
+      "ended_at": "2026-12-09T17:51:10.911Z",
+      "result": "succeeded",
+      "summary": "Completed the QA/Testing Engineer's single normal activation. Added an eight-scenario acceptance review matrix (QA-T01..QA-T08) and mapped all nine domain acceptance criteria to positive, negative, boundary, idempotency/partial-initialization, recovery, cross-role/privacy and child-handoff review cases. Specification-level verification only; no product code, executable test, runtime, Windows build or deployed control is claimed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This QA review and Task Status update are committed together directly to main; GitHub returns the exact commit SHA after creation.",
+      "related_commits": [],
+      "tests": [
+        {
+          "gate_id": "GATE-004",
+          "kind": "manual_acceptance",
+          "name": "QA/Testing Engineer domain-baseline acceptance scenario review",
+          "command": "Manual review of ACC-001..ACC-009 against network-creation-domain-baseline.md §§4–17, the Catalog and compute-network WBS; map positive creation, negative owner/model/identity, Pipeline Parallelism and capacity boundaries, retry/partial initialization, first-node registration, backup recovery, cross-role denial, privacy exposure and distinct child ownership scenarios.",
+          "environment": "GitHub main snapshot db3a59accd3ebee6f8e58dd6647cf5fd88e58c07; document/contract review only.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Positive, negative, boundary, retry, partial-initialization, first-node, recovery, cross-role and privacy cases are explicitly mapped to ACC-001..ACC-009. Parent criteria remain pending final Project Mapping and Senior Engineer review. No executable product/runtime test was run."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Activate Project Mapping Engineer for GATE-005. Complete canonical source-to-requirement-to-output-to-acceptance-to-child traceability, then Senior Engineer final acceptance and exact-main repository quality gate GATE-006. Keep WP-NET-CREATE-001 in_progress until all required gates pass.",
+      "device_and_host_details_redacted": "Not applicable: specification/document review only; no product device or runtime was operated.",
+      "model_revision_and_sha256": "No model was downloaded or executed. Exact model-revision binding was reviewed as a contract requirement only.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or update was performed.",
+      "previous_attempt_hash": "07d09df6254289fa9ef2f33423dd6dac7258c3ebeeb9dc9a22d9774f16860bf1",
+      "attempt_hash": "070ba6d67ea938cb93616ba849830dbe057a26e4684583d593b8545fca9582f1"
     }
   ],
   "execution_summary": {
-    "attempt_count": 3,
+    "attempt_count": 4,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-004",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-005",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -733,7 +815,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "3b7081650989d03ceb70f256d0b021e1a110d0f1"
     ],
     "tests_passed": [
-      "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions."
+      "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
+      "Manual review of ACC-001..ACC-009 against network-creation-domain-baseline.md §§4–17, the Catalog and compute-network WBS; map positive creation, negative owner/model/identity, Pipeline Parallelism and capacity boundaries, retry/partial initialization, first-node registration, backup recovery, cross-role denial, privacy exposure and distinct child ownership scenarios."
     ],
     "tests_failed": [],
     "blocked_reason": null,
@@ -778,13 +861,31 @@ This task's domain baseline is not an implemented service. The network creation 
     },
     {
       "role_id": "qa-testing-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
-      "task_specific_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "QA-01",
+        "QA-02",
+        "QA-03",
+        "QA-04",
+        "QA-05",
+        "QA-06",
+        "QA-07",
+        "QA-08"
+      ],
+      "task_specific_parameter_ids": [
+        "QA-T01",
+        "QA-T02",
+        "QA-T03",
+        "QA-T04",
+        "QA-T05",
+        "QA-T06",
+        "QA-T07",
+        "QA-T08"
+      ],
       "not_applicable_reason": null
     },
     {
@@ -1914,88 +2015,160 @@ This task's domain baseline is not an implemented service. The network creation 
       "parameter_id": "QA-01",
       "group": "fixed",
       "check": "Map every acceptance criterion to a check.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "ACC-001 through ACC-009 are each mapped to one or more QA-T01..QA-T08 review scenarios; ACC-009's final Project Mapping artifact remains a later gate.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-02",
       "group": "fixed",
       "check": "Verify valid and normal/positive workflows.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "The normal create-network sequence and first-node registration are described as a reviewable positive path; no runtime execution is claimed.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-03",
       "group": "fixed",
       "check": "Test invalid, malformed, missing or unauthorized inputs where relevant.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "The baseline contains owner-authority, identity-collision, licence/revision, malformed stage-map, role-escalation and recovery-negative outcomes.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-04",
       "group": "fixed",
       "check": "Test boundary values and state transitions.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "The baseline distinguishes stage-map boundaries, capacity evidence, lifecycle transitions, partial states, retry and restore outcomes.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-05",
       "group": "fixed",
       "check": "Verify relevant component integration and contracts.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "The review cross-checks the four completed direct prerequisites and the five downstream child ownership boundaries without selecting an unapproved interface or technology.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-06",
       "group": "fixed",
       "check": "Check for regressions in related existing behavior.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "No upstream prerequisite, shared source, graph edge or accepted contract was changed by this QA step; no documentation-level regression was observed in the reviewed scope.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-07",
       "group": "fixed",
       "check": "Record reproducible commands, environment assumptions and actual results.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "The review snapshot, source paths, acceptance references and manual review scope are recorded; no executable command, product test or runtime check was run.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "qa-testing-engineer",
       "parameter_id": "QA-08",
       "group": "fixed",
       "check": "Record defects, severity, evidence, and retest results.",
-      "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
-      "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "expected_result": "No acceptance-blocking contradiction was identified in the reviewed domain baseline; open owner decisions and absent product runtime are retained as downstream limitations, not mislabeled as passed product tests.",
+      "evidence_required": "Design-level QA review evidence: exact repository paths, baseline section/ACC references and the QA Testing Engineer Work Log. Do not infer executable product behavior.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Passed only for domain-specification review scope. This records documented scenario coverage, not execution against a deployed product or runtime."
     },
     {
       "role_id": "safety-engineer",
@@ -2995,6 +3168,166 @@ This task's domain baseline is not an implemented service. The network creation 
         "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
       ],
       "rationale": "Verified against the actual domain baseline, read-only source, accepted identity/architecture/model prerequisites and Safety Engineer baseline. No runtime effectiveness is inferred."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T01",
+      "group": "task_specific",
+      "check": "Verify the positive Create Network path from owner preflight through first-node registration and activation gating.",
+      "expected_result": "The baseline requires accepted owner authority, eligible exact model revision and partition contract, compatibility evidence, explicit first-node admission, and activation only after successful initialization.",
+      "evidence_required": "Baseline §§5–9; §§12–15. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T02",
+      "group": "task_specific",
+      "check": "Verify rejection of duplicate identity, missing or indeterminate owner authority, and unavailable or ineligible model provenance.",
+      "expected_result": "Duplicate or unauthorized creation is rejected or left pending; no duplicate active Network ID or unauthorized management mutation is accepted.",
+      "evidence_required": "Baseline §§4, 7, 11–12; WP-IDENTITY-001 prerequisite. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T03",
+      "group": "task_specific",
+      "check": "Verify Pipeline Parallelism stage-map boundaries, including exact revision binding, uniqueness, ordering, connectivity and cycle/gap rejection.",
+      "expected_result": "Stages are ordered and revision-bound; gaps, cycles, disconnected maps, duplicates or revision mismatch prevent assignment/activation; Tensor Parallelism is not inferred.",
+      "evidence_required": "Baseline §§6, 12–14; WP-MODEL-001 prerequisite. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T04",
+      "group": "task_specific",
+      "check": "Verify compatibility and capacity boundaries before stage assignment.",
+      "expected_result": "Missing, unknown or incompatible resource/runtime evidence prevents active assignment; predicted values are not represented as measured values and the reserve remains provisional.",
+      "evidence_required": "Baseline §§6, 12–14; WP-NET-CREATE-003 hand-off. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T05",
+      "group": "task_specific",
+      "check": "Verify idempotent retry, partial initialization, first-node registration interruption and state reconciliation.",
+      "expected_result": "Repeated or interrupted operations do not create duplicate networks or memberships; incomplete state is not exposed as active; an indeterminate outcome is reconciled before retry.",
+      "evidence_required": "Baseline §§7–9, 12–13; WP-NET-CREATE-005 hand-off. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T06",
+      "group": "task_specific",
+      "check": "Verify backup integrity, owner-device loss, authorized restore and stale-authority handling.",
+      "expected_result": "Missing, stale, corrupt or unauthorized recovery material is not trusted; valid restore remains owner-authorized, version-aware and reconciled before activation.",
+      "evidence_required": "Baseline §§10, 12–14; WP-NET-CREATE-006 hand-off. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T07",
+      "group": "task_specific",
+      "check": "Verify cross-role denial and privacy boundaries for compute nodes and distributed intermediate data.",
+      "expected_result": "Compute membership does not grant owner, blockchain, validator, verifier, wallet or treasury authority; secrets and private prompts are excluded from public/member-visible records; the receiving compute node may see plaintext intermediate data and transport encryption alone is not described as concealing it.",
+      "evidence_required": "Baseline §§4, 11–12, 17; Safety Engineer hand-off. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
+    },
+    {
+      "role_id": "qa-testing-engineer",
+      "parameter_id": "QA-T08",
+      "group": "task_specific",
+      "check": "Verify distinct parent/child ownership and non-duplicative contract hand-offs.",
+      "expected_result": "The five child work packages have distinct ownership and outputs; parent acceptance does not pre-empt child deliverables. Final source-to-output-to-acceptance mapping remains pending Project Mapping Engineer.",
+      "evidence_required": "Baseline §13; Task Catalog; compute-network WBS. Evidence path and design-only limits are recorded in the QA Work Log and Task Status.",
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/agents/qa-testing-engineer.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "The corresponding acceptance scenario and required outcome are explicit in the QA review matrix. Manual specification review only; implementation/runtime execution belongs to downstream work."
     }
   ]
 }
