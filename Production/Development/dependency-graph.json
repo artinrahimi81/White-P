@@ -85,13 +85,7 @@
       "status": "done"
     },
     {
-      "id": "WP-NET-JOIN-001",
-      "depends_on": [
-        "WP-INIT-002",
-        "WP-NET-CREATE-001",
-        "WP-IDENTITY-001"
-      ],
-      "status": "not_started"
+      "
     },
     {
       "id": "WP-NET-OPS-001",
