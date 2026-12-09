@@ -569,15 +569,81 @@ This task's domain baseline is not an implemented service. The network creation 
     "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
     "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md"
   ],
-  "execution_history": [],
+  "execution_history": [
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-001",
+      "started_at": "2026-12-09T15:40:00.000Z",
+      "ended_at": "2026-12-09T15:50:00.000Z",
+      "result": "succeeded",
+      "summary": "Completed the mandatory Project Structure Engineer pre-execution gate. The approved task-local domain-baseline path, canonical Task/role Work Log layout and existing Project Mapping partitions were recorded; no duplicate, speculative, moved or unauthorized path was introduced. Senior Engineer independently accepted the structural hand-off.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/design-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/ux-interaction-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/feasibility-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/idea-alignment-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md"
+      ],
+      "commit_sha": "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
+      "commit_sha_reason": null,
+      "related_commits": [
+        "d9bd7c0d6558b08cd8b59301038a0861bdcd9824"
+      ],
+      "device_and_host_details_redacted": "Not applicable: repository tree/path review only; no product device or runtime was exercised.",
+      "model_revision_and_sha256": "Not applicable: no model inference, model artifact or cryptographic runtime was exercised.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Project Structure Engineer structural hand-off and Senior Engineer acceptance",
+          "command": "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
+          "result": "passed",
+          "environment": "GitHub pinned repository tree",
+          "run_id": null,
+          "url": null,
+          "note": "The pinned tree was complete and not truncated (288 entries). Exact Task/Work Log paths and existing Project Mapping partition names were inspected; no path conflict, duplicate, or unauthorized migration was found."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Activate Execution Engineer next, using only the approved network-creation-domain-baseline.md path. Do not create another path or activate a later role before the sequential hand-off.",
+      "attempt_hash": "65d1de6ea0bcd2f16b1322cca2a0b186547c9b33087f877cd3d00fdf3e5b8b54"
+    }
+  ],
   "execution_summary": {
-    "attempt_count": 0,
+    "attempt_count": 1,
     "failed_attempt_count": 0,
-    "last_attempt_id": null,
-    "last_attempt_result": null,
-    "changed_files": [],
-    "related_commits": [],
-    "tests_passed": [],
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-001",
+    "last_attempt_result": "succeeded",
+    "changed_files": [
+      "Production/Development/dependency-graph.json",
+      "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/senior-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/design-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/ux-interaction-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/feasibility-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/idea-alignment-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md"
+    ],
+    "related_commits": [
+      "d9bd7c0d6558b08cd8b59301038a0861bdcd9824"
+    ],
+    "tests_passed": [
+      "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions."
+    ],
     "tests_failed": [],
     "blocked_reason": null,
     "reopened_reason": null

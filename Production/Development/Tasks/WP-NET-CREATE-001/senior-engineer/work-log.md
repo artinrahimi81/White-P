@@ -10,3 +10,11 @@
 - Accepted GATE-001. No other specialist has started substantive output creation. Execution Engineer is queued.
 - No source requirement, API, database schema, shared contract or graph dependency edge was changed.
 
+
+
+## STEP-002 — bind STEP-001 to its verified direct-main commit — 2026-12-09T15:50:00.000Z
+
+- The first Task workspace commit `d9bd7c0d6558b08cd8b59301038a0861bdcd9824` was verified online as a direct child of `409ec8df40473528871aa3cb873264f33ef07a14`; its diff created the canonical Task Status and ten role Work Logs and changed only the selected three-key graph node to `in_progress`.
+- The first serialized Task Status block was missing the just-completed STEP-001 history entry because the Markdown string had been rendered before the in-memory attempt was appended. No other Task data was lost. This is corrected here by adding STEP-001 with the actual full commit SHA, exact changed paths, PSE gate result and SHA-256 chain hash.
+- Exact-SHA repository Quality workflow run [48344405639](https://github.com/artinrahimi81/White-P/actions/runs/48344405639) passed all 11 steps on `d9bd7c0d6558b08cd8b59301038a0861bdcd9824`. The Task remains `in_progress`; no domain deliverable has yet been authored.
+- Next: activate Execution Engineer for the network domain baseline at the PSE-approved path.
