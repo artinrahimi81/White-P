@@ -82,9 +82,9 @@ Senior Engineer is the single coordinator. PSE is the first specialist by the ma
 | Order | Fixed role ID | Assigned scope and responsibility | Required deliverables | Prompt path | Work-log path | Base-document destination | State |
 |---:|---|---|---|---|---|---|---|
 | 1 | project-structure-engineer | Structural gate: exact Task workspace, output and mapping path approval; first specialist by mandatory pre-execution rule. | Structural gate: exact Task workspace, output and mapping path approval; first specialist by mandatory pre-execution rule. | Production/Development/agents/project-structure-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer/ | completed |
-| 2 | execution-engineer | Author the technology-neutral network creation domain baseline within approved paths; no product code, protocol implementation or unapproved technology. | Author the technology-neutral network creation domain baseline within approved paths; no product code, protocol implementation or unapproved technology. | Production/Development/agents/execution-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer/ | queued |
-| 3 | safety-engineer | Review owner authority, management-plane trust boundaries, secrets classification, failure/recovery risks and owner decisions. | Review owner authority, management-plane trust boundaries, secrets classification, failure/recovery risks and owner decisions. | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer/ | queued |
-| 4 | qa-testing-engineer | Derive positive, negative, boundary, idempotency, partial-creation and restore acceptance scenarios from the domain contract. | Derive positive, negative, boundary, idempotency, partial-creation and restore acceptance scenarios from the domain contract. | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer/ | queued |
+| 2 | execution-engineer | Author the technology-neutral network creation domain baseline within approved paths; no product code, protocol implementation or unapproved technology. | Author the technology-neutral network creation domain baseline within approved paths; no product code, protocol implementation or unapproved technology. | Production/Development/agents/execution-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md | Production/Development/base-documents/project-structure-engineer/ | completed |
+| 3 | safety-engineer | Review owner authority, management-plane trust boundaries, secrets classification, failure/recovery risks and owner decisions. | Review owner authority, management-plane trust boundaries, secrets classification, failure/recovery risks and owner decisions. | Production/Development/agents/safety-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md | Production/Development/base-documents/safety-engineer/ | completed |
+| 4 | qa-testing-engineer | Derive positive, negative, boundary, idempotency, partial-creation and restore acceptance scenarios from the domain contract. | Derive positive, negative, boundary, idempotency, partial-creation and restore acceptance scenarios from the domain contract. | Production/Development/agents/qa-testing-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md | Production/Development/base-documents/safety-engineer/ | completed |
 | 5 | project-mapping-engineer | Perform final source-to-requirement-to-output-to-acceptance-to-child traceability using the twelve existing mapping partitions. | Perform final source-to-requirement-to-output-to-acceptance-to-child traceability using the twelve existing mapping partitions. | Production/Development/agents/project-mapping-engineer.md | Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md | Production/Development/base-documents/project-mapping-engineer/ | queued |
 
 Not selected: Senior Engineer as separate specialist (coordinator only); Design Engineer; UX Interaction Engineer; Feasibility Engineer (quantitative profiling/benchmark belongs to WP-NET-CREATE-003); Idea Alignment Engineer (no change to purpose/value proposition). Their fixed check lists and reasons remain recorded below.
@@ -313,14 +313,13 @@ This task's domain baseline is not an implemented service. The network creation 
 ## 10. Current state and next hand-off
 
 - Graph status: in_progress; the parent Task is not closed.
-- Structural pre-execution gate: passed.
-- Domain baseline: substantive document created at 0.1.0-draft; awaiting Project Mapping and Senior Engineer final acceptance.
-- Execution Engineer: completed one normal activation; design-level domain baseline delivered.
-- Safety Engineer: completed one normal activation; design-level trust/privacy/risk review delivered; no deployed control effectiveness is claimed.
-- QA/Testing Engineer: completed one normal activation; GATE-004 passed at specification-review scope with eight task-specific scenarios and coverage mapping for ACC-001..ACC-009. No product/runtime test was run.
-- Project Mapping final hand-back: queued.
-- Product Build / Windows executable / Runtime: not part of this domain-baseline task; the Windows manifest remains pending owner decision.
-- Next action: activate Project Mapping Engineer for GATE-005, then perform Senior Engineer final acceptance and exact-SHA repository quality gate GATE-006.
+- GATE-001 structural pre-execution, GATE-002 Senior independent domain acceptance, GATE-003 Safety review and GATE-004 QA specification review are accepted for this domain-baseline scope.
+- Senior Engineer independently accepted ACC-001..ACC-009 against OUT-001, the authoritative source, completed prerequisites, Catalog/WBS ownership and the QA/Safety evidence. Acceptance is specification-level only; it is not proof of product runtime behavior.
+- Exact-main Quality workflow on corrective SHA `65e47993d786a9a611e5779ad5824b01282fc915` passed all 11 steps (run `48367354269`). GATE-006 must be repeated on the final post-mapping main SHA.
+- OUT-001 is created at the recorded Task-local path. OUT-002..OUT-014 are the remaining mandatory Project Mapping hand-back outputs and remain pending until the mapper creates them.
+- Project Mapping Engineer is the final normal specialist activation and is next for GATE-005; no other role is reactivated.
+- The parent Task and graph remain in_progress until the mapping hand-back is independently accepted and final exact-SHA GATE-006 succeeds.
+- Product Build / Windows executable / Runtime are outside this domain-baseline Task; the Windows Manifest remains pending the owner decision in WP-ARCH-020.
 
 ## 11. QA/Testing Engineer — GATE-004 acceptance review
 
@@ -459,9 +458,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "Network identity is unique and stable.",
       "expected_result": "Every created network has one unique Network ID within the approved identity boundary; the identifier is not reused for a different network and is distinct from display alias, owner account and node identifier.",
       "verification_method": "Review OUT-001 manifest identity invariants and duplicate/retry cases against source §§9.3–9.4 and the accepted identity prerequisite.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §§4,5,7,12; QA-T02, QA-T05. Passed at domain-contract scope: Network is a distinct aggregate with a unique, stable Network ID; owner/account, display alias and node identity are not substitutes. Collision/retry negative outcomes are explicit. Runtime allocation/uniqueness enforcement remains with WP-NET-CREATE-005; no runtime is claimed.",
       "output_ids": [
         "OUT-001",
         "OUT-003",
@@ -474,9 +481,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "Owner, owner device and network node are separate domain identities.",
       "expected_result": "The Network Owner is an authorized principal; the owner computer/device is a physical host; the first node has its own node identity and registration; ownership does not automatically grant compute, validator or verifier privileges.",
       "verification_method": "Review owner/device/node model, component ownership and authorization boundaries against source §§9.3, 10, 14.3, 17 and WP-IDENTITY-001.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §§4,5,9,11,17; QA-T01, QA-T02, QA-T07. Passed at domain-contract scope: authorized Network Owner principal, physical owner device and separately registered Compute Node are distinct; compute membership confers no owner, blockchain, validator, verifier, wallet or treasury rights. Identity mechanism implementation remains downstream.",
       "output_ids": [
         "OUT-001",
         "OUT-005",
@@ -490,9 +505,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "The model partition contract represents Pipeline Parallelism without Tensor Parallelism ambiguity.",
       "expected_result": "A pinned model revision maps to ordered, uniquely identified stages; the high-level stage graph is connected and acyclic; each assignment targets an executable stage and has explicit I/O and predecessor/successor boundaries. Detailed manifest schema remains with WP-NET-CREATE-002.",
       "verification_method": "Review the integrated domain baseline and interfaces against source §§1.1, 9.1 and accepted WP-MODEL-001; verify explicit handoff to WP-NET-CREATE-002.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §6; QA-T03; WP-NET-CREATE-002 / children 007–008. Passed at domain-contract scope: the Partition Map is pinned to one exact Model Revision, stages are uniquely identified, ordered, connected and acyclic, and each stage exposes logical I/O and predecessor/successor boundaries. Pipeline Parallelism is explicit; Tensor Parallelism is not assumed. Schema/validator remain child-owned.",
       "output_ids": [
         "OUT-001",
         "OUT-005",
@@ -506,9 +529,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "Partition-to-node assignments require compatibility evidence.",
       "expected_result": "A node cannot receive an active stage assignment without a compatible resource/runtime/network evidence record; predicted capacity is distinguishable from measured benchmark results; the 20% reserve from source §9.2 remains provisional as required by the downstream benchmark package until owner approval.",
       "verification_method": "Review compatibility predicates, required evidence and missing-measurement negative cases; verify quantitative profiling is delegated to WP-NET-CREATE-003.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §6; QA-T04; WP-NET-CREATE-003 / children 009–010. Passed at domain-contract scope: assignment requires stage-specific RAM/VRAM, compute, storage, runtime/operator and network evidence with timestamps/confidence; unknown/unavailable is not pass; measured, estimated and user-declared values remain distinct. The source 20% headroom is provisional, not approved.",
       "output_ids": [
         "OUT-001",
         "OUT-008",
@@ -521,9 +552,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "The owner management plane and its records have explicit ownership and separation.",
       "expected_result": "The owner-managed domain covers Network Identity, Configuration, Model Manifest, Partition Map, Defined Tasks, Prompts, Reward Settings, Payout Address references, Ownership/Management Records, required Logs and Backups; the management plane is not part of model-layer execution.",
       "verification_method": "Review component/ownership, domain model and state-flow mapping against source §§1.2 and 9.3.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §§5,11; WP-NET-CREATE-004 / children 011–012. Passed at domain-contract scope: Network Identity, Configuration, Model Manifest, Partition Map, Defined Tasks, Prompts, Reward Settings, payout references, ownership/management records, logs and backups belong to the owner management plane, distinct from model execution. Secret and private-key material is excluded from public/member-visible records.",
       "output_ids": [
         "OUT-001",
         "OUT-006",
@@ -536,9 +575,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "Create Network and first-node registration have safe lifecycle invariants.",
       "expected_result": "Preflight validates owner authority, model licence/revision, partition map, capacity evidence and configuration before initialization; retries are idempotent; a partially persisted network is not exposed as active; first-node registration is explicit and recoverable.",
       "verification_method": "Review the state machine, failure/rollback paths and first-node workflow against source §9.4; ensure detailed transactional implementation tests are delegated to WP-NET-CREATE-005.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §§7–9,12; QA-T01, QA-T05; WP-NET-CREATE-005 / children 013–014. Passed at domain-contract scope: the preflight and logical creation lifecycle validate owner authority, model revision/licence, partition map, capability evidence and configuration; first-node registration is explicit; Active is withheld until initialization, membership and recovery preconditions succeed; retry/partial states are explicit. Transaction/persistence implementation remains child-owned.",
       "output_ids": [
         "OUT-001",
         "OUT-008",
@@ -551,9 +598,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "Critical management state is recoverable without an owner-device single point of failure.",
       "expected_result": "The baseline identifies versioned management state, integrity verification, protected backup, authorized restore on replacement hardware, stale-owner-device revocation and post-restore consistency checks; concrete encryption and custody technology remain unselected.",
       "verification_method": "Review management-data classification, backup/restore flows and loss-of-owner-device failure cases against source §§9.3, 28 and 29; detailed package/drill remains with WP-NET-CREATE-006.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §§10,12,17; QA-T06; WP-NET-CREATE-006 / children 015–016. Passed at domain-contract scope: critical management state is not confined to the owner device; backup revision, integrity, authorization, restore reconciliation, stale-device authority removal and audit evidence are explicit. No encryption/custody technology or executed restore drill is claimed.",
       "output_ids": [
         "OUT-001",
         "OUT-009",
@@ -568,9 +623,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "Compute-network and blockchain trust boundaries remain separate and privacy-aware.",
       "expected_result": "Compute membership never implies blockchain full-node, validator or task-verifier eligibility; public metadata/logs exclude secrets and private prompts; sensitive intermediate model data is not assumed confidential merely because transport is encrypted.",
       "verification_method": "Review trust-boundary and privacy requirements against source §§1.2, 14.1–14.3 and 28.1–28.5.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §§11,17; source §§1.2,14.1–14.3,28.1–28.5; QA-T07. Passed at domain-contract scope: AI Compute Network, management plane and Blockchain Network remain distinct; Compute Node membership does not grant Full Node, Validator, Task Verification, Wallet or Treasury authority; receiving compute nodes may see plaintext intermediate data and this is not concealed by transport encryption alone. Legal/retention policy remains open.",
       "output_ids": [
         "OUT-001",
         "OUT-005",
@@ -583,9 +646,17 @@ This task's domain baseline is not an implemented service. The network creation 
       "description": "Child package ownership and acceptance hand-offs are traceable and non-duplicative.",
       "expected_result": "WP-NET-CREATE-002..006 each have a distinct boundary, output and consumer: model/partition contract; owner hardware capacity and benchmark; owner identity/configuration/secrets; creation and first-node transaction; management backup/restore. Parent-level interfaces and acceptance are explicit without duplicating child deliverables.",
       "verification_method": "Review the Catalog child list, WBS ownership and final Project Mapping hand-back; no child workspace is created before that child is selected.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null,
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Senior Engineer independent GATE-002 review at domain-specification scope. §13; Catalog child register; WBS WP-NET-CREATE-002..006 and children 007..016; QA-T08. Passed at parent domain-contract scope: the five children have distinct scope, output, consumers and non-duplication boundaries; Catalog/WBS membership and acceptance hand-offs agree with the baseline. GATE-005 will add final project-map cross-partition hand-back before graph closure; no child is pre-accepted.",
       "output_ids": [
         "OUT-001",
         "OUT-002",
@@ -810,10 +881,11 @@ This task's domain baseline is not an implemented service. The network creation 
         "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
         "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md"
       ],
-      "commit_sha": null,
-      "commit_sha_reason": "This record-integrity correction is committed directly to main; GitHub returns its exact SHA after creation.",
+      "commit_sha": "65e47993d786a9a611e5779ad5824b01282fc915",
+      "commit_sha_reason": null,
       "related_commits": [
-        "4f3259e54c8efdcd5300a3b170556337ba71e345"
+        "4f3259e54c8efdcd5300a3b170556337ba71e345",
+        "65e47993d786a9a611e5779ad5824b01282fc915"
       ],
       "tests": [
         {
@@ -837,13 +909,64 @@ This task's domain baseline is not an implemented service. The network creation 
       "model_revision_and_sha256": "No model was downloaded or executed.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable.",
       "previous_attempt_hash": "c7f5af29a0b2ecd996ac4e04eb7ed6f193eaa9df35025038a691a655bd806588",
-      "attempt_hash": "28e6737b62f7d34cf6066b83694249bfde710eb2d352a8d2c043de8b9bcff1dd"
+      "attempt_hash": "fcd841eccfa4c49945e18c1531281d8b903399a3a9fb8e36307243cfc1f09adb"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-007",
+      "started_at": "2026-12-09T18:01:48.340Z",
+      "ended_at": "2026-12-09T18:05:20.967Z",
+      "result": "succeeded",
+      "summary": "Senior Engineer independently reviewed the technology-neutral network creation domain baseline against source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29; the four accepted direct prerequisites; Catalog/WBS child boundaries; Safety review §17 and QA-T01..T08. GATE-002 passes for the domain-specification scope and ACC-001..ACC-009 are accepted at that scope. OUT-002..OUT-014 remain the separate GATE-005 mapper deliverables. The graph remains in_progress.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/senior-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This readiness checkpoint is committed directly to main; the returned commit SHA will be bound in the next Task Status update.",
+      "related_commits": [
+        "65e47993d786a9a611e5779ad5824b01282fc915",
+        "4f3259e54c8efdcd5300a3b170556337ba71e345"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "manual_acceptance",
+          "name": "Senior Engineer independent domain-baseline acceptance",
+          "command": "Independently review OUT-001 §§4–17, source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5, 29, accepted WP-INIT-002/WP-ARCH-001/WP-MODEL-001/WP-IDENTITY-001 prerequisites, Catalog, WBS, Safety Engineer work log and QA-T01..T08 coverage; verify ACC-001..ACC-009, five child ownership boundaries and explicit open decisions.",
+          "environment": "GitHub main snapshot 65e47993d786a9a611e5779ad5824b01282fc915; domain specification and repository evidence only.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Pass is limited to this domain-baseline/specification Task. No source code, deployed network, executable product behavior, schema, protocol, key/custody choice or Windows runtime is assumed."
+        },
+        {
+          "gate_id": "GATE-006",
+          "kind": "static_analysis",
+          "name": "Repository quality workflow on exact corrective main SHA",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 65e47993d786a9a611e5779ad5824b01282fc915; all workflow steps.",
+          "environment": "GitHub Actions run 48367354269, Ubuntu runner.",
+          "result": "passed",
+          "run_id": 48367354269,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48367354269",
+          "note": "All 11 workflow steps succeeded: checkout/setup, 74-unit-test suite, Python compileall, Windows manifest schema, graph-only validation and repository-root Task Status/parameter/attempt integrity. This is a checkpoint pass; final GATE-006 must be repeated after the final Project Mapping hand-back commit."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Activate Project Mapping Engineer once for the mandatory final GATE-005 hand-back. Complete the existing 12 canonical mapping partitions and root task-reports index, update OUT-002..OUT-014 and evidence, then Senior Engineer independently reviews the hand-back and runs final exact-main GATE-006. Keep graph and Task in_progress until all closure checks pass.",
+      "device_and_host_details_redacted": "Not applicable: design/specification review; no product host/runtime operated.",
+      "model_revision_and_sha256": "No model was executed; only source/prerequisite revision references were reviewed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable.",
+      "previous_attempt_hash": "fcd841eccfa4c49945e18c1531281d8b903399a3a9fb8e36307243cfc1f09adb",
+      "attempt_hash": "82813146fa7a5f51637bdb6927a07e645d5455c47be3f459aca6a66d5c803a8c"
     }
   ],
   "execution_summary": {
-    "attempt_count": 5,
+    "attempt_count": 6,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-006",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-007",
     "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -865,12 +988,15 @@ This task's domain baseline is not an implemented service. The network creation 
       "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
       "de5aa481ec24b7aa832db03ca7493a0774eca5a8",
       "3b7081650989d03ceb70f256d0b021e1a110d0f1",
-      "4f3259e54c8efdcd5300a3b170556337ba71e345"
+      "4f3259e54c8efdcd5300a3b170556337ba71e345",
+      "65e47993d786a9a611e5779ad5824b01282fc915"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
       "Manual review of ACC-001..ACC-009 against network-creation-domain-baseline.md §§4–17, the Catalog and compute-network WBS; map positive creation, negative owner/model/identity, Pipeline Parallelism and capacity boundaries, retry/partial initialization, first-node registration, backup recovery, cross-role denial, privacy exposure and distinct child ownership scenarios.",
-      "Re-parse the canonical Task Status record; verify the STEP-005 attempt has its direct-main commit SHA, a strict timezone-aware start/end interval and a valid append-only hash-chain link; verify QA-T01..QA-T08 task-specific IDs each have exactly one Markdown parameter row and ACC-007..ACC-009 coverage references do not duplicate those row IDs."
+      "Re-parse the canonical Task Status record; verify the STEP-005 attempt has its direct-main commit SHA, a strict timezone-aware start/end interval and a valid append-only hash-chain link; verify QA-T01..QA-T08 task-specific IDs each have exactly one Markdown parameter row and ACC-007..ACC-009 coverage references do not duplicate those row IDs.",
+      "Independently review OUT-001 §§4–17, source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5, 29, accepted WP-INIT-002/WP-ARCH-001/WP-MODEL-001/WP-IDENTITY-001 prerequisites, Catalog, WBS, Safety Engineer work log and QA-T01..T08 coverage; verify ACC-001..ACC-009, five child ownership boundaries and explicit open decisions.",
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 65e47993d786a9a611e5779ad5824b01282fc915; all workflow steps."
     ],
     "tests_failed": [
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation."
@@ -1648,9 +1774,26 @@ This task's domain baseline is not an implemented service. The network creation 
       "check": "Verify real outputs, evidence, tests, integration and final acceptance.",
       "expected_result": "The check remains open and must be evaluated during the role's queued normal activation.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/senior-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/execution-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/safety-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/qa-testing-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/project-structure-engineer/work-log.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-INIT-002/task-status.md",
+        "Production/Development/Tasks/WP-ARCH-001/task-status.md",
+        "Production/Development/Tasks/WP-MODEL-001/task-status.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/agents/senior-engineer.md",
+        "Production/Development/agents/project-mapping-engineer.md"
+      ],
+      "rationale": "Senior Engineer independently accepted the domain baseline and ACC-001..ACC-009 at specification scope via GATE-002. The final Project Mapping hand-back and final post-mapping Quality run remain separate pre-closure gates; the Task and graph remain in_progress."
     },
     {
       "role_id": "senior-engineer",
@@ -3389,3 +3532,13 @@ This task's domain baseline is not an implemented service. The network creation 
 }
 ```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
+
+
+## 12. Senior Engineer — GATE-002 independent domain acceptance and pre-mapping readiness — 2026-12-09T18:05:20.967Z
+
+- Independently reviewed OUT-001 sections 4–17, the read-only source sections §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29, the four accepted direct prerequisites, the Task Catalog, compute-network WBS child packages, Safety Engineer §17/work log and QA-T01..QA-T08.
+- Verified ACC-001..ACC-009 at domain-specification level: stable Network ID and identity separation; exact-revision Pipeline Parallelism and stage graph; evidence-backed capacity; owner management-plane responsibility; safe creation/first-node lifecycle; owner-device-independent backup/recovery; compute/blockchain and privacy separation; and distinct parent/child outputs/consumers. No runtime or implementation claim is made.
+- GATE-002 accepted. GATE-001, GATE-003 and GATE-004 are supported by completed specialist records. The four direct prerequisite edges remain unchanged and validated.
+- Exact corrective main SHA `65e47993d786a9a611e5779ad5824b01282fc915` passed Quality run 48367354269 (all 11 steps: 74 unit tests, Python compileall, Windows Manifest schema, graph-only validation and repository-root Task Status/parameter/attempt integrity). This is a checkpoint pass; final GATE-006 must run again after the Project Mapping hand-back commit.
+- OUT-002..OUT-014 are explicitly the outputs of the mandatory final GATE-005 mapping hand-back itself, not unimplemented code or a missing pre-mapping specialist deliverable. OUT-001 is the only Task-local domain artifact at this checkpoint. The mapper must create and evidence the remaining outputs before closure.
+- Project Mapping is the sole next normal specialist activation. The graph and Task remain `in_progress`; no child workspace, dependency edit, source edit, technology choice or owner-reserved decision was created.
