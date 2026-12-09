@@ -10,7 +10,7 @@
 - Selection reason: WP-AI-TASK-001 was closed. WP-IDENTITY-001 is the first task in current Task Catalog order among 57 graph-ready tasks after validating both direct prerequisites. Stable batch-wave plan: topological position 7, WAVE-004; scheduling remains sequential_default.
 - Primary owner: safety-engineer
 - Created: 2026-12-08
-- Last updated: 2026-12-09T15:05:30.146Z
+- Last updated: 2026-12-09T15:06:14.000Z
 - Current normal specialist turn: senior-engineer (independent GATE-004/ACC-008 review and final exact-SHA GATE-002)
 - Orchestration state: active
 
@@ -366,8 +366,9 @@ No consultations have been requested or received. Any consultation must be speci
 - STEP-005: QA Testing Engineer normal activation 1; ACC-001..ACC-008 mapped to document checks with positive/negative/boundary specification review; integration/regression and implementation-test boundary recorded. (partial QA hand-off)
 - STEP-006: Senior Engineer GATE-001 independently accepted OUT-001 checkpoints 1 and 2 and the QA domain-review matrix; ACC-001..ACC-007 accepted at specification scope, ACC-008 and final Mapping/CI gates remain pending.
 - STEP-007: Project Mapping Engineer normal activation 1 completed; MAP-WP-IDENTITY-001-001 appended to root index and eleven existing canonical map partitions; twelfth partition inspected_no_change; PM-01..PM-07/PM-T01..PM-T03 passed; ACC-008/GATE-004 awaits Senior Engineer acceptance.
-- Current saved point: Safety OUT-001 checkpoints 1–2, QA activation 1, Senior GATE-001 and Project Mapping activation 1 / MAP-WP-IDENTITY-001-001 are recorded. The root map index and eleven canonical partitions contain the final identity mapping; the system-architecture/deployment partition is inspected_no_change.
-- Next action: Senior Engineer independently reviews the root index, eleven partition additions, all ten Work Log audit records, all five overall-vision reads, ACC-008 and GATE-004. Then run repository quality GATE-002 on the exact final main SHA. Keep the graph in_progress until Senior explicitly accepts the hand-back and exact-SHA CI passes.
+- STEP-008: exact-SHA GATE-002 attempt run 48332009335 failed at repository-root ACTUAL_OUTPUT_PATH_SET_MISMATCH because top-level actual_output_paths lagged OUT-002.actual_paths; 74 Unit Tests and other preceding CI steps passed. Corrected the derived path projection; final-SHA CI pending.
+- Current saved point: MAP-WP-IDENTITY-001-001 and PM Work Log are committed at `28021f4bc2e1dc07dbea71907bebd5b65a3669e6`. The initial exact-SHA quality run 48332009335 failed at repository-root ACTUAL_OUTPUT_PATH_SET_MISMATCH; the Task Status projection has been corrected in STEP-008.
+- Next action: re-run the full repository quality workflow on the correction commit SHA. After exact-SHA GATE-002 passes, Senior Engineer independently reviews GATE-004/ACC-008. Keep graph in_progress until Senior accepts the map and final CI passes.
 
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
@@ -573,7 +574,19 @@ No consultations have been requested or received. Any consultation must be speci
     }
   ],
   "actual_output_paths": [
-    "Production/Development/base-documents/safety-engineer/task-reports.md"
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-system-context-and-stakeholders.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-requirements-and-task-traceability.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-components-and-ownership.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-domain-model-data-and-persistence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-interfaces-contracts-and-dependencies.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-workflows-and-state-machines.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -803,17 +816,20 @@ No consultations have been requested or received. Any consultation must be speci
         "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
         "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
-        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md"
       ],
-      "commit_sha": null,
-      "commit_sha_reason": "This MAP-WP-IDENTITY-001-001 root index, eleven existing map-partition additions, PM Work Log and canonical Task Status hand-back are committed atomically in the direct-main commit for this step; GitHub resolves the commit SHA after registration.",
+      "commit_sha": "28021f4bc2e1dc07dbea71907bebd5b65a3669e6",
+      "commit_sha_reason": "Actual GitHub commit verified on refs/heads/main after registration; parent, file Diff and online ref independently verified.",
       "related_commits": [
         "1c9a173640e60bdd978c71ec5ae359459e146a3f",
         "7f1de06c9daf7238ec83e71bd41d9d927109091c",
         "d5f32dbe23071212391781b7a0073685442fd284",
         "277aca224aa1d11e63b6e24e1a1ecf27fb9ef331",
         "69dc91a01a4289bd1b88e88a509d0c4754d3f156",
-        "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5"
+        "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5",
+        "28021f4bc2e1dc07dbea71907bebd5b65a3669e6"
       ],
       "device_and_host_details_redacted": "Not applicable: repository/document map review only; the inspected 288-entry tracked tree had no product app/node runtime and no product device or host execution was performed.",
       "model_revision_and_sha256": "Not applicable: no model or cryptographic identity implementation was selected or tested.",
@@ -837,13 +853,95 @@ No consultations have been requested or received. Any consultation must be speci
       "contract_changes": [],
       "follow_up": "Senior Engineer independently audits MAP-WP-IDENTITY-001-001, all eleven partition paths and root index, ten role-log audit, PM-01..PM-07/PM-T01..PM-T03, ACC-008 and the implementation-vs-target boundary. Then accept/reject GATE-004 and ACC-008, complete SE-07, and run GATE-002 against the exact final main SHA. Do not mark the graph done until Senior accepts the map and final-SHA CI passes.",
       "previous_attempt_hash": "e92e643c410c8e9456ade39dba79e661b8437ef9e5edb381e83b7252869be17a",
-      "attempt_hash": "fb3cd17ef49bcb051f3ff3fdf068c38e67474f3f8b676e12c9a95678be6e2fa7"
+      "attempt_hash": "a3a0a5fb0fdfaec862c21cc2d6e33d0670a91dee7d4917031605d9ca95c805e2"
+    },
+    {
+      "attempt_id": "WP-IDENTITY-001-STEP-008",
+      "started_at": "2026-12-09T15:06:02.000Z",
+      "ended_at": "2026-12-09T15:06:14.000Z",
+      "result": "partial",
+      "summary": "The exact-SHA GATE-002 workflow run 48332009335 failed only at the repository-root Graph Guard check with ACTUAL_OUTPUT_PATH_SET_MISMATCH. The 74 unit tests, Python compileall, Windows Manifest schema, graph-only Graph Guard and repository graph structure passed. Root cause: Task Status top-level actual_output_paths still listed only OUT-001 after OUT-002 mapping actual_paths were populated. Corrected the top-level derived projection to equal the union of actual output paths; no map content, product code, graph edge or acceptance criterion was changed.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This derived Task Status actual_output_paths reconciliation and append-only CI failure/fix record are persisted atomically in the direct-main correction commit for this step; GitHub resolves the commit SHA after registration.",
+      "related_commits": [
+        "28021f4bc2e1dc07dbea71907bebd5b65a3669e6"
+      ],
+      "device_and_host_details_redacted": "Not applicable: GitHub Actions repository validation only; no product device or node runtime was exercised.",
+      "model_revision_and_sha256": "Not applicable: no model or cryptographic runtime was exercised.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "repository_quality",
+          "name": "Unit test suite — GitHub Actions run 48332009335",
+          "command": "python -m unittest discover -s Production/Development/tests -v",
+          "result": "passed",
+          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "run_id": 48332009335,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
+          "note": "74 tests passed; the overall Workflow later failed at the final repository-root Task Status output-path consistency check."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "repository_quality",
+          "name": "Compile validation tools and tests — GitHub Actions run 48332009335",
+          "command": "python -m compileall -q Production/Development/tools Production/Development/tests",
+          "result": "passed",
+          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "run_id": 48332009335,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
+          "note": "Command completed successfully."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "repository_quality",
+          "name": "Windows Manifest schema — GitHub Actions run 48332009335",
+          "command": "python Production/Development/tools/product_build_guard.py --stage schema",
+          "result": "passed",
+          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "run_id": 48332009335,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
+          "note": "Manifest schema validated; this does not build the Windows product."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "repository_quality",
+          "name": "Dependency graph structural validation — GitHub Actions run 48332009335",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
+          "result": "passed",
+          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "run_id": 48332009335,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
+          "note": "455 tasks, 1126 edges, 19 waves, 0 errors and 0 warnings."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "repository_quality",
+          "name": "Repository-root Task Status integrity — GitHub Actions run 48332009335",
+          "command": "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+          "result": "failed",
+          "environment": "GitHub Actions ubuntu-latest, Python 3.13.18",
+          "run_id": 48332009335,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48332009335",
+          "note": "Failure: ACTUAL_OUTPUT_PATH_SET_MISMATCH for WP-IDENTITY-001. Top-level actual_output_paths lagged behind nested OUT-002 actual_paths; fixed in this correction."
+        }
+      ],
+      "failure_details": "ACTUAL_OUTPUT_PATH_SET_MISMATCH: the Task Status top-level actual_output_paths projection was not extended when OUT-002 actual_paths were added. The failure is in task-record consistency, not in the mapping files or graph structure.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Re-run the exact repository-root Graph Guard and full repository quality workflow on the correction commit SHA. Keep GATE-002 pending until that exact-SHA workflow succeeds; then Senior Engineer independently accepts GATE-004/ACC-008.",
+      "previous_attempt_hash": "a3a0a5fb0fdfaec862c21cc2d6e33d0670a91dee7d4917031605d9ca95c805e2",
+      "attempt_hash": "d2a2226a7a5a80a1a93deacaeddbc1f8c5f4e05c30d201830ca2048229d11fb8"
     }
   ],
   "execution_summary": {
-    "attempt_count": 7,
+    "attempt_count": 8,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-IDENTITY-001-STEP-007",
+    "last_attempt_id": "WP-IDENTITY-001-STEP-008",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
@@ -879,14 +977,21 @@ No consultations have been requested or received. Any consultation must be speci
       "69dc91a01a4289bd1b88e88a509d0c4754d3f156",
       "194526c2db5b432d67017f155770a53b46fcd817",
       "f6eb9dc81b5b972b614febcf63a20bc5b81aaac5",
-      "1c9a173640e60bdd978c71ec5ae359459e146a3f"
+      "1c9a173640e60bdd978c71ec5ae359459e146a3f",
+      "28021f4bc2e1dc07dbea71907bebd5b65a3669e6"
     ],
     "tests_passed": [
       "Manual review of OUT-001 against source sections 9, 10, 14, 15, 17, 18, 19 and 28",
       "Manual evidence review of OUT-001 §§1–16, ACC-001..ACC-008, QA Work Log, source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; Catalog/WBS roll-up reconciliation",
-      "Manual mapping review of source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; all ten Work Logs, five overall-vision files, root index and twelve canonical partitions; verify MAP-WP-IDENTITY-001-001 across eleven updated partitions"
+      "Manual mapping review of source §§9.3, 10, 14.1–14.3, 15.2–15.3, 17.1–17.3, 18.1–18.5, 19.1–19.3 and 28.1–28.5; all ten Work Logs, five overall-vision files, root index and twelve canonical partitions; verify MAP-WP-IDENTITY-001-001 across eleven updated partitions",
+      "python -m unittest discover -s Production/Development/tests -v",
+      "python -m compileall -q Production/Development/tools Production/Development/tests",
+      "python Production/Development/tools/product_build_guard.py --stage schema",
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves"
     ],
-    "tests_failed": [],
+    "tests_failed": [
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+    ],
     "blocked_reason": null,
     "reopened_reason": null
   },
