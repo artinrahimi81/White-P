@@ -10,7 +10,7 @@
 - Selection reason: First Task in current Catalog order among 68 graph-ready Tasks after the only active Task was closed and all four direct prerequisites were verified done.
 - Primary owner: project-structure-engineer
 - Created: 2026-12-09T16:03:17.196Z
-- Last updated: 2026-12-09T19:30:01.289Z
+- Last updated: 2026-12-09T19:45:43.865Z
 - Current normal specialist turn: Project Mapping Engineer active (normal activation 1 of 1); final traceability hand-back is in progress.
 - Orchestration state: active
 - Topological position: 25; WAVE-005; scheduling_mode=sequential_default.
@@ -61,7 +61,7 @@ All four graph-listed direct prerequisites were checked at `409ec8df40473528871a
 | OUT-011 | Reviewable positive, negative, boundary and recovery acceptance matrix for Create Network. | `Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md` | ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-009 | verified |
 | OUT-012 | Management backup, restore, owner-device replacement, integrity and revocation operational mapping. | `Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md` | ACC-005, ACC-007 | verified |
 | OUT-013 | Open decisions, residual risks, delegated child ownership and unapproved technology/policy boundaries. | `Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md` | ACC-003, ACC-004, ACC-007, ACC-008, ACC-009 | verified |
-| OUT-014 | Affected-task, consumer and contract impact mapping with no speculative historical-task reopening. | `Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md` | ACC-008, ACC-009 | pending |
+| OUT-014 | Affected-task, consumer and contract impact mapping with no speculative historical-task reopening. | `Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md` | ACC-008, ACC-009 | verified |
 
 | Criterion | Acceptance statement | Measurable expected result | Verification method | Status |
 |---|---|---|---|---|
@@ -408,6 +408,17 @@ This task's domain baseline is not an implemented service. The network creation 
 - Identity, cryptography/custody, transaction/persistence, schema, capacity, backup/recovery, transport/privacy and economic decisions remain unapproved unless separately supported by an authoritative approval.
 - No risk score, mitigation effectiveness, owner risk acceptance or legal compliance claim is introduced.
 - OUT-002 and OUT-014 remain pending; Project Mapping, GATE-005 and final GATE-007 remain open.
+
+## 17. STEP-008L — Project Mapping Engineer: downstream impact and regression map — 2026-12-09T19:45:43.865Z
+
+- **Output:** OUT-014 completed in `Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md`, canonical map ID `MAP-WP-NET-CREATE-001-001`, and committed directly to `main` as `e6a26c189e686ca7ed4385a959f33e0508d25072`.
+- **Traceability:** recorded 17 direct dependents and 221 transitive graph descendants at the pinned baseline; all 221 descendants are `not_started`. Graph reachability is explicitly separated from semantic impact; no previously completed Task was reopened.
+- **Scope:** mapped stage/manifest, capacity, identity/secrets, transactional creation/first-node, backup/recovery, join/operations and downstream marketplace/order consumer impacts, with future regression proof and explicit child ownership.
+- **Review:** ten role work logs were readable (six substantive and four explicit not_applicable); the prior five-vision/twelve-partition review from STEP-008G was reused. Manual GATE-008 passed for this partition only.
+- **Commit trail:** the mapping file is at `e6a26c189e686ca7ed4385a959f33e0508d25072`; Project Mapping Work Log update is at `8e927f7598522e259e9c8300eb8d01c83b149b4f`. This Task Status record is being committed now; its GitHub SHA is resolved by the resulting commit.
+- **Boundary:** no product code, API, protocol, data schema, Windows Manifest, graph edge or owner decision changed. No product unit/integration/security/runtime test, benchmark, backup drill or Windows Build was executed.
+- **Remaining:** OUT-002, PM-01..PM-07, PM-T01..PM-T05, Senior Engineer GATE-005 and exact-main GATE-007. Task remains `in_progress`.
+
 <!-- WHITEP_TASK_STATUS_RECORD_START -->
 ```json
 {
@@ -735,7 +746,8 @@ This task's domain baseline is not an implemented service. The network creation 
     "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
     "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
   ],
   "evidence": [
     "Production/task-decomposition/main-document.md",
@@ -1263,12 +1275,53 @@ This task's domain baseline is not an implemented service. The network creation 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
       "previous_attempt_hash": "00315f9c916598b5c154f61059032ef498373fdeb3db70bb05704780c6ad9cf0",
       "attempt_hash": "db2c2bb9c778cd1e09602e634d34ee432ed51f9fb6c059d01e9d5f11e7cd1900"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-008L",
+      "started_at": "2026-12-09T19:30:11.000Z",
+      "ended_at": "2026-12-09T19:45:43.865Z",
+      "result": "partial",
+      "summary": "Continued the existing Project Mapping activation. Completed OUT-014 as a downstream change-impact and regression map: traced 17 direct dependents and 221 transitive graph descendants (all 221 not_started), separated graph scheduling reach from semantic producer/consumer impact, mapped the five child-owned contract areas and downstream join/operations/marketplace consumers, and assigned future regression obligations. No source requirement, product code, API, schema, protocol, Windows manifest, graph edge or owner decision changed. OUT-002 and PM checks remain pending; GATE-005 and exact-main GATE-007 are not complete.",
+      "changed_files": [
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/project-mapping-engineer/work-log.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "The canonical Task Status file is included in this same GitHub contents commit, so its resulting commit SHA is resolved after the write. The substantive OUT-014 and Project Mapping Work Log commits are recorded in related_commits.",
+      "related_commits": [
+        "e6a26c189e686ca7ed4385a959f33e0508d25072",
+        "8e927f7598522e259e9c8300eb8d01c83b149b4f"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-008",
+          "kind": "documentation",
+          "name": "Incremental downstream change-impact and regression mapping review",
+          "command": "Manually verify MAP-WP-NET-CREATE-001-001 against the pinned dependency graph, Task Catalog, compute-network WBS, Task Status, domain baseline and existing canonical Project Mapping partitions. Confirm the 17 direct dependents, 221-node transitive scheduling closure and all-not_started descendant statuses; distinguish graph reachability from semantic impact; verify child owners, downstream consumers, open decisions and explicit non-implementation/test limitations.",
+          "environment": "GitHub main baseline 7df3cbee80ca12592db931a8b6ef5c2d18fc982b; graph blob b762cc5c76289bd8566d451273a0cb58861be037; OUT-014 commit e6a26c189e686ca7ed4385a959f33e0508d25072.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Manual documentation partition review only. No product source, executable test, product runtime, backup drill, security test, hardware benchmark or Windows Build was run. This does not replace GATE-005 or GATE-007."
+        }
+      ],
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "follow_up": "Continue the same Project Mapping activation. Append the WP-NET-CREATE-001 entry to the canonical root task-reports.md as OUT-002; complete PM-01..PM-07 and PM-T01..PM-T05 against the recorded evidence; then hand back GATE-005 for independent Senior Engineer review and run GATE-007 Quality on the exact final main SHA. Keep the graph Task in_progress until accepted.",
+      "device_and_host_details_redacted": "Not applicable: documentation mapping only; no product device or runtime operation occurred.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was downloaded, hashed or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "previous_attempt_hash": "db2c2bb9c778cd1e09602e634d34ee432ed51f9fb6c059d01e9d5f11e7cd1900",
+      "attempt_hash": "2db2d8b8603c7649cf1a25efebbb607ab334ab19554db62c267510d226e9e321"
     }
   ],
   "execution_summary": {
-    "attempt_count": 11,
+    "attempt_count": 12,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-008K",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-008L",
     "last_attempt_result": "partial",
     "changed_files": [
       "Production/Development/dependency-graph.json",
@@ -1289,7 +1342,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-tests-and-acceptance-evidence.md",
       "Production/Development/base-documents/project-mapping-engineer/task-reports-operations-observability-and-recovery.md",
-      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md"
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-decisions-risks-and-open-questions.md",
+      "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
     ],
     "related_commits": [
       "d9bd7c0d6558b08cd8b59301038a0861bdcd9824",
@@ -1306,7 +1360,9 @@ This task's domain baseline is not an implemented service. The network creation 
       "f75d4d43fe755a560a01919f73e7d618fed09121",
       "d5b77f0dbe50d481836ece07e7cd257263ab421b",
       "546c16b871a9211f30d536317a2bcabfbeb3b96c",
-      "4b01247460903f2ffbb4ed902560ddbcfe2d75b6"
+      "4b01247460903f2ffbb4ed902560ddbcfe2d75b6",
+      "e6a26c189e686ca7ed4385a959f33e0508d25072",
+      "8e927f7598522e259e9c8300eb8d01c83b149b4f"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
@@ -1318,7 +1374,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "Review MAP-WP-NET-CREATE-001 AST/TB/RISK entries and control/privacy/decision tables against domain baseline §§4–7, 9–12 and 17, Safety review §17, source §§9.3–9.4, 14.1–14.3, 28.1–28.5, ACC-002/005/007/008 and QA-T02/T06/T07; verify owner decisions remain open and implementation claims are excluded.",
       "Verify QA-T01..T08 each maps to expected result, ACC identifiers, source/domain evidence and downstream child owner; verify ACC-001..ACC-009 coverage; distinguish manual specification review and repository CI from product tests; verify no runtime/security/legal/Windows result is falsely represented.",
       "Review OUT-012 actor authority, management inventory, backup/restore sequence, failure response and evidence requirements against domain baseline §§7–14, especially §§10/12/13; confirm ACC-005/007 mappings, WP-NET-CREATE-004/006 ownership, owner decisions remain open, and no operational or recovery implementation is claimed.",
-      "Review NET-DEC-001..009 and MAP-WP-NET-CREATE-001-RISK-001..007 against domain baseline §§13–17, source §§9.1–9.4/14/28/29, approved Safety and trust/privacy map; confirm each owner/child owner and closure evidence, avoid invented risk scores and preserve all unapproved decisions."
+      "Review NET-DEC-001..009 and MAP-WP-NET-CREATE-001-RISK-001..007 against domain baseline §§13–17, source §§9.1–9.4/14/28/29, approved Safety and trust/privacy map; confirm each owner/child owner and closure evidence, avoid invented risk scores and preserve all unapproved decisions.",
+      "Manually verify MAP-WP-NET-CREATE-001-001 against the pinned graph/Catalog/WBS/Task Status/domain baseline; confirm 17 direct and 221 transitive dependents, all descendants not_started, semantic impact boundaries, child ownership, regression obligations and no product implementation claims. GATE-008 documentation partition only."
     ],
     "tests_failed": [
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation."
@@ -1895,9 +1952,18 @@ This task's domain baseline is not an implemented service. The network creation 
           "ACC-008",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "verified",
+        "actual_paths": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md"
+        ],
+        "evidence": [
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-change-impact-and-regression.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+          "Production/Development/dependency-graph.json",
+          "Production/Development/task-catalog.md",
+          "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md"
+        ],
         "not_applicable_reason": null
       }
     ],
@@ -1952,7 +2018,7 @@ This task's domain baseline is not an implemented service. The network creation 
       }
     ],
     "start_condition": "All four direct prerequisites are graph-status done and their incoming edges are validated; the Project Structure Engineer has completed and the Senior Engineer has accepted the mandatory structural handoff before any other specialist writes task deliverables.",
-    "acceptance_summary": "Pending. The integrated network-creation domain baseline and final Project Mapping hand-back have not yet been authored. Task remains in_progress.",
+    "acceptance_summary": "Pending final closure. The domain baseline acceptance criteria ACC-001..ACC-009 remain passed at specification scope; Project Mapping OUT-003..OUT-014 are verified, while OUT-002, PM-01..PM-07, PM-T01..PM-T05, Senior Engineer GATE-005 and exact-main GATE-007 remain pending. The Task remains in_progress.",
     "status_label_fa": "در حال اجرا",
     "notes": [
       "Project Structure Engineer approved a task-local baseline document and the ten canonical per-role Work Logs. The final Project Mapping reuses only the existing root index and the twelve owner-approved partition names; no new base-document file is created.",
@@ -3990,7 +4056,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "rationale": null
     }
   ]
-}```
+}
+```
 <!-- WHITEP_TASK_STATUS_RECORD_END -->
 
 
