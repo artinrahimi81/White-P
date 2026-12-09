@@ -444,7 +444,7 @@ This task's domain baseline is not an implemented service. The network creation 
 {
   "schema_version": "1.4",
   "task_id": "WP-NET-CREATE-001",
-  "graph_status": "in_progress",
+  "graph_status": "done",
   "source_baseline": {
     "source_path": "Production/task-decomposition/main-document.md",
     "source_version": "not_versioned",
@@ -1452,13 +1452,130 @@ This task's domain baseline is not an implemented service. The network creation 
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
       "previous_attempt_hash": "9e7d384f91bf2f9526dd63d3698545ab50d8746c5e480e72a03ce43f19e1fcd1",
       "attempt_hash": "367a2e1aaa529bdae5308df5fd4454f464f97ef7b0cd84acc5c3961f3f456fc2"
+    },
+    {
+      "attempt_id": "WP-NET-CREATE-001-STEP-008O",
+      "started_at": "2026-12-09T20:40:30.966Z",
+      "ended_at": "2026-12-09T20:40:33.415Z",
+      "result": "succeeded",
+      "summary": "Senior Engineer completed the final closure recheck after the exact post-hand-back GATE-007 run. All required GATE-001..GATE-008 have passing evidence in this latest attempt; ACC-001..ACC-009 are passed at domain-specification scope; OUT-001..OUT-014 are verified at their actual paths; required role activations are complete; the four direct prerequisite edges remain validated and their providers remain done. Closed only this domain-baseline Task and synchronized its Task Status with the minimal three-field dependency graph. Owner-reserved decisions and residual design risks remain explicitly open/delegated; no product implementation, Windows executable, runtime or live network is claimed.",
+      "changed_files": [
+        "Production/Development/dependency-graph.json",
+        "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/senior-engineer/work-log.md"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-001",
+          "kind": "documentation",
+          "name": "Project Structure Engineer structural hand-off and Senior Engineer acceptance",
+          "command": "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
+          "result": "passed",
+          "environment": "GitHub pinned repository tree",
+          "run_id": null,
+          "url": null,
+          "note": "The pinned tree was complete and not truncated (288 entries). Exact Task/Work Log paths and existing Project Mapping partition names were inspected; no path conflict, duplicate, or unauthorized migration was found."
+        },
+        {
+          "gate_id": "GATE-002",
+          "kind": "manual_acceptance",
+          "name": "Senior Engineer independent domain-baseline acceptance",
+          "command": "Independently review OUT-001 §§4–17, source §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5, 29, accepted WP-INIT-002/WP-ARCH-001/WP-MODEL-001/WP-IDENTITY-001 prerequisites, Catalog, WBS, Safety Engineer work log and QA-T01..T08 coverage; verify ACC-001..ACC-009, five child ownership boundaries and explicit open decisions.",
+          "environment": "GitHub main snapshot 65e47993d786a9a611e5779ad5824b01282fc915; domain specification and repository evidence only.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Pass is limited to this domain-baseline/specification Task. No source code, deployed network, executable product behavior, schema, protocol, key/custody choice or Windows runtime is assumed."
+        },
+        {
+          "gate_id": "GATE-003",
+          "kind": "security",
+          "name": "Safety Engineer owner-authority, management-plane, privacy and recovery review",
+          "command": "Review SAF-01..SAF-07 and SAF-T01..SAF-T05 in the completed Safety Engineer hand-back against the network domain baseline, approved prerequisites, privacy boundaries, recovery risks and owner-reserved decisions.",
+          "result": "passed",
+          "environment": "GitHub main evidence at 3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b; existing Task Safety Engineer Work Log and canonical parameter review.",
+          "run_id": null,
+          "url": null,
+          "note": "Accepted from the completed Safety Engineer normal activation: its Work Log records SAF-01..SAF-07 and SAF-T01..SAF-T05 passed at design-review scope; all corresponding fixed/task-specific Task Status parameter rows are passed. This is not a penetration test or evidence of deployed security controls."
+        },
+        {
+          "gate_id": "GATE-004",
+          "kind": "manual_acceptance",
+          "name": "QA/Testing Engineer domain-baseline acceptance scenario review",
+          "command": "Manual review of ACC-001..ACC-009 against network-creation-domain-baseline.md §§4–17, the Catalog and compute-network WBS; map positive creation, negative owner/model/identity, Pipeline Parallelism and capacity boundaries, retry/partial initialization, first-node registration, backup recovery, cross-role denial, privacy exposure and distinct child ownership scenarios.",
+          "environment": "GitHub main snapshot db3a59accd3ebee6f8e58dd6647cf5fd88e58c07; document/contract review only.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Positive, negative, boundary, retry, partial-initialization, first-node, recovery, cross-role and privacy cases are explicitly mapped to ACC-001..ACC-009. Parent criteria remain pending final Project Mapping and Senior Engineer review. No executable product/runtime test was run."
+        },
+        {
+          "gate_id": "GATE-005",
+          "kind": "documentation",
+          "name": "Senior Engineer independent final Project Mapping hand-back acceptance",
+          "command": "Independently verify WP-NET-CREATE-001's exact final mapping hand-back at the current main revision: inspect the root map index and all twelve canonical partitions; cross-check Task Status/outputs/acceptance, source/domain baseline, Catalog/WBS, graph prerequisites, all ten Task role Work Logs, PM-01..PM-07 and PM-T01..PM-T05; verify append-only history, current-versus-target labels, child ownership, evidence references, open decisions and downstream consumer/regression boundaries. Do not treat this as approval of unresolved owner decisions or product runtime.",
+          "environment": "GitHub main commit 32f79e6656b1c271c0d05bc83f15f60b841294e0; root index OUT-002 commit ef872edbf27f9dad634e14e9e701eec522175025; all twelve partition blobs and ten role logs re-fetched at the review SHA; Senior Engineer work-log GATE-005 commit 4611425bfed73917e537c4497580f232e8c06055.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Mapping documentation acceptance only. NET-DEC-001..009 and MAP-WP-NET-CREATE-001-RISK-001..007 remain open/delegated; no product implementation or runtime is certified."
+        },
+        {
+          "gate_id": "GATE-006",
+          "kind": "static_analysis",
+          "name": "Interim exact-main repository Quality checkpoint after Project Mapping completion and test-summary correction",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 32f79e6656b1c271c0d05bc83f15f60b841294e0, run 48390811711; 74 unit tests, Python compileall, Windows Product Build Manifest schema, graph-only Graph Guard and repository-root Task Status/role/attempt integrity.",
+          "environment": "GitHub Actions Ubuntu runner, Python 3.13.18, exact commit 32f79e6656b1c271c0d05bc83f15f60b841294e0; run URL https://github.com/artinrahimi81/White-P/actions/runs/48390811711",
+          "result": "passed",
+          "run_id": 48390811711,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48390811711",
+          "note": "Workflow conclusion success; the sole Task graph/execution-record validation job completed all 11 steps successfully. This was the checkpoint immediately before Senior Engineer's GATE-005 review record; final GATE-007 must run on the next exact post-hand-back main SHA."
+        },
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Mandatory exact-post-hand-back GitHub Actions Quality workflow",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b; verify unit tests, Python compileall, Windows Product Build Manifest schema, graph-only Graph Guard and repository-root Task Status/role/attempt integrity.",
+          "result": "passed",
+          "environment": "CI",
+          "run_id": 48391718644,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48391718644",
+          "note": "Exact push run for main SHA 3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b completed successfully. Job 148617079637 and all 11 reported steps completed with success, including the unit-test suite, compileall, Manifest schema, graph-only Graph Guard and repository-root Graph Guard."
+        },
+        {
+          "gate_id": "GATE-008",
+          "kind": "documentation",
+          "name": "Incremental canonical Project Mapping root-index review",
+          "command": "Manually verify the WP-NET-CREATE-001 root index entry against the existing twelve canonical map partitions, all ten Task role Work Logs, the five overall-vision sources, source §§1.1–1.2/9.1–9.4/14.1–14.3/28.1–28.5/29, domain baseline, Catalog, graph and WBS. Confirm child ownership, exact paths, current-versus-target state, open decisions, impact/regression boundaries and direct-main commit provenance.",
+          "environment": "GitHub main baseline 7df3cbee80ca12592db931a8b6ef5c2d18fc982b; root index commit ef872edbf27f9dad634e14e9e701eec522175025; all twelve canonical partitions fetched/reconciled.",
+          "result": "passed",
+          "run_id": null,
+          "url": null,
+          "note": "Manual root-index documentation acceptance only; it is not the independent Senior Engineer GATE-005 hand-back."
+        }
+      ],
+      "follow_up": "Resume WP-NET-JOIN-001 — Existing-network admission and resource allocation. Recheck that Task's current Task Status, WBS/catalog entry, exact incoming edge classifications and direct prerequisite evidence before its first real output; start with the smallest valid domain output and commit it directly to main.",
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "commit_sha": null,
+      "commit_sha_reason": "The final Task Status, graph transition and Senior Engineer closure record are committed together; the containing GitHub commit SHA is resolved from the online main ref after the direct-main write. No anticipated SHA is fabricated.",
+      "related_commits": [
+        "3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b"
+      ],
+      "device_and_host_details_redacted": "Not applicable: this Task is a domain-baseline/specification gate; no product device or live compute node was operated.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was downloaded, hashed or executed.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation or upgrade was performed.",
+      "previous_attempt_hash": "367a2e1aaa529bdae5308df5fd4454f464f97ef7b0cd84acc5c3961f3f456fc2",
+      "attempt_hash": "a67b0f4eafb54965687526d989bb2401d0a4b989cec07277cc39ea94133d7c3a"
     }
   ],
   "execution_summary": {
-    "attempt_count": 14,
+    "attempt_count": 15,
     "failed_attempt_count": 0,
-    "last_attempt_id": "WP-NET-CREATE-001-STEP-008N",
-    "last_attempt_result": "partial",
+    "last_attempt_id": "WP-NET-CREATE-001-STEP-008O",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-NET-CREATE-001/task-status.md",
@@ -1502,7 +1619,8 @@ This task's domain baseline is not an implemented service. The network creation 
       "8e927f7598522e259e9c8300eb8d01c83b149b4f",
       "ef872edbf27f9dad634e14e9e701eec522175025",
       "07e261636989953f09b873ae2123c61888390953",
-      "4611425bfed73917e537c4497580f232e8c06055"
+      "4611425bfed73917e537c4497580f232e8c06055",
+      "3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b"
     ],
     "tests_passed": [
       "Structural path review of WP-NET-CREATE-001 against the complete pinned Git tree 0137e93ca99b07ef6748b1fc33495256cbc1484a; verify the task workspace, ten canonical role logs and reuse-only approved Project Mapping partitions.",
@@ -1518,7 +1636,9 @@ This task's domain baseline is not an implemented service. The network creation 
       "Manually verify MAP-WP-NET-CREATE-001-001 against the pinned dependency graph, Task Catalog, compute-network WBS, Task Status, domain baseline and existing canonical Project Mapping partitions. Confirm the 17 direct dependents, 221-node transitive scheduling closure and all-not_started descendant statuses; distinguish graph reachability from semantic impact; verify child owners, downstream consumers, open decisions and explicit non-implementation/test limitations.",
       "Manually verify the WP-NET-CREATE-001 root index entry against the existing twelve canonical map partitions, all ten Task role Work Logs, the five overall-vision sources, source §§1.1–1.2/9.1–9.4/14.1–14.3/28.1–28.5/29, domain baseline, Catalog, graph and WBS. Confirm child ownership, exact paths, current-versus-target state, open decisions, impact/regression boundaries and direct-main commit provenance.",
       "Independently verify WP-NET-CREATE-001's exact final mapping hand-back at the current main revision: inspect the root map index and all twelve canonical partitions; cross-check Task Status/outputs/acceptance, source/domain baseline, Catalog/WBS, graph prerequisites, all ten Task role Work Logs, PM-01..PM-07 and PM-T01..PM-T05; verify append-only history, current-versus-target labels, child ownership, evidence references, open decisions and downstream consumer/regression boundaries. Do not treat this as approval of unresolved owner decisions or product runtime.",
-      "GitHub Actions .github/workflows/quality.yml on exact main SHA 32f79e6656b1c271c0d05bc83f15f60b841294e0, run 48390811711; 74 unit tests, Python compileall, Windows Product Build Manifest schema, graph-only Graph Guard and repository-root Task Status/role/attempt integrity."
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 32f79e6656b1c271c0d05bc83f15f60b841294e0, run 48390811711; 74 unit tests, Python compileall, Windows Product Build Manifest schema, graph-only Graph Guard and repository-root Task Status/role/attempt integrity.",
+      "Review SAF-01..SAF-07 and SAF-T01..SAF-T05 in the completed Safety Engineer hand-back against the network domain baseline, approved prerequisites, privacy boundaries, recovery risks and owner-reserved decisions.",
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b; verify unit tests, Python compileall, Windows Product Build Manifest schema, graph-only Graph Guard and repository-root Task Status/role/attempt integrity."
     ],
     "tests_failed": [
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 4f3259e54c8efdcd5300a3b170556337ba71e345; repository-root graph_guard validation.",
@@ -2187,7 +2307,7 @@ This task's domain baseline is not an implemented service. The network creation 
       }
     ],
     "start_condition": "All four direct prerequisites are graph-status done and their incoming edges are validated; the Project Structure Engineer has completed and the Senior Engineer has accepted the mandatory structural handoff before any other specialist writes task deliverables.",
-    "acceptance_summary": "Domain baseline ACC-001..ACC-009 are passed at specification scope. All task outputs OUT-001..OUT-014 are verified at their actual paths. Project Mapping PM-01..PM-07 and PM-T01..PM-T05 are passed; the single Project Mapping activation is completed. Senior Engineer final mapping hand-back GATE-005 is accepted. Exact-main Quality run 48390811711 passed on 32f79e6656b1c271c0d05bc83f15f60b841294e0. Final post-hand-back GATE-007 is pending on the next exact main SHA. Owner-reserved decisions NET-DEC-001..009 and residual design-risk scenarios remain explicitly delegated/open; this acceptance does not approve them or claim product implementation. Task remains in_progress until GATE-007 is passed and final closure is rechecked.",
+    "acceptance_summary": "Domain baseline ACC-001..ACC-009 are passed at specification scope. All task outputs OUT-001..OUT-014 are verified at their actual paths. Project Mapping PM-01..PM-07 and PM-T01..PM-T05 are passed; the single Project Mapping activation is completed. Senior Engineer final mapping hand-back GATE-005 is accepted. Mandatory exact-post-hand-back GATE-007 passed on main SHA 3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b, GitHub Actions run 48391718644 (all 11 reported steps succeeded). Final closure recheck confirms GATE-001..GATE-008 have passing evidence, all four direct prerequisite edges remain validated, and the graph/Task Status are synchronized to done. Owner-reserved decisions NET-DEC-001..009 and residual design-risk scenarios remain explicitly delegated/open; this acceptance does not approve them or claim product implementation, Windows build or runtime.",
     "status_label_fa": "در حال اجرا",
     "notes": [
       "Project Structure Engineer approved a task-local baseline document and the ten canonical per-role Work Logs. The final Project Mapping reuses only the existing root index and the twelve owner-approved partition names; no new base-document file is created.",
@@ -4316,3 +4436,12 @@ This task's domain baseline is not an implemented service. The network creation 
 - Exact corrective main SHA `65e47993d786a9a611e5779ad5824b01282fc915` passed Quality run 48367354269 (all 11 steps: 74 unit tests, Python compileall, Windows Manifest schema, graph-only validation and repository-root Task Status/parameter/attempt integrity). This is a checkpoint pass; final GATE-006 must run again after the Project Mapping hand-back commit.
 - OUT-002..OUT-014 are explicitly the outputs of the mandatory final GATE-005 mapping hand-back itself, not unimplemented code or a missing pre-mapping specialist deliverable. OUT-001 is the only Task-local domain artifact at this checkpoint. The mapper must create and evidence the remaining outputs before closure.
 - Project Mapping is the sole next normal specialist activation. The graph and Task remain `in_progress`; no child workspace, dependency edit, source edit, technology choice or owner-reserved decision was created.
+
+## STEP-008O — Senior Engineer final closure recheck — 2026-12-09T20:40:33.415Z
+
+- **Exact post-hand-back gate:** GATE-007 passed on the exact online `main` SHA `3dbaa90adbec1fffd9d71c3da8ad6472ca0cfc6b`, GitHub Actions run [48391718644](https://github.com/artinrahimi81/White-P/actions/runs/48391718644). The run's Task graph and execution-record job completed successfully; all 11 reported steps passed.
+- **Latest-gate integrity:** the final attempt contains passing results for all eight required gates. GATE-001/002/004/005/006/008 reuse their previously recorded, still-valid acceptance evidence; GATE-003 is supported by the completed Safety Engineer Work Log and its passed SAF-01..SAF-07 / SAF-T01..SAF-T05 reviews; GATE-007 is the fresh exact-SHA CI run. No historical run or specialist role is claimed to have been rerun.
+- **Acceptance recheck:** ACC-001..ACC-009 are passed at domain-specification scope; OUT-001..OUT-014 are verified at their actual recorded paths; all required specialist activations and parameter reviews are complete; the four direct prerequisite edges remain validated and all four providers remain done.
+- **Closure:** changed only the `WP-NET-CREATE-001` graph status from `in_progress` to `done` and synchronized the Task Status record. The graph node remains exactly `id`, `depends_on`, `status`.
+- **Boundaries retained:** NET-DEC-001..009 and MAP-WP-NET-CREATE-001-RISK-001..007 remain open/delegated. The Windows Product Build Manifest remains `pending_decision`; this domain-baseline acceptance does not claim implementation, executable product, live network, Build, runtime, backup drill or deployed security controls.
+- **Next catalog-ready candidate:** `WP-NET-JOIN-001` — Existing-network admission and resource allocation. Resume it only after its own direct-edge and status checks; do not create its workspace before selecting it.
