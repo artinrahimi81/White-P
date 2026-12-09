@@ -2,7 +2,7 @@
 
 Append one concise report for each completed task assigned to this baseline. Include task ID, source requirements mapped, current/target components, inputs/outputs, interfaces/flows, gaps/overlap, evidence, and unresolved questions.
 
-No task reports have been recorded yet.
+Task reports are appended chronologically below; the canonical partition registry and task-specific mapping records follow.
 
 ## WP-INIT-001 — Senior Engineer orchestration report
 
@@ -356,3 +356,86 @@ The ten role prompts and five existing overall-vision files (Safety, Project Str
 - **Open decisions:** identity provider/principal model, node identity/proof, cryptographic profile, credential custody/recovery, validator economics, Sybil/committee selection, conflict evidence, legal basis/consent/retention/residency and identity continuity remain owner-reserved or child-owned.
 - **Change-map references:** the same MAP update ID is cross-linked in all eleven updated canonical partitions. No overall-vision update was warranted.
 - **Hand-back:** Project Mapping's one normal activation is complete. The mapper does not change `dependency-graph.json`, `task-catalog.md` or the Task graph status. Senior Engineer independently reviews this index and the eleven partition additions, accepts GATE-004/ACC-008, then runs the final exact-SHA repository quality gate before any graph closure.
+
+
+## WP-NET-CREATE-001 — Distributed compute-network creation and ownership — MAP-WP-NET-CREATE-001-001 — 2026-12-09
+
+### Mapping record and inspected baseline
+
+- **Task / output:** WP-NET-CREATE-001 — Distributed compute-network creation and ownership; Project Mapping OUT-002 root index and OUT-003..OUT-014 canonical mapping partitions.
+- **Inspection baseline:** `artinrahimi81/White-P`, branch `main`, source snapshot `7df3cbee80ca12592db931a8b6ef5c2d18fc982b`. The pinned graph blob is `b762cc5c76289bd8566d451273a0cb58861be037`; Task Catalog blob is `34a8805d87fc47ec4d872f7002f62a33f236413c`. Relevant work-breakdown source is `Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md`. The read-only product source is `Production/task-decomposition/main-document.md`, §§1.1–1.2, 9.1–9.4, 14.1–14.3, 28.1–28.5 and 29.
+- **Prerequisites:** WP-INIT-002 (hard dependency), WP-ARCH-001, WP-MODEL-001 and WP-IDENTITY-001 (contract/interface dependencies) were all recorded done and validated in the Task Status. Their accepted outputs and authority boundaries are reused, not replaced.
+- **Task scope:** this is a technology-neutral parent domain baseline and Project Mapping hand-back. It does not implement Create Network, node registration, a model runner, a scheduler, persistence, network transport, management backup or a Windows application feature.
+
+### Current state versus target
+
+The current repository evidence is a domain specification, Task histories, map partitions and process/quality tooling. No deployed compute-network creation service, node admission service, transaction/persistence executor, management backup/restore service, live network, or product runtime acceptance is claimed. The Windows Product Build Manifest at the inspected baseline remains `pending_decision` for WP-ARCH-020: no approved technology, product target, source root, Build/Test/Publish command or executable path is defined.
+
+The target domain requires a unique Network identity; strict separation of owner principal, owner device and Compute Node; a version-pinned ordered Pipeline Parallelism stage model; compatibility evidence before assignment; safe creation and first-node lifecycle; owner-authorized management and recovery; and separation from Blockchain Network identities and privileges. Product implementation and executable verification remain delegated to downstream Task owners.
+
+### Inputs, outputs, ownership and traceability
+
+| Domain input / provider | Consumed evidence | Parent output / consumer boundary |
+|---|---|---|
+| WP-INIT-002 | Accepted source decomposition, Catalog ownership and child-task identity. | Preserve WP-NET-CREATE-001 and its five registered child packages; do not redefine IDs or parent/child scheduling. |
+| WP-ARCH-001 | Accepted compute, management/ownership and Blockchain Network boundaries. | Keep AI Compute Network, owner-management plane and Blockchain Network responsibilities distinct. |
+| WP-MODEL-001 | Model catalogue/provenance and model-revision/Pipeline Parallelism baseline. | Bind network stages to an exact model revision; detailed partition schema and stage validation belong to WP-NET-CREATE-002. |
+| WP-IDENTITY-001 | Principal, Network Owner, device, node and role identity boundaries. | Consume accepted identity separation; detailed owner permissions/configuration/secrets remain WP-NET-CREATE-004. |
+| WP-NET-CREATE-002..006 | Five registered child packages in Catalog/WBS. | Consume this parent baseline and own detailed partition, capacity, identity/secrets, transactional creation/first-node and backup/restore deliverables respectively. |
+
+### Canonical Project Mapping partitions
+
+The following twelve existing canonical partitions were reused; no duplicate or new partition path was created. Their WP-NET-CREATE-001 entries all use map ID `MAP-WP-NET-CREATE-001-001`:
+
+1. `task-reports-system-context-and-stakeholders.md` — actors, system context, network-owner and node boundaries (OUT-003).
+2. `task-reports-requirements-and-task-traceability.md` — source-to-requirement-to-task/acceptance traceability (OUT-004).
+3. `task-reports-system-architecture-and-deployment.md` — logical compute/management/blockchain separation and current-versus-target boundary (OUT-005).
+4. `task-reports-components-and-ownership.md` — component responsibilities and five child ownership boundaries (OUT-006).
+5. `task-reports-domain-model-data-and-persistence.md` — Network, Owner, Node, Model Manifest, Partition Map and management-state concepts (OUT-007).
+6. `task-reports-interfaces-contracts-and-dependencies.md` — technology-neutral producer/consumer and management/stage contracts (OUT-008).
+7. `task-reports-workflows-and-state-machines.md` — Create Network preflight, initialization, first-node admission, retry/failure and recovery workflows (OUT-009).
+8. `task-reports-security-trust-boundaries-and-privacy.md` — assets, roles, trust boundaries, secrets and distributed-data privacy (OUT-010).
+9. `task-reports-tests-and-acceptance-evidence.md` — QA-T01..T08, ACC-001..ACC-009 and future proof ownership (OUT-011).
+10. `task-reports-operations-observability-and-recovery.md` — management-state inventory, failure visibility and logical backup/restore obligations (OUT-012).
+11. `task-reports-decisions-risks-and-open-questions.md` — NET-DEC-001..009 and MAP-WP-NET-CREATE-001-RISK-001..007 (OUT-013).
+12. `task-reports-change-impact-and-regression.md` — direct/transitive dependency reach, semantic impact map and future regression obligations (OUT-014).
+
+All twelve paths are pre-existing canonical files in the Project Mapping partition registry. The map additions are append-only and do not alter the five overall-vision baselines.
+
+### Role-history reconciliation
+
+All ten Task-local role Work Logs were inspected and found readable:
+
+- Substantive histories: Senior Engineer, Execution Engineer, QA/Testing Engineer, Safety Engineer, Project Structure Engineer and Project Mapping Engineer.
+- Explicit `not_applicable` initialization records: Design Engineer, UX/Interaction Engineer, Feasibility Engineer and Idea Alignment Engineer.
+
+No missing, empty, unreadable or inaccessible role log was found. The four initialization-only records are not presented as completed specialist work. The previous STEP-008G review of the five canonical overall-vision files, root index and twelve existing map partitions is retained as recorded evidence; this activation reused the approved files and did not add duplicate storage.
+
+### Change impact and regression disposition
+
+The pinned graph has 17 direct dependents of WP-NET-CREATE-001 and 221 transitive descendants; all 221 descendants are `not_started`. Graph reachability is task scheduling evidence, not proof that all descendants are semantically changed. The current mapping makes no source/API/schema/protocol/product-code/dependency change; no completed Task is in the downstream closure and no historical Done Task was reopened.
+
+The change-impact partition assigns future regression owners and evidence for:
+- model revision, partition manifest and stage compatibility (WP-NET-CREATE-002 / children 007–008);
+- measured hardware capacity and partition benchmarks (WP-NET-CREATE-003 / children 009–010);
+- owner/principal authority, secret handling and management configuration (WP-NET-CREATE-004 / children 011–012);
+- transaction/idempotency and first-node registration/recovery (WP-NET-CREATE-005 / children 013–014);
+- management backup, restore and owner-device replacement (WP-NET-CREATE-006 / children 015–016);
+- network joining, health, failover and actual downstream consumers (WP-NET-JOIN-001 / WP-NET-OPS-001 and only those consumers of a changed contract);
+- the separate AI Compute Network and Blockchain Network trust/identity boundaries.
+
+**Verification classification:** incremental GATE-008 documentation reviews were performed for the mapping partitions. They are not product unit/integration/security/runtime tests. No hardware benchmark, backup/restore drill, live network, Windows Build/Publish or product Smoke Test is claimed. The final GATE-007 exact-main Quality run remains a separate required gate after the completed mapping hand-back.
+
+### Evidence and commit traceability
+
+- Existing mapping additions for OUT-003..OUT-008 are recorded in prior direct-main mapping commits: `93af044c86f871dd83c5615d76993ca6b80a59ec`, `0247898a3cfa121647045677983b17867cedf13f`, `fd9b9420129274a9bd03a21fc0e094eecd07670b`, `7c1832916d5e65b2b1ef6846a4965fcb548bfac8`, `eea993b86408bb281919951c0268e8439b4e11f8` and `bed3f8ba5b048d5f36dfd7efefd653d31f6eb8f3`.
+- Later mapping partitions OUT-009..OUT-013 and their Task evidence were committed in sequence through `f75d4d43fe755a560a01919f73e7d618fed09121`, `d5b77f0dbe50d481836ece07e7cd257263ab421b`, `546c16b871a9211f30d536317a2bcabfbeb3b96c`, `4b01247460903f2ffbb4ed902560ddbcfe2d75b6` and `7df3cbee80ca12592db931a8b6ef5c2d18fc982b`.
+- OUT-014 was committed directly to `main` as `e6a26c189e686ca7ed4385a959f33e0508d25072`; the Project Mapping Work Log update followed as `8e927f7598522e259e9c8300eb8d01c83b149b4f`; Task Status OUT-014 evidence/history was updated as `3a120b4621155162adb10f46c5476a6c97fad3b6`.
+- The first two step-008L commits have completed exact-SHA Quality runs: run 48389187015 for `e6a26c...` and run 48389259952 for `8e927f...` succeeded. Run 48389722412 for `3a120b...` was still in progress at the last status check; no result is assumed here.
+- The canonical Task Status attempt history is append-only. STEP-008L is linked to the OUT-014 map and Work Log commits; its SHA-256 attempt-chain hash is `2db2d8b8603c7649cf1a25efebbb607ab334ab19554db62c267510d226e9e321`.
+
+### Open decisions, limitations and hand-back
+
+Nine owner/child decision records and seven design-risk scenarios from OUT-013 remain open unless an authoritative approval exists. Identity/provider/proof, cryptographic profile and key custody, persistence/transaction details, capacity reserve, backup provider/recovery, transport/privacy/legal basis/retention and economic choices were not selected or approved by this mapping.
+
+OUT-002 is now recorded in this root index and OUT-003..OUT-014 are mapped to the twelve canonical partitions. Project Mapping parameter checks PM-01..PM-07 and PM-T01..PM-T05, the final GATE-005 hand-back and Senior Engineer acceptance remain subject to the live Task Status. GATE-007 must run on the exact final `main` SHA after that hand-back. Until Senior Engineer accepts the final mapping and required Quality gate passes, WP-NET-CREATE-001 remains `in_progress`.
