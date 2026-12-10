@@ -286,7 +286,16 @@ Contract revalidation is not required for initial setup because no shared contra
     "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
     "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
     "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
-    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+    "Production/Development/agents/safety-engineer.md",
+    "Production/Development/agents/senior-engineer.md",
+    "Production/Development/base-documents/safety-engineer/task-reports.md",
+    "Production/Development/base-documents/safety-engineer/overall-vision.md",
+    "Production/Development/base-documents/project-structure-engineer/overall-vision.md",
+    "Production/Development/base-documents/design-engineer/overall-vision.md",
+    "Production/Development/base-documents/ux-interaction-engineer/overall-vision.md",
+    "Production/Development/base-documents/project-mapping-engineer/overall-vision.md",
+    "Production/Development/Tasks/WP-NET-JOIN-001/safety-engineer/work-log.md"
   ],
   "execution_history": [
     {
@@ -589,13 +598,52 @@ Contract revalidation is not required for initial setup because no shared contra
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime was performed.",
       "previous_attempt_hash": "a681045780ee288017707850ecf55a80e5c27c10bd5e913f63b1ba960f754f79",
       "attempt_hash": "28f941e36ba661790d569ca1f748833062a304a772c44bab8e6523648e498f04"
+    },
+    {
+      "attempt_id": "WP-NET-JOIN-001-STEP-007",
+      "started_at": "2026-12-10T07:02:58.653Z",
+      "ended_at": "2026-12-10T07:02:58.653Z",
+      "result": "succeeded",
+      "summary": "Safety Engineer completed its single normal activation and added a task-scoped qualitative threat assessment to OUT-001. The assessment separates likelihood from impact, records uncertainty, preventive controls, detection/containment/recovery ownership and owner-reserved decisions for invitation abuse, discovery enumeration, impersonation/Sybil, owner authority, replay/duplicate registration, capability fraud/resource exhaustion, intermediate-data disclosure, cross-role privilege escalation, pause/disconnect, log leakage and untrusted code/model artifacts. It explicitly states that no control is implemented/effective based on current repository evidence and that operational control tests are not applicable until implementation exists. The assigned Safety task report index remains unchanged because these findings are specific to this parent Task and existing shared trust-boundary mapping already covers reusable cross-task themes. Task remains in_progress.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/safety-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This specialist review and the risk-analysis amendment are prepared for the next direct-main commit; GitHub has not created that commit yet.",
+      "related_commits": [
+        "6a0405fedfb07bb95ce5296fec24a7a4e9ff96f4"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-003",
+          "kind": "security",
+          "name": "Safety Engineer task-scoped security, privacy, abuse and recovery review",
+          "command": "Review OUT-001 against source §§10, 14, 17 and 28; accepted identity and network baselines; Safety Engineer fixed parameters SAF-01..SAF-07 and SAF-T01; assess assets/trust boundaries, realistic threats, likelihood and impact separately, preventive/detective/recovery responsibilities and open owner decisions.",
+          "result": "passed",
+          "environment": "Same-assistant sequential Safety Engineer role-scoped review at main baseline 6a0405fedfb07bb95ce5296fec24a7a4e9ff96f4",
+          "run_id": null,
+          "url": null,
+          "note": "GATE-003 passed for the domain-baseline security/threat analysis only. No penetration, runtime, privacy-control effectiveness or product security tests were run. SAF-06 is not_applicable because no join implementation or deployed controls exist; the absence of implementation is explicit, not treated as a security pass."
+        }
+      ],
+      "follow_up": "Activate QA/Testing Engineer for the parent acceptance traceability and negative/failure scenario review. Preserve all owner-reserved decisions and the no-implementation boundary; then final Project Mapping and Senior acceptance are still required.",
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "device_and_host_details_redacted": "Not applicable: specification and threat-model review only; no physical host, node or user data was operated.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, hashed or executed for this Task.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime was performed.",
+      "previous_attempt_hash": "28f941e36ba661790d569ca1f748833062a304a772c44bab8e6523648e498f04",
+      "attempt_hash": "f8dca5e2a0a7ebbee35c7a6c561adad3db6009744e7345a1f925cf376a2c9fd5"
     }
   ],
   "execution_summary": {
-    "attempt_count": 6,
+    "attempt_count": 7,
     "failed_attempt_count": 4,
-    "last_attempt_id": "WP-NET-JOIN-001-STEP-006",
-    "last_attempt_result": "failed",
+    "last_attempt_id": "WP-NET-JOIN-001-STEP-007",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
@@ -617,7 +665,8 @@ Contract revalidation is not required for initial setup because no shared contra
       "f2a33a2de3e8f24819caa1ce5f81be2505a3a592",
       "e31c81d5cfff9fb3ba88c46246b1799005f68b64",
       "7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5",
-      "2b27c4f3a19944337ebcb214540e7e3cad4a5c21"
+      "2b27c4f3a19944337ebcb214540e7e3cad4a5c21",
+      "6a0405fedfb07bb95ce5296fec24a7a4e9ff96f4"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -626,7 +675,8 @@ Contract revalidation is not required for initial setup because no shared contra
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
       "Inspect the full recursive Git Tree at 91cb25243c7b4139255298a1a8f2d477f98da6ba; verify one Task Status, ten canonical role work-log paths, existing Project Structure/Project Mapping base-document destinations, no duplicate network-join baseline path, and no source migration or shadow path.",
       "Review the committed network-join-domain-baseline.md against source §§10, 14, 17 and 28; accepted WP-NET-CREATE-001 and WP-IDENTITY-001 contracts; Task Catalog and WBS; ACC-001..ACC-009; invitation/identity/owner/resource/registration/pause/exit boundaries; child ownership; privacy and open decisions.",
-      "GitHub Actions .github/workflows/quality.yml on exact main SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 (run 48490401134)."
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 (run 48490401134).",
+      "Review OUT-001 against source §§10, 14, 17 and 28; accepted identity and network baselines; Safety Engineer fixed parameters SAF-01..SAF-07 and SAF-T01; assess assets/trust boundaries, realistic threats, likelihood and impact separately, preventive/detective/recovery responsibilities and open owner decisions."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
@@ -684,12 +734,20 @@ Contract revalidation is not required for initial setup because no shared contra
     },
     {
       "role_id": "safety-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-NET-JOIN-001/safety-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/safety-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "SAF-01",
+        "SAF-02",
+        "SAF-03",
+        "SAF-04",
+        "SAF-05",
+        "SAF-06",
+        "SAF-07"
+      ],
       "task_specific_parameter_ids": [
         "SAF-T01"
       ],
@@ -1380,9 +1438,14 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Identify assets, actors, privileges, sensitive data and trust boundaries.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Reviewed and supported by the committed domain baseline, source/accepted upstream evidence and the task-scoped Safety Engineer chronology. The risk analysis distinguishes observed repository state from proposed controls and preserves owner-reserved decisions."
     },
     {
       "role_id": "safety-engineer",
@@ -1391,9 +1454,14 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Identify realistic threats, misuse, failures and harm scenarios.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Reviewed and supported by the committed domain baseline, source/accepted upstream evidence and the task-scoped Safety Engineer chronology. The risk analysis distinguishes observed repository state from proposed controls and preserves owner-reserved decisions."
     },
     {
       "role_id": "safety-engineer",
@@ -1402,9 +1470,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Assess likelihood and impact/severity separately and explain uncertainty.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md"
+      ],
+      "rationale": "Reviewed and supported by the committed domain baseline, source/accepted upstream evidence and the task-scoped Safety Engineer chronology. The risk analysis distinguishes observed repository state from proposed controls and preserves owner-reserved decisions."
     },
     {
       "role_id": "safety-engineer",
@@ -1413,9 +1485,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Identify preventive controls.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/agents/safety-engineer.md"
+      ],
+      "rationale": "Reviewed and supported by the committed domain baseline, source/accepted upstream evidence and the task-scoped Safety Engineer chronology. The risk analysis distinguishes observed repository state from proposed controls and preserves owner-reserved decisions."
     },
     {
       "role_id": "safety-engineer",
@@ -1424,9 +1500,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Identify detection, containment, correction, rollback and recovery controls.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md"
+      ],
+      "rationale": "Reviewed and supported by the committed domain baseline, source/accepted upstream evidence and the task-scoped Safety Engineer chronology. The risk analysis distinguishes observed repository state from proposed controls and preserves owner-reserved decisions."
     },
     {
       "role_id": "safety-engineer",
@@ -1435,9 +1515,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Verify control effectiveness by inspection or tests; separate implemented from proposed controls.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "not_applicable",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md"
+      ],
+      "rationale": "Not applicable at this domain-baseline stage: current evidence shows no join service, authorization middleware, local resource enforcer, node-registration runtime or Windows app whose operational security controls could be tested. The review explicitly distinguishes proposed requirements from implemented controls; effectiveness tests are assigned to future implementation/security/QA tasks."
     },
     {
       "role_id": "safety-engineer",
@@ -1446,9 +1530,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Record residual risk, assumptions, owners and decisions requiring approval.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/agents/safety-engineer.md",
+        "Production/Development/base-documents/safety-engineer/task-reports.md"
+      ],
+      "rationale": "Reviewed and supported by the committed domain baseline, source/accepted upstream evidence and the task-scoped Safety Engineer chronology. The risk analysis distinguishes observed repository state from proposed controls and preserves owner-reserved decisions."
     },
     {
       "role_id": "project-structure-engineer",
@@ -2062,9 +2150,16 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Review join invitation/discovery abuse, node identity and impersonation, owner authority, replay/duplicate requests, resource exhaustion, private data, pause/exit failure and compute/blockchain role separation.",
       "expected_result": "Threats, proposed controls, residual risks and owner-reserved security/privacy decisions are distinguished; no proposed control is claimed as implemented.",
       "evidence_required": "Safety Engineer Work Log with asset/actor/trust-boundary analysis and traceable review of the baseline.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/safety-engineer/work-log.md"
+      ],
+      "rationale": "Reviewed and supported by the committed domain baseline, source/accepted upstream evidence and the task-scoped Safety Engineer chronology. The risk analysis distinguishes observed repository state from proposed controls and preserves owner-reserved decisions."
     },
     {
       "role_id": "qa-testing-engineer",
