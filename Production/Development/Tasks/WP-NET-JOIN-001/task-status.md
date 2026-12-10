@@ -602,7 +602,7 @@ Contract revalidation is not required for initial setup because no shared contra
     {
       "attempt_id": "WP-NET-JOIN-001-STEP-007",
       "started_at": "2026-12-10T07:02:58.653Z",
-      "ended_at": "2026-12-10T07:02:58.653Z",
+      "ended_at": "2026-12-10T07:03:06.999Z",
       "result": "succeeded",
       "summary": "Safety Engineer completed its single normal activation and added a task-scoped qualitative threat assessment to OUT-001. The assessment separates likelihood from impact, records uncertainty, preventive controls, detection/containment/recovery ownership and owner-reserved decisions for invitation abuse, discovery enumeration, impersonation/Sybil, owner authority, replay/duplicate registration, capability fraud/resource exhaustion, intermediate-data disclosure, cross-role privilege escalation, pause/disconnect, log leakage and untrusted code/model artifacts. It explicitly states that no control is implemented/effective based on current repository evidence and that operational control tests are not applicable until implementation exists. The assigned Safety task report index remains unchanged because these findings are specific to this parent Task and existing shared trust-boundary mapping already covers reusable cross-task themes. Task remains in_progress.",
       "changed_files": [
@@ -636,14 +636,53 @@ Contract revalidation is not required for initial setup because no shared contra
       "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, hashed or executed for this Task.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime was performed.",
       "previous_attempt_hash": "28f941e36ba661790d569ca1f748833062a304a772c44bab8e6523648e498f04",
-      "attempt_hash": "f8dca5e2a0a7ebbee35c7a6c561adad3db6009744e7345a1f925cf376a2c9fd5"
+      "attempt_hash": "09b35177ddecfb8fd13a4d804f17617dda8862c82036d03a002a06113808535b"
+    },
+    {
+      "attempt_id": "WP-NET-JOIN-001-STEP-008",
+      "started_at": "2026-12-10T07:03:12Z",
+      "ended_at": "2026-12-10T07:03:28Z",
+      "result": "failed",
+      "summary": "The exact-main Quality run 48492360605 for commit 923cc15e205abc2a7dec357df6170f9c7d607d48 ran all 74 unit tests successfully, compileall, Manifest schema and graph-only Graph Guard with zero errors/warnings. Repository-root Graph Guard rejected STEP-007 because the Safety review attempt recorded identical started_at and ended_at values. The previous STEP-007 is corrected to an end time immediately before its authoring commit timestamp, the hash chain is recalculated, and the failed workflow result is preserved in this STEP-008 record.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/safety-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt preserves the failed exact-SHA workflow run 48492360605 for commit 923cc15e205abc2a7dec357df6170f9c7d607d48; the timestamp correction and this record will be committed directly to main immediately.",
+      "related_commits": [
+        "923cc15e205abc2a7dec357df6170f9c7d607d48"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Exact-main-SHA repository Quality workflow validation (Safety attempt time range)",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 923cc15e205abc2a7dec357df6170f9c7d607d48 (run 48492360605).",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48492360605,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48492360605",
+          "note": "74 unit tests, compileall, Manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard returned INVALID_ATTEMPT_TIME_RANGE for STEP-007 because the start and end timestamps were identical. The corrected range is recorded in STEP-007."
+        }
+      ],
+      "follow_up": "Re-run exact-main Quality CI after correcting STEP-007's end timestamp; if the full repository-root Graph Guard passes, proceed with the queued QA/Testing Engineer review and its criterion-to-test matrix.",
+      "failure_details": "INVALID_ATTEMPT_TIME_RANGE: STEP-007 started_at and ended_at were equal; repository-root Graph Guard requires an end timestamp later than start.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "device_and_host_details_redacted": "Not applicable: attempt-ledger metadata correction and repository quality check only; no physical host or compute node was operated.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, hashed or executed for this Task.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime was performed.",
+      "previous_attempt_hash": "09b35177ddecfb8fd13a4d804f17617dda8862c82036d03a002a06113808535b",
+      "attempt_hash": "d1d3f61ddda6f01ca510eb41878ad9ae721ccdffd5b8119fa57f7e3749875b65"
     }
   ],
   "execution_summary": {
-    "attempt_count": 7,
-    "failed_attempt_count": 4,
-    "last_attempt_id": "WP-NET-JOIN-001-STEP-007",
-    "last_attempt_result": "succeeded",
+    "attempt_count": 8,
+    "failed_attempt_count": 5,
+    "last_attempt_id": "WP-NET-JOIN-001-STEP-008",
+    "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
@@ -666,7 +705,8 @@ Contract revalidation is not required for initial setup because no shared contra
       "e31c81d5cfff9fb3ba88c46246b1799005f68b64",
       "7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5",
       "2b27c4f3a19944337ebcb214540e7e3cad4a5c21",
-      "6a0405fedfb07bb95ce5296fec24a7a4e9ff96f4"
+      "6a0405fedfb07bb95ce5296fec24a7a4e9ff96f4",
+      "923cc15e205abc2a7dec357df6170f9c7d607d48"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -681,7 +721,8 @@ Contract revalidation is not required for initial setup because no shared contra
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
       "GitHub Actions .github/workflows/quality.yml on exact main SHA 7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5 (run 48491385838).",
-      "GitHub Actions .github/workflows/quality.yml on exact main SHA 2b27c4f3a19944337ebcb214540e7e3cad4a5c21 (run 48491673450)."
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 2b27c4f3a19944337ebcb214540e7e3cad4a5c21 (run 48491673450).",
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 923cc15e205abc2a7dec357df6170f9c7d607d48 (run 48492360605)."
     ],
     "blocked_reason": null,
     "reopened_reason": null
