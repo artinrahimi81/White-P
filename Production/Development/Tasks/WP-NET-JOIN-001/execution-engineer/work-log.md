@@ -34,3 +34,9 @@
 - Root cause: the passed GATE-007 evidence for successful run 48490401134 on exact SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 used environment GitHub Actions; the validator requires the exact normalized value CI.
 - Corrected only the environment metadata in STEP-004 while retaining its exact run ID, HTTPS URL, commit SHA and passed result; recalculated its SHA-256 chain hash. Added this failed repository validation as STEP-005 so the failure remains visible.
 - No source contract, graph, Catalog, WBS, product code or Build Manifest changed. Next action is a new exact-main Quality run after this correction.
+## WP-NET-JOIN-001 — STEP-006 attempt timestamp correction and CI result
+
+- Quality run 48491673450 on exact main SHA 2b27c4f3a19944337ebcb214540e7e3cad4a5c21 completed with failure. 74 unit tests, compileall, Manifest schema and graph-only Graph Guard passed; repository-root Graph Guard returned INVALID_ATTEMPT_TIME_RANGE.
+- Root cause: STEP-005 started_at and ended_at were equal. The timestamp was corrected to a later end time; its canonical SHA-256 hash and the linked chain were recalculated.
+- Preserved run 48491673450 as failed STEP-006 with its exact run ID, HTTPS URL, SHA and error. No source contract, graph, Catalog, WBS, product code or Build Manifest changed.
+- Next: re-run exact-main repository Quality CI, then continue sequential Safety and QA reviews once the repository-root guard passes.
