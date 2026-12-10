@@ -564,3 +564,82 @@ These are design-level plausible threats derived from the accepted Safety review
 | ACC-008 — compute/blockchain and trust/privacy separation | AST-006/009; TB-006/008; RISK-003/005/007. | QA-T07. | Distinct role/credential enforcement, peer-data disclosure and owner/legal decisions. |
 
 **Conclusion:** the network-creation trust and privacy boundaries are mapped at specification level. The unresolved owner/security/legal decisions remain open; the product is not approved for production security or privacy assurance. This map is not a penetration test, code audit, legal opinion, security certification or proof of a deployed control.
+
+
+## WP-NET-JOIN-001 — Existing-network admission and resource allocation — final mapping hand-back (2026-12-10)
+
+**Mapping baseline:** live main at the start of this mapping pass: 3ab8898eb7b98372174aec535e9e15eca5ef85e7.
+**Parent deliverable:** Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md (OUT-001).
+**Parent Task Status:** Production/Development/Tasks/WP-NET-JOIN-001/task-status.md.
+**Scope:** existing-network admission only. Network creation remains owned by WP-NET-CREATE-001; shared principal/node/role identity contracts remain owned by WP-IDENTITY-001. This hand-back does not create, rename, merge or move child Task workspaces.
+
+### 1. Source-to-parent-output mapping
+
+| Source requirement / domain | Parent baseline location | Acceptance criteria | Evidence / boundary |
+|---|---|---|---|
+| Existing network entry through Network ID or invitation; discovery; seven ordered join steps (main-document §10) | §§5–6; invitation and authorization boundaries in §§9, 11–12 | ACC-001, ACC-002, ACC-005, ACC-008 | OUT-001 §5 preserves the seven source-defined steps. Invitation/discovery mechanisms are delegated; no token format, transport or cryptography is chosen. |
+| Model/runtime review, local hardware preflight, capacity and ordered Pipeline Parallelism stage fit (source §10; accepted network-creation baseline) | §§3, 5, 7 and 13 | ACC-003 | Evidence classes, exact revision binding, stage-suitability and unknown/stale behavior are specified; no benchmark or runtime is claimed. |
+| User controls CPU, GPU, RAM, VRAM and bandwidth contribution (source §10) | §8; state/change implications in §§6 and 10 | ACC-004, ACC-007 | Effective limits must respect explicit owner consent; thresholds, units and enforcement technology remain with WP-NET-JOIN-004 and owner-approved policy. |
+| Owner approval and registration under the target Network ID (source §10; accepted identity/network baselines) | §§4, 6 and 9 | ACC-002, ACC-005, ACC-006 | Owner/delegate decision and technical node registration are distinct; active membership requires both. Compute membership grants no blockchain or validator authority. |
+| Pause, voluntary exit and outstanding-work handling (source §10 and compute-network lifecycle requirements) | §§6, 10 and 12 | ACC-007, ACC-008 | New work must stop before drain/handoff/cancel; recovery and timing remain owned by WP-NET-JOIN-005 / WP-NET-JOIN-013. |
+| Security, trust, privacy and cross-role separation (source §§14, 17, 28; identity baseline; Safety review) | §§3–4, 11–12 and 17 | ACC-002, ACC-006, ACC-008 | Proposed controls are separated from implemented controls; qualitative threat register added; no product control or test effectiveness is claimed. |
+
+### 2. Canonical parent/child/leaf ownership
+
+| Level | Canonical Task | Exclusive detailed responsibility | Parent hand-off / interface |
+|---|---|---|---|
+| Parent | WP-NET-JOIN-001 | Integrated domain journey, invariants, lifecycle, acceptance and cross-child boundaries. | OUT-001 plus this mapping record; no child implementation is absorbed into the parent. |
+| Child | WP-NET-JOIN-002 | Invitation token and network discovery contract. | Consumes the source entry flow; owns disclosure-safe discovery and invitation semantics. |
+| Leaf | WP-NET-JOIN-006 | Invitation issuance, scope and expiry. | Owns detailed invitation lifecycle; token format, cryptography and expiry values remain open until approved. |
+| Leaf | WP-NET-JOIN-007 | Network discovery and invitation redemption. | Owns privacy-safe lookup and redemption/replay behavior; no private-network enumeration. |
+| Child | WP-NET-JOIN-003 | Join preflight and hardware capability report. | Consumes accepted model/runtime requirements and node identity; owns capability-evidence/report contract. |
+| Leaf | WP-NET-JOIN-008 | Candidate node identity and runtime preflight. | Owns candidate identity evidence and runtime compatibility detail; no identity-provider selection is made here. |
+| Leaf | WP-NET-JOIN-009 | Bandwidth, resource fit and stage suitability report. | Owns measured/estimated capability semantics and ordered Pipeline Parallelism suitability detail; no performance guarantee. |
+| Child | WP-NET-JOIN-004 | Resource quota, user limits and admission policy. | Consumes user consent and capability evidence; owns effective quota and enforcement contract. |
+| Leaf | WP-NET-JOIN-010 | Resource quota semantics and enforcement points. | Owns units, scope, effective limits, local enforcement vs advisory behavior, and failure handling. |
+| Leaf | WP-NET-JOIN-011 | Admission policy, user consent and limit-change flow. | Owns user consent, change/pause interactions and constraints on new/existing assignments. |
+| Child | WP-NET-JOIN-005 | Owner approval, registration and voluntary exit. | Consumes verified candidate identity, request, preflight and user limits; owns owner decision and member lifecycle. |
+| Leaf | WP-NET-JOIN-012 | Admission decision, node registration and activation transitions. | Owns authorized decision, idempotent registration and active-state boundary. |
+| Leaf | WP-NET-JOIN-013 | Voluntary exit, pause and outstanding-work handoff. | Owns pause/exit/drain/handoff/cancel and recovery contracts. |
+
+### 3. Cross-task contract and dependency boundaries
+
+- WP-NET-CREATE-001 remains the producer of the existing Network ID, Network Owner relationship, network/model context and management-plane versus execution-data-plane boundary. WP-NET-JOIN-001 consumes those contracts; it does not recreate a network or redefine its identity.
+- WP-IDENTITY-001 remains the producer of principal, owner, host/device, technical node identity, role identity, authorization and credential-purpose boundaries. This parent consumes those definitions and does not create a parallel identity provider or merge aliases with technical identity.
+- The AI Compute Network remains separate from the Blockchain Network. Compute membership does not automatically grant Full Node, Validator, AI Task Verification, owner-management, wallet-signing or financial permissions.
+- Direct parent prerequisites remain WP-INIT-002, WP-NET-CREATE-001 and WP-IDENTITY-001; the Task Status records the three direct prerequisite edges as validated. No prerequisite edge was changed by this mapping pass.
+- The existing WBS registers WP-NET-JOIN-002..005 and leaves WP-NET-JOIN-006..013. Their detailed execution stays with those canonical owners; no new Task ID, child folder or duplicate report path is created.
+- Child dependency contracts shown in the WBS remain explicit; children depend on the accepted parent baseline and WP-INIT-003 where specified. Parent-to-child roll-up is a Catalog/WBS ownership relationship, not an invented graph edge.
+- WP-ARCH-020 and the Windows Build Manifest remain unchanged and open. This domain mapping does not choose a UI framework, runtime, API, database, transport or installer.
+
+### 4. Acceptance-criterion traceability
+
+| Parent criterion | Parent output location | QA design cases | Canonical downstream owner(s) |
+|---|---|---|---|
+| ACC-001 — complete seven-step join journey | §§5–6 | JN-001, JN-002 | WP-NET-JOIN-002..005 |
+| ACC-002 — distinct principal/owner/node/network/invitation/alias identities | §§4.1, 9 | JN-003, JN-004 | WP-IDENTITY-001; WP-NET-JOIN-003/005 |
+| ACC-003 — evidence-based preflight, compatibility and stage fit | §7 | JN-006..JN-010 | WP-NET-JOIN-003, WP-NET-JOIN-008/009 |
+| ACC-004 — user-controlled and enforceable resource limits | §8 | JN-011..JN-013 | WP-NET-JOIN-004, WP-NET-JOIN-010/011 |
+| ACC-005 — owner approval before active registration | §§6, 9 | JN-002, JN-014..JN-018, JN-022 | WP-NET-JOIN-005, WP-NET-JOIN-012 |
+| ACC-006 — compute/blockchain role separation | §§3, 4.1, 11.2 | JN-005 | WP-IDENTITY-001 and blockchain role owners |
+| ACC-007 — pause, voluntary exit and outstanding-work safety | §10 | JN-013, JN-021, JN-022 | WP-NET-JOIN-005, WP-NET-JOIN-013 |
+| ACC-008 — trust/security/privacy/recovery boundary | §§11–12, 17 | JN-018..JN-023 | WP-NET-JOIN-002..005 and Safety/security owners |
+| ACC-009 — complete parent/child/leaf ownership traceability | §14 and this hand-back | JN-024 | Project Mapping Engineer; canonical owners in current Catalog/WBS |
+
+**Execution state of QA cases:** all 24 JN-* rows remain NOT RUN. They are deterministic future test specifications only. Repository Quality CI is not evidence that these product cases ran.
+
+### 5. Output and evidence disposition
+
+- OUT-001 is the substantive technology-neutral domain baseline at the path above, with the seven-step flow, domain contracts, qualitative threat assessment, open decisions and a 24-case QA matrix.
+- OUT-002 is this final mapping hand-back in the existing Project Mapping Engineer security/trust/privacy task-report partition; no duplicate mapping document or new role report index is introduced.
+- Source document remains read-only. Dependency graph, Task Catalog, WBS, Manifest, workflow files and shared identity/network contracts were not changed.
+- The current main Quality workflow run 48492595075 was successful on its exact source SHA e6a4cdff1eb89068dc2f2401eb7488ca4613689d (74 tests, compileall, Manifest schema and both Graph Guard stages, zero errors/warnings). It predates this mapping commit and is not the final post-mapping GATE-007 run.
+- No Windows Build, Publish, artifact, Runtime Smoke Test, join-service runtime, security-control test or JN-* execution is claimed.
+
+### 6. Open hand-offs and final acceptance conditions
+
+1. Each child Task must produce its own detailed output and executable implementation/tests where its type requires them; do not copy this parent baseline as a substitute.
+2. Before implementation, resolve the owner-reserved decisions listed in OUT-001 §17 through their designated approval paths. The current mapping does not select or approve them.
+3. Implementations must preserve the identity, resource-consent, active-membership, stage-fit, disclosure and exit invariants traced here.
+4. Senior Engineer must complete the parent final integration review against ACC-001..ACC-009, verify the Task Status/role/Work Log evidence and run the final post-mapping Quality workflow on the exact final main SHA.
+5. Parent graph status remains in_progress until that final review and exact-SHA validation pass; this mapping hand-back alone does not close WP-NET-JOIN-001.
