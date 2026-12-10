@@ -28,3 +28,9 @@
 - Senior review: GATE-002 accepted the current domain draft for source fidelity, ACC-001..ACC-009 traceability, seven-step flow, child ownership, identity/resource/authorization boundaries and open decisions. This does not close the parent Task.
 - Formatting correction in this commit: normalize escaped inline-code delimiters in OUT-001 and this Work Log; no domain meaning or contract changes.
 - Next: Safety Engineer security/trust/privacy review, then QA/Testing Engineer coverage; Mapping and final Senior integration remain pending.
+## WP-NET-JOIN-001 — STEP-005 exact-main Quality metadata correction
+
+- Quality run 48491385838 on exact main SHA 7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5 completed with failure. 74 unit tests, Python compileall, Manifest schema and graph-only Graph Guard passed; repository-root Graph Guard returned CI_GATE_WITHOUT_RUN_EVIDENCE.
+- Root cause: the passed GATE-007 evidence for successful run 48490401134 on exact SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 used environment GitHub Actions; the validator requires the exact normalized value CI.
+- Corrected only the environment metadata in STEP-004 while retaining its exact run ID, HTTPS URL, commit SHA and passed result; recalculated its SHA-256 chain hash. Added this failed repository validation as STEP-005 so the failure remains visible.
+- No source contract, graph, Catalog, WBS, product code or Build Manifest changed. Next action is a new exact-main Quality run after this correction.

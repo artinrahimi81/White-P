@@ -495,7 +495,7 @@ Contract revalidation is not required for initial setup because no shared contra
           "name": "Exact-SHA repository Quality workflow (interim pre-mapping run)",
           "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 (run 48490401134).",
           "result": "passed",
-          "environment": "GitHub Actions",
+          "environment": "CI",
           "run_id": 48490401134,
           "url": "https://github.com/artinrahimi81/White-P/actions/runs/48490401134",
           "note": "Exact head_sha matched. 74 unit tests passed; compileall, Manifest schema, graph-only Graph Guard and repository-root Graph Guard passed. Graph Guard reported 455 tasks, 1126 edges, 19 waves, 0 errors and 0 warnings. This is an interim exact-SHA Quality result; GATE-007 must run again on the final post-mapping main SHA before Task closure."
@@ -510,14 +510,53 @@ Contract revalidation is not required for initial setup because no shared contra
       "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, hashed or executed for this Task.",
       "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime was performed.",
       "previous_attempt_hash": "eeff117c7baa9ff22074c5502ccb4197b451de4b7bc0cc13a2ed1cd2761e2bc8",
-      "attempt_hash": "eab71123091cc1498b4beeee9f7c1081691d337a6415e7496697a2a5afb9db52"
+      "attempt_hash": "996b0a9fb3e4712c76e3de2f51226f58b700f4bd69200bc4cc0c2ca4fd76f39e"
+    },
+    {
+      "attempt_id": "WP-NET-JOIN-001-STEP-005",
+      "started_at": "2026-12-10T06:58:08.862Z",
+      "ended_at": "2026-12-10T06:58:08.862Z",
+      "result": "failed",
+      "summary": "The exact-main Quality workflow run 48491385838 on commit 7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5 passed 74 unit tests, Python compileall, Windows Manifest schema and graph-only Graph Guard, but repository-root Graph Guard rejected the Task Status because the earlier passed GATE-007 evidence for successful run 48490401134 recorded environment='GitHub Actions' instead of the required exact value 'CI'. Root cause is a Task Status metadata mismatch; no source, graph, code or product build failure was reported. STEP-004's evidence environment is corrected to 'CI' without changing its actual run/result, its hash link is recalculated, and this failed repository validation is preserved as the next attempt.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md"
+      ],
+      "commit_sha": null,
+      "commit_sha_reason": "This attempt records the failed exact-SHA validation of commit 7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5 and the metadata correction to be committed immediately after verification.",
+      "related_commits": [
+        "7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Exact-main-SHA repository Quality workflow validation (metadata mismatch)",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA 7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5 (run 48491385838).",
+          "result": "failed",
+          "environment": "CI",
+          "run_id": 48491385838,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48491385838",
+          "note": "74 tests, compileall, Manifest schema and graph-only Graph Guard passed. Repository-root Graph Guard failed with CI_GATE_WITHOUT_RUN_EVIDENCE because STEP-004's passed GATE-007 record used environment 'GitHub Actions' rather than 'CI'. The actual CI run 48490401134 on e31c81d... succeeded; only its environment metadata was invalid."
+        }
+      ],
+      "follow_up": "Re-run exact-main Quality workflow after the GATE-007 environment metadata correction; record the new run using environment=CI. Keep WP-NET-JOIN-001 in_progress and proceed with the current sequential Safety/QA/Mapping reviews.",
+      "failure_details": "CI_GATE_WITHOUT_RUN_EVIDENCE: GATE-007's earlier passed test record had environment='GitHub Actions'; Graph Guard requires environment='CI'.",
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "device_and_host_details_redacted": "Not applicable: metadata correction and repository quality check only; no physical host or compute node was operated.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, hashed or executed for this Task.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime was performed.",
+      "previous_attempt_hash": "996b0a9fb3e4712c76e3de2f51226f58b700f4bd69200bc4cc0c2ca4fd76f39e",
+      "attempt_hash": "c1b74280b83d6aac20ce5bce0346ba0b706b6468978427b6af6e284e07198534"
     }
   ],
   "execution_summary": {
-    "attempt_count": 4,
-    "failed_attempt_count": 2,
-    "last_attempt_id": "WP-NET-JOIN-001-STEP-004",
-    "last_attempt_result": "succeeded",
+    "attempt_count": 5,
+    "failed_attempt_count": 3,
+    "last_attempt_id": "WP-NET-JOIN-001-STEP-005",
+    "last_attempt_result": "failed",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
@@ -537,7 +576,8 @@ Contract revalidation is not required for initial setup because no shared contra
       "4022846efea5c3199fb61a9393894b814f934b20",
       "91cb25243c7b4139255298a1a8f2d477f98da6ba",
       "f2a33a2de3e8f24819caa1ce5f81be2505a3a592",
-      "e31c81d5cfff9fb3ba88c46246b1799005f68b64"
+      "e31c81d5cfff9fb3ba88c46246b1799005f68b64",
+      "7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
@@ -549,7 +589,8 @@ Contract revalidation is not required for initial setup because no shared contra
       "GitHub Actions .github/workflows/quality.yml on exact main SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 (run 48490401134)."
     ],
     "tests_failed": [
-      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
+      "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves",
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA 7023bedb3fb45b3e68ada3ecac1f1eafb421e7b5 (run 48491385838)."
     ],
     "blocked_reason": null,
     "reopened_reason": null
