@@ -25,3 +25,12 @@
 - Root cause: each Test record under GATE-007 must carry the gate's category `static_analysis`; the initial attempt ledger classified the unit-test line by its local runner category `unit`.
 - Preserved every command, result and failure detail; normalized only the Gate-level kind labels, recalculated the linked SHA-256 attempt chain and appended the failed CI validation record. Re-run Quality on the corrected SHA before claiming GATE-007.
 - No product contract or dependency graph changed.
+
+## WP-NET-JOIN-001 — STEP-004 Senior Engineer draft acceptance
+
+- Reviewed the committed OUT-001 document at main commit e31c81d5cfff9fb3ba88c46246b1799005f68b64 against read-only source §§10, 14, 17 and 28, current Catalog/WBS, and accepted WP-NET-CREATE-001 / WP-IDENTITY-001 contracts.
+- Verified the source-defined seven-step journey; principal, owner, host, node, invitation, membership and alias separation; measured/estimated/stale/unknown preflight evidence; Pipeline Parallelism stage fit; user-controlled CPU/GPU/RAM/VRAM/bandwidth; owner approval before registration/activation; pause/exit/recovery; threat/privacy boundaries; all nine acceptance traceability rows; and WP-NET-JOIN-002..005 plus WP-NET-JOIN-006..013 ownership.
+- Confirmed no unapproved protocol, transport, API, database, identity provider, invitation cryptography, numeric quota, admission algorithm, privacy-retention policy or Windows technology was selected. Proposed security controls are not represented as deployed.
+- GATE-002: passed for draft completeness and source/Task-scope alignment. This is a same-assistant sequential Senior Engineer review, not an independent external-agent execution.
+- CI evidence: Quality run 48490401134 passed on exact main SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 (74 unit tests, compileall, Manifest schema, graph-only and repository-root Graph Guard; 455 tasks / 1126 edges / 19 waves / zero errors or warnings). A final post-mapping run remains mandatory.
+- Execution Engineer normal activation 1 is complete. Safety Engineer and QA/Testing Engineer remain next in sequential order; final Mapping and GATE-006 remain open. Graph status stays in_progress.

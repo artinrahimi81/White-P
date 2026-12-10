@@ -9,7 +9,7 @@
 
 - Objective: produce the domain architecture, contract and acceptance baseline required before implementation of joining an existing compute network.
 - Canonical owner: Execution Engineer; Project Structure Engineer is mandatory first specialist for the pre-execution structural gate.
-- Current control state: in_progress; initial workspace and prerequisite record only. Baseline document has not yet been authored.
+- Current control state: in_progress; Project Structure hand-off accepted; Execution Engineer has completed its single normal activation and created the substantive OUT-001 draft at `Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md`. Safety, QA and final Mapping reviews remain pending.
 - Topological position / wave: 79 / WAVE-006.
 - Task workspace: `Production/Development/Tasks/WP-NET-JOIN-001/`.
 
@@ -35,16 +35,16 @@ Evidence and consumer rationale are recorded in the machine-readable record. All
 
 ## 4. Deliverables and acceptance criteria
 
-- OUT-001: `Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md` — pending authoring/review.
+- OUT-001: `Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md` — created as substantive 0.1.0-draft; awaiting Safety, QA, Mapping and final review.
 - OUT-002: `Production/Development/base-documents/project-mapping-engineer/task-reports.md` — existing canonical mapping index, pending final traceability hand-back.
-- Actual output paths are initially empty; expected paths are not represented as existing deliverables.
+- Actual output paths include the committed OUT-001 draft. OUT-002 remains pending; expected paths are not represented as existing deliverables.
 
 Acceptance criteria ACC-001..ACC-009 are pending: complete workflow; identity separation; evidence-based preflight; enforceable user-controlled resources; owner approval; compute/blockchain role separation; pause/exit; security/privacy boundaries; child-scope traceability.
 
 ## 5. Agent execution order
 
 1. Project Structure Engineer — mandatory pre-execution path/ownership gate.
-2. Execution Engineer — primary domain baseline owner.
+2. Execution Engineer — completed its single normal activation and created OUT-001; GATE-002 draft acceptance passed.
 3. Safety Engineer — join identity, authorization, invitation, privacy and recovery review.
 4. QA/Testing Engineer — criterion-to-test traceability and failure/boundary coverage.
 5. Project Mapping Engineer — final traceability hand-back using existing mapping files.
@@ -54,7 +54,7 @@ Design, UX, Feasibility and Idea Alignment are not applicable for this bounded p
 
 ## 6. Agent lifecycle and parameter registers
 
-The ten canonical role folders and Work Log files are initialized. Project Structure completed its single normal activation and GATE-001 passed; Execution, Safety, QA and Mapping remain queued sequentially. Non-applicable roles have zero activations. Full canonical fixed checks and task-specific parameters are represented below and in JSON.
+The ten canonical role folders and Work Log files are initialized. Project Structure completed its single normal activation and GATE-001 passed. Execution Engineer completed its single normal activation and GATE-002 passed for the draft. Safety, QA and Mapping remain queued sequentially. Non-applicable roles have zero activations. Full canonical fixed checks and task-specific parameters are represented below and in JSON.
 
 ## 7. Consultation register
 
@@ -78,7 +78,7 @@ The complete incoming-edge review set matches the three graph prerequisites. Ful
 
 ## 12. Task-level execution attempt ledger
 
-Initial setup establishes the Task contract and ten canonical work-log paths. The Project Structure Engineer gate is queued, not passed. No substantive baseline content is claimed.
+The initial setup and accepted Project Structure hand-off are preserved in STEP-001/STEP-002. STEP-004 authored and committed the substantive OUT-001 draft; Senior Engineer accepted draft completeness at GATE-002. The exact-SHA interim Quality workflow passed; Safety/QA/Mapping/final integration and post-mapping CI remain outstanding.
 
 ## 13. Contract revalidation and external deferral
 
@@ -276,8 +276,18 @@ Contract revalidation is not required for initial setup because no shared contra
       ]
     }
   ],
-  "actual_output_paths": [],
-  "evidence": [],
+  "actual_output_paths": [
+    "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md"
+  ],
+  "evidence": [
+    "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+    "Production/task-decomposition/main-document.md",
+    "Production/Development/task-catalog.md",
+    "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+    "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+    "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+    "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+  ],
   "execution_history": [
     {
       "attempt_id": "WP-NET-JOIN-001-STEP-001",
@@ -451,13 +461,63 @@ Contract revalidation is not required for initial setup because no shared contra
       "pre_upgrade_post_upgrade_snapshot": "Not applicable; no product installation or runtime was performed.",
       "previous_attempt_hash": "2a3720c5380411d8d45bf8096d488830ae59bc0c7c2e27b11ea867bc6cc1db7f",
       "attempt_hash": "eeff117c7baa9ff22074c5502ccb4197b451de4b7bc0cc13a2ed1cd2761e2bc8"
+    },
+    {
+      "attempt_id": "WP-NET-JOIN-001-STEP-004",
+      "started_at": "2026-12-10T06:48:27.591Z",
+      "ended_at": "2026-12-10T06:55:53.218Z",
+      "result": "succeeded",
+      "summary": "Execution Engineer completed its single normal activation and authored the substantive technology-neutral network-join domain baseline. Senior Engineer reviewed the committed draft and accepted GATE-002 for draft completeness, source fidelity, all nine parent criteria, child boundaries, trust/privacy and explicit open decisions. The exact-SHA interim repository Quality workflow passed all 74 unit tests, Python compilation, Windows Manifest schema, graph-only and repository-root Graph Guard (455 tasks, 1126 edges, 19 waves, zero errors/warnings). The deliverable remains a draft pending Safety Engineer, QA/Testing Engineer and Project Mapping Engineer reviews; final post-mapping CI and GATE-006 remain outstanding. Task status stays in_progress.",
+      "changed_files": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md"
+      ],
+      "commit_sha": "e31c81d5cfff9fb3ba88c46246b1799005f68b64",
+      "commit_sha_reason": null,
+      "related_commits": [
+        "e31c81d5cfff9fb3ba88c46246b1799005f68b64"
+      ],
+      "tests": [
+        {
+          "gate_id": "GATE-002",
+          "kind": "manual_acceptance",
+          "name": "Senior Engineer review of the substantive network-join domain baseline",
+          "command": "Review the committed network-join-domain-baseline.md against source §§10, 14, 17 and 28; accepted WP-NET-CREATE-001 and WP-IDENTITY-001 contracts; Task Catalog and WBS; ACC-001..ACC-009; invitation/identity/owner/resource/registration/pause/exit boundaries; child ownership; privacy and open decisions.",
+          "result": "passed",
+          "environment": "Senior Engineer sequential review of pinned main commit e31c81d5cfff9fb3ba88c46246b1799005f68b64",
+          "run_id": null,
+          "url": null,
+          "note": "GATE-002 accepted for the current domain draft. This is a role-scoped sequential review by the same assistant, not a claim of an independent external agent. Safety, QA, Mapping and final Senior integration are still required."
+        },
+        {
+          "gate_id": "GATE-007",
+          "kind": "static_analysis",
+          "name": "Exact-SHA repository Quality workflow (interim pre-mapping run)",
+          "command": "GitHub Actions .github/workflows/quality.yml on exact main SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 (run 48490401134).",
+          "result": "passed",
+          "environment": "GitHub Actions",
+          "run_id": 48490401134,
+          "url": "https://github.com/artinrahimi81/White-P/actions/runs/48490401134",
+          "note": "Exact head_sha matched. 74 unit tests passed; compileall, Manifest schema, graph-only Graph Guard and repository-root Graph Guard passed. Graph Guard reported 455 tasks, 1126 edges, 19 waves, 0 errors and 0 warnings. This is an interim exact-SHA Quality result; GATE-007 must run again on the final post-mapping main SHA before Task closure."
+        }
+      ],
+      "follow_up": "Activate Safety Engineer for the bounded security/trust/privacy review; then activate QA/Testing Engineer sequentially. Resolve evidence-backed findings within the current parent scope, then complete final Project Mapping and Senior integration; rerun mandatory exact-post-mapping main Quality CI before considering graph closure.",
+      "failure_details": null,
+      "blocked_reason": null,
+      "reopened_reason": null,
+      "contract_changes": [],
+      "device_and_host_details_redacted": "Not applicable: domain-baseline specification only; no physical device, host or compute node was operated.",
+      "model_revision_and_sha256": "Not applicable: no model artifact was retrieved, hashed or executed for this Task.",
+      "pre_upgrade_post_upgrade_snapshot": "Not applicable: no product installation, upgrade or runtime was performed.",
+      "previous_attempt_hash": "eeff117c7baa9ff22074c5502ccb4197b451de4b7bc0cc13a2ed1cd2761e2bc8",
+      "attempt_hash": "eab71123091cc1498b4beeee9f7c1081691d337a6415e7496697a2a5afb9db52"
     }
   ],
   "execution_summary": {
-    "attempt_count": 3,
+    "attempt_count": 4,
     "failed_attempt_count": 2,
-    "last_attempt_id": "WP-NET-JOIN-001-STEP-003",
-    "last_attempt_result": "failed",
+    "last_attempt_id": "WP-NET-JOIN-001-STEP-004",
+    "last_attempt_result": "succeeded",
     "changed_files": [
       "Production/Development/dependency-graph.json",
       "Production/Development/Tasks/WP-NET-JOIN-001/task-status.md",
@@ -470,19 +530,23 @@ Contract revalidation is not required for initial setup because no shared contra
       "Production/Development/Tasks/WP-NET-JOIN-001/ux-interaction-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-JOIN-001/feasibility-engineer/work-log.md",
       "Production/Development/Tasks/WP-NET-JOIN-001/idea-alignment-engineer/work-log.md",
-      "Production/Development/Tasks/WP-NET-JOIN-001/project-mapping-engineer/work-log.md"
+      "Production/Development/Tasks/WP-NET-JOIN-001/project-mapping-engineer/work-log.md",
+      "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md"
     ],
     "related_commits": [
       "4022846efea5c3199fb61a9393894b814f934b20",
       "91cb25243c7b4139255298a1a8f2d477f98da6ba",
-      "f2a33a2de3e8f24819caa1ce5f81be2505a3a592"
+      "f2a33a2de3e8f24819caa1ce5f81be2505a3a592",
+      "e31c81d5cfff9fb3ba88c46246b1799005f68b64"
     ],
     "tests_passed": [
       "python -m unittest discover -s Production/Development/tests -v",
       "python -m compileall -q Production/Development/tools Production/Development/tests",
       "python Production/Development/tools/product_build_guard.py --stage schema",
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --show-waves",
-      "Inspect the full recursive Git Tree at 91cb25243c7b4139255298a1a8f2d477f98da6ba; verify one Task Status, ten canonical role work-log paths, existing Project Structure/Project Mapping base-document destinations, no duplicate network-join baseline path, and no source migration or shadow path."
+      "Inspect the full recursive Git Tree at 91cb25243c7b4139255298a1a8f2d477f98da6ba; verify one Task Status, ten canonical role work-log paths, existing Project Structure/Project Mapping base-document destinations, no duplicate network-join baseline path, and no source migration or shadow path.",
+      "Review the committed network-join-domain-baseline.md against source §§10, 14, 17 and 28; accepted WP-NET-CREATE-001 and WP-IDENTITY-001 contracts; Task Catalog and WBS; ACC-001..ACC-009; invitation/identity/owner/resource/registration/pause/exit boundaries; child ownership; privacy and open decisions.",
+      "GitHub Actions .github/workflows/quality.yml on exact main SHA e31c81d5cfff9fb3ba88c46246b1799005f68b64 (run 48490401134)."
     ],
     "tests_failed": [
       "python Production/Development/tools/graph_guard.py Production/Development/dependency-graph.json --repo-root . --show-waves"
@@ -504,12 +568,20 @@ Contract revalidation is not required for initial setup because no shared contra
     },
     {
       "role_id": "execution-engineer",
-      "state": "queued",
-      "normal_activation_count": 0,
-      "execution_mode": "not_run",
+      "state": "completed",
+      "normal_activation_count": 1,
+      "execution_mode": "same_assistant_sequential_role_scoped_pass",
       "work_log_path": "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md",
       "base_document_destination": "Production/Development/base-documents/project-structure-engineer",
-      "fixed_parameter_ids": [],
+      "fixed_parameter_ids": [
+        "EX-01",
+        "EX-02",
+        "EX-03",
+        "EX-04",
+        "EX-05",
+        "EX-06",
+        "EX-07"
+      ],
       "task_specific_parameter_ids": [
         "EX-T01"
       ],
@@ -756,9 +828,18 @@ Contract revalidation is not required for initial setup because no shared contra
           "ACC-008",
           "ACC-009"
         ],
-        "status": "pending",
-        "actual_paths": [],
-        "evidence": [],
+        "status": "created",
+        "actual_paths": [
+          "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md"
+        ],
+        "evidence": [
+          "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+          "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md",
+          "Production/task-decomposition/main-document.md",
+          "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+          "Production/Development/Tasks/WP-IDENTITY-001/task-status.md",
+          "Production/Development/base-documents/project-mapping-engineer/task-reports-security-trust-boundaries-and-privacy.md"
+        ],
         "not_applicable_reason": null
       },
       {
@@ -1026,9 +1107,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Conform to approved requirements and the exact task scope.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md"
+      ],
+      "rationale": "Reviewed against the exact task scope and the committed OUT-001 baseline. This is a substantive domain deliverable, not placeholder text or product implementation."
     },
     {
       "role_id": "execution-engineer",
@@ -1037,9 +1122,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Verify implementation logic and relevant state transitions.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/task-decomposition/main-document.md"
+      ],
+      "rationale": "Reviewed against the exact task scope and the committed OUT-001 baseline. This is a substantive domain deliverable, not placeholder text or product implementation."
     },
     {
       "role_id": "execution-engineer",
@@ -1048,9 +1137,12 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Create complete real outputs; plans, stubs, mocks and placeholders are not implementation.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md"
+      ],
+      "rationale": "Reviewed against the exact task scope and the committed OUT-001 baseline. This is a substantive domain deliverable, not placeholder text or product implementation."
     },
     {
       "role_id": "execution-engineer",
@@ -1059,9 +1151,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Respect approved APIs, contracts, data formats, persistence rules and interfaces.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-CREATE-001/network-creation-domain-baseline.md",
+        "Production/Development/Tasks/WP-IDENTITY-001/task-status.md"
+      ],
+      "rationale": "Reviewed against the exact task scope and the committed OUT-001 baseline. This is a substantive domain deliverable, not placeholder text or product implementation."
     },
     {
       "role_id": "execution-engineer",
@@ -1070,9 +1166,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Keep changes within scope; avoid unrelated refactors and features.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md"
+      ],
+      "rationale": "Reviewed against the exact task scope and the committed OUT-001 baseline. This is a substantive domain deliverable, not placeholder text or product implementation."
     },
     {
       "role_id": "execution-engineer",
@@ -1081,9 +1181,13 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Follow existing project conventions and maintain readable, supportable code.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/agents/execution-engineer.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md"
+      ],
+      "rationale": "Reviewed against the exact task scope and the committed OUT-001 baseline. This is a substantive domain deliverable, not placeholder text or product implementation."
     },
     {
       "role_id": "execution-engineer",
@@ -1092,9 +1196,12 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Record exact changed paths and run appropriate initial checks; report only observed results.",
       "expected_result": "The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence.",
       "evidence_required": "Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/execution-engineer/work-log.md"
+      ],
+      "rationale": "Reviewed against the exact task scope and the committed OUT-001 baseline. This is a substantive domain deliverable, not placeholder text or product implementation."
     },
     {
       "role_id": "qa-testing-engineer",
@@ -1856,9 +1963,15 @@ Contract revalidation is not required for initial setup because no shared contra
       "check": "Define the complete seven-step existing-network join lifecycle, domain states, identity separation, preflight evidence, resource limits, owner approval, registration and pause/exit contracts without selecting unapproved technologies or numeric policies.",
       "expected_result": "The baseline covers every Catalog acceptance point, assigns child deliverables to WP-NET-JOIN-002..005 and keeps unresolved decisions explicit.",
       "evidence_required": "Substantive domain-baseline document, exact source references, upstream baseline references and Senior Engineer review.",
-      "status": "pending",
-      "evidence": [],
-      "rationale": null
+      "status": "passed",
+      "evidence": [
+        "Production/Development/Tasks/WP-NET-JOIN-001/network-join-domain-baseline.md",
+        "Production/task-decomposition/main-document.md",
+        "Production/Development/task-catalog.md",
+        "Production/Development/execution-work-breakdown/02-compute-network-and-marketplace.md",
+        "Production/Development/Tasks/WP-NET-JOIN-001/senior-engineer/work-log.md"
+      ],
+      "rationale": "The seven source-defined steps, all nine parent criteria, identity boundaries, evidence semantics, resource constraints, owner approval/registration, pause/exit, registered child ownership and open decisions are covered in OUT-001; Senior Engineer accepted the draft at GATE-002. Safety, QA, Mapping and final integration remain separate gates."
     },
     {
       "role_id": "safety-engineer",
@@ -1912,7 +2025,7 @@ Keep the source document read-only. Do not create child Task workspaces from thi
 
 ## 17. Derived topological order and execution wave
 
-The graph was processed once at the pinned baseline. WP-NET-JOIN-001 is topological position 104, WAVE-006 of 19. Wave readiness is not parallel authorization.
+The graph was processed once at the pinned baseline. WP-NET-JOIN-001 is topological position 79, WAVE-006 of 19. Wave readiness is not parallel authorization.
 
 ## 18. Versioned requirement changes and affected-task reconciliation
 
@@ -1953,16 +2066,16 @@ Role state: `not_applicable`; normal activations: 0; mode: `not_run`. Senior Eng
 
 | Parameter ID | Group | Exact check/action | Expected result | Evidence required | Status |
 |---|---|---|---|---|---|
-| EX-01 | fixed | Conform to approved requirements and the exact task scope. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-02 | fixed | Verify implementation logic and relevant state transitions. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-03 | fixed | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-04 | fixed | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-05 | fixed | Keep changes within scope; avoid unrelated refactors and features. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-06 | fixed | Follow existing project conventions and maintain readable, supportable code. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-07 | fixed | Record exact changed paths and run appropriate initial checks; report only observed results. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | pending |
-| EX-T01 | task_specific | Define the complete seven-step existing-network join lifecycle, domain states, identity separation, preflight evidence, resource limits, owner approval, registration and pause/exit contracts without selecting unapproved technologies or numeric policies. | The baseline covers every Catalog acceptance point, assigns child deliverables to WP-NET-JOIN-002..005 and keeps unresolved decisions explicit. | Substantive domain-baseline document, exact source references, upstream baseline references and Senior Engineer review. | pending |
+| EX-01 | fixed | Conform to approved requirements and the exact task scope. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-02 | fixed | Verify implementation logic and relevant state transitions. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-03 | fixed | Create complete real outputs; plans, stubs, mocks and placeholders are not implementation. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-04 | fixed | Respect approved APIs, contracts, data formats, persistence rules and interfaces. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-05 | fixed | Keep changes within scope; avoid unrelated refactors and features. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-06 | fixed | Follow existing project conventions and maintain readable, supportable code. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-07 | fixed | Record exact changed paths and run appropriate initial checks; report only observed results. | The fixed specialist check is handled according to the WP-NET-JOIN-001 role assignment and recorded acceptance evidence. | Use exact repository-relative paths, source sections, role prompt, work-log evidence or a reproducible check result; never infer product runtime behavior. | passed |
+| EX-T01 | task_specific | Define the complete seven-step existing-network join lifecycle, domain states, identity separation, preflight evidence, resource limits, owner approval, registration and pause/exit contracts without selecting unapproved technologies or numeric policies. | The baseline covers every Catalog acceptance point, assigns child deliverables to WP-NET-JOIN-002..005 and keeps unresolved decisions explicit. | Substantive domain-baseline document, exact source references, upstream baseline references and Senior Engineer review. | passed |
 
-Role state: `queued`; normal activations: 0; mode: `not_run`. This role is queued for the designated sequential specialist stage.
+Role state: `completed`; normal activations: 1; mode: `same_assistant_sequential_role_scoped_pass`. EX-01..EX-07 and EX-T01 are passed for the bounded draft-authoring hand-off; Safety/QA/Mapping reviews remain separate.
 
 ### Qa Testing Engineer (`qa-testing-engineer`)
 

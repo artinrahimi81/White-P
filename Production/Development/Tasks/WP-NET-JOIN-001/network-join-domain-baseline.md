@@ -3,8 +3,8 @@
 **Task:** WP-NET-JOIN-001 — Existing-network admission and resource allocation  
 **Baseline:** 0.1.0-draft  
 **Status:** Substantive domain draft; awaiting Safety Engineer, QA/Testing Engineer, Project Mapping Engineer and Senior Engineer review  
-**Evidence baseline:** main commit \`5269c15e951f7baf035290270f5d3a49dbe39389\`  
-**Authoritative source:** \`Production/task-decomposition/main-document.md\`, §§10, 14, 17 and 28 (read-only)  
+**Evidence baseline:** main commit `5269c15e951f7baf035290270f5d3a49dbe39389`  
+**Authoritative source:** `Production/task-decomposition/main-document.md`, §§10, 14, 17 and 28 (read-only)  
 **Accepted prerequisites:** WP-INIT-002, WP-NET-CREATE-001 and WP-IDENTITY-001  
 **Primary consumers:** WP-NET-JOIN-002 through WP-NET-JOIN-005 and their registered leaves  
 **Artifact type:** Technology-neutral domain architecture, lifecycle and acceptance contract. This is not application code, a database schema, a wire protocol, a cryptographic design, an admission-policy approval or evidence of an operational join service.
@@ -52,7 +52,7 @@ This Task does not define blockchain membership, validator admission, AI Task Ve
 
 The repository contains accepted upstream domain and identity specifications and this Task's coordination records. The join baseline is a specification deliverable, not a deployed workflow. There is no evidence in this Task that a candidate can currently discover a live network, run a hardware preflight, submit a request, obtain approval or register a node in a running product.
 
-The Windows Build Manifest remains \`pending_decision\` under WP-ARCH-020. This domain baseline is technology-neutral and does not resolve or bypass that decision.
+The Windows Build Manifest remains `pending_decision` under WP-ARCH-020. This domain baseline is technology-neutral and does not resolve or bypass that decision.
 
 ## 3. Accepted upstream contracts
 
